@@ -1,0 +1,197 @@
+14:21:13 C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\orakel_labels\spann_tests\voll_ac10_d0.001: 20 Instanzen offen, je 25 Separationen
+14:21:22 sslp3_50_40_50: 10 s FEHLER
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 383, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 358, in main
+    einheit(a.name, a.labels, a.aus, a.je_instanz, a.seed, not a.ohne_suche)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in einheit
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in <listcomp>
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in beispiel
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in <listcomp>
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 93, in __call__
+    return self.md.ObjVal / self.h, self.vorrat.T @ np.array(self.md.getAttr("X", self.c))
+           ^^^^^^^^^^^^^^
+  File "src\gurobipy\model.pxi", line 357, in gurobipy.Model.__getattr__
+  File "src\gurobipy\model.pxi", line 1871, in gurobipy.Model.getAttr
+  File "src\gurobipy\attrutil.pxi", line 100, in gurobipy.__getattr
+AttributeError: Unable to retrieve attribute 'ObjVal'. Did you mean: 'ObjNVal'?
+
+14:21:25 gen110_50_40_50: 13 s FEHLER
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 383, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 358, in main
+    einheit(a.name, a.labels, a.aus, a.je_instanz, a.seed, not a.ohne_suche)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in einheit
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in <listcomp>
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 165, in beispiel
+    d[r, j, k] = pr(zusatz[kb] + list(menge))[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 93, in __call__
+    return self.md.ObjVal / self.h, self.vorrat.T @ np.array(self.md.getAttr("X", self.c))
+           ^^^^^^^^^^^^^^
+  File "src\gurobipy\model.pxi", line 357, in gurobipy.Model.__getattr__
+  File "src\gurobipy\model.pxi", line 1871, in gurobipy.Model.getAttr
+  File "src\gurobipy\attrutil.pxi", line 100, in gurobipy.__getattr
+AttributeError: Unable to retrieve attribute 'ObjVal'. Did you mean: 'ObjNVal'?
+
+14:21:33 gen101_20_100_50: 20 s FEHLER
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 383, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 358, in main
+    einheit(a.name, a.labels, a.aus, a.je_instanz, a.seed, not a.ohne_suche)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in einheit
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in <listcomp>
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in beispiel
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in <listcomp>
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 93, in __call__
+    return self.md.ObjVal / self.h, self.vorrat.T @ np.array(self.md.getAttr("X", self.c))
+           ^^^^^^^^^^^^^^
+  File "src\gurobipy\model.pxi", line 357, in gurobipy.Model.__getattr__
+  File "src\gurobipy\model.pxi", line 1871, in gurobipy.Model.getAttr
+  File "src\gurobipy\attrutil.pxi", line 100, in gurobipy.__getattr
+AttributeError: Unable to retrieve attribute 'ObjVal'. Did you mean: 'ObjNVal'?
+
+14:21:39 sslp2_40_50_50: 26 s FEHLER
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 383, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 358, in main
+    einheit(a.name, a.labels, a.aus, a.je_instanz, a.seed, not a.ohne_suche)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in einheit
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in <listcomp>
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 165, in beispiel
+    d[r, j, k] = pr(zusatz[kb] + list(menge))[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 93, in __call__
+    return self.md.ObjVal / self.h, self.vorrat.T @ np.array(self.md.getAttr("X", self.c))
+           ^^^^^^^^^^^^^^
+  File "src\gurobipy\model.pxi", line 357, in gurobipy.Model.__getattr__
+  File "src\gurobipy\model.pxi", line 1871, in gurobipy.Model.getAttr
+  File "src\gurobipy\attrutil.pxi", line 100, in gurobipy.__getattr
+AttributeError: Unable to retrieve attribute 'ObjVal'. Did you mean: 'ObjNVal'?
+
+14:22:01 gen106_30_70_50: 48 s FEHLER
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 383, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 358, in main
+    einheit(a.name, a.labels, a.aus, a.je_instanz, a.seed, not a.ohne_suche)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in einheit
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in <listcomp>
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in beispiel
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in <listcomp>
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 93, in __call__
+    return self.md.ObjVal / self.h, self.vorrat.T @ np.array(self.md.getAttr("X", self.c))
+           ^^^^^^^^^^^^^^
+  File "src\gurobipy\model.pxi", line 357, in gurobipy.Model.__getattr__
+  File "src\gurobipy\model.pxi", line 1871, in gurobipy.Model.getAttr
+  File "src\gurobipy\attrutil.pxi", line 100, in gurobipy.__getattr
+AttributeError: Unable to retrieve attribute 'ObjVal'. Did you mean: 'ObjNVal'?
+
+14:22:08 sslp3_30_70_50: 55 s FEHLER
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 383, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 358, in main
+    einheit(a.name, a.labels, a.aus, a.je_instanz, a.seed, not a.ohne_suche)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in einheit
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in <listcomp>
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 173, in beispiel
+    d_S = pr(iS)[0] if iS else np.nan
+          ^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 93, in __call__
+    return self.md.ObjVal / self.h, self.vorrat.T @ np.array(self.md.getAttr("X", self.c))
+           ^^^^^^^^^^^^^^
+  File "src\gurobipy\model.pxi", line 357, in gurobipy.Model.__getattr__
+  File "src\gurobipy\model.pxi", line 1871, in gurobipy.Model.getAttr
+  File "src\gurobipy\attrutil.pxi", line 100, in gurobipy.__getattr
+AttributeError: Unable to retrieve attribute 'ObjVal'. Did you mean: 'ObjNVal'?
+
+14:22:36 sslp2_50_40_50: 83 s FEHLER
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 383, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 358, in main
+    einheit(a.name, a.labels, a.aus, a.je_instanz, a.seed, not a.ohne_suche)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in einheit
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 240, in <listcomp>
+    zeilen = [beispiel(inst, b, int(idx[w]), lam[w], float(h[w]), env, rng, suche) for w in wahl]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in beispiel
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 157, in <listcomp>
+    werte = [pr(zusatz[kb] + gew + [t])[0] for t in kand]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\spann_tests.py", line 93, in __call__
+    return self.md.ObjVal / self.h, self.vorrat.T @ np.array(self.md.getAttr("X", self.c))
+           ^^^^^^^^^^^^^^
+  File "src\gurobipy\model.pxi", line 357, in gurobipy.Model.__getattr__
+  File "src\gurobipy\model.pxi", line 1871, in gurobipy.Model.getAttr
+  File "src\gurobipy\attrutil.pxi", line 100, in gurobipy.__getattr
+AttributeError: Unable to retrieve attribute 'ObjVal'. Did you mean: 'ObjNVal'?
+
+14:24:36 gen111_50_40_50: 204 s
+14:24:43 gen102_20_100_50: 210 s
+14:24:45 gen103_20_100_50: 212 s
+14:25:01 sslp3_20_100_50: 229 s
+14:25:12 gen112_50_40_50: 239 s
+14:25:25 gen107_40_50_50: 252 s
+14:25:25 sslp1_30_70_50: 252 s
+14:25:40 sslp1_40_50_50: 268 s
+14:26:09 gen104_30_70_50: 296 s

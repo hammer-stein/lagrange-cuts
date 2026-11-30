@@ -1,0 +1,75 @@
+11:09:42 voll_ac10_d0.001_probe: 20 Einheiten offen
+11:09:47 gen101_20_100_50_probe.npz: 2 Sep., 6 s
+11:10:13 gen108_40_50_50_probe.npz: 3 Sep., 32 s
+11:10:14 gen102_20_100_50_probe.npz: 4 Sep., 32 s
+11:10:16 sslp3_20_100_50_probe.npz: 5 Sep., 35 s
+11:10:20 sslp1_40_50_50_probe.npz: 2 Sep., 39 s
+11:10:24 sslp1_30_70_50_probe.npz: 2 Sep., 42 s
+11:10:27 sslp3_30_70_50_probe.npz: 2 Sep., 45 s
+11:10:29 gen103_20_100_50_probe.npz: 8 Sep., 47 s
+11:10:30 sslp2_20_100_50_probe.npz: 9 Sep., 49 s
+11:10:34 gen104_30_70_50_probe.npz: 4 Sep., 53 s
+11:10:57 gen106_30_70_50_probe.npz: 5 Sep., 75 s
+11:11:18 gen111_50_40_50_probe.npz: 3 Sep., 96 s
+11:11:24 gen112_50_40_50_probe.npz: 4 Sep., 102 s
+11:11:32 sslp2_40_50_50_probe.npz: 6 Sep., 111 s
+11:11:50 gen105_30_70_50_probe.npz: 8 Sep., 129 s
+11:12:05 gen109_40_50_50_probe.npz: 7 Sep., 143 s
+11:12:21 sslp2_50_40_50_probe.npz: 5 Sep., 159 s
+11:12:21 gen107_40_50_50_probe.npz: 7 Sep., 160 s
+11:12:23 gen110_50_40_50_probe.npz: 6 Sep., 161 s
+11:13:26 sslp3_50_40_50_probe.npz: 8 Sep., 224 s
+| Variante | Separationen | MILPs Mittel / Median / p90 | Zeit je Sep. Mittel / p90 (s) | Gründe | h*/a_C&L Median (p10–p90) | Anteil h* ≥ a_C&L | rel. Lücke (ub−lb)/ub Median | ‖λ*‖₁ Median | Hochrechnung 15.467 Sep. (CPU-h) |
+|---|--:|---|---|---|---|--:|--:|--:|--:|
+| voll_ac10_d0.001_probe | 100 | 55.4 / 52 / 85 | 17.2 / 32.5 | delta 100 | 2.63 (1.39–6.77) | 0.95 | 0.001 | 1.76e+03 | 74.1 |
+11:13:27 voll_a1_d0.001_probe: 20 Einheiten offen
+11:13:28 gen101_20_100_50_probe.npz: 2 Sep., 1 s
+11:13:46 gen102_20_100_50_probe.npz: 4 Sep., 20 s
+11:13:49 gen103_20_100_50_probe.npz: 8 Sep., 23 s
+11:13:53 gen108_40_50_50_probe.npz: 3 Sep., 26 s
+11:13:55 sslp3_20_100_50_probe.npz: 5 Sep., 28 s
+11:13:57 sslp1_30_70_50_probe.npz: 2 Sep., 30 s
+11:13:58 sslp2_20_100_50_probe.npz: 9 Sep., 32 s
+11:13:59 sslp1_40_50_50_probe.npz: 2 Sep., 32 s
+11:14:05 sslp3_30_70_50_probe.npz: 2 Sep., 38 s
+11:14:05 gen104_30_70_50_probe.npz: 4 Sep., 39 s
+11:14:16 gen106_30_70_50_probe.npz: 5 Sep., 50 s
+11:14:27 gen111_50_40_50_probe.npz: 3 Sep., 60 s
+11:14:29 sslp2_40_50_50_probe.npz: 6 Sep., 62 s
+11:14:58 gen107_40_50_50_probe.npz: 7 Sep., 92 s
+11:15:05 gen105_30_70_50_probe.npz: 8 Sep., 98 s
+11:15:11 gen112_50_40_50_probe.npz: 4 Sep., 105 s
+11:15:14 gen110_50_40_50_probe.npz: 6 Sep., 107 s
+11:15:15 gen109_40_50_50_probe.npz: 7 Sep., 108 s
+11:15:26 sslp2_50_40_50_probe.npz: 5 Sep., 120 s
+11:15:49 sslp3_50_40_50_probe.npz: 8 Sep., 143 s
+| Variante | Separationen | MILPs Mittel / Median / p90 | Zeit je Sep. Mittel / p90 (s) | Gründe | h*/a_C&L Median (p10–p90) | Anteil h* ≥ a_C&L | rel. Lücke (ub−lb)/ub Median | ‖λ*‖₁ Median | Hochrechnung 15.467 Sep. (CPU-h) |
+|---|--:|---|---|---|---|--:|--:|--:|--:|
+| voll_a1_d0.001_probe | 100 | 34.0 / 32 / 52 | 12.0 / 26.6 | delta 11, gleich 89 | 1.80 (0.09–5.05) | 0.76 | 0.016 | 799 | 51.4 |
+| voll_ac10_d0.001_probe | 100 | 55.4 / 52 / 85 | 17.2 / 32.5 | delta 100 | 2.63 (1.39–6.77) | 0.95 | 0.001 | 1.76e+03 | 74.1 |
+11:15:50 spann_a1_d0.001_probe: 20 Einheiten offen
+11:15:54 gen101_20_100_50_probe.npz: 2 Sep., 3 s
+11:15:54 gen111_50_40_50_probe.npz: 3 Sep., 4 s
+11:15:54 sslp1_40_50_50_probe.npz: 2 Sep., 4 s
+11:15:54 sslp1_30_70_50_probe.npz: 2 Sep., 4 s
+11:15:55 gen102_20_100_50_probe.npz: 4 Sep., 5 s
+11:15:55 sslp3_30_70_50_probe.npz: 2 Sep., 5 s
+11:15:58 gen112_50_40_50_probe.npz: 4 Sep., 8 s
+11:15:58 gen104_30_70_50_probe.npz: 4 Sep., 8 s
+11:15:58 gen110_50_40_50_probe.npz: 6 Sep., 8 s
+11:15:59 gen103_20_100_50_probe.npz: 8 Sep., 9 s
+11:15:59 sslp3_50_40_50_probe.npz: 8 Sep., 9 s
+11:15:59 sslp3_20_100_50_probe.npz: 5 Sep., 9 s
+11:16:00 gen108_40_50_50_probe.npz: 3 Sep., 9 s
+11:16:00 gen106_30_70_50_probe.npz: 5 Sep., 10 s
+11:16:01 sslp2_40_50_50_probe.npz: 6 Sep., 11 s
+11:16:02 sslp2_20_100_50_probe.npz: 9 Sep., 12 s
+11:16:03 gen109_40_50_50_probe.npz: 7 Sep., 13 s
+11:16:04 sslp2_50_40_50_probe.npz: 5 Sep., 13 s
+11:16:04 gen107_40_50_50_probe.npz: 7 Sep., 14 s
+11:16:10 gen105_30_70_50_probe.npz: 8 Sep., 20 s
+| Variante | Separationen | MILPs Mittel / Median / p90 | Zeit je Sep. Mittel / p90 (s) | Gründe | h*/a_C&L Median (p10–p90) | Anteil h* ≥ a_C&L | rel. Lücke (ub−lb)/ub Median | ‖λ*‖₁ Median | Hochrechnung 15.467 Sep. (CPU-h) |
+|---|--:|---|---|---|---|--:|--:|--:|--:|
+| spann_a1_d0.001_probe | 100 | 7.3 / 6 / 14 | 1.6 / 2.9 | delta 94, gleich 6 | 1.25 (1.00–1.69) | 0.99 | 0.000 | 2.21e+03 | 7.0 |
+| voll_a1_d0.001_probe | 100 | 34.0 / 32 / 52 | 12.0 / 26.6 | delta 11, gleich 89 | 1.80 (0.09–5.05) | 0.76 | 0.016 | 799 | 51.4 |
+| voll_ac10_d0.001_probe | 100 | 55.4 / 52 / 85 | 17.2 / 32.5 | delta 100 | 2.63 (1.39–6.77) | 0.95 | 0.001 | 1.76e+03 | 74.1 |

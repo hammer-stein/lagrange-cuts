@@ -24,12 +24,13 @@ Entscheidendes Maß (je ein Szenario-MILP, weil λ* nicht eindeutig ist): h(λ)/
 - die Projektionen von λ* auf P, M, P + M und das beste einzelne λ_k;
 - die Projektionen auf Basis a) mit k = 1, 2, 3, 5, 10, jeweils ohne / mit P / mit M / mit P + M.
 Mit `--suche` (Standard) zusätzlich das Such-LP wie im Wirt (C&L RstrMIP-Separation, δ = 0,5, α = 1, earlyTmn) mit
-genau diesen Spannen: Basis a) K = 10 (= Wirt), P + M + Basis a) K = 10, P + M + Basis a) K = 3, P + M; gemessen
-beste Verletzung / h(λ*) (0, wenn der Wirt keinen Cut einfügen würde) und Zahl der MILPs.
+genau diesen Spannen: Basis a) K = 1, 3, 5, 10 (K = 10 = Wirt), jeweils ohne und mit P + M, sowie P + M allein;
+Restbudget 600 s je Aufruf. Gemessen beste Verletzung / h(λ*) (0, wenn der Wirt keinen Cut einfügen würde), Zahl der
+MILPs, ob das Budget ausgelaufen ist, Zeit je Aufruf und davon MILP-Zeit.
 Hinweis: Ab m Stück spannen die λ^{s'} den ganzen R^m auf; d(Spann aller λ^{s'}) ist dann 0 (nur als Obergrenze lesen).
 
 Ausgabe je Instanz `<ziel>/<labelordner>/<instanz>.npz` (Standard `netz_sslp/orakel_labels/spann_tests`), Bericht
-mit Aufschlüsselung nach Runde (2–3 / später), Zahl der λ^{s'} und Größe m. Vorhandene Einheiten werden übersprungen, geschrieben wird atomar.
+mit Aufschlüsselung nach Runde (1–3 / später), Zahl der λ^{s'} und Größe m. Vorhandene Einheiten werden übersprungen, geschrieben wird atomar.
 
 Aufruf (aus BDD3/SSLP, Gurobi 10.0.3; erst nach dem Orakel-Lauf):
   python -m netz_sslp.spann_tests alle    [--labels DIR] [--je-instanz 25] [--seed 0] [--parallel 4] [--ohne-suche]
@@ -64,15 +65,20 @@ K_MAX = 10
 K_H = [1, 2, 3, 5, 10]                       # k für h(Projektion) per MILP
 KOMBI = ["B", "P+B", "M+B", "P+M+B"]         # Zusatz zur Basis
 REIHEN = ["a_rstrmip", "b_beta", "c_gierig", "d_alter", "z_zufall"]
-SUCHE = ["B10", "P+M+B10", "P+M+B3", "P+M"]
+SUCHE = ["B1", "B3", "B5", "B10", "P+M+B1", "P+M+B3", "P+M+B5", "P+M+B10", "P+M"]   # Basis aus RstrMIP a) mit K = k
 MILP_LIMIT = 60.0
 MIP_LIMIT = 60.0                             # Auswahl-MIP je k
+SUCHE_LIMIT = 600.0                          # Restbudget je Such-LP-Aufruf (_separation)
 
 
 class Projektion:
     """d(V) für Teilmengen eines festen Vektorvorrats: ein LP, Teilmenge über Schranken der Koeffizienten."""
 
     def __init__(self, env, vorrat: np.ndarray, lam: np.ndarray, w: np.ndarray, h: float):
+        # Jede Richtung auf max|·| = 1 skalieren: Spann, d und Projektion bleiben gleich (Koeffizienten frei); ohne das
+        # meldet Gurobi bei Richtungen bis ~1e6 neben solchen ~1 fälschlich „unbeschränkt“ (kein ObjVal).
+        skal = np.abs(vorrat).max(1, keepdims=True)
+        vorrat = vorrat / np.where(skal > 0, skal, 1.0)
         self.n, self.lam, self.h = len(vorrat), lam, h
         md = self.md = gp.Model(env=env)           # ohne Matrix-API (bräuchte unter Gurobi 10 scipy)
         self.c = [md.addVar(lb=0.0, ub=0.0) for _ in range(self.n)]
@@ -192,25 +198,33 @@ def beispiel(inst, b, i: int, lam_s: np.ndarray, h_s: float, env, rng, suche: bo
     # Such-LP wie im Wirt mit genau diesem Spann
     q_suche = np.full(len(SUCHE), np.nan)
     n_suche = np.full(len(SUCHE), -1)
+    suche_abgelaufen = np.zeros(len(SUCHE), bool)           # Restbudget SUCHE_LIMIT ausgelaufen (grund "zeit")
+    t_suche_je = np.full(len(SUCHE), np.nan)                # Gesamtzeit je Aufruf (s)
+    t_milp_suche = np.full(len(SUCHE), np.nan)              # davon Szenario-MILPs (zeiten["unter"], s)
     t2 = time.time()
     if suche:
         z = SimpleNamespace(inst=inst, env=env, szen={s: Szenario(inst, s, env)}, n_unter=0)
         pm = [vorrat[t] for t in zusatz["P+M+B"]]
-        spanne = {"B10": [liste[t] for t in mengen["a_rstrmip"][K_MAX]],
-                  "P+M+B10": pm + [liste[t] for t in mengen["a_rstrmip"][K_MAX]],
-                  "P+M+B3": pm + [liste[t] for t in mengen["a_rstrmip"][3]], "P+M": pm}
+        basis_k = lambda k: [liste[t] for t in mengen["a_rstrmip"][k]]
+        spanne = {**{f"B{k}": basis_k(k) for k in (1, 3, 5, 10)},
+                  **{f"P+M+B{k}": pm + basis_k(k) for k in (1, 3, 5, 10)}, "P+M": pm}
         for c, name in enumerate(SUCHE):
             richt = [np.array(v, float) for v in spanne[name]]
             if not richt:
                 continue
-            e = _separation(z, s, richt, [list(r) for r in hist], x.tolist(), th, KonfigCL(early=True),
-                            lambda: 600.0, dict(cut_lp=0.0, unter=0.0))
+            t_auf = time.time()
+            rest = lambda t_auf=t_auf: max(SUCHE_LIMIT - (time.time() - t_auf), 0.0)
+            zt = dict(cut_lp=0.0, unter=0.0)
+            e = _separation(z, s, richt, [list(r) for r in hist], x.tolist(), th, KonfigCL(early=True), rest, zt)
+            t_suche_je[c], t_milp_suche[c] = time.time() - t_auf, zt["unter"]
+            suche_abgelaufen[c] = e["grund"] == "zeit"
             n_suche[c] = e["schritte"]
             q_suche[c] = ((e["L"] - e["pi"] @ x) / e["pi0"] - th) / h_s if e["cut"] else 0.0   # ohne Cut kein Gewinn
     t_suche = time.time() - t2
     pr.md.dispose()
     return dict(d=d, d_P=d_P, d_M=d_M, d_k=d_k, d_S=d_S, d_S1=d_S1, q_fest=q_fest, q_proj=q_proj,
-                q_einzel=q_einzel, q_basis=q_basis, q_suche=q_suche, n_suche=n_suche, gleich_wirt=gleich_wirt,
+                q_einzel=q_einzel, q_basis=q_basis, q_suche=q_suche, n_suche=n_suche, suche_abgelaufen=suche_abgelaufen,
+                t_suche_je=t_suche_je, t_milp_suche=t_milp_suche, gleich_wirt=gleich_wirt,
                 mip_limit=mip_limit, n_andere=len(andere), L=L, runde=int(b["runde"][i]), m=m,
                 zeit=np.array([t_auswahl, t_lp, t_milp, t_suche]))
 
@@ -309,14 +323,24 @@ def bericht(ordner: Path) -> str:
                                           for c in range(len(K_H))) + " |")
 
     if (A["n_suche"] >= 0).any():
-        z += ["", "## Such-LP wie im Wirt (δ = 0,5, α = 1) mit genau diesem Spann", "",
-              "| Spann | beste Verletzung / h(λ*) Median | Anteil ≥ 0,9 | MILPs Mittel / Median |", "|---|--:|--:|---|"]
-        for c, name in enumerate(SUCHE):
-            nn = A["n_suche"][:, c][A["n_suche"][:, c] >= 0]
+        neu = "suche_abgelaufen" in A                                     # Felder ab spann_tests_v2
+        z += ["", f"## Such-LP wie im Wirt (δ = 0,5, α = 1, Budget {SUCHE_LIMIT:.0f} s je Aufruf) mit genau diesem Spann "
+              "(Basis: RstrMIP a) mit K = k)", "",
+              "| Spann | beste Verletzung / h(λ*) Median | Anteil ≥ 0,9 | MILPs Mittel / Median | Budget ausgelaufen | "
+              "Zeit Mittel / Median (s) | davon MILP Mittel (s) |", "|---|--:|--:|---|--:|---|--:|"]
+        for c, name in enumerate(SUCHE if neu else ["B10", "P+M+B10", "P+M+B3", "P+M"]):    # alt: vor spann_tests_v2
+            lauf = A["n_suche"][:, c] >= 0
+            nn = A["n_suche"][:, c][lauf]
+            if not len(nn):
+                z.append(f"| {name} | – | – | – | – | – | – |")
+                continue
+            ab = f"{A['suche_abgelaufen'][lauf, c].mean():.2f}" if neu else "–"
+            tz = (f"{A['t_suche_je'][lauf, c].mean():.1f} / {np.median(A['t_suche_je'][lauf, c]):.1f}" if neu else "–")
+            tm = f"{A['t_milp_suche'][lauf, c].mean():.1f}" if neu else "–"
             z.append(f"| {name} | {_med(A['q_suche'][:, c])} | {_anteil(A['q_suche'][:, c], .9)} | "
-                     f"{nn.mean():.1f} / {np.median(nn):.0f} |" if len(nn) else f"| {name} | – | – | – |")
+                     f"{nn.mean():.1f} / {np.median(nn):.0f} | {ab} | {tz} | {tm} |")
 
-    gruppen = [("Runde 2–3", A["runde"] <= 3), ("Runde ≥ 4", A["runde"] >= 4)]
+    gruppen = [("Runde 1–3", A["runde"] <= 3), ("Runde ≥ 4", A["runde"] >= 4)]
     gruppen += [(f"λ^{{s'}}: {a}–{e}", (A["n_andere"] >= a) & (A["n_andere"] <= e)) for a, e in ((0, 0), (1, 9), (10, 29), (30, 99))]
     gruppen += [(f"m = {m}", A["m"] == m) for m in sorted(set(A["m"].tolist()))]
     z += ["", "## Aufschlüsselung (Median d bzw. q)", "",
