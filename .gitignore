@@ -4,6 +4,9 @@
 /*
 !/.gitignore
 !/*.md
+# Anleitungen für den Wechselbetrieb auf dem Mac: nicht auf den IOR-Rechner (Claude dort liest CLAUDE.md automatisch)
+/CLAUDE.md
+/AGENTS.md
 
 !/BDD3/
 /BDD3/*
@@ -27,6 +30,7 @@
 !/BDD3/SSLP/netz_sslp/spann_tests.py
 !/BDD3/SSLP/netz_sslp/start_orakel.py
 !/BDD3/SSLP/netz_sslp/ORAKEL_LAUF.md
+!/BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md
 !/BDD3/SSLP/netz_sslp/requirements-g10.txt
 !/BDD3/SSLP/netz_sslp/orakel_labels/
 
