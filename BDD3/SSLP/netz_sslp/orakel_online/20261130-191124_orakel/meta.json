@@ -1,0 +1,37 @@
+{
+ "start": "2026-11-30T19:11:24+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\netz_sslp\\orakel_online.py alle --pool 12",
+ "instanzen": [
+  "sslp1_20_100_50",
+  "sslp2_30_70_50",
+  "sslp3_40_50_50",
+  "sslp1_50_40_50"
+ ],
+ "pool": 12,
+ "zeitlimit": 3600.0,
+ "orakel": {
+  "alpha_c": 10.0,
+  "delta": 0.001,
+  "budget": 120.0
+ },
+ "verfahren": "RstrMIP_K10_d0.5_early",
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "gurobi": "10.0.3",
+ "rechner": {
+  "system": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 8 Stepping 2, AuthenticAMD",
+  "kerne": 128
+ },
+ "ende": "2026-11-30T19:53:07+01:00",
+ "rueckgaben": {
+  "cl/sslp1_20_100_50": 0,
+  "cl/sslp2_30_70_50": 0,
+  "cl/sslp3_40_50_50": 0,
+  "cl/sslp1_50_40_50": 0,
+  "orakel/sslp1_20_100_50": 0,
+  "orakel/sslp2_30_70_50": 0,
+  "orakel/sslp3_40_50_50": 0,
+  "orakel/sslp1_50_40_50": 0
+ }
+}
