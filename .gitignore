@@ -33,6 +33,11 @@
 !/BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md
 !/BDD3/SSLP/netz_sslp/requirements-g10.txt
 !/BDD3/SSLP/netz_sslp/orakel_labels/
+!/BDD3/SSLP/netz_sslp/orakel_online.py
+!/BDD3/SSLP/netz_sslp/instanzen.py
+!/BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_ONLINE.md
+!/BDD3/SSLP/netz_sslp/orakel_online/
+/BDD3/SSLP/netz_sslp/orakel_online/*_rauch*/
 
 !/BDD3/SSLP/daten/
 /BDD3/SSLP/daten/*
@@ -50,6 +55,11 @@
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_40_50_50.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_50_40_50.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_50_40_50.txt
+# Testinstanzen für den Orakel-Online-Test (30.11.2026)
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_20_100_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_30_70_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_40_50_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_50_40_50.txt
 
 # überall
 __pycache__/

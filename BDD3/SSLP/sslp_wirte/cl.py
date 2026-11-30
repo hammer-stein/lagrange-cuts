@@ -23,6 +23,10 @@ Erweiterungspunkte für das Netz (S4), im C&L-Lauf ungenutzt:
 - `beobachter(ereignis: dict)`: Datenerfassung je Separation.
 - `vorschlag(s, kontext, richtungen) -> np.ndarray | None`: Netzvorschlag (Steigung im Code-Vorzeichen g = −λ); das
   erste Szenario-MILP läuft dort, und er kommt als (K+1)-te Richtung in den Spann (netz_sslp, NETZENTWURF.md).
+- `runde_start(kontext, auswahl)`: einmal je Runde nach der Basiswahl, vor der ersten Separation (Orakel-Arm rechnet
+  dort λ* für alle Szenarien der Auswahl parallel vor). Zeit zählt wie `vorschlag` als „netz“.
+- `KonfigCL.uhr_ohne_vorschlag`: Zeitlimit und alle Zeitstempel ohne die „netz“-Zeit (Obergrenzentest mit Orakel,
+  dessen Rechenzeit nicht zum Verfahren gehört). Standard aus: Uhr wie bisher.
 """
 from __future__ import annotations
 
@@ -54,6 +58,7 @@ class KonfigCL:
     threads: int = 1
     f32: bool = False            # Rechnung wie Original unter NumPy 2, nur zur Prüfung ([K3])
     basis_zeit: float | None = None  # Zeitlimit je Auswahl-MIP in s; None = wie Original (kein Limit), [K5]
+    uhr_ohne_vorschlag: bool = False  # Uhr ohne die Zeit von `vorschlag`/`runde_start` (Orakel-Arm); nicht C&L
 
     def name(self) -> str:
         art = "RstrMIP" if self.mip else ("Rstr2" if self.newn else "Rstr1")
@@ -74,7 +79,8 @@ class _Kontext:
 
 def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
              zusatzrichtung: Callable | None = None, beobachter: Callable | None = None,
-             zustand: Zustand | None = None, vorschlag: Callable | None = None) -> dict:
+             zustand: Zustand | None = None, vorschlag: Callable | None = None,
+             runde_start: Callable | None = None) -> dict:
     """Wurzel nach C&L; gibt Verlauf und Kennzahlen zurück und schreibt optional `ausgabe` (JSON + C&L-Text).
     `zustand`: vorab gebauter Zustand (Tests prüfen danach die Zeilen des Masters)."""
     k = konfig
@@ -83,14 +89,19 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
     t0 = time.time()
     zeiten = dict(master=0.0, benders=0.0, cut_lp=0.0, basis_mip=0.0, unter=0.0, basis_limit=0)
 
+    def uhr() -> float:
+        if k.uhr_ohne_vorschlag:
+            return time.time() - t0 - zeiten.get("netz", 0.0)
+        return time.time() - t0
+
     def zeit_rest() -> float:
-        return max(k.zeitlimit - (time.time() - t0), 0.0)
+        return max(k.zeitlimit - uhr(), 0.0)
 
     tb = time.time()
     z.benders_level(tol=k.benders_tol)
     zeiten["benders"] += time.time() - tb
     lp_schranke = ms.md.ObjVal
-    schranken, schranken_zeit = [lp_schranke], [time.time() - t0]
+    schranken, schranken_zeit = [lp_schranke], [uhr()]
     verlauf = []
 
     # 1. inneres Modell mit voller Information (π = c, π0 = 1)
@@ -105,13 +116,13 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
             historie[s].append(list(map(float, xp)) + [yp])
 
     neuer_cut, stopp, runde = True, False, 0
-    while neuer_cut and time.time() - t0 < k.zeitlimit and not stopp:
+    while neuer_cut and uhr() < k.zeitlimit and not stopp:
         runde += 1
         tm = time.time()
         ms.md.optimize()
         zeiten["master"] += time.time() - tm
         schranken.append(ms.md.ObjVal)
-        schranken_zeit.append(time.time() - t0)
+        schranken_zeit.append(uhr())
         n_master, master_wert = len(ms.cuts), ms.md.ObjVal     # erzeugender Master des Ankers (nur Beobachter)
         neuer_cut = False
         x, theta = ms.werte()
@@ -142,12 +153,16 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
                 auswahl.append(s)
         if not k.mip:
             auswahl = list(range(inst.S))
+        if runde_start is not None:
+            tv = time.time()
+            runde_start(ktx, auswahl)
+            zeiten["netz"] = zeiten.get("netz", 0.0) + time.time() - tv
         groesse = (sum(len(basis[s]) for s in auswahl) / len(auswahl)) if auswahl else 0
 
         # 2b/2c. Separation im Spann
         geloest, cuts_runde = 0, 0
         for s in auswahl:
-            if time.time() - t0 > k.zeitlimit:
+            if uhr() > k.zeitlimit:
                 break
             geloest += 1
             richtungen = list(basis[s])
@@ -175,7 +190,7 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
                                 steigungen_s=z.steigungen[s], **erg))
 
         # 3. Benders nachziehen, Master, Abbruch
-        if time.time() - t0 < k.zeitlimit:
+        if uhr() < k.zeitlimit:
             tb = time.time()
             z.benders_level(tol=k.benders_tol)
             zeiten["benders"] += time.time() - tb
@@ -184,23 +199,23 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
         zeiten["master"] += time.time() - tm
         lb = ms.md.ObjVal
         schranken.append(lb)
-        schranken_zeit.append(time.time() - t0)
+        schranken_zeit.append(uhr())
         if k.early and len(schranken) >= 6 and schranken[-1] - schranken[-6] < 0.01 * (schranken[-1] - schranken[0]):
             stopp = True
-        verlauf.append(dict(runde=runde, zeit=time.time() - t0, lb=lb, cuts=cuts_runde, szenarien=geloest,
+        verlauf.append(dict(runde=runde, zeit=uhr(), lb=lb, cuts=cuts_runde, szenarien=geloest,
                             basis_mittel=groesse, n_cuts=z.n_cuts, n_unter=z.n_unter, **dict(zeiten)))
 
     ergebnis = dict(instanz=inst.name, wirt="C&L", verfahren=k.name(), konfig=asdict(k), lp_schranke=lp_schranke,
-                    lb=verlauf[-1]["lb"] if verlauf else lp_schranke, zeit=time.time() - t0,
-                    aufbauzeit=z.aufbauzeit, runden=runde, abbruch=_abbruch(neuer_cut, stopp, t0, k),
+                    lb=verlauf[-1]["lb"] if verlauf else lp_schranke, zeit=uhr(),
+                    aufbauzeit=z.aufbauzeit, runden=runde, abbruch=_abbruch(neuer_cut, stopp, uhr(), k),
                     verlauf=verlauf, schranken=schranken, schranken_zeit=schranken_zeit)
     if ausgabe is not None:
         _schreiben(ausgabe, ergebnis)
     return ergebnis
 
 
-def _abbruch(neuer_cut: bool, stopp: bool, t0: float, k: KonfigCL) -> str:
-    if time.time() - t0 >= k.zeitlimit:
+def _abbruch(neuer_cut: bool, stopp: bool, verstrichen: float, k: KonfigCL) -> str:
+    if verstrichen >= k.zeitlimit:
         return "zeit"
     if stopp:
         return "frueh"
