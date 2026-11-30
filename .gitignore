@@ -1,0 +1,54 @@
+# Nur der Orakel-Lauf (SSLP) und die Projektnotizen (Beschluss 30.11.2026). Positivliste: alles ist ausgeschlossen,
+# außer den unten freigegebenen Pfaden. Fremdes Material (C&L-Code, CFL-S/SNIP-Instanzen, Paper-PDFs) bleibt lokal;
+# von C&L nur die 8 SSLP-Trainingsinstanzen, die der Lauf braucht (nur für den eigenen Gebrauch).
+/*
+!/.gitignore
+!/*.md
+
+!/BDD3/
+/BDD3/*
+!/BDD3/SSLP/
+/BDD3/SSLP/*
+!/BDD3/SSLP/README.md
+
+!/BDD3/SSLP/sslp_wirte/
+
+!/BDD3/SSLP/vorversuch_netz/
+/BDD3/SSLP/vorversuch_netz/*
+!/BDD3/SSLP/vorversuch_netz/__init__.py
+!/BDD3/SSLP/vorversuch_netz/erfassung.py
+!/BDD3/SSLP/vorversuch_netz/NETZENTWURF.md
+!/BDD3/SSLP/vorversuch_netz/daten_v2/
+
+!/BDD3/SSLP/netz_sslp/
+/BDD3/SSLP/netz_sslp/*
+!/BDD3/SSLP/netz_sslp/__init__.py
+!/BDD3/SSLP/netz_sslp/orakel_labels.py
+!/BDD3/SSLP/netz_sslp/spann_tests.py
+!/BDD3/SSLP/netz_sslp/start_orakel.py
+!/BDD3/SSLP/netz_sslp/ORAKEL_LAUF.md
+!/BDD3/SSLP/netz_sslp/requirements-g10.txt
+!/BDD3/SSLP/netz_sslp/orakel_labels/
+
+!/BDD3/SSLP/daten/
+/BDD3/SSLP/daten/*
+!/BDD3/SSLP/daten/chen_luedtke/
+/BDD3/SSLP/daten/chen_luedtke/*
+!/BDD3/SSLP/daten/chen_luedtke/Instances/
+/BDD3/SSLP/daten/chen_luedtke/Instances/*
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/
+/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/*
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_20_100_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_20_100_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_30_70_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_30_70_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_40_50_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_40_50_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_50_40_50.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_50_40_50.txt
+
+# überall
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp.npz
