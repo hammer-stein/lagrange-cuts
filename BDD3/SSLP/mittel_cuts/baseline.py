@@ -46,9 +46,28 @@ SHIFT = 10.0            # verschobenes geometrisches Mittel
 
 
 def konfig(arm: str, zeit: float) -> dict:
+    """Arme: cl, lg, lg_mittel (Baselines) und lg_sicher[_t<s>|_b<β>|_z<a>|_v<a>] (Schritt 3, je eine Modifikation
+    auf der sicheren Regel): _t = M1 Zeitlimit je λ̄-MILP, _b = M4 Batchgröße, _z = M2 Zufallsanteil,
+    _v = M3 Top-k-Anteil nach Vorhersage."""
     if arm == "cl":
         return dict(early=True, zeitlimit=zeit)
-    return dict(zeitlimit=zeit, beta=0.05, eps=0.0, mittel=(arm == "lg_mittel"))
+    k = dict(zeitlimit=zeit, beta=0.05, eps=0.0, mittel=(arm != "lg"))
+    if arm in ("lg", "lg_mittel"):
+        return k
+    teile = arm.split("_")
+    assert teile[:2] == ["lg", "sicher"] and len(teile) <= 3, f"unbekannter Arm {arm}"
+    k["sicher"] = True
+    if len(teile) == 3:
+        art, wert = teile[2][0], float(teile[2][1:])
+        if art == "t":
+            k["mittel_zeit"] = wert
+        elif art == "b":
+            k["beta"] = wert
+        elif art in "zv":
+            k.update(mittel_anteil=wert, mittel_auswahl="zufall" if art == "z" else "vorhersage")
+        else:
+            raise ValueError(f"unbekannter Arm {arm}")
+    return k
 
 
 # ---------- Einzellauf und Start ----------
@@ -136,6 +155,8 @@ def kennzahlen(lauf: Path, arm: str, name: str, z: float, zeitlimit: float) -> d
     k["t1_wert"] = k["t1"] if k["t1"] is not None else zeitlimit
     if arm.startswith("lg") and v:
         k.update(n_mittel=v[-1]["n_mittel"], n_mittel_cuts=v[-1]["n_mittel_cuts"], n_sep=v[-1]["n_sep"],
+                 n_sicher_aus=v[-1].get("n_mittel_sicher_aus", 0), n_auswahl_aus=v[-1].get("n_mittel_auswahl_aus", 0),
+                 n_ohne_loesung=v[-1].get("n_mittel_ohne_loesung", 0),
                  n_cuts_direkt=sum(w["cuts"] for w in v),
                  verl_direkt=sum(w["verl_direkt"] for w in v), verl_mittel=sum(w["verl_mittel"] for w in v))
         p = lauf / arm / name / "mittel.jsonl"
@@ -160,7 +181,7 @@ def bericht(laeufe: list[Path]) -> str:
                ("|S| = 200", [n for n in namen if n.endswith("_200")])]
     gruppen = [(g, ns) for g, ns in gruppen if ns]
 
-    md = ["# Baselines Szenarienmittel-Cuts: Ergebnis", "",
+    md = ["# Szenarienmittel-Cuts: Ergebnis", "",
           f"Lauf `{' + '.join(l.name for l in laeufe)}`, Rechner {meta['rechner']['system']}, Gurobi {meta['gurobi']}, Zeitlimit {T:.0f} s, "
           f"{len(namen)} Instanzen × {len(arme)} Arme in {len(laeufe)} Welle(n), je Instanz alle Arme gleichzeitig. Lücke in % zu z* (C&L `_BnC.txt`). "
           f"Hauptgröße: Zeit bis {SCHWELLE:g} % Lücke, nicht erreicht = {T:.0f} s, verschobenes geometrisches Mittel "
@@ -174,19 +195,24 @@ def bericht(laeufe: list[Path]) -> str:
         return q, max(einzel), sum(e > 1.25 for e in einzel), ", ".join(f"{e:.2f}" for e in einzel)
 
     md += ["## Vorab-Regeln", ""]
-    if "lg_mittel" in arme and "lg" in arme:
-        q, mx, n_ueber, _ = regel("lg_mittel", "lg", namen)
-        offen = [n for n in namen if d[n]["lg"]["t1"] is None and d[n]["lg_mittel"]["t1"] is None]
-        lq = [d[n]["lg_mittel"]["luecke_ende"] / d[n]["lg"]["luecke_ende"] for n in offen
-              if d[n]["lg"]["luecke_ende"] > 0]
-        ok_a = q <= 1.10 and n_ueber == 0
-        ok_b = all(x <= 1.25 for x in lq)
-        md += [f"- **R1 (Hauptregel) lg_mittel nicht schlechter als lg:** (a) SGM-Verhältnis {q:.3f} (Grenze 1,10), "
-               f"schlechtestes Einzelverhältnis {mx:.2f} (Grenze 1,25, {n_ueber} darüber) → "
-               f"{'erfüllt' if ok_a else 'nicht erfüllt'}; (b) {len(offen)} Instanzen, auf denen keiner der beiden "
-               f"Arme 1 % erreicht, Endlücke lg_mittel/lg höchstens 1,25: "
-               f"{', '.join(f'{x:.2f}' for x in lq) or '–'} → {'erfüllt' if ok_b else 'nicht erfüllt'}. "
-               f"**R1 {'erfüllt' if ok_a and ok_b else 'nicht erfüllt'}.**"]
+    mittel_arme = [a for a in arme if a not in ("cl", "lg")]
+    if "lg" in arme and mittel_arme:
+        md += ["R1 je Arm mit λ̄-Cuts gegen lg: (a) SGM-Verhältnis der Zeit bis 1 % ≤ 1,10 und kein Einzelverhältnis "
+               "> 1,25; (b) auf Instanzen, auf denen keiner der beiden 1 % erreicht, Endlücke ≤ 1,25 × lg.", "",
+               "| Arm | SGM-Verhältnis zu lg | schlechtestes Einzelverhältnis | Instanzen > 1,25 | (b) Endlücken-"
+               "verhältnisse | R1 |", "|---|--:|--:|--:|---|---|"]
+        sieger = None
+        for a in mittel_arme:
+            q, mx, n_ueber, _ = regel(a, "lg", namen)
+            offen = [n for n in namen if d[n]["lg"]["t1"] is None and d[n][a]["t1"] is None]
+            lq = [d[n][a]["luecke_ende"] / d[n]["lg"]["luecke_ende"] for n in offen if d[n]["lg"]["luecke_ende"] > 0]
+            ok = q <= 1.10 and n_ueber == 0 and all(x <= 1.25 for x in lq)
+            md.append(f"| {a} | {q:.3f} | {mx:.2f} | {n_ueber} | {', '.join(f'{x:.2f}' for x in lq) or '–'} | "
+                      f"{'**erfüllt**' if ok else 'nicht erfüllt'} |")
+            if sieger is None or q < sieger[1]:
+                sieger = (a, q)
+        md += ["", f"Kleinstes SGM-Verhältnis zu lg (Sieger für Schritt 4 nach Protokoll): **{sieger[0]}** "
+               f"({sieger[1]:.3f})."]
     if "lg" in arme and "cl" in arme:
         q, mx, _, _ = regel("lg", "cl", namen)
         md += [f"- **R0 (Kontrolle) lg schneller als cl** (Aussage von L&G): SGM-Verhältnis lg/cl {q:.3f} → "
@@ -243,28 +269,26 @@ def bericht(laeufe: list[Path]) -> str:
             md.append(f"| {a} | {g} | {s('unter'):.0f} | {s('mittel'):.0f} | {s('basis_mip'):.0f} | "
                       f"{s('cut_lp'):.0f} | {s('benders'):.0f} | {s('master'):.0f} |")
 
-    if "lg_mittel" in arme:
-        md += ["", "## Mittel-Cuts (lg_mittel)", "",
-               "Je Instanz: MILPs der Mittel-Phase / aller MILPs, Anteil der Mittel-MILP-Zeit an der MILP-Zeit, "
-               "Anteil verletzter Mittel-Cuts (L&G Tab. 2: 70 % bei β = 5 %), mittlere Verletzung eines eingefügten "
-               "Mittel-Cuts relativ zur mittleren Verletzung eines direkt separierten Cuts (nur Anhaltspunkt: "
-               "andere Szenarien, L&G Tab. 3 vergleicht am selben Szenario), Rangkorrelation (Spearman) zwischen "
-               "vorhergesagter (inneres Modell) und echter Verletzung (Vorbereitung für Modifikation 3).", "",
-               "| Instanz | Mittel-MILPs / alle | Zeitanteil | verletzt | Verletzung Mittel/direkt | "
-               "Spearman Vorhersage | s je Mittel-MILP / je MILP sonst |", "|---|--:|--:|--:|--:|--:|--:|"]
-        for n in namen:
-            k = d[n]["lg_mittel"]
-            Z = k.get("mittel_zeilen")
-            if Z is None or not len(Z):
-                md.append(f"| {n} | – | – | – | – | – | – |")
-                continue
-            rho = _spearman(Z[:, 1], Z[:, 2])
-            vm = k["verl_mittel"] / k["n_mittel_cuts"] if k["n_mittel_cuts"] else float("nan")
-            vd = k["verl_direkt"] / k["n_cuts_direkt"] if k["n_cuts_direkt"] else float("nan")
-            sonst = (k["zeiten"]["unter"] - k["zeiten"]["mittel"]) / max(k["milps"] - k["n_mittel"], 1)
-            md.append(f"| {n} | {k['n_mittel']} / {k['milps']} | {k['zeiten']['mittel'] / k['zeiten']['unter']:.0%} | "
-                      f"{Z[:, 4].mean():.0%} | {_f(vm / vd)} | {_f(rho)} | "
-                      f"{Z[:, 3].mean():.3f} / {sonst:.3f} |")
+    if mittel_arme:
+        md += ["", "## λ̄-Phase je Arm (Summe über Instanzen)", "",
+               "Unbearbeitete Szenarien = λ̄-Kandidaten; davon sicher ausgelassen (Vorhersage ≤ tol), durch Auswahl "
+               "ausgelassen (M2/M3), MILP gelöst; MILP ohne Lösung (nur mit kurzem Limit); eingefügt = verletzt; "
+               "Zeitanteil der λ̄-MILPs an der MILP-Zeit; echte/vorhergesagte Verletzung bei positiver Vorhersage "
+               "(1 = Schranke exakt, kleiner = schwächere ObjBound, etwa unter M1).", "",
+               "| Arm | Kandidaten | sicher aus | Auswahl aus | λ̄-MILPs | ohne Lösung | eingefügt | Zeitanteil | "
+               "s je λ̄-MILP | echt/vorhergesagt (Median) |", "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
+        for a in mittel_arme:
+            ks = [d[n][a] for n in namen]
+            Z = [k["mittel_zeilen"] for k in ks if k.get("mittel_zeilen") is not None and len(k["mittel_zeilen"])]
+            Z = np.vstack(Z) if Z else np.zeros((0, 5))
+            pos = (Z[:, 1] > 1e-6) & np.isfinite(Z[:, 2]) if len(Z) else np.zeros(0, bool)
+            n_m = sum(k["n_mittel"] for k in ks)
+            kand = n_m + sum(k["n_sicher_aus"] + k["n_auswahl_aus"] for k in ks)
+            md.append(f"| {a} | {kand} | {sum(k['n_sicher_aus'] for k in ks)} | {sum(k['n_auswahl_aus'] for k in ks)} | "
+                      f"{n_m} | {sum(k['n_ohne_loesung'] for k in ks)} | {sum(k['n_mittel_cuts'] for k in ks)} | "
+                      f"{sum(k['zeiten']['mittel'] for k in ks) / max(sum(k['zeiten']['unter'] for k in ks), 1e-9):.0%} | "
+                      f"{_f(Z[:, 3].mean() if len(Z) else None, 3)} | "
+                      f"{_f(float(np.median(Z[pos, 2] / Z[pos, 1])) if pos.any() else None)} |")
     text = "\n".join(md) + "\n"
     ziel = laeufe[0] / "ERGEBNIS.md" if len(laeufe) == 1 else AUS / f"ERGEBNIS_{'+'.join(l.name for l in laeufe)}.md"
     ziel.write_text(text, encoding="utf-8")
@@ -287,11 +311,15 @@ def main() -> None:
     ap.add_argument("--zeit", type=float, default=3600.0)
     ap.add_argument("--instanzen", default=None, help="Komma-Liste; sonst --welle")
     ap.add_argument("--welle", choices=list(WELLEN), default="alle")
+    ap.add_argument("--teil", default=None, help="i/n: jede n-te Instanz ab der i-ten (1-basiert) der Auswahl")
     ap.add_argument("--arme", default=",".join(ARME))
     ap.add_argument("--label", default="baseline")
     a = ap.parse_args()
     if a.was == "alle":
         inst = a.instanzen.split(",") if a.instanzen else WELLEN[a.welle]
+        if a.teil:
+            i, n = (int(x) for x in a.teil.split("/"))
+            inst = inst[i - 1::n]
         print(alle(inst, a.arme.split(","), a.zeit, a.label))
     else:
         print(bericht(a.lauf))

@@ -111,3 +111,60 @@ auf den 4 Testinstanzen und ihren 4 `_200`-Schwestern, oder nach Training ohne d
 
 Tests: `tests/test_lg.py` (Gültigkeit jeder Masterzeile an allen binären x mit und ohne λ̄-Cuts, Schranke unter dem
 Optimum, Batchbildung).
+
+---
+
+# Schritt 3: Modifikationen der λ̄-Phase (vorab festgelegt, 01.12.2026)
+
+Ergebnis der Baselines (`AUSWERTUNG_BASELINES.md`): R0 bestätigt, R1 klar verfehlt; 84 % der MILP-Zeit in der
+λ̄-Phase, nur 30 % der λ̄-Cuts verletzt. Die sichere Regel spart offline 69 % der λ̄-MILPs ohne Verlust.
+
+## Arme (je eine Modifikation auf der sicheren Regel; sonst wie Lbb + λ̄)
+
+| Arm | Inhalt |
+|---|---|
+| `lg` | Bezug: Lbb, β = 5 %, ohne λ̄-Cuts |
+| `lg_sicher` | neue Grundlage: Lbb + λ̄ mit **sicherer Regel** (kein MILP, wenn die Vorhersage aus dem inneren Modell ≤ tol·(\|θ̂_s\|+1); verlustfrei, weil die echte Verletzung höchstens so groß ist) |
+| `lg_sicher_t0.1`, `lg_sicher_t0.2` | **M1**: Zeitlimit 0,1 / 0,2 s je λ̄-MILP; Achsenabschnitt = ObjBound (gültig); MILP ohne Lösung im Limit → kein Cut. Werte aus der Kalibrierung unten |
+| `lg_sicher_b0.1`, `lg_sicher_b0.2` | **M4**: Batch β = 10 / 20 % (κ = 5 / 10 bei \|S\| = 50, 20 / 40 bei \|S\| = 200) |
+| `lg_sicher_z0.5` | **M2**: von den Kandidaten nach der sicheren Regel ein zufälliger Anteil von 50 % (Generator aus Seed 0, Instanz, Iteration) |
+| `lg_sicher_v0.5` | **M3 Top-k**: von den Kandidaten nach der sicheren Regel die 50 % mit größter Vorhersage |
+
+M2 und M3 nur mit 50 %: Offline fängt Top-k über alle Kandidaten etwa den Anteil k der Verletzung (Auswertung der
+Baselines); kleinere Anteile versprechen daher wenig und kosten Rechenkerne. Kombinationen (etwa M1 + M4) erst im
+nächsten Schritt.
+
+## Instanzen und Ablauf
+
+Dieselben 16 Instanzen. Je Instanz laufen alle Arme gleichzeitig; Instanzen in drei Teilen (`--teil 1/3`, `2/3`,
+`3/3`: jede dritte Instanz der Liste, je 5–6 Instanzen, gemischt \|S\| = 50 und 200). Zeiten nur innerhalb des Laufs
+vergleichen; `lg` läuft deshalb in jedem Teil mit.
+
+## Regeln
+
+- **R1 je Arm** gegen `lg`, wie bei den Baselines: (a) SGM-Verhältnis der Zeit bis 1 % ≤ 1,10 und kein
+  Einzelverhältnis > 1,25; (b) wo keiner der beiden 1 % erreicht, Endlücke ≤ 1,25 × `lg`.
+- **Sieger für Schritt 4** (Orakel) ist der λ̄-Arm mit dem kleinsten SGM-Verhältnis zu `lg`, auch wenn kein Arm R1
+  erfüllt. Ob Schritt 4 dann läuft, entscheidet der Nutzer: Das Orakel zeigt, ob bessere Steigungen den Rückstand
+  ausgleichen.
+- Nebengrößen wie bei den Baselines, dazu je Arm: Kandidaten, sicher bzw. per Auswahl ausgelassen, λ̄-MILPs, MILPs
+  ohne Lösung, eingefügte Cuts, echte/vorhergesagte Verletzung (zeigt unter M1, wie viel die ObjBound verliert).
+
+## Kalibrierung M1 auf dem Mac (01.12.2026, `sslp1_20_100_200`, 360 s, 4 Arme gleichzeitig)
+
+| Arm | Iterationen | Lücke nach 120 / 240 / 360 s | s je λ̄-MILP | echte/vorhergesagte Verletzung (Median) | λ̄-Cuts nicht verletzt |
+|---|--:|---|--:|--:|--:|
+| `lg_sicher` (ohne Limit) | 9 | 32,1 / 8,7 / 4,1 % | 0,174 | 0,83 | 1 % |
+| `lg_sicher_t0.1` | 15 | 17,5 / 4,8 / **3,4 %** | 0,097 | 0,60 | 14 % |
+| `lg_sicher_t0.05` | 22 | 13,9 / 6,0 / 3,9 % | 0,052 | 0,12 | 41 % |
+| `lg_sicher_t0.02` | 38 | 15,8 / 6,6 / 4,0 % | 0,023 | < 0 | 80 % |
+
+Unter etwa einem Drittel der üblichen MILP-Zeit wird die ObjBound so schwach, dass die meisten λ̄-Cuts nicht mehr
+verletzt sind (0,02 s). Bei etwa der Hälfte bis zwei Dritteln (0,1 s) ist der Gewinn am größten. Auf der WS08
+dauert ein λ̄-MILP unter Last etwa doppelt so lang wie hier (Baselines: 0,29–0,44 s gegen 0,17 s); die Werte für die
+WS08 sind daher **0,1 und 0,2 s** (entspricht hier etwa 0,05 und 0,1 s). Anfangs sind fast alle λ̄-Cuts verletzt
+und die sichere Regel greift kaum (hier 0–310 von bis zu 7.081 Kandidaten); sie wirkt erst später im Lauf
+(Baselines: 69 % über den ganzen Lauf).
+
+Rauchtest aller 8 Arme (`sslp1_20_100_50`, 90 s, gleichzeitig): alle Rückgabe 0, Bericht vollständig.
+Tests: `tests/test_lg.py` prüft die Gültigkeit jeder Masterzeile auch mit sicherer Regel, M1 (0,001 s), M2, M3 und M4.

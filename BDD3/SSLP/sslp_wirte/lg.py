@@ -21,12 +21,18 @@ Festlegungen, wo das Paper schweigt ([L1]–[L5], Begründung in `mittel_cuts/PR
 - [L4] Kein Frühabbruch (L&G Abschn. 5.2: eine Stunde je Lauf).
 - [L5] Mittel-Cuts: alle unbearbeiteten Szenarien, eingefügt nur bei Verletzung ≥ tol·(|θ̂_s|+1); die Lösungen der
   MILPs gehen ins innere Modell des Szenarios (wie bei jeder Separation), π̄ nicht in die Benders-Liste.
+
+Modifikationen der λ̄-Phase (Schritt 3, Protokoll): `sicher` (kein MILP, wenn die Vorhersage aus dem inneren Modell,
+eine obere Schranke der Verletzung, unter der Annahmeschwelle liegt; verlustfrei), `mittel_zeit` (M1, Zeitlimit je
+λ̄-MILP, Achsenabschnitt = ObjBound), `mittel_anteil` mit `mittel_auswahl` „zufall“ (M2) oder „vorhersage“ (M3),
+`beta` (M4).
 """
 from __future__ import annotations
 
 import json
 import math
 import time
+import zlib
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -42,9 +48,20 @@ class KonfigLG(KonfigCL):
     beta: float = 0.05           # Batchgröße κ = ⌊β·|S|⌋ (L&G: RstrMIP-Lbb(5 %))
     eps: float = 0.0             # Schwelle ε des Stoppkriteriums [L1]
     mittel: bool = False         # Mittel-Cuts für unbearbeitete Szenarien (Def. 4.3)
+    # Modifikationen der λ̄-Phase (Schritt 3, Protokoll): nur wirksam mit mittel=True
+    sicher: bool = False         # M3 sicher: kein MILP, wenn die Vorhersage (obere Schranke) ≤ tol·(|θ̂_s|+1)
+    mittel_zeit: float | None = None   # M1: Zeitlimit je λ̄-MILP in s (Achsenabschnitt = ObjBound, bleibt gültig)
+    mittel_anteil: float = 1.0   # M2/M3: Anteil der Kandidaten (nach der sicheren Regel), der ein MILP bekommt
+    mittel_auswahl: str = "zufall"     # "zufall" (M2) oder "vorhersage" (M3 Top-k)
+    seed: int = 0                # Zufallsauswahl M2: Generator aus (seed, Instanzname, Iteration)
 
     def name(self) -> str:
-        return f"LG_b{self.beta:g}_e{self.eps:g}" + ("_mittel" if self.mittel else "") + "_" + super().name()
+        n = f"LG_b{self.beta:g}_e{self.eps:g}" + ("_mittel" if self.mittel else "")
+        if self.mittel:
+            n += ("_sicher" if self.sicher else "") + (f"_t{self.mittel_zeit:g}" if self.mittel_zeit else "")
+            if self.mittel_anteil < 1:
+                n += f"_{'z' if self.mittel_auswahl == 'zufall' else 'v'}{self.mittel_anteil:g}"
+        return n + "_" + super().name()
 
 
 def batches(S: int, beta: float) -> list[list[int]]:
@@ -60,7 +77,8 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
     ms, m, S = z.master, inst.m, inst.S
     t0 = time.time()
     zeiten = dict(master=0.0, benders=0.0, cut_lp=0.0, basis_mip=0.0, unter=0.0, basis_limit=0, mittel=0.0)
-    zaehler = dict(n_mittel=0, n_mittel_cuts=0, n_sep=0)
+    zaehler = dict(n_mittel=0, n_mittel_cuts=0, n_sep=0, n_mittel_sicher_aus=0, n_mittel_auswahl_aus=0,
+                   n_mittel_ohne_loesung=0)
     protokoll = None
     if ausgabe is not None:
         ausgabe.parent.mkdir(parents=True, exist_ok=True)
@@ -151,20 +169,44 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
             pibar = np.mean(np.stack(list(geloest.values())), axis=0)
             fertig = set(bearbeitet)
             zeilen = []
+            # Kandidaten mit Vorhersage aus dem inneren Modell (obere Schranke der Verletzung, ohne MILP)
+            kand = []
             for s in range(S):
                 if s in fertig:
                     continue
+                H = np.asarray(historie[s], dtype=float)
+                kand.append((s, float(np.min(H[:, :m] @ pibar + H[:, m]) - pibar @ x - theta[s])))
+            n_unbearb = len(kand)
+            if k.sicher:                     # verlustfrei: echte Verletzung ≤ Vorhersage ≤ Annahmeschwelle
+                kand = [(s, w) for s, w in kand if w > k.tol * (abs(thl[s]) + 1)]
+            n_nach_sicher = len(kand)
+            if k.mittel_anteil < 1 and kand:
+                n_wahl = math.ceil(k.mittel_anteil * len(kand))
+                if k.mittel_auswahl == "vorhersage":
+                    kand = sorted(kand, key=lambda t: -t[1])[:n_wahl]
+                else:
+                    rng = np.random.default_rng([k.seed, zlib.crc32(inst.name.encode()), it])
+                    kand = [kand[i] for i in sorted(rng.choice(len(kand), size=n_wahl, replace=False))]
+            zaehler["n_mittel_sicher_aus"] += n_unbearb - n_nach_sicher
+            zaehler["n_mittel_auswahl_aus"] += n_nach_sicher - len(kand)
+            for s, vorhersage in kand:
                 if uhr() > k.zeitlimit:
                     break
-                H = np.asarray(historie[s], dtype=float)
-                vorhersage = float(np.min(H[:, :m] @ pibar + H[:, m]) - pibar @ x - theta[s])  # obere Schranke
+                limit = zeit_rest() if k.mittel_zeit is None else min(k.mittel_zeit, zeit_rest())
                 tu = time.time()
-                e = z.szen[s].lagrange(pibar, 1.0, zeit_rest())
+                try:
+                    e = z.szen[s].lagrange(pibar, 1.0, limit)
+                except RuntimeError:         # nur mit kurzem Limit denkbar: keine Lösung in der Zeit → kein Cut
+                    e = None
                 dt_milp = time.time() - tu
                 zeiten["unter"] += dt_milp
                 zeiten["mittel"] += dt_milp
                 z.n_unter += 1
                 n_mittel_it += 1
+                if e is None:
+                    zaehler["n_mittel_ohne_loesung"] += 1
+                    zeilen.append([s, round(vorhersage, 6), None, round(dt_milp, 4), 0])
+                    continue
                 historie[s].append(list(map(float, e.x)) + [e.yobj])
                 for xp, yp in e.pool:
                     historie[s].append(list(map(float, xp)) + [yp])
@@ -181,6 +223,7 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
             if protokoll is not None:
                 with open(protokoll, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps(dict(it=it, n_geloest=len(geloest), norm_pibar=float(np.abs(pibar).sum()),
+                                             n_unbearbeitet=n_unbearb, n_nach_sicher=n_nach_sicher,
                                              spalten=["s", "vorhersage", "verletzung", "milp_zeit", "eingefuegt"],
                                              zeilen=zeilen)) + "\n")
 
