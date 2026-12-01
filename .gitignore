@@ -40,6 +40,9 @@
 !/BDD3/SSLP/netz_sslp/orakel_online/
 /BDD3/SSLP/netz_sslp/orakel_online/*_rauch*/
 
+!/BDD3/SSLP/mittel_cuts/
+/BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/
+
 !/BDD3/SSLP/daten/
 /BDD3/SSLP/daten/*
 !/BDD3/SSLP/daten/chen_luedtke/
@@ -61,6 +64,19 @@
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_30_70_50.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_40_50_50.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_50_40_50.txt
+# Baselines Szenarienmittel-Cuts (01.12.2026): alle 12 Instanzen mit |S| = 200
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_20_100_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_20_100_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_20_100_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_30_70_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_30_70_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_30_70_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_40_50_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_40_50_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_40_50_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp1_50_40_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_50_40_200.txt
+!/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_50_40_200.txt
 
 # überall
 __pycache__/
