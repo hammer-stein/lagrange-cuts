@@ -58,3 +58,12 @@ Gesucht waren Arbeiten, die auf etablierten Klassen zeigen, dass eine echte Mult
 - van Ackooij, Malick 2016: https://link.springer.com/10.1007/s10479-015-2029-8
 - Kim, Petra, Zavala 2019, asynchronous bundle-trust-region: https://redi.cedia.edu.ec/document/20292
 - SIPLIB: https://www2.isye.gatech.edu/%7esahmed/siplib
+
+## 5 Nachprüfung 01.12.2026: Wurde RLS auf SNIP übertroffen?
+
+RLS = Restricted Lagrangian Cut Separation (Chen, Luedtke 2022). Geprüft im Volltext: Chen, Luedtke 2022; Chen, Luedtke 2022 (sparse disjunktive Cuts, arXiv:2111.07855); Luo, Gao 2024; ADPBA (arXiv:2312.16445); Deng, Xie 2024; Bansal, Küçükyavuz 2024 und 2026 (arXiv:2602.05974); Füllner, Sun, Rebennack 2024; Fang, Sin, Byeon 2025/26 (Disjunctive Benders, arXiv:2506.03561 v3).
+
+- **Keine Arbeit vergleicht auf SNIP gegen RLS.** Die Nachfolger zur Lagrange-Separation testen auf SSLP, SSLPV, smcf (ADPBA), DCAP, CLSP, SMKP. SNIP kommt nach 2022 nur in zwei Arbeiten vor, beide ohne Lagrange-Cuts als Vergleich.
+- **Auf SNIP ist RLS nicht das beste Lösungsverfahren.** Chen, Luedtke Tab. 4: Benders-Branch-and-Cut mit Gurobi-Presolve und -Cuts (BBC) löst 20/20 in 163 s im Mittel, mit RLS-Cuts an der Wurzel (LBC) 2 333 s. Nur ohne Gurobi-Cuts (Tab. 5) gewinnt LBC (20/20 gegen 9/20). Fang, Sin, Byeon: gewöhnliches Benders-B&C löst alle 70 Instanzen snipno 3/4 in 194 s im Mittel; „relatively easy under the BD framework“. RLS ist auf SNIP also die beste bekannte **Wurzelschranke** aus Lagrange-Cuts (28,0 % → 3,0 %), aber nicht nötig zum Lösen.
+- **Auf SSLP ist RLS das robusteste Verfahren in den Vergleichen.** Chen, Luedtke Tab. 2: LBC löst 24/24, BBC 0/24, DSP 12/12 bei |S| = 50 (etwas schneller als LBC, 1 259 s gegen 1 496 s), aber nur 7/12 bei |S| = 200. SSLPV (Tab. 3): LBC 18/24, BBC 0/24, DSP 5/24. SSLP mit den Instanzen von Chen, Luedtke ist zudem der gemeinsame Prüfstand der Nachfolger (Luo, Gao; ADPBA).
+- **Korrektur zu Abschnitt 1/3:** Bansal, Küçükyavuz 2024 nutzen andere SSLP-Instanzen (Ntaimo, Sen, SIPLIB) und ein Wechselverfahren; ihr Befund „billigere Cuts reichen“ gilt nicht für die Instanzen von Chen, Luedtke.
