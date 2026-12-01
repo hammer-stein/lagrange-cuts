@@ -1,0 +1,56 @@
+{
+ "start": "2026-12-01T11:57:49+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\netz_sslp\\orakel_online.py alle --sigma 0.1,0.25,0.5,1 --pool 2 --label stoerung",
+ "instanzen": [
+  "sslp1_20_100_50",
+  "sslp2_30_70_50",
+  "sslp3_40_50_50",
+  "sslp1_50_40_50"
+ ],
+ "arme": {
+  "cl": null,
+  "orakel_s0.1": 0.1,
+  "orakel_s0.25": 0.25,
+  "orakel_s0.5": 0.5,
+  "orakel_s1": 1.0
+ },
+ "pool": 2,
+ "zeitlimit": 3600.0,
+ "orakel": {
+  "alpha_c": 10.0,
+  "delta": 0.001,
+  "budget": 120.0
+ },
+ "verfahren": "RstrMIP_K10_d0.5_early",
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "gurobi": "10.0.3",
+ "rechner": {
+  "system": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 8 Stepping 2, AuthenticAMD",
+  "kerne": 128
+ },
+ "ende": "2026-12-01T17:39:54+01:00",
+ "rueckgaben": {
+  "cl/sslp1_20_100_50": 0,
+  "cl/sslp2_30_70_50": 0,
+  "cl/sslp3_40_50_50": 0,
+  "cl/sslp1_50_40_50": 0,
+  "orakel_s0.1/sslp1_20_100_50": 0,
+  "orakel_s0.1/sslp2_30_70_50": 0,
+  "orakel_s0.1/sslp3_40_50_50": 0,
+  "orakel_s0.1/sslp1_50_40_50": 0,
+  "orakel_s0.25/sslp1_20_100_50": 0,
+  "orakel_s0.25/sslp2_30_70_50": 0,
+  "orakel_s0.25/sslp3_40_50_50": 0,
+  "orakel_s0.25/sslp1_50_40_50": 0,
+  "orakel_s0.5/sslp1_20_100_50": 0,
+  "orakel_s0.5/sslp2_30_70_50": 0,
+  "orakel_s0.5/sslp3_40_50_50": 0,
+  "orakel_s0.5/sslp1_50_40_50": 0,
+  "orakel_s1/sslp1_20_100_50": 0,
+  "orakel_s1/sslp2_30_70_50": 0,
+  "orakel_s1/sslp3_40_50_50": 0,
+  "orakel_s1/sslp1_50_40_50": 0
+ }
+}

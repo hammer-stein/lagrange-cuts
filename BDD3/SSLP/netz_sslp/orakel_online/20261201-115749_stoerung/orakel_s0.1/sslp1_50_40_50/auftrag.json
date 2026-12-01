@@ -1,0 +1,11 @@
+{
+ "instanz": "sslp1_50_40_50",
+ "arm": "orakel_s0.1",
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0,
+  "uhr_ohne_vorschlag": true
+ },
+ "pool": 2,
+ "sigma": 0.1
+}
