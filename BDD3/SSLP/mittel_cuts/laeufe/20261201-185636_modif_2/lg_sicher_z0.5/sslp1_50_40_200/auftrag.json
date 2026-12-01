@@ -1,0 +1,13 @@
+{
+ "instanz": "sslp1_50_40_200",
+ "arm": "lg_sicher_z0.5",
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "beta": 0.05,
+  "eps": 0.0,
+  "mittel": true,
+  "sicher": true,
+  "mittel_anteil": 0.5,
+  "mittel_auswahl": "zufall"
+ }
+}
