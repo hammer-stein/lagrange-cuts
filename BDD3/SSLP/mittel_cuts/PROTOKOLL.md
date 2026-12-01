@@ -17,10 +17,19 @@ Alg. 3.1“, ohne Zeiten.
 3. **Je nach Ergebnis die λ̄-Phase billiger machen** (nicht Teil dieses Laufs): (M1) kürzeres Zeitlimit der MILPs in
    dieser Phase (Achsenabschnitt = ObjBound, bleibt gültig); (M2) Zufallsauswahl aus den ungelösten Szenarien, etwa
    10 / 20 / 50 %; (M3) Auswahl nach größter erwarteter Verletzung, ähnlich RstrMIP; (M4) andere Batchgröße, etwa
-   10 / 20 %.
-4. **Orakel-Proof-of-Concept:** λ* je ungelöstem Szenario bei angehaltener Uhr, möglichst iterativ ab λ̄; Cut-MILP
-   bei laufender Uhr. Gilt eine Spezifikation nach klaren Regeln als Verbesserung, folgt der Störungstest wie bei
-   Neural CL (wie stark darf das Orakel gestört sein), danach das Netz (Training auf die Korrektur λ* − λ̄).
+   10 / 20 % (Bezug bleibt `lg` mit β = 5 %).
+   **M3 (Beschluss 01.12.2026):** nur Auswahl der Szenarien, die Steigung bleibt λ̄. Die Vorhersage kommt aus dem
+   inneren Modell ohne MILP: min_p (λ̄ᵀx_p + y_p) − λ̄ᵀx̂ − θ̂_s, eine obere Schranke der echten Verletzung. Zwei
+   Formen: sichere Regel (Vorhersage ≤ tol → auslassen, verliert nichts, wie das Auswahl-MIP bei C&L) und Top-k
+   nach Vorhersage (10 / 20 / 50 %, gepaart mit M2 gleichen Anteils).
+4. **Orakel-Proof-of-Concept** auf der Siegerspezifikation aus Schritt 3: λ* je Szenario, das dort einen Cut bekommt,
+   bei angehaltener Uhr, möglichst iterativ ab λ̄; Cut-MILP bei laufender Uhr. Arme: λ̄ und λ*.
+5. Gilt das nach klaren Regeln als Verbesserung: **Störungstest** wie bei Neural CL (wie stark darf das Orakel gestört
+   sein), danach das **Netz** (Training auf die Korrektur λ* − λ̄).
+   **Vergleichsbaseline für das Netz (Beschluss 01.12.2026, erst in diesem Schritt):** RstrMIP auf fremde
+   Szenario-Steigungen übertragen. Basis = die letzten Lagrange-Steigungen anderer Szenarien (≤ K per Auswahl-MIP),
+   Steigung = konvexe Kombination mit größter vorhergesagter Verletzung im inneren Modell von s (LP, λ̄ ist zulässig),
+   dann ein MILP für den Achsenabschnitt. Das Netz muss auch diese Variante ohne Lernen schlagen.
 
 ## Arme (alle Gurobi 10.0.3, float64, 1 Thread, Zeitlimit 3.600 s, gemeinsamer Kern `sslp_wirte`)
 
