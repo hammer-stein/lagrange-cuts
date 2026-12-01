@@ -84,7 +84,11 @@ auf den 4 Testinstanzen und ihren 4 `_200`-Schwestern, oder nach Training ohne d
   Teil (b) verhindert, dass Gleichstände bei 3.600 s die Regel leer erfüllen.
 - **R0 (Kontrolle):** `lg` schneller als `cl` (SGM-Verhältnis < 1), wie L&G berichten (Tab. 4). Wird R0 verfehlt,
   erst den Nachbau von L&G prüfen, bevor R1 gedeutet wird.
-- Alle Arme laufen gleichzeitig auf demselben Rechner (WS08). Vergleiche nur innerhalb dieses Laufs.
+- Alle Läufe auf demselben Rechner (WS08). Die drei Arme einer Instanz laufen immer gleichzeitig unter derselben
+  Last; verglichen wird je Instanz gepaart. Nachtrag 01.12.2026, vor dem Start: zwei Wellen zu je 8 Instanzen
+  (A = 4 Testinstanzen + ihre 4 `_200`-Schwestern, B = übrige 8 `_200`), parallel zum Lauf mit gestörtem Orakel,
+  Gesamtlast ≤ 52 physische Kerne; zwischen den Wellen darf die Last verschieden sein. Zeiten nur WS08-intern
+  vergleichen.
 
 ## Rauchtest auf dem Mac (01.12.2026, `sslp1_20_100_50`, 240 s, 3 Arme gleichzeitig)
 

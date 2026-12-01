@@ -7,13 +7,28 @@ der Code in `sslp_wirte/lg.py` (neu) und `mittel_cuts/baseline.py`.
 
 ## Ziel
 
-Drei Arme auf 16 Instanzen (4 mit |S| = 50, 12 mit |S| = 200), Zeitlimit 3.600 s, alle 48 Läufe gleichzeitig:
+Drei Arme auf 16 Instanzen (4 mit |S| = 50, 12 mit |S| = 200), Zeitlimit 3.600 s, in zwei Wellen zu je
+8 Instanzen × 3 Arme = 24 Läufen; innerhalb einer Welle laufen alle gleichzeitig:
 - **cl:** C&L-Nachbau (RstrMIP K = 10, δ = 0,5, Frühabbruch), wie bisher.
 - **lg:** Luo & Gao, Batch 5 %, ε = 0.
 - **lg_mittel:** wie lg, dazu Cuts mit mittlerer Steigung λ̄ für die ungelösten Szenarien.
 
-Jeder Lauf rechnet mit 1 Thread. Belegt werden also 48 physische Kerne, Speicher grob 0,5–1,5 GB je Lauf
-(höchstens etwa 50 GB). Dauer etwa 65–75 min.
+Jeder Lauf rechnet mit 1 Thread. Eine Welle belegt also 24 physische Kerne, Speicher grob 0,5–1,5 GB je Lauf
+(höchstens etwa 25 GB). Dauer je Welle etwa 65–75 min.
+
+**Entscheidung vom 01.12.2026, 13:30 (Antwort auf `netz_sslp/orakel_online/ANFRAGE_BASELINES_WS08.md`):** Die
+Baselines laufen **parallel zum Lauf mit gestörtem Orakel**, aber in zwei Wellen, damit die Gesamtlast nie über das
+Niveau steigt, unter dem dessen cl-Arme liefen (≈ 52 physische Kerne):
+- **Welle A sofort** (`--welle A`): die 4 Testinstanzen mit |S| = 50 und ihre 4 Schwestern mit |S| = 200. Mit dem
+  Störungslauf (≈ 25 Kerne, fallend) zusammen ≈ 49 Kerne.
+- **Welle B** (`--welle B`, die übrigen 8 Instanzen mit |S| = 200), sobald Welle A fertig ist **und** der
+  Störungslauf höchstens 28 physische Kerne belegt (gesamt dann ≤ 52). Sonst warten.
+- Warum das reicht: Verglichen wird je Instanz zwischen den drei Armen, und die drei Arme einer Instanz laufen immer
+  gleichzeitig unter derselben Last. Die Last darf sich zwischen den Wellen unterscheiden.
+- Im Störungslauf sind die cl-Arme schon fertig. Mehr Last bremst also nur noch die Orakel-Arme, und mit ≈ 49 Kernen
+  laufen sie unter etwa der Last, unter der cl gemessen wurde. Prüfgröße dort bleibt „s je MILP“.
+- Die C&L-Wiederholungen aus der Anfrage (Option B, Zeitrauschen) laufen jetzt **nicht**; darüber wird nach den
+  Baselines entschieden.
 
 ## Phasen. Nach jeder Phase anhalten und mit dem Nutzer absprechen.
 
@@ -21,11 +36,9 @@ Jeder Lauf rechnet mit 1 Thread. Belegt werden also 48 physische Kerne, Speicher
 
 - `git pull`; prüfen, dass `BDD3/SSLP/sslp_wirte/lg.py`, `BDD3/SSLP/mittel_cuts/baseline.py` und die 16 Instanzen
   unter `BDD3/SSLP/daten/chen_luedtke/Instances/sslp/` vorhanden sind (4 Testinstanzen `_50`, dazu alle 12 `_200`).
-- **Läuft noch der Lauf mit gestörtem Orakel** (`netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`, belegt etwa 52 Kerne)? Dann
-  nicht starten, sondern melden: Beide zusammen überbuchen die 64 physischen Kerne und verfälschen die Zeiten beider
-  Läufe. Der Baseline-Lauf startet erst, wenn der andere fertig ist.
-- Freie physische Kerne (mindestens 52 nötig: 48 Läufe + 4 frei), freier Arbeitsspeicher (mindestens 55 GB),
-  andere angemeldete Benutzer.
+- Belegung durch den Störungslauf (physische Kerne, wie in `NOTIZ_POOL.md` gemessen), freier Arbeitsspeicher
+  (mindestens 30 GB je Welle), andere angemeldete Benutzer. Welle A startet nur, wenn der Störungslauf höchstens
+  28 physische Kerne belegt.
 
 **Dann anhalten.**
 
@@ -46,32 +59,43 @@ Danach den Rauch-Ordner löschen (nicht committen).
 
 **Dann anhalten.**
 
-### Phase 2: Volllauf (nach Freigabe)
+### Phase 2: Welle A (nach Freigabe)
 
 So starten, dass der Lauf unabhängig von deiner Sitzung weiterläuft:
 
 ```powershell
-Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"; .venv-g10\Scripts\python.exe -m mittel_cuts.baseline alle --label baseline' -WorkingDirectory <Pfad zu BDD3\SSLP>
+Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"; .venv-g10\Scripts\python.exe -m mittel_cuts.baseline alle --welle A --label baseline_A' -WorkingDirectory <Pfad zu BDD3\SSLP>
 ```
+
+### Phase 2b: Welle B (nach Ende von Welle A, wenn der Störungslauf ≤ 28 physische Kerne belegt)
+
+Vorher Belegung prüfen und dem Nutzer melden; Start nach Freigabe:
+
+```powershell
+Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"; .venv-g10\Scripts\python.exe -m mittel_cuts.baseline alle --welle B --label baseline_B' -WorkingDirectory <Pfad zu BDD3\SSLP>
+```
+
+Für beide Wellen gilt:
 
 - Fortschritt: „fertig: …“ in den `stdout.log` unter `mittel_cuts\laeufe\<zeit>_baseline\`; `cl` endet oft früher
   (Frühabbruch), `lg` und `lg_mittel` meist erst am Zeitlimit.
 - Verbindung trennen ist in Ordnung, **abmelden beendet den Lauf**; kein Ruhezustand, kein Neustart.
-- Bricht ein Lauf ab: nicht selbst neu starten, sondern melden. Der ganze Lauf muss dann neu, weil alle Arme
-  gleichzeitig laufen sollen.
+- Bricht ein Lauf ab: nicht selbst neu starten, sondern melden. Die betroffene Welle muss dann neu, weil die Arme
+  einer Instanz gleichzeitig laufen sollen.
 
 ### Phase 3: Rückgabe
 
-Nur den Ordner des Volllaufs committen und nach Rückfrage pushen:
+Je Welle nach ihrem Ende ihren Ordner committen und nach Rückfrage pushen (Welle A darf vor Welle B zurück, getrennt
+vom Commit „Gestoertes Orakel IOR“):
 
 ```powershell
-git add BDD3/SSLP/mittel_cuts/laeufe
-git commit -m "Baselines Szenarienmittel-Cuts IOR"
+git add BDD3/SSLP/mittel_cuts/laeufe/<zeit>_baseline_A
+git commit -m "Baselines Szenarienmittel-Cuts IOR, Welle A"
 git push
 ```
 
-Melden: Rückgaben, Runden bzw. Iterationen und Abbruch je Lauf (aus `stdout.log`), Gesamtdauer. Den Bericht erstellt
-Claude auf dem Mac (`python -m mittel_cuts.baseline bericht <lauf>`, braucht die C&L-Ergebnisdateien, die nicht im
+Für Welle B entsprechend (`<zeit>_baseline_B`, Commit „…, Welle B“). Melden: Rückgaben, Runden bzw. Iterationen und Abbruch je Lauf (aus `stdout.log`), Gesamtdauer. Den Bericht erstellt
+Claude auf dem Mac (`python -m mittel_cuts.baseline bericht <lauf A> <lauf B>`, braucht die C&L-Ergebnisdateien, die nicht im
 Repo sind).
 
 ## Regeln (zusätzlich zu `AUFTRAG_IOR.md`)

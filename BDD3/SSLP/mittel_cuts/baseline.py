@@ -5,9 +5,10 @@ Drei Arme je Instanz, alle mit dem gemeinsamen Kern (Gurobi 10.0.3, float64, 1 T
 - **lg:** Luo & Gao, Batch β = 5 %, ε = 0, sonst gleicher Separationskern (`sslp_wirte.lg`).
 - **lg_mittel:** wie lg, dazu Mittel-Cuts λ̄ für die in einer Iteration unbearbeiteten Szenarien (L&G Def. 4.3).
 
-Alle Läufe starten gleichzeitig (gleiche Last für alle Arme). Aufruf aus BDD3/SSLP (Umgebung .venv-g10):
-  python -m mittel_cuts.baseline alle [--instanzen a,b] [--arme cl,lg,lg_mittel] [--zeit 3600] [--label baseline]
-  python -m mittel_cuts.baseline bericht <lauf>      (auf dem Mac; braucht die C&L-Ergebnisdateien für z*)
+Alle Läufe eines Aufrufs starten gleichzeitig (gleiche Last für alle Arme einer Instanz). Aufruf aus BDD3/SSLP (Umgebung .venv-g10):
+  python -m mittel_cuts.baseline alle [--welle A|B|alle | --instanzen a,b] [--arme cl,lg,lg_mittel] [--zeit 3600]
+                                     [--label baseline]
+  python -m mittel_cuts.baseline bericht <lauf> [<lauf2> …]   (auf dem Mac; braucht die C&L-Ergebnisdateien für z*)
 Ausgabe: mittel_cuts/laeufe/<zeit>_<label>/<arm>/<instanz>/ (auftrag.json, ergebnis.json/.txt, stdout.log,
 bei lg_mittel mittel.jsonl).
 """
@@ -35,6 +36,11 @@ ARME = ("cl", "lg", "lg_mittel")
 TEST50 = ["sslp1_20_100_50", "sslp2_30_70_50", "sslp3_40_50_50", "sslp1_50_40_50"]
 S200 = [f"sslp{k}_{m}_{n}_200" for (m, n) in [(20, 100), (30, 70), (40, 50), (50, 40)] for k in (1, 2, 3)]
 INSTANZEN = TEST50 + S200
+# Wellen (Beschluss 01.12.2026): je Instanz laufen alle Arme gleichzeitig; Welle A = die 4 Testinstanzen und ihre
+# 4 _200-Schwestern (später auch die einzigen überlappungsfreien Netz-Testinstanzen), Welle B = die übrigen 8.
+WELLE_A = TEST50 + [n[:-len("_50")] + "_200" for n in TEST50]
+WELLE_B = [n for n in S200 if n not in WELLE_A]
+WELLEN = {"A": WELLE_A, "B": WELLE_B, "alle": INSTANZEN}
 SCHWELLE = 1.0          # Lücke in % für die Hauptgröße
 SHIFT = 10.0            # verschobenes geometrisches Mittel
 
@@ -139,18 +145,24 @@ def kennzahlen(lauf: Path, arm: str, name: str, z: float, zeitlimit: float) -> d
     return k
 
 
-def bericht(lauf: Path) -> str:
+def bericht(laeufe: list[Path]) -> str:
+    """Bericht über einen oder mehrere Läufe (Wellen). Je Instanz liefen alle Arme gleichzeitig im selben Lauf;
+    zwischen den Wellen kann die Last verschieden sein, Vergleiche bleiben je Instanz gepaart."""
     from sslp_wirte.auswertung import PAPER, lesen
-    meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
-    arme, namen, T = meta["arme"], meta["instanzen"], meta["zeitlimit"]
-    d = {n: {a: kennzahlen(lauf, a, n, lesen(PAPER / f"{n}_BnC.txt")[1], T) for a in arme} for n in namen}
+    metas = [json.loads((l / "meta.json").read_text(encoding="utf-8")) for l in laeufe]
+    meta = metas[0]
+    arme, T = meta["arme"], meta["zeitlimit"]
+    assert all(m["arme"] == arme and m["zeitlimit"] == T for m in metas), "Wellen mit verschiedenen Armen/Limits"
+    ort = {n: l for l, m in zip(laeufe, metas) for n in m["instanzen"]}
+    namen = list(ort)
+    d = {n: {a: kennzahlen(ort[n], a, n, lesen(PAPER / f"{n}_BnC.txt")[1], T) for a in arme} for n in namen}
     gruppen = [("alle", namen), ("|S| = 50", [n for n in namen if n.endswith("_50")]),
                ("|S| = 200", [n for n in namen if n.endswith("_200")])]
     gruppen = [(g, ns) for g, ns in gruppen if ns]
 
     md = ["# Baselines Szenarienmittel-Cuts: Ergebnis", "",
-          f"Lauf `{lauf.name}`, Rechner {meta['rechner']['system']}, Gurobi {meta['gurobi']}, Zeitlimit {T:.0f} s, "
-          f"{len(namen)} Instanzen × {len(arme)} Arme gleichzeitig. Lücke in % zu z* (C&L `_BnC.txt`). "
+          f"Lauf `{' + '.join(l.name for l in laeufe)}`, Rechner {meta['rechner']['system']}, Gurobi {meta['gurobi']}, Zeitlimit {T:.0f} s, "
+          f"{len(namen)} Instanzen × {len(arme)} Arme in {len(laeufe)} Welle(n), je Instanz alle Arme gleichzeitig. Lücke in % zu z* (C&L `_BnC.txt`). "
           f"Hauptgröße: Zeit bis {SCHWELLE:g} % Lücke, nicht erreicht = {T:.0f} s, verschobenes geometrisches Mittel "
           f"(SGM, Shift {SHIFT:g} s). Regeln aus `PROTOKOLL.md`.", "",
           "Verfahren: " + "; ".join(f"{a} = `{meta['verfahren'][a]}`" for a in arme), ""]
@@ -254,7 +266,8 @@ def bericht(lauf: Path) -> str:
                       f"{Z[:, 4].mean():.0%} | {_f(vm / vd)} | {_f(rho)} | "
                       f"{Z[:, 3].mean():.3f} / {sonst:.3f} |")
     text = "\n".join(md) + "\n"
-    (lauf / "ERGEBNIS.md").write_text(text, encoding="utf-8")
+    ziel = laeufe[0] / "ERGEBNIS.md" if len(laeufe) == 1 else AUS / f"ERGEBNIS_{'+'.join(l.name for l in laeufe)}.md"
+    ziel.write_text(text, encoding="utf-8")
     return text
 
 
@@ -270,14 +283,16 @@ def main() -> None:
         return einzellauf(Path(sys.argv[2]))
     ap = argparse.ArgumentParser()
     ap.add_argument("was", choices=["alle", "bericht"])
-    ap.add_argument("lauf", nargs="?", type=Path)
+    ap.add_argument("lauf", nargs="*", type=Path, help="bericht: ein oder mehrere Laufordner (Wellen)")
     ap.add_argument("--zeit", type=float, default=3600.0)
-    ap.add_argument("--instanzen", default=",".join(INSTANZEN))
+    ap.add_argument("--instanzen", default=None, help="Komma-Liste; sonst --welle")
+    ap.add_argument("--welle", choices=list(WELLEN), default="alle")
     ap.add_argument("--arme", default=",".join(ARME))
     ap.add_argument("--label", default="baseline")
     a = ap.parse_args()
     if a.was == "alle":
-        print(alle(a.instanzen.split(","), a.arme.split(","), a.zeit, a.label))
+        inst = a.instanzen.split(",") if a.instanzen else WELLEN[a.welle]
+        print(alle(inst, a.arme.split(","), a.zeit, a.label))
     else:
         print(bericht(a.lauf))
 
