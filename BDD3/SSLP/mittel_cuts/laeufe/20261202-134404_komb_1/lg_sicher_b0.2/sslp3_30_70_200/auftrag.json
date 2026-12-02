@@ -1,0 +1,11 @@
+{
+ "instanz": "sslp3_30_70_200",
+ "arm": "lg_sicher_b0.2",
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "beta": 0.2,
+  "eps": 0.0,
+  "mittel": true,
+  "sicher": true
+ }
+}
