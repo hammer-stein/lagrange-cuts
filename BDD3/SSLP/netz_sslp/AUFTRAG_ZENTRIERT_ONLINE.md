@@ -15,15 +15,17 @@ bisherigen Ansatz (λ' als erstes MILP und 11. Richtung). σ = 0,3 statt 0,5 (Be
 - **orakel, orakel_s0.1, orakel_s0.3:** bisheriger Ansatz mit λ* exakt bzw. gestört (σ im slog-Raum wie am 01.12.).
 - **zentriert, zentriert_s0.1, zentriert_s0.3:** zentrierte Suche Z3 mit demselben λ'.
 
-28 Läufe gleichzeitig: 28 Wirte + 24 Orakel-Arme × `--pool 2` Prozesse. Die Wirte warten meist auf λ*; im Lauf vom
-01.12. (20 Wirte, Pool 2) waren gleichzeitig nur ≈ 25 Kerne voll belegt.
+28 Läufe gleichzeitig: 28 Wirte und **ein gemeinsamer Pool** mit 36 Prozessen für alle 24 Orakel-Arme (`--gemeinsam
+--pool 36`, neu): Freie Prozesse gehen an die Arme, die noch rechnen, und bitgleiche λ*-Aufgaben (Runde 1 aller
+Orakel-Arme einer Instanz) werden nur einmal gerechnet. Höchstens 28 + 36 = 64 Prozesse, also nie mehr als einer je
+physischem Kern; die Wirtszeit bleibt unverfälscht. Am Mac geprüft: Bahnen bitgleich zum Pool je Arm.
 
 ## Phasen. Nach jeder Phase anhalten und mit dem Nutzer absprechen.
 
 ### Phase 0: Stand prüfen (nur lesen)
 
 `git pull`; prüfen, dass `sslp_wirte/zentriert.py` da ist und `orakel_online.py` bei `--art` die Werte
-`start,zentriert` kennt. **Läuft noch ein anderer Rechenlauf**: nicht starten, sondern melden (die Wirtszeit soll
+`start,zentriert` kennt und die Option `--gemeinsam` hat. **Läuft noch ein anderer Rechenlauf**: nicht starten, sondern melden (die Wirtszeit soll
 nicht unter Parallellast leiden). Sonst Last und freie physische Kerne melden.
 
 **Dann anhalten.**
@@ -34,23 +36,24 @@ Aus `BDD3\SSLP`:
 
 ```powershell
 $env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"
-.venv-g10\Scripts\python.exe -m netz_sslp.orakel_online alle --instanzen sslp1_20_100_50 --zeit 60 --pool 2 --sigma 0 --art start,zentriert --label rauch
+.venv-g10\Scripts\python.exe -m netz_sslp.orakel_online alle --instanzen sslp1_20_100_50 --zeit 60 --pool 6 --gemeinsam --sigma 0 --art start,zentriert --label rauch
 ```
 
 Erwartet: Rückgaben 0 für `cl`, `orakel` und `zentriert`; in `zentriert\sslp1_20_100_50\auftrag.json` steht
 `"vorschlag_modus": "zentriert"`; `zentriert\sslp1_20_100_50\orakel.jsonl` hat je Zeile die Felder `"n_umz"` und
 `"h_start"` (am Mac in Runde 1 meist `"milps": 1` und `"start_behalten": true`). Melden: die drei `stdout.log` und die
-Zahl der Zeilen in beiden `orakel.jsonl`. Danach den Rauch-Ordner löschen (nicht committen).
+Zahl der Zeilen in beiden `orakel.jsonl` und den Eintrag `"zwischenspeicher"` aus `meta.json` (erwartet: Treffer =
+Zahl der Szenarien in Runde 1, am Mac 50 von 100). Danach den Rauch-Ordner löschen (nicht committen).
 
 **Dann anhalten.**
 
 ### Phase 2: Volllauf (nach Freigabe)
 
 ```powershell
-Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"; .venv-g10\Scripts\python.exe -m netz_sslp.orakel_online alle --sigma 0,0.1,0.3 --art start,zentriert --pool 2 --label zentriert' -WorkingDirectory <Pfad zu BDD3\SSLP>
+Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"; .venv-g10\Scripts\python.exe -m netz_sslp.orakel_online alle --sigma 0,0.1,0.3 --art start,zentriert --pool 36 --gemeinsam --label zentriert' -WorkingDirectory <Pfad zu BDD3\SSLP>
 ```
 
-- Dauer grob 5–7 Stunden (Lauf vom 01.12. mit Pool 2: bis 5,7 h).
+- Dauer grob 3–4 Stunden (≈ 120 CPU-h λ* auf 36 Prozessen; ohne gemeinsamen Pool wären es 5–7 h).
 - Fortschritt: Zeilen in `orakel.jsonl` je Arm und Instanz, „fertig: …“ in `stdout.log`.
 - Während des Laufs **keine weiteren Rechenläufe** starten.
 - Verbindung trennen ist in Ordnung, **abmelden beendet den Lauf**; kein Ruhezustand, kein Neustart.

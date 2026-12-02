@@ -38,9 +38,17 @@ Vorab-Regel Stufe 2 (Nutzer, 02.12.2026), im Bericht ausgewertet, wenn orakel- u
 - Beide erfüllt → die zentrierte Suche ersetzt den bisherigen Ansatz. Lauf mit σ ∈ {0; 0,1; 0,3}; σ = 0,3 nur
   beschreibend.
 
+Gemeinsamer Pool (`--gemeinsam`, 02.12.2026; Vorschlag der WS08 in `orakel_online/.../NOTIZ_POOL.md`): Statt eines
+festen Pools je Orakel-Arm führt der Startprozess `alle` einen Pool mit `--pool` Prozessen für alle Arme (Dienst über
+`multiprocessing.managers`, nur 127.0.0.1, zufälliger Schlüssel je Lauf). Freie Prozesse gehen an die Arme, die noch
+rechnen. Dazu ein Zwischenspeicher: Aufgaben mit bitgleicher Eingabe (Instanz, Szenario, x̂, θ̂_s, Historie), etwa
+Runde 1 aller Orakel-Arme einer Instanz, werden nur einmal gerechnet; das Ergebnis ist dasselbe (Gurobi 1 Thread,
+deterministisch). Die Wirtszeit ändert sich dadurch nicht (Uhr ohne Orakelzeit), nur die Wandzeit. Ohne
+`--gemeinsam` unverändert (Pool je Arm).
+
 Aufruf (aus BDD3/SSLP, Umgebung .venv-g10):
   python -m netz_sslp.orakel_online alle [--pool 12] [--zeit 3600] [--instanzen a,b] [--label orakel] [--sigma 0]
-                                         [--art start,richtung,zentriert]
+                                         [--art start,richtung,zentriert] [--gemeinsam]
     --sigma: Liste der Orakel-Arme, z. B. 0,0.25,0.5,1 (0 = exaktes λ*, Arm „orakel“, „richtung“ bzw. „zentriert“)
     --art: Komma-Liste; je Art und σ ein Arm
   python -m netz_sslp.orakel_online bericht <ordner der Suiten>   (auf dem Mac; braucht die C&L-Ergebnisdateien)
@@ -58,8 +66,12 @@ import statistics
 import subprocess
 import sys
 import time
+import hashlib
+import secrets
+import threading
 import zlib
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from multiprocessing.managers import BaseManager
 from pathlib import Path
 
 import numpy as np
@@ -150,7 +162,8 @@ class OrakelHook:
         zeile = dict(runde=ev["runde"], s=ev["s"], zusatz=bool(ev["zusatz"]), cut=bool(ev["cut"]),
                      milps=int(ev["schritte"]), grund=ev["grund"], milp_zeit=float(ev["milp_zeit"]),
                      h_stern=r.get("h"), orakel_milps=r.get("milps"), orakel_zeit=r.get("zeit"),
-                     orakel_grund=r.get("grund"), orakel_cut=r.get("cut"), huber=r.get("huber"))
+                     orakel_grund=r.get("grund"), orakel_cut=r.get("cut"), huber=r.get("huber"),
+                     zwischenspeicher=r.get("zwischenspeicher"))
         if ev["cut"]:
             zeile["h_cut"] = float((ev["L"] - np.asarray(ev["pi"]) @ x) / ev["pi0"] - th)
         if ev.get("n_umz") is not None:
@@ -167,6 +180,61 @@ class OrakelHook:
             fh.write(json.dumps(zeile) + "\n")
 
 
+# ---------- Gemeinsamer Pool (Dienst im Startprozess, Zugriff aus den Einzelläufen) ----------
+
+class _Dienst:
+    """λ*-Aufgaben aller Arme in einem Prozess-Pool, mit Zwischenspeicher für bitgleiche Eingaben."""
+
+    def __init__(self, n: int):
+        self.pool = ProcessPoolExecutor(n)
+        self.lock = threading.Lock()
+        self.cache: dict[str, object] = {}
+        self.aufgaben = self.treffer = 0
+
+    def rechne(self, name: str, s: int, x, th: float, hist: list) -> dict:
+        h = np.asarray(hist, float) if len(hist) else np.zeros((0, 0))
+        key = hashlib.sha256(b"|".join([name.encode(), str(int(s)).encode(), np.asarray(x, float).tobytes(),
+                                        np.float64(th).tobytes(), str(h.shape).encode(), h.tobytes()])).hexdigest()
+        with self.lock:
+            self.aufgaben += 1
+            f = self.cache.get(key)
+            treffer = f is not None
+            if treffer:
+                self.treffer += 1
+            else:
+                f = self.cache[key] = self.pool.submit(_lambda_stern, name, s, x, th, hist)
+        return dict(f.result(), zwischenspeicher=treffer)
+
+    def stand(self) -> dict:
+        with self.lock:
+            return dict(aufgaben=self.aufgaben, treffer=self.treffer)
+
+
+class _DienstManager(BaseManager):
+    pass
+
+
+class _FernPool:
+    """Wie ein Executor für OrakelHook: `submit(fn, *args)` reicht die Aufgabe an den gemeinsamen Dienst."""
+
+    def __init__(self, adresse: str, schluessel: str):
+        host, port = adresse.rsplit(":", 1)
+        _DienstManager.register("dienst")
+        self.m = _DienstManager(address=(host, int(port)), authkey=bytes.fromhex(schluessel))
+        self.m.connect()
+        self.d = self.m.dienst()
+        self.threads = ThreadPoolExecutor(64)     # je Thread eine eigene Verbindung (BaseProxy)
+
+    def submit(self, fn, *args):
+        return self.threads.submit(self.d.rechne, *args)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        self.threads.shutdown(wait=False, cancel_futures=True)
+
+
 # ---------- Einzellauf und Start ----------
 
 def einzellauf(ordner: Path) -> None:
@@ -177,7 +245,8 @@ def einzellauf(ordner: Path) -> None:
     t0 = time.time()
     if a["arm"] != "cl":
         (ordner / "orakel.jsonl").unlink(missing_ok=True)
-        with ProcessPoolExecutor(a["pool"]) as pool:
+        dienst = os.environ.get("ORAKEL_DIENST")
+        with (_FernPool(dienst, os.environ["ORAKEL_SCHLUESSEL"]) if dienst else ProcessPoolExecutor(a["pool"])) as pool:
             hook = OrakelHook(a["instanz"], pool, ordner / "orakel.jsonl", a.get("sigma", 0.0),
                               k.vorschlag_modus in ("start", "zentriert"))     # erstes MILP bei λ'
             erg = rstr_lag(inst, k, ausgabe=ordner / "ergebnis", vorschlag=hook.vorschlag,
@@ -189,7 +258,7 @@ def einzellauf(ordner: Path) -> None:
 
 
 def alle(instanzen: list[str], zeit: float, pool: int, label: str, sigmas: list[float],
-         arten: tuple[str, ...] = ("start",)) -> Path:
+         arten: tuple[str, ...] = ("start",), gemeinsam: bool = False) -> Path:
     import gurobipy
     jetzt = dt.datetime.now().astimezone()
     lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
@@ -207,18 +276,28 @@ def alle(instanzen: list[str], zeit: float, pool: int, label: str, sigmas: list[
                                                           "pool": pool, "sigma": sigma}, indent=1), encoding="utf-8")
             jobs.append(job)
     meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
-            "arme": arme, "arten": list(arten), "pool": pool, "zeitlimit": zeit, "orakel": dict(alpha_c=ALPHA_C, delta=DELTA, budget=BUDGET),
+            "arme": arme, "arten": list(arten), "pool": pool, "pool_gemeinsam": gemeinsam, "zeitlimit": zeit, "orakel": dict(alpha_c=ALPHA_C, delta=DELTA, budget=BUDGET),
             "verfahren": KonfigCL(early=True, zeitlimit=zeit).name(), "python": platform.python_version(),
             "numpy": np.__version__, "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
             "rechner": {"system": platform.platform(), "cpu": platform.processor() or platform.machine(),
                         "kerne": os.cpu_count()}}
     (lauf / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Lauf: {lauf}", flush=True)
+    env = os.environ | {"PYTHONUTF8": "1"}
+    dienst = None
+    if gemeinsam:
+        dienst = _Dienst(pool)
+        schluessel = secrets.token_hex(16)
+        _DienstManager.register("dienst", callable=lambda: dienst)
+        server = _DienstManager(address=("127.0.0.1", 0), authkey=bytes.fromhex(schluessel)).get_server()
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        env |= {"ORAKEL_DIENST": f"127.0.0.1:{server.address[1]}", "ORAKEL_SCHLUESSEL": schluessel}
+        print(f"gemeinsamer Pool: {pool} Prozesse, Dienst {env['ORAKEL_DIENST']}", flush=True)
 
     def ausfuehren(job: Path) -> int:
         with open(job / "stdout.log", "w", encoding="utf-8") as log:
             r = subprocess.run([sys.executable, "-m", "netz_sslp.orakel_online", "_einzel", str(job)], cwd=SSLP,
-                               stdout=log, stderr=subprocess.STDOUT, env=os.environ | {"PYTHONUTF8": "1"})
+                               stdout=log, stderr=subprocess.STDOUT, env=env)
         print(f"[{dt.datetime.now():%H:%M:%S}] {job.parent.name}/{job.name}: Rückgabe {r.returncode}", flush=True)
         return r.returncode
 
@@ -226,6 +305,9 @@ def alle(instanzen: list[str], zeit: float, pool: int, label: str, sigmas: list[
         codes = list(ex.map(ausfuehren, jobs))
     meta["ende"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
     meta["rueckgaben"] = {f"{j.parent.name}/{j.name}": c for j, c in zip(jobs, codes)}
+    if dienst is not None:
+        meta["zwischenspeicher"] = dienst.stand()
+        dienst.pool.shutdown(wait=False, cancel_futures=True)
     (lauf / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     if any(codes):
         raise SystemExit(f"Läufe mit Fehler: {[str(j) for j, c in zip(jobs, codes) if c]}")
@@ -356,7 +438,8 @@ def main() -> None:
     ap.add_argument("was", choices=["alle", "bericht"])
     ap.add_argument("lauf", nargs="?", type=Path)
     ap.add_argument("--zeit", type=float, default=3600.0)
-    ap.add_argument("--pool", type=int, default=12, help="Prozesse je Orakel-Arm für λ*")
+    ap.add_argument("--pool", type=int, default=12, help="Prozesse je Orakel-Arm für λ* (mit --gemeinsam: insgesamt)")
+    ap.add_argument("--gemeinsam", action="store_true", help="ein Pool für alle Arme, mit Zwischenspeicher")
     ap.add_argument("--instanzen", default=",".join(TEST))
     ap.add_argument("--label", default="orakel")
     ap.add_argument("--sigma", default="0", help="Orakel-Arme: Störung σ, Komma-Liste (0 = exaktes λ*)")
@@ -366,7 +449,7 @@ def main() -> None:
     a = ap.parse_args()
     if a.was == "alle":
         print(alle(a.instanzen.split(","), a.zeit, a.pool, a.label, [float(s) for s in a.sigma.split(",")],
-                   tuple(a.art.split(","))))
+                   tuple(a.art.split(",")), a.gemeinsam))
     else:
         print(bericht(a.lauf))
 
