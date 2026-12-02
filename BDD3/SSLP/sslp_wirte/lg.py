@@ -33,6 +33,12 @@ Separation von s im selben Gurobi-Modell, jedes startet also von der letzten Lö
 eigenen Lösungen, das λ̄-MILP von s von seiner Lösung zum letzten λ̄. „start“ (S2) wie S1, dazu als MIP-Start der Punkt
 p* = argmin_p (λ̄ᵀx_p + y_p) des inneren Modells von s, also der Punkt, der die Vorhersage liefert. Startpunkte bleiben
 szenarioeigen; der Achsenabschnitt bleibt die ObjBound, die Gültigkeit also unverändert.
+
+Orakel (Schritt 4, `orakel`): Auswahl der Szenarien wie ohne Orakel (Vorhersage mit λ̄, sichere Regel, Top-k). Für
+die ausgewählten Szenarien rechnet `orakel` (aufrufbar, z. B. `mittel_cuts.orakel.Orakel`) λ* bei angehaltener Uhr;
+das Cut-MILP läuft dann bei λ* statt λ̄ mit laufender Uhr (Achsenabschnitt = ObjBound, gültig). Liefert das Orakel
+kein λ*, bleibt λ̄. Die Orakelzeit steht in `zeiten["orakel"]` und zählt weder zum Zeitlimit noch zu den
+Zeitstempeln.
 """
 from __future__ import annotations
 
@@ -62,6 +68,9 @@ class KonfigLG(KonfigCL):
     mittel_auswahl: str = "zufall"     # "zufall" (M2) oder "vorhersage" (M3 Top-k)
     seed: int = 0                # Zufallsauswahl M2: Generator aus (seed, Instanzname, Iteration)
     mittel_modell: str = "gemeinsam"   # Startpunkt der λ̄-MILPs: "gemeinsam" (S0), "getrennt" (S1), "start" (S2)
+    orakel: bool = False         # Schritt 4: Steigung λ* aus dem Orakel statt λ̄ (Uhr steht während der Suche)
+    orakel_pool: int = 8         # Prozesse für das Orakel (nur Ausführung, nicht Verfahren)
+    orakel_budget: float = 120.0       # Zeitbudget je λ*-Suche in s (wie die Orakel-Labels)
 
     def name(self) -> str:
         n = f"LG_b{self.beta:g}_e{self.eps:g}" + ("_mittel" if self.mittel else "")
@@ -70,6 +79,7 @@ class KonfigLG(KonfigCL):
             if self.mittel_anteil < 1:
                 n += f"_{'z' if self.mittel_auswahl == 'zufall' else 'v'}{self.mittel_anteil:g}"
             n += {"gemeinsam": "", "getrennt": "_g", "start": "_gs"}[self.mittel_modell]
+            n += "_orakel" if self.orakel else ""
         return n + "_" + super().name()
 
 
@@ -78,16 +88,20 @@ def batches(S: int, beta: float) -> list[list[int]]:
     return [list(range(i, min(i + kappa, S))) for i in range(0, S, kappa)]
 
 
-def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand: Zustand | None = None) -> dict:
+def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand: Zustand | None = None,
+           orakel=None) -> dict:
     """Wurzel nach L&G; Rückgabe und Ausgabe im Format von `cl.rstr_lag` (eine Verlaufszeile je Iteration).
-    Mit `ausgabe` zusätzlich `mittel.jsonl` (eine Zeile je Iteration mit Mittel-Cuts)."""
+    Mit `ausgabe` zusätzlich `mittel.jsonl` (eine Zeile je Iteration mit Mittel-Cuts). `orakel`: nur mit
+    `konfig.orakel`, aufrufbar mit [(s, x̂, θ̂_s, inneres Modell, λ̄)] → {s: {"pi": λ* oder None, …}}."""
     k = konfig
+    assert (orakel is not None) == bool(k.orakel and k.mittel), "Orakel genau dann übergeben, wenn konfig.orakel"
     z = zustand or Zustand.aufbauen(inst, threads=k.threads, f32=k.f32)
     ms, m, S = z.master, inst.m, inst.S
     t0 = time.time()
-    zeiten = dict(master=0.0, benders=0.0, cut_lp=0.0, basis_mip=0.0, unter=0.0, basis_limit=0, mittel=0.0)
+    zeiten = dict(master=0.0, benders=0.0, cut_lp=0.0, basis_mip=0.0, unter=0.0, basis_limit=0, mittel=0.0,
+                  orakel=0.0)
     zaehler = dict(n_mittel=0, n_mittel_cuts=0, n_sep=0, n_mittel_sicher_aus=0, n_mittel_auswahl_aus=0,
-                   n_mittel_ohne_loesung=0, n_mittel_start=0, n_mittel_start_fehlt=0)
+                   n_mittel_ohne_loesung=0, n_mittel_start=0, n_mittel_start_fehlt=0, n_orakel=0, n_orakel_ohne=0)
     assert k.mittel_modell in ("gemeinsam", "getrennt", "start"), k.mittel_modell
     getrennt = k.mittel and k.mittel_modell != "gemeinsam"
     zweit: list = [None] * S             # λ̄-Modelle je Szenario (S1/S2), bei Bedarf kopiert
@@ -100,8 +114,8 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
         protokoll = ausgabe.parent / "mittel.jsonl"
         protokoll.unlink(missing_ok=True)
 
-    def uhr() -> float:
-        return time.time() - t0
+    def uhr() -> float:                  # Wirtsuhr: ohne die Zeit des Orakels
+        return time.time() - t0 - zeiten["orakel"]
 
     def zeit_rest() -> float:
         return max(k.zeitlimit - uhr(), 0.0)
@@ -206,6 +220,21 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                     kand = [kand[i] for i in sorted(rng.choice(len(kand), size=n_wahl, replace=False))]
             zaehler["n_mittel_sicher_aus"] += n_unbearb - n_nach_sicher
             zaehler["n_mittel_auswahl_aus"] += n_nach_sicher - len(kand)
+            steigung = {s: pibar for s, _, _ in kand}
+            orakel_zeilen = []
+            if orakel is not None and kand and uhr() <= k.zeitlimit:
+                to = time.time()                 # Uhr steht: λ* für alle ausgewählten Szenarien parallel
+                aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]], pibar.copy())
+                              for s, _, _ in kand])
+                zeiten["orakel"] += time.time() - to
+                for s, _, _ in kand:
+                    r = aus[s]
+                    neu = r["pi"] is not None
+                    if neu:
+                        steigung[s] = np.asarray(r["pi"], dtype=float)
+                    zaehler["n_orakel" if neu else "n_orakel_ohne"] += 1
+                    orakel_zeilen.append([s, int(neu), None if r["h"] is None else round(float(r["h"]), 6),
+                                          r["milps"], round(r["zeit"], 3), r["grund"]])
             for s, vorhersage, punkt in kand:
                 if uhr() > k.zeitlimit:
                     break
@@ -221,7 +250,7 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                         modell.start_setzen(voll)
                 limit = zeit_rest() if k.mittel_zeit is None else min(k.mittel_zeit, zeit_rest())
                 try:
-                    e = modell.lagrange(pibar, 1.0, limit)
+                    e = modell.lagrange(steigung[s], 1.0, limit)
                 except RuntimeError:         # nur mit kurzem Limit denkbar: keine Lösung in der Zeit → kein Cut
                     e = None
                 dt_milp = time.time() - tu
@@ -236,10 +265,10 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                 historie[s].append(list(map(float, e.x)) + [e.yobj])
                 for xp, yp in e.pool:
                     historie[s].append(list(map(float, xp)) + [yp])
-                v = float(e.schranke - pibar @ x - theta[s])
+                v = float(e.schranke - steigung[s] @ x - theta[s])
                 drin = v >= k.tol * (abs(thl[s]) + 1)
                 if drin:
-                    ms.lagrange_cut(s, pibar, 1.0, e.schranke)
+                    ms.lagrange_cut(s, steigung[s], 1.0, e.schranke)
                     z.n_cuts += 1
                     n_mittel_cuts_it += 1
                     verl_mittel += v
@@ -251,7 +280,9 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                     fh.write(json.dumps(dict(it=it, n_geloest=len(geloest), norm_pibar=float(np.abs(pibar).sum()),
                                              n_unbearbeitet=n_unbearb, n_nach_sicher=n_nach_sicher,
                                              spalten=["s", "vorhersage", "verletzung", "milp_zeit", "eingefuegt"],
-                                             zeilen=zeilen)) + "\n")
+                                             zeilen=zeilen, **(dict(orakel_spalten=[
+                                                 "s", "lambda_stern", "h_stern", "milps", "zeit", "grund"],
+                                                 orakel=orakel_zeilen) if orakel is not None else {}))) + "\n")
 
         if not stopp and uhr() <= k.zeitlimit:
             abbruch = "kein_cut"                 # voller Durchlauf am selben x̂ ohne Auslösen des Kriteriums
@@ -273,7 +304,8 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
             abbruch = "zeit"
 
     ergebnis = dict(instanz=inst.name, wirt="L&G", verfahren=k.name(), konfig=asdict(k), lp_schranke=lp_schranke,
-                    lb=verlauf[-1]["lb"] if verlauf else lp_schranke, zeit=uhr(), aufbauzeit=z.aufbauzeit,
+                    lb=verlauf[-1]["lb"] if verlauf else lp_schranke, zeit=uhr(), wandzeit=time.time() - t0,
+                    aufbauzeit=z.aufbauzeit,
                     runden=it, abbruch=abbruch, batches=dict(kappa=len(P[0]), tau=tau), verlauf=verlauf,
                     schranken=schranken, schranken_zeit=schranken_zeit)
     if ausgabe is not None:

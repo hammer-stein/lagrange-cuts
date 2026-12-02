@@ -59,13 +59,15 @@ def variante(a) -> str:
 
 
 def iterlag_separation(env, sz: Szenario, m: int, historie, x: np.ndarray, th: float, alpha: float, delta: float,
-                       tol: float, zeit_rest) -> dict:
+                       tol: float, zeit_rest, start: np.ndarray | None = None) -> dict:
     """Separation im ganzen Raum wie C&L `IterativeLag` (master.py, Schleife je Szenario), Level-Methode:
     Schnittebenen-LP max L − πᵀx̂ − π0θ̂ mit Σ|π_i| + α·π0 <= 1 gegen das innere Modell; nach jedem Szenario-MILP
     der nächste Punkt als Projektion argmin ‖π − π̂‖² + (π0 − π̂0)² auf die Niveaumenge {LP-Ziel >= UB − 0,3·(UB − LB)}
     (QP mit Barrier, sonst Dual-Simplex, sonst Primal-Simplex). Ende bei UB − LB < δ·UB, UB − LB < 1e-6, nach 1000
     Schritten, bei gleichem Punkt bzw. nicht lösbarem QP, bei UB < tol·(|θ̂|+1) oder ohne Zeit. Einzige Abweichung:
-    Achsenabschnitt = ObjBound des MILP (gültig) statt ObjVal, wie im ganzen Nachbau (sslp_wirte)."""
+    Achsenabschnitt = ObjBound des MILP (gültig) statt ObjVal, wie im ganzen Nachbau (sslp_wirte).
+    `start` (optional, Steigung π mit π0 = 1, z. B. λ̄ der Szenarienmittel-Cuts): erster MILP-Punkt ist dieser Punkt,
+    normiert auf Σ|π_i| + α·π0 = 1, statt der LP-Lösung; sonst unverändert (Standard None)."""
     md = gp.Model(env=env)
     pi0 = md.addVar(lb=0.0)
     lpi = md.addVar(lb=-GRB.INFINITY)
@@ -82,6 +84,9 @@ def iterlag_separation(env, sz: Szenario, m: int, historie, x: np.ndarray, th: f
     md.update()
     md.optimize()
     pi_hat, pi0_hat = np.array(md.getAttr("X", pi)), pi0.X
+    if start is not None:
+        pi0_hat = 1.0 / (float(np.abs(start).sum()) + alpha)
+        pi_hat = np.asarray(start, dtype=float) * pi0_hat
     pi_best, pi0_best, l_best = pi_hat.copy(), pi0_hat, None
     lb, ub, lpi_alt, schritte, grund = -float("inf"), float("inf"), float("inf"), 0, "zeit"
     while zeit_rest() > 0:

@@ -284,3 +284,61 @@ Deshalb laufen statt Teil 2 und 3 mit 8 Armen die **10 übrigen Instanzen in ein
 `lg_sicher_v0.5`, `lg_sicher_v0.5_b0.2` (40 Kerne, etwa 70 min). Die Regeln für diese Arme bleiben unverändert und
 werden über alle 16 Instanzen ausgewertet (`bericht <komb_1> <komb_2>`; der Bericht nimmt die Arme, die in beiden
 Teilen liefen). Weggelassen: `lg_b0.1`, `lg_sicher_b0.1`, `lg_sicher_b0.2`, `lg_sicher_v0.5_b0.1`.
+
+# Schritt 4: Orakel-PoC λ̄ gegen λ* (vorab festgelegt, 02.12.2026)
+
+Anlass: `AUSWERTUNG_KOMBINATION.md`. `lg_sicher_v0.5_b0.2` (sichere Regel, Top-50 % nach Vorhersage, Batch 20 %)
+erfüllt R1 und ist nach Protokoll die Spezifikation für Schritt 4. Frage: Wie viel bringen bessere Steigungen? Das
+Orakel liefert die Obergrenze dessen, was ein Netz später erreichen könnte (Plan des Nutzers vom 30.11./01.12.: λ*
+bei angehaltener Uhr, möglichst iterativ ab λ̄; Cut-MILP bei laufender Uhr).
+
+## Arme
+
+| Arm | Inhalt |
+|---|---|
+| `lg` | Bezug, Lbb (β = 5 %) |
+| `lg_sicher_v0.5_b0.2` | λ̄-Arm (Sieger aus dem Kombinationslauf) |
+| `lg_sicher_v0.5_b0.2_o` | Orakel-Arm: wie der λ̄-Arm, aber das Cut-MILP läuft bei λ* statt λ̄ |
+
+## Orakel-Arm (Code: `sslp_wirte/lg.py`, `mittel_cuts/orakel.py`)
+
+- **Auswahl unverändert:** Kandidaten, sichere Regel und Top-50 % nach der Vorhersage mit λ̄, wie im λ̄-Arm. Das
+  Orakel ändert nur die Steigung, nicht, welche Szenarien ein MILP bekommen.
+- **λ*-Suche bei angehaltener Uhr:** je ausgewähltem Szenario s am Zustand der λ̄-Phase (Anker x̂, θ̂_s, inneres
+  Modell von s) mit `orakel_labels.iterlag_separation`, Start bei λ̄ (neuer optionaler Parameter `start`; ohne ihn
+  unverändert). Einstellungen wie die Orakel-Labels: ganzer Raum wie C&L `IterativeLag`, α = 10·‖c‖₁, δ = 0,001,
+  Budget 120 s je Suche. Die Suchen einer λ̄-Phase laufen parallel in einem Prozess-Pool; die MILPs des Orakels laufen
+  auf eigenen Szenario-Modellen, ihre Lösungen gehen **nicht** ins innere Modell des Wirts (das Orakel liefert nur
+  die Steigung).
+- **Cut-MILP bei laufender Uhr:** ein MILP bei (λ*, 1) auf dem Szenario-Modell des Wirts, Achsenabschnitt = ObjBound
+  (gültig), eingefügt bei Verletzung ≥ tol·(|θ̂_s|+1); seine Lösung geht ins innere Modell wie beim λ̄-Arm. Der
+  Orakel-Arm löst also genau so viele λ-MILPs auf der Uhr wie der λ̄-Arm bei gleicher Auswahl.
+- Liefert das Orakel kein λ*, bleibt λ̄ (gezählt als `n_orakel_ohne`).
+- Uhr: Zeitlimit und Zeitstempel ohne Orakelzeit (`zeiten["orakel"]`); `wandzeit` im Ergebnis.
+
+## Kalibrierung auf dem Mac (02.12.2026, `sslp1_50_40_50`, 900 s Wirtszeit, Pool 4, 3 Arme gleichzeitig)
+
+| Arm | Iterationen | Abbruch | Zeit bis 1 % | Endlücke | λ-MILPs | s je λ-MILP | Wandzeit |
+|---|--:|---|--:|--:|--:|--:|--:|
+| `lg` | 274 | zeit (900 s) | – | 2,07 % | – | – | 901 s |
+| `lg_sicher_v0.5_b0.2` | 43 | zeit (900 s) | – | 2,08 % | 327 | 0,32 | 901 s |
+| `lg_sicher_v0.5_b0.2_o` | 108 | kein_cut (604 s) | **409 s** | **0,79 %** | 136 | 1,08 | 2.058 s |
+
+136 λ*-Suchen, alle mit λ*; im Median 29 s und 86 MILPs je Suche (Quantile 75/90/95 %: 41/60/93 s; 6 am Budget).
+Der Start bei λ̄ spart gegenüber dem Kaltstart nichts (Orakel-Online 30.11. auf derselben Instanz: 32 s, 63 MILPs).
+Die λ*-Cuts sind im Median 1,65-mal so verletzt wie die Vorhersage für λ̄ (obere Schranke des λ̄-Cuts). Fast alle
+Suchen fallen in die ersten 9 Iterationen (5–20 je Phase); danach lässt die sichere Regel kaum noch Kandidaten durch.
+Ein λ*-MILP kostet auf der Uhr gut dreimal so viel wie ein λ̄-MILP (1,08 gegen 0,32 s). Eine Instanz, und zwar eine,
+auf der `lg` stecken bleibt: kein Beleg, aber ein deutliches Signal.
+
+## Instanzen, Ablauf, Regeln
+
+- Die 16 Instanzen der Baselines, 3.600 s Wirtszeit, je Instanz alle 3 Arme gleichzeitig, Pool 10 je Orakel-Arm.
+  Vier Teile zu je 4 Instanzen (`--teil i/4`), je höchstens 4 × (3 + 10) = 52 Prozesse, nacheinander. Dauer je Teil
+  etwa 1,5–3 h (Wirtszeit ≤ 1 h plus Orakelzeit), gesamt etwa 6–10 h.
+- **Hauptgröße:** SGM der Wirtszeit bis 1 % wie bisher; Bezug für R1 bleibt `lg`.
+- **Regel O1 (Lohnt ein Netz?):** Der Orakel-Arm ist gegen den λ̄-Arm im SGM-Verhältnis ≤ 0,90 (mindestens 10 %
+  schneller) und auf keiner Instanz langsamer als 1,25. Dann folgt Schritt 5 (Störungstest, dann Netz); sonst bringen
+  bessere Steigungen auf der Uhr zu wenig, und die Linie endet mit dem λ̄-Arm.
+- Nebengrößen: Orakel-Arm gegen `lg` (Obergrenze gegen den Goldstandard, R1-Tabelle), MILPs bis 1 %, Endlücke,
+  s je λ-MILP, Verletzung bei λ* gegen Vorhersage für λ̄, Orakelzeit und Wandzeit.

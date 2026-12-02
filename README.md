@@ -12,12 +12,15 @@ Privates Repo. Es enthält nicht das ganze Projekt, sondern nur, was die aktuell
    und auswerten.
 4. **Aufräumen (Mac):** Was kein Folgeschritt mehr braucht, aus dem Repo nehmen (`git rm --cached`, lokal bleibt es).
 
-## Aktueller Lauf
+## Aktuelle Läufe
 
-**Kontrolle M4 und Kombination M3 + M4 (SSLP):** Auftrag `BDD3/SSLP/mittel_cuts/AUFTRAG_KOMBINATION.md`, Protokoll
-`BDD3/SSLP/mittel_cuts/PROTOKOLL.md` (Abschnitt „Folgelauf: Kontrolle M4 und Kombination M3 + M4“).
+Beide brauchen den Großteil der Kerne und laufen **nacheinander**; die Reihenfolge entscheidet der Nutzer.
 
-Frühere Läufe: Startpunkt der λ̄-MILPs (`BDD3/SSLP/mittel_cuts/AUFTRAG_STARTPUNKT.md`), Modifikationen der λ̄-Phase (`BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`), Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test
+1. **Orakel-PoC Szenarienmittel-Cuts (SSLP, Schritt 4):** Auftrag `BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL.md`, Protokoll
+   `BDD3/SSLP/mittel_cuts/PROTOKOLL.md` (Abschnitt „Schritt 4“).
+2. **Zentrierte Suche online (SSLP, Stufe 2):** Auftrag `BDD3/SSLP/netz_sslp/AUFTRAG_ZENTRIERT_ONLINE.md`.
+
+Frühere Läufe: Kontrolle M4 und Kombination M3 + M4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_KOMBINATION.md`), Startpunkt der λ̄-MILPs (`BDD3/SSLP/mittel_cuts/AUFTRAG_STARTPUNKT.md`), Modifikationen der λ̄-Phase (`BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`), Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test
 (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_ONLINE.md`). Die Orakel-Labels (`BDD3/SSLP/netz_sslp/orakel_labels/`) bleiben im
 Repo, weil auf ihnen Netze trainiert und getestet werden.
 

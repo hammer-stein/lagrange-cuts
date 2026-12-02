@@ -49,7 +49,8 @@ def konfig(arm: str, zeit: float) -> dict:
     """Arme: cl, lg, lg_mittel (Baselines), lg_sicher (λ̄ mit sicherer Regel) und Endungen, auch kombiniert:
     _t<s> = M1 Zeitlimit je λ̄-MILP, _b<β> = M4 Batchgröße, _z<a> = M2 Zufallsanteil, _v<a> = M3 Top-k-Anteil nach
     Vorhersage, _g / _gs = Startpunkt S1 / S2 (Folgelauf Startpunkt). lg_b<β> ohne „sicher“ = Lbb mit Batch β ohne λ̄
-    (Kontrolle zu M4). Beispiel: lg_sicher_v0.5_b0.2 = M3 + M4."""
+    (Kontrolle zu M4). Beispiel: lg_sicher_v0.5_b0.2 = M3 + M4. Endung _o = Orakel λ* statt λ̄ (Schritt 4),
+    z. B. lg_sicher_v0.5_b0.2_o."""
     if arm == "cl":
         return dict(early=True, zeitlimit=zeit)
     k = dict(zeitlimit=zeit, beta=0.05, eps=0.0, mittel=False)
@@ -63,11 +64,14 @@ def konfig(arm: str, zeit: float) -> dict:
     gesehen = set()
     for tk in teile:
         art = "g" if tk in ("g", "gs") else tk[0]
-        if art in gesehen or art not in "gtbzv" or (art != "b" and not k.get("sicher")):
+        if art in gesehen or art not in "gtbzvo" or (art != "b" and not k.get("sicher")) or (art == "o" and tk != "o"):
             raise ValueError(f"unbekannter Arm {arm}")
         gesehen.add(art)
         if art == "g":
             k["mittel_modell"] = "getrennt" if tk == "g" else "start"
+            continue
+        if art == "o":
+            k["orakel"] = True
             continue
         wert = float(tk[1:])
         if art == "t":
@@ -93,12 +97,21 @@ def einzellauf(ordner: Path) -> None:
     if a["arm"] == "cl":
         erg = rstr_lag(inst, KonfigCL(**a["konfig"]), ausgabe=ordner / "ergebnis")
     else:
-        erg = lg_lag(inst, KonfigLG(**a["konfig"]), ausgabe=ordner / "ergebnis")
+        k = KonfigLG(**a["konfig"])
+        orakel = None
+        if k.orakel:
+            from mittel_cuts.orakel import Orakel
+            orakel = Orakel(inst.name, k.orakel_pool, k.orakel_budget)
+        try:
+            erg = lg_lag(inst, k, ausgabe=ordner / "ergebnis", orakel=orakel)
+        finally:
+            if orakel is not None:
+                orakel.schliessen()
     print(f"fertig: LB {erg['lb']}, Iterationen/Runden {erg['runden']}, Abbruch {erg['abbruch']}, "
           f"Zeit {erg['zeit']:.0f} s, Wandzeit {time.time() - t0:.0f} s", flush=True)
 
 
-def alle(instanzen: list[str], arme: list[str], zeit: float, label: str) -> Path:
+def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: int = 8) -> Path:
     import gurobipy
     from sslp_wirte.cl import KonfigCL
     from sslp_wirte.lg import KonfigLG
@@ -109,11 +122,14 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str) -> Path
         for arm in arme:
             job = lauf / arm / name
             job.mkdir(parents=True)
-            (job / "auftrag.json").write_text(json.dumps({"instanz": name, "arm": arm, "konfig": konfig(arm, zeit)},
-                                                         indent=1), encoding="utf-8")
+            kf = konfig(arm, zeit)
+            if kf.get("orakel"):
+                kf["orakel_pool"] = pool
+            (job / "auftrag.json").write_text(json.dumps({"instanz": name, "arm": arm, "konfig": kf}, indent=1),
+                                              encoding="utf-8")
             jobs.append(job)
     meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
-            "arme": arme, "zeitlimit": zeit,
+            "arme": arme, "zeitlimit": zeit, "pool": pool if any(konfig(a, zeit).get("orakel") for a in arme) else None,
             "verfahren": {a: (KonfigCL(**konfig(a, zeit)).name() if a == "cl" else KonfigLG(**konfig(a, zeit)).name())
                           for a in arme},
             "python": platform.python_version(), "numpy": np.__version__,
@@ -173,8 +189,13 @@ def kennzahlen(lauf: Path, arm: str, name: str, z: float, zeitlimit: float) -> d
                  verl_direkt=sum(w["verl_direkt"] for w in v), verl_mittel=sum(w["verl_mittel"] for w in v))
         p = lauf / arm / name / "mittel.jsonl"
         if p.exists():
-            zeilen = [r for l in p.read_text(encoding="utf-8").splitlines() for r in json.loads(l)["zeilen"]]
+            js = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
+            zeilen = [r for j in js for r in j["zeilen"]]
             k["mittel_zeilen"] = np.asarray(zeilen, dtype=float).reshape(-1, 5)
+            if any("orakel" in j for j in js):
+                k["orakel_zeilen"] = [r for j in js for r in j.get("orakel", [])]
+                k["orakel_zeit"] = v[-1].get("orakel", 0.0)
+                k["wandzeit"] = e.get("wandzeit")
     return k
 
 
@@ -245,6 +266,18 @@ def bericht(laeufe: list[Path]) -> str:
             schnell = sum(d[n][a]["t1_wert"] < d[n][b]["t1_wert"] for n in namen)
             langsam = sum(d[n][a]["t1_wert"] > d[n][b]["t1_wert"] for n in namen)
             md.append(f"| {a} | {b} | {q:.3f} | {mx:.2f} | {n_ueber} | {schnell} / {langsam} |")
+    o_paare = [(a, a[:-2]) for a in arme if a.endswith("_o") and a[:-2] in arme]
+    if o_paare:
+        md += ["", "**Regel O1 (Schritt 4):** Orakel-Arm gegen den λ̄-Arm gleicher Spezifikation: SGM-Verhältnis ≤ 0,90 "
+               "und kein Einzelverhältnis > 1,25 → Schritt 5 (Störungstest, Netz).", "",
+               "| Orakel-Arm | λ̄-Arm | SGM-Verhältnis | schlechtestes Einzelverhältnis | Instanzen > 1,25 | "
+               "schneller / langsamer | O1 |", "|---|---|--:|--:|--:|--:|---|"]
+        for a, b in o_paare:
+            q, mx, n_ueber, _ = regel(a, b, namen)
+            schnell = sum(d[n][a]["t1_wert"] < d[n][b]["t1_wert"] for n in namen)
+            langsam = sum(d[n][a]["t1_wert"] > d[n][b]["t1_wert"] for n in namen)
+            md.append(f"| {a} | {b} | {q:.3f} | {mx:.2f} | {n_ueber} | {schnell} / {langsam} | "
+                      f"{'**erfüllt**' if q <= 0.90 and n_ueber == 0 else 'nicht erfüllt'} |")
     if "lg" in arme and "cl" in arme:
         q, mx, _, _ = regel("lg", "cl", namen)
         md += [f"- **R0 (Kontrolle) lg schneller als cl** (Aussage von L&G): SGM-Verhältnis lg/cl {q:.3f} → "
@@ -321,6 +354,26 @@ def bericht(laeufe: list[Path]) -> str:
                       f"{sum(k['zeiten']['mittel'] for k in ks) / max(sum(k['zeiten']['unter'] for k in ks), 1e-9):.0%} | "
                       f"{_f(Z[:, 3].mean() if len(Z) else None, 3)} | "
                       f"{_f(float(np.median(Z[pos, 2] / Z[pos, 1])) if pos.any() else None)} |")
+    orakel_arme = [a for a in mittel_arme if any("orakel_zeilen" in d[n][a] for n in namen)]
+    if orakel_arme:
+        md += ["", "## Orakel (Schritt 4, Summe über Instanzen)", "",
+               "λ*-Suchen bei angehaltener Uhr (Start bei λ̄); gefunden = λ* geliefert (sonst Cut bei λ̄); Zeit und MILPs "
+               "je Suche (Median, Maximum); Gründe des Endes; Orakelzeit = Wandzeit, in der die Wirtsuhr stand.", "",
+               "| Arm | Suchen | gefunden | s je Suche (Median / Max) | MILPs je Suche (Median / Max) | Gründe | "
+               "Orakelzeit (h) | Wandzeit (h) |", "|---|--:|--:|--:|--:|---|--:|--:|"]
+        for a in orakel_arme:
+            ks = [d[n][a] for n in namen if "orakel_zeilen" in d[n][a]]
+            R = [r for k in ks for r in k["orakel_zeilen"]]
+            if not R:
+                continue
+            zt, mi = [r[4] for r in R], [r[3] for r in R]
+            gruende = {}
+            for r in R:
+                gruende[r[5]] = gruende.get(r[5], 0) + 1
+            md.append(f"| {a} | {len(R)} | {sum(r[1] for r in R)} | {np.median(zt):.1f} / {max(zt):.0f} | "
+                      f"{np.median(mi):.0f} / {max(mi)} | {', '.join(f'{g} {c}' for g, c in sorted(gruende.items()))} | "
+                      f"{sum(k['orakel_zeit'] for k in ks) / 3600:.2f} | "
+                      f"{sum(k['wandzeit'] or 0 for k in ks) / 3600:.2f} |")
     lg_arme = [a for a in arme if a.startswith("lg")]
     if any(a.endswith(("_g", "_gs")) for a in lg_arme):
         md += ["", "## Kosten je MILP (Folgelauf Startpunkt, Summe über Instanzen)", "",
@@ -362,13 +415,14 @@ def main() -> None:
     ap.add_argument("--teil", default=None, help="i/n: jede n-te Instanz ab der i-ten (1-basiert) der Auswahl")
     ap.add_argument("--arme", default=",".join(ARME))
     ap.add_argument("--label", default="baseline")
+    ap.add_argument("--pool", type=int, default=8, help="Prozesse je Orakel-Arm (Endung _o)")
     a = ap.parse_args()
     if a.was == "alle":
         inst = a.instanzen.split(",") if a.instanzen else WELLEN[a.welle]
         if a.teil:
             i, n = (int(x) for x in a.teil.split("/"))
             inst = inst[i - 1::n]
-        print(alle(inst, a.arme.split(","), a.zeit, a.label))
+        print(alle(inst, a.arme.split(","), a.zeit, a.label, a.pool))
     else:
         print(bericht(a.lauf))
 
