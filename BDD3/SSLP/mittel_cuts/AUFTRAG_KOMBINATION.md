@@ -11,6 +11,11 @@ Acht Arme (Einzelheiten im Protokoll): `lg` (Bezug, Lbb mit Batch 5 %), `lg_b0.1
 mit Batch 10 / 20 % ohne λ̄), `lg_sicher_b0.1` und `lg_sicher_b0.2` (M4 wie in Schritt 3), `lg_sicher_v0.5` (M3 wie
 in Schritt 3), `lg_sicher_v0.5_b0.1` und `lg_sicher_v0.5_b0.2` (Kombination M3 + M4). Zeitlimit 3.600 s.
 
+**Nachtrag 02.12.2026 nach Teil 1 (Beschluss des Nutzers):** Teil 2 und 3 entfallen in dieser Form. Stattdessen
+läuft **ein verkürzter Teil 2** mit den 10 übrigen Instanzen und nur 4 Armen, siehe Phase 2b. Läuft Teil 2 schon
+(8 Arme, `--teil 2/3`), ihn zu Ende laufen lassen und melden; dann nicht Phase 2b, sondern Teil 3 wie geplant.
+Begründung im Protokoll, Abschnitt „Nachtrag nach Teil 1“.
+
 Je Instanz laufen alle Arme gleichzeitig. Die 16 Instanzen der Baselines sind in drei Teile geteilt
 (`--teil 1/3`: 6 Instanzen, `2/3` und `3/3`: je 5). Ein Teil belegt also höchstens 48 (6 Instanzen × 8 Arme) physische Kerne
 (1 Thread je Lauf), Speicher höchstens etwa 1,5 GB je Lauf, Dauer etwa 65–75 min. Die drei Teile laufen
@@ -57,6 +62,16 @@ Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_
 - Bricht ein Lauf ab: nicht selbst neu starten, sondern melden. Der betroffene Teil muss dann neu.
 - Nach jedem Teil: dessen Ordner committen und nach Rückfrage pushen (Phase 3), dann den nächsten Teil starten.
   Teil 2 und 3 dürfen nach Freigabe des Nutzers auch direkt nacheinander laufen, wenn er nicht da ist.
+
+### Phase 2b: verkürzter Teil 2 (ersetzt Teil 2 und 3; nach Freigabe)
+
+10 Instanzen × 4 Arme = 40 physische Kerne, Dauer etwa 65–75 min. Vorher wie in Phase 0 prüfen: 40 Kerne plus 4 frei.
+
+```powershell
+Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"; .venv-g10\Scripts\python.exe -m mittel_cuts.baseline alle --instanzen sslp2_30_70_50,sslp3_40_50_50,sslp1_20_100_200,sslp2_20_100_200,sslp1_30_70_200,sslp2_30_70_200,sslp1_40_50_200,sslp2_40_50_200,sslp1_50_40_200,sslp2_50_40_200 --arme lg,lg_b0.2,lg_sicher_v0.5,lg_sicher_v0.5_b0.2 --label komb_2' -WorkingDirectory <Pfad zu BDD3\SSLP>
+```
+
+Sonst wie Phase 2 (Fortschritt, nicht abmelden, Abbrüche melden). Rückgabe wie Phase 3 mit `<zeit>_komb_2`.
 
 ### Phase 3: Rückgabe je Teil
 

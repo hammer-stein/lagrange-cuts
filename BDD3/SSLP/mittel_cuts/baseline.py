@@ -184,8 +184,10 @@ def bericht(laeufe: list[Path]) -> str:
     from sslp_wirte.auswertung import PAPER, lesen
     metas = [json.loads((l / "meta.json").read_text(encoding="utf-8")) for l in laeufe]
     meta = metas[0]
-    arme, T = meta["arme"], meta["zeitlimit"]
-    assert all(m["arme"] == arme and m["zeitlimit"] == T for m in metas), "Wellen mit verschiedenen Armen/Limits"
+    T = meta["zeitlimit"]
+    assert all(m["zeitlimit"] == T for m in metas), "Wellen mit verschiedenen Zeitlimits"
+    # Wellen mit verschiedenen Armen (verkürzter Folgeteil): Bericht über die Arme, die in allen Wellen liefen
+    arme = [a for a in meta["arme"] if all(a in m["arme"] for m in metas)]
     ort = {n: l for l, m in zip(laeufe, metas) for n in m["instanzen"]}
     namen = list(ort)
     d = {n: {a: kennzahlen(ort[n], a, n, lesen(PAPER / f"{n}_BnC.txt")[1], T) for a in arme} for n in namen}
@@ -199,6 +201,10 @@ def bericht(laeufe: list[Path]) -> str:
           f"Hauptgröße: Zeit bis {SCHWELLE:g} % Lücke, nicht erreicht = {T:.0f} s, verschobenes geometrisches Mittel "
           f"(SGM, Shift {SHIFT:g} s). Regeln aus `PROTOKOLL.md`.", "",
           "Verfahren: " + "; ".join(f"{a} = `{meta['verfahren'][a]}`" for a in arme), ""]
+    weg = [a for m in metas for a in m["arme"] if a not in arme]
+    if weg:
+        md += [f"Nicht in allen Wellen gelaufen und hier weggelassen: {', '.join(dict.fromkeys(weg))} "
+               f"(Bericht nur über den ersten Lauf zeigt sie).", ""]
 
     # Vorab-Regeln
     def regel(a: str, b: str, ns: list[str]) -> tuple[float, float, int, str]:

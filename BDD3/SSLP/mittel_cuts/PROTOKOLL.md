@@ -267,3 +267,20 @@ Die 16 Instanzen der Baselines, je Instanz alle 8 Arme gleichzeitig, 3.600 s, 1 
 Bericht: `python -m mittel_cuts.baseline bericht <teil 1> <teil 2> <teil 3>`; die Kontrollen erscheinen dort in der
 Tabelle „Gleiche Batchgröße“, nicht unter R1. Rauchtest Mac (`sslp1_20_100_50`, 120 s, 8 Arme gleichzeitig): alle
 Rückgaben 0, Bericht vollständig. Tests: `tests/test_lg.py` (12 Tests) prüft die Gültigkeit auch für M3 + M4.
+
+## Nachtrag nach Teil 1: verkürzter Rest (Beschluss des Nutzers, 02.12.2026)
+
+Teil 1 (`20261202-134404_komb_1`, 6 Instanzen × 8 Arme, alle Rückgaben 0; Bericht `laeufe/20261202-134404_komb_1/
+ERGEBNIS.md`) beantwortet die Frage nach M4 bereits: Ein größerer Batch allein macht Lbb langsamer (`lg_b0.1` 1,070,
+`lg_b0.2` 1,106; 0 von 5 Instanzen schneller), und bei gleichem Batch bringt λ̄ ohne M3 nichts (`lg_sicher_b0.1` 1,007,
+`lg_sicher_b0.2` 1,000 gegen die Kontrolle). Die Kombination mit Batch 10 % ist schwächer als mit 20 % (1,091 gegen
+0,937 zu `lg`). Diese Aussagen beruhen auf 6 Instanzen.
+
+Offen ist die Kombination `lg_sicher_v0.5_b0.2`: Sie erfüllt R1 auf Teil 1 (0,937), aber nur wegen `sslp1_50_40_50`
+(ohne diese Instanz 1,116), und die übrigen 10 Instanzen enthalten die für M3 schweren Fälle (Schritt 3: M3 auf den
+übrigen 10 1,186, auf denen von Teil 1 1,083; `sslp2_30_70_50` 3,55). R1 ist über 16 Instanzen festgelegt.
+
+Deshalb laufen statt Teil 2 und 3 mit 8 Armen die **10 übrigen Instanzen in einem Teil mit 4 Armen**: `lg`, `lg_b0.2`,
+`lg_sicher_v0.5`, `lg_sicher_v0.5_b0.2` (40 Kerne, etwa 70 min). Die Regeln für diese Arme bleiben unverändert und
+werden über alle 16 Instanzen ausgewertet (`bericht <komb_1> <komb_2>`; der Bericht nimmt die Arme, die in beiden
+Teilen liefen). Weggelassen: `lg_b0.1`, `lg_sicher_b0.1`, `lg_sicher_b0.2`, `lg_sicher_v0.5_b0.1`.
