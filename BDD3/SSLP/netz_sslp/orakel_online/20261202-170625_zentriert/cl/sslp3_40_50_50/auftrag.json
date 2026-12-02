@@ -1,0 +1,11 @@
+{
+ "instanz": "sslp3_40_50_50",
+ "arm": "cl",
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0,
+  "uhr_ohne_vorschlag": false
+ },
+ "pool": 36,
+ "sigma": null
+}

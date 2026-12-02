@@ -1,0 +1,12 @@
+{
+ "instanz": "sslp3_40_50_50",
+ "arm": "zentriert_s0.1",
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0,
+  "uhr_ohne_vorschlag": true,
+  "vorschlag_modus": "zentriert"
+ },
+ "pool": 36,
+ "sigma": 0.1
+}
