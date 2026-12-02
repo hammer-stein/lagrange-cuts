@@ -26,6 +26,13 @@ Modifikationen der λ̄-Phase (Schritt 3, Protokoll): `sicher` (kein MILP, wenn 
 eine obere Schranke der Verletzung, unter der Annahmeschwelle liegt; verlustfrei), `mittel_zeit` (M1, Zeitlimit je
 λ̄-MILP, Achsenabschnitt = ObjBound), `mittel_anteil` mit `mittel_auswahl` „zufall“ (M2) oder „vorhersage“ (M3),
 `beta` (M4).
+
+Startpunkt der λ̄-MILPs (Folgelauf nach Schritt 3, `mittel_modell`): „gemeinsam“ (S0, bisher) löst λ̄-MILP und
+Separation von s im selben Gurobi-Modell, jedes startet also von der letzten Lösung dieses Modells, egal wofür.
+„getrennt“ (S1) gibt den λ̄-MILPs je Szenario ein eigenes Modell (Kopie): Die Separation startet wie bei Lbb nur von
+eigenen Lösungen, das λ̄-MILP von s von seiner Lösung zum letzten λ̄. „start“ (S2) wie S1, dazu als MIP-Start der Punkt
+p* = argmin_p (λ̄ᵀx_p + y_p) des inneren Modells von s, also der Punkt, der die Vorhersage liefert. Startpunkte bleiben
+szenarioeigen; der Achsenabschnitt bleibt die ObjBound, die Gültigkeit also unverändert.
 """
 from __future__ import annotations
 
@@ -54,6 +61,7 @@ class KonfigLG(KonfigCL):
     mittel_anteil: float = 1.0   # M2/M3: Anteil der Kandidaten (nach der sicheren Regel), der ein MILP bekommt
     mittel_auswahl: str = "zufall"     # "zufall" (M2) oder "vorhersage" (M3 Top-k)
     seed: int = 0                # Zufallsauswahl M2: Generator aus (seed, Instanzname, Iteration)
+    mittel_modell: str = "gemeinsam"   # Startpunkt der λ̄-MILPs: "gemeinsam" (S0), "getrennt" (S1), "start" (S2)
 
     def name(self) -> str:
         n = f"LG_b{self.beta:g}_e{self.eps:g}" + ("_mittel" if self.mittel else "")
@@ -61,6 +69,7 @@ class KonfigLG(KonfigCL):
             n += ("_sicher" if self.sicher else "") + (f"_t{self.mittel_zeit:g}" if self.mittel_zeit else "")
             if self.mittel_anteil < 1:
                 n += f"_{'z' if self.mittel_auswahl == 'zufall' else 'v'}{self.mittel_anteil:g}"
+            n += {"gemeinsam": "", "getrennt": "_g", "start": "_gs"}[self.mittel_modell]
         return n + "_" + super().name()
 
 
@@ -78,7 +87,13 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
     t0 = time.time()
     zeiten = dict(master=0.0, benders=0.0, cut_lp=0.0, basis_mip=0.0, unter=0.0, basis_limit=0, mittel=0.0)
     zaehler = dict(n_mittel=0, n_mittel_cuts=0, n_sep=0, n_mittel_sicher_aus=0, n_mittel_auswahl_aus=0,
-                   n_mittel_ohne_loesung=0)
+                   n_mittel_ohne_loesung=0, n_mittel_start=0, n_mittel_start_fehlt=0)
+    assert k.mittel_modell in ("gemeinsam", "getrennt", "start"), k.mittel_modell
+    getrennt = k.mittel and k.mittel_modell != "gemeinsam"
+    zweit: list = [None] * S             # λ̄-Modelle je Szenario (S1/S2), bei Bedarf kopiert
+    if k.mittel and k.mittel_modell == "start":
+        for sz in z.szen:
+            sz.speicher = {}
     protokoll = None
     if ausgabe is not None:
         ausgabe.parent.mkdir(parents=True, exist_ok=True)
@@ -175,10 +190,12 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                 if s in fertig:
                     continue
                 H = np.asarray(historie[s], dtype=float)
-                kand.append((s, float(np.min(H[:, :m] @ pibar + H[:, m]) - pibar @ x - theta[s])))
+                werte = H[:, :m] @ pibar + H[:, m]
+                p_stern = int(np.argmin(werte))
+                kand.append((s, float(werte[p_stern]) - pibar @ x - theta[s], H[p_stern]))
             n_unbearb = len(kand)
             if k.sicher:                     # verlustfrei: echte Verletzung ≤ Vorhersage ≤ Annahmeschwelle
-                kand = [(s, w) for s, w in kand if w > k.tol * (abs(thl[s]) + 1)]
+                kand = [t for t in kand if t[1] > k.tol * (abs(thl[t[0]]) + 1)]
             n_nach_sicher = len(kand)
             if k.mittel_anteil < 1 and kand:
                 n_wahl = math.ceil(k.mittel_anteil * len(kand))
@@ -189,13 +206,22 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                     kand = [kand[i] for i in sorted(rng.choice(len(kand), size=n_wahl, replace=False))]
             zaehler["n_mittel_sicher_aus"] += n_unbearb - n_nach_sicher
             zaehler["n_mittel_auswahl_aus"] += n_nach_sicher - len(kand)
-            for s, vorhersage in kand:
+            for s, vorhersage, punkt in kand:
                 if uhr() > k.zeitlimit:
                     break
-                limit = zeit_rest() if k.mittel_zeit is None else min(k.mittel_zeit, zeit_rest())
                 tu = time.time()
+                modell = z.szen[s]
+                if getrennt:
+                    if zweit[s] is None:
+                        zweit[s] = z.szen[s].zweitmodell()
+                    modell = zweit[s]
+                    if k.mittel_modell == "start":
+                        voll = z.szen[s].speicher.get(z.szen[s].schluessel(punkt[:m], punkt[m]))
+                        zaehler["n_mittel_start" if voll is not None else "n_mittel_start_fehlt"] += 1
+                        modell.start_setzen(voll)
+                limit = zeit_rest() if k.mittel_zeit is None else min(k.mittel_zeit, zeit_rest())
                 try:
-                    e = z.szen[s].lagrange(pibar, 1.0, limit)
+                    e = modell.lagrange(pibar, 1.0, limit)
                 except RuntimeError:         # nur mit kurzem Limit denkbar: keine Lösung in der Zeit → kein Cut
                     e = None
                 dt_milp = time.time() - tu

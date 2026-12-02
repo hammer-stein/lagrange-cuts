@@ -14,6 +14,7 @@ der gemeinsamen Umgebung `PROX/.venv-bdd3` fehlt.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 
 import gurobipy as gp
@@ -93,6 +94,9 @@ class Szenario:
         self.lp.ModelSense = GRB.MINIMIZE
         _, _, self.lp_kap = _rekursteil(self.lp, inst, h, GRB.CONTINUOUS, None)
         self.lp.update()
+        # Speicher der vollen Lösungen (nur Lbb + λ̄ mit MIP-Start, S2): Schlüssel (x, yobj) wie im inneren Modell,
+        # Wert = dünn besetzter Vektor aller Variablen (Indizes, Werte). None = aus (Standard, kein Mehraufwand).
+        self.speicher: dict | None = None
 
     # -- Lagrange-Unterproblem ------------------------------------------------------------
     def lagrange(self, pi: np.ndarray, pi0: float, zeitlimit: float) -> Unterergebnis:
@@ -119,10 +123,45 @@ class Szenario:
             md.Params.SolutionNumber = k
             xn = md.getAttr("Xn", alle)
             erg.pool.append((np.asarray(xn[:m], dtype=float), self._yobj(xn[m:m + n * m], xn[m + n * m:])))
+            if self.speicher is not None:
+                self._merken(erg.pool[-1][0], erg.pool[-1][1], xn)
         if pi0 < 1e-4:                 # wie C&L: yobj bei kaum gewichtetem Rekurs exakt nachrechnen
             erg.yobj = self.rekurs_exakt(x)
             erg.wert = sum(float(pi[j]) * float(x[j]) for j in range(m)) + pi0 * erg.yobj
+        if self.speicher is not None:          # beste Lösung mit dem yobj, das ins innere Modell geht
+            self._merken(erg.x, erg.yobj, md.getAttr("X", alle))
         return erg
+
+    @staticmethod
+    def schluessel(x, yobj) -> tuple[bytes, float]:
+        """Schlüssel eines Punkts des inneren Modells: x gerundet (binär), yobj unverändert."""
+        return np.rint(np.asarray(x, dtype=float)).astype(np.int8).tobytes(), float(yobj)
+
+    def _merken(self, x, yobj, werte: list) -> None:
+        w = np.asarray(werte, dtype=float)
+        idx = np.flatnonzero(np.abs(w) > 1e-9).astype(np.int32)
+        self.speicher.setdefault(self.schluessel(x, yobj), (idx, w[idx]))
+
+    def zweitmodell(self) -> "Szenario":
+        """Eigenes Lagrange-Modell für fremde Ziele (λ̄-MILPs, S1/S2): flache Kopie dieses Szenarios mit kopiertem
+        Lagrange-Modell, also eigenem Warmstart; Rekurs-Modelle und `speicher` werden geteilt."""
+        k = copy.copy(self)
+        k.lagr = self.lagr.copy()
+        v = k.lagr.getVars()
+        m, n = self.inst.m, self.inst.n
+        k.lx, k.ly_flach, k.ly0 = v[:m], v[m:m + n * m], v[m + n * m:]
+        k.ly = [k.ly_flach[i * m:(i + 1) * m] for i in range(n)]
+        return k
+
+    def start_setzen(self, voll: tuple[np.ndarray, np.ndarray] | None) -> None:
+        """MIP-Start für das nächste `lagrange` (voller dünner Vektor aus `speicher`); None löscht ihn."""
+        alle = self.lagr.getVars()
+        if voll is None:
+            self.lagr.setAttr("Start", alle, [GRB.UNDEFINED] * len(alle))
+            return
+        w = np.zeros(len(alle))
+        w[voll[0]] = voll[1]
+        self.lagr.setAttr("Start", alle, w.tolist())
 
     def _yobj(self, y: list, y0: list):
         """q0^T y0 − q^T y, Summe der Reihe nach (i, dann j) wie C&L; im f32-Modus als float32."""

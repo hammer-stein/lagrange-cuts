@@ -48,15 +48,18 @@ SHIFT = 10.0            # verschobenes geometrisches Mittel
 def konfig(arm: str, zeit: float) -> dict:
     """Arme: cl, lg, lg_mittel (Baselines) und lg_sicher[_t<s>|_b<β>|_z<a>|_v<a>] (Schritt 3, je eine Modifikation
     auf der sicheren Regel): _t = M1 Zeitlimit je λ̄-MILP, _b = M4 Batchgröße, _z = M2 Zufallsanteil,
-    _v = M3 Top-k-Anteil nach Vorhersage."""
+    _v = M3 Top-k-Anteil nach Vorhersage. Folgelauf: Endung _g (S1, eigenes Modell für λ̄-MILPs) oder _gs (S2, dazu
+    MIP-Start aus dem inneren Modell)."""
     if arm == "cl":
         return dict(early=True, zeitlimit=zeit)
     k = dict(zeitlimit=zeit, beta=0.05, eps=0.0, mittel=(arm != "lg"))
     if arm in ("lg", "lg_mittel"):
         return k
     teile = arm.split("_")
-    assert teile[:2] == ["lg", "sicher"] and len(teile) <= 3, f"unbekannter Arm {arm}"
+    assert teile[:2] == ["lg", "sicher"] and len(teile) <= 4, f"unbekannter Arm {arm}"
     k["sicher"] = True
+    if teile[-1] in ("g", "gs"):
+        k["mittel_modell"] = "getrennt" if teile.pop() == "g" else "start"
     if len(teile) == 3:
         art, wert = teile[2][0], float(teile[2][1:])
         if art == "t":
@@ -67,6 +70,8 @@ def konfig(arm: str, zeit: float) -> dict:
             k.update(mittel_anteil=wert, mittel_auswahl="zufall" if art == "z" else "vorhersage")
         else:
             raise ValueError(f"unbekannter Arm {arm}")
+    elif len(teile) > 3:
+        raise ValueError(f"unbekannter Arm {arm}")
     return k
 
 
@@ -157,6 +162,7 @@ def kennzahlen(lauf: Path, arm: str, name: str, z: float, zeitlimit: float) -> d
         k.update(n_mittel=v[-1]["n_mittel"], n_mittel_cuts=v[-1]["n_mittel_cuts"], n_sep=v[-1]["n_sep"],
                  n_sicher_aus=v[-1].get("n_mittel_sicher_aus", 0), n_auswahl_aus=v[-1].get("n_mittel_auswahl_aus", 0),
                  n_ohne_loesung=v[-1].get("n_mittel_ohne_loesung", 0),
+                 n_start=v[-1].get("n_mittel_start", 0), n_start_fehlt=v[-1].get("n_mittel_start_fehlt", 0),
                  n_cuts_direkt=sum(w["cuts"] for w in v),
                  verl_direkt=sum(w["verl_direkt"] for w in v), verl_mittel=sum(w["verl_mittel"] for w in v))
         p = lauf / arm / name / "mittel.jsonl"
@@ -289,6 +295,22 @@ def bericht(laeufe: list[Path]) -> str:
                       f"{sum(k['zeiten']['mittel'] for k in ks) / max(sum(k['zeiten']['unter'] for k in ks), 1e-9):.0%} | "
                       f"{_f(Z[:, 3].mean() if len(Z) else None, 3)} | "
                       f"{_f(float(np.median(Z[pos, 2] / Z[pos, 1])) if pos.any() else None)} |")
+    lg_arme = [a for a in arme if a.startswith("lg")]
+    if any(a.endswith(("_g", "_gs")) for a in lg_arme):
+        md += ["", "## Kosten je MILP (Folgelauf Startpunkt, Summe über Instanzen)", "",
+               "Separations-MILPs = alle MILPs außer den λ̄-MILPs (einschließlich des Aufbaus des inneren Modells). "
+               "S0 = gemeinsames Modell, S1 (_g) = eigenes Modell für λ̄-MILPs, S2 (_gs) = dazu MIP-Start p*.", "",
+               "| Arm | Separations-MILPs | s je Separations-MILP | λ̄-MILPs | s je λ̄-MILP | MIP-Start gesetzt / fehlt |",
+               "|---|--:|--:|--:|--:|--:|"]
+        for a in lg_arme:
+            ks = [d[n][a] for n in namen]
+            n_m = sum(k.get("n_mittel", 0) for k in ks)
+            n_s = sum(k["milps"] for k in ks) - n_m
+            t_m = sum(k["zeiten"]["mittel"] for k in ks)
+            t_s = sum(k["zeiten"]["unter"] for k in ks) - t_m
+            md.append(f"| {a} | {n_s} | {_f(t_s / n_s if n_s else None, 3)} | {n_m} | "
+                      f"{_f(t_m / n_m if n_m else None, 3)} | {sum(k.get('n_start', 0) for k in ks)} / "
+                      f"{sum(k.get('n_start_fehlt', 0) for k in ks)} |")
     text = "\n".join(md) + "\n"
     ziel = laeufe[0] / "ERGEBNIS.md" if len(laeufe) == 1 else AUS / f"ERGEBNIS_{'+'.join(l.name for l in laeufe)}.md"
     ziel.write_text(text, encoding="utf-8")

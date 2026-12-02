@@ -168,3 +168,61 @@ und die sichere Regel greift kaum (hier 0–310 von bis zu 7.081 Kandidaten); si
 
 Rauchtest aller 8 Arme (`sslp1_20_100_50`, 90 s, gleichzeitig): alle Rückgabe 0, Bericht vollständig.
 Tests: `tests/test_lg.py` prüft die Gültigkeit jeder Masterzeile auch mit sicherer Regel, M1 (0,001 s), M2, M3 und M4.
+
+# Folgelauf: Startpunkt der λ̄-MILPs (vorab festgelegt, 02.12.2026)
+
+Anlass: Schritt 3, Befund 4 (`AUSWERTUNG_MODIFIKATIONEN.md`). Die λ̄-Arme brauchen bis 1 % weniger MILPs als Lbb (M3:
+0,84×), sind aber langsamer, weil jedes MILP teurer ist: ein λ̄-MILP 0,39 s, die übrigen MILPs 0,31 gegen 0,28 s bei
+Lbb. **Verdacht:** Separation und λ̄-MILPs teilen sich je Szenario ein Gurobi-Modell und damit dessen Warmstart (die
+letzte Lösung des Modells, egal wofür). Nach einem λ̄-MILP startet die Separation von einer fremden Lösung.
+
+Beschluss des Nutzers (02.12.): Der Verdacht wird zuerst auf der verlustfreien Grundlage geprüft, also auf der
+sicheren Regel allein (`lg_sicher`), nicht auf M3. Der geteilte Warmstart betrifft jede λ̄-Variante; auf M3 fallen
+weniger λ̄-MILPs an, die Störung wäre dort schwächer und schwerer zu messen. M2–M4 und ihre Kombination werden erst
+danach neu bewertet, in einem eigenen Paket.
+
+## Arme (sonst wie `lg_sicher` in Schritt 3)
+
+| Arm | Startpunkt | Prüft |
+|---|---|---|
+| `lg` | Bezug (Lbb ohne λ̄) | |
+| `lg_sicher` (S0) | ein Modell je Szenario für Separation und λ̄-MILPs (Stand Schritt 3) | |
+| `lg_sicher_g` (S1) | je Szenario ein zweites Modell (Kopie) nur für λ̄-MILPs: Die Separation von s startet nur von ihrer eigenen letzten Lösung (wie bei Lbb), das λ̄-MILP von s von der Lösung zum letzten λ̄ von s | Verdacht „geteilter Warmstart“ |
+| `lg_sicher_gs` (S2) | wie S1, dazu MIP-Start für das λ̄-MILP von s: der Punkt p* = argmin_p (λ̄ᵀx_p + y_p) des inneren Modells von s, also der Punkt, der die Vorhersage liefert (Baselines: in 74 % schon optimal) | Kosten des Schrankenbeweises |
+
+Startpunkte bleiben immer szenarioeigen; nur das Ziel λ̄ ist über Szenarien gemittelt. Der Achsenabschnitt bleibt die
+ObjBound, die Gültigkeit also unverändert. Für S2 speichert jedes Szenario zu jedem Punkt des inneren Modells die
+vollen Variablenwerte (dünn besetzt, Schlüssel (x, yobj)); `n_mittel_start` / `n_mittel_start_fehlt` zählen, ob p*
+gefunden wurde. Das Zweitmodell wird beim ersten λ̄-MILP eines Szenarios kopiert (Zeit zählt zur λ̄-Phase).
+
+## Instanzen und Ablauf
+
+Die 16 Instanzen der Baselines, je Instanz alle 4 Arme gleichzeitig, 3.600 s, 1 Thread. Zwei Teile zu je 8 Instanzen
+(`--teil 1/2`, `2/2`), je höchstens 32 Kerne, nacheinander.
+
+## Prüfgrößen und Regeln
+
+- **Mechanismus S1:** s je Separations-MILP (alle MILPs außer den λ̄-MILPs). Der Verdacht gilt als bestätigt, wenn S1
+  dort näher an `lg` liegt als S0 und der Abstand von S0 zu `lg` (Schritt 3: +11 %) mindestens halbiert ist.
+- **Mechanismus S2:** s je λ̄-MILP gegen S1 (Schritt 3: 0,39 s); dazu der Anteil gefundener Startpunkte (erwartet 100 %).
+- **R1 je Arm** gegen `lg` wie in Schritt 3; Hauptgröße bleibt das SGM-Verhältnis der Zeit bis 1 %.
+- **Folge:** Der Arm mit dem kleinsten SGM-Verhältnis unter S0/S1/S2 wird die Grundlage, auf der M2–M4 im nächsten
+  Paket neu bewertet werden. Liegen S1 und S2 innerhalb von 3 % SGM-Verhältnis, gilt das einfachere S1.
+
+## Kalibrierung auf dem Mac (02.12.2026, `sslp1_50_40_50`, 900 s, 4 Arme gleichzeitig)
+
+| Arm | Iterationen | Endlücke | Separations-MILPs | s je Separations-MILP | λ̄-MILPs | s je λ̄-MILP | MIP-Start gesetzt / fehlt |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| `lg` | 411 | 1,65 % | 3.694 | 0,224 | – | – | – |
+| `lg_sicher` (S0) | 272 | 2,14 % | 2.217 | 0,275 | 1.049 | 0,236 | – |
+| `lg_sicher_g` (S1) | 278 | 2,07 % | 2.109 | 0,292 | 1.068 | 0,225 | – |
+| `lg_sicher_gs` (S2) | 294 | 2,15 % | 2.455 | 0,251 | 1.090 | 0,219 | 1.090 / 0 |
+
+Alle Rückgaben 0; in S2 wird der Startpunkt p* immer gefunden. Auf dieser einen Instanz senkt S1 die Kosten je
+Separations-MILP **nicht** (0,292 gegen 0,275 s bei S0); S2 senkt sie etwas (0,251 s), und beide verbilligen die
+λ̄-MILPs leicht. Die Separations-MILPs der λ̄-Arme bleiben teurer als bei `lg` (0,224 s). Das spricht eher dafür, dass
+der Mehrpreis vom Pfad kommt (andere x̂, schwerere MILPs) als vom geteilten Warmstart; eine Instanz auf dem Mac ist
+aber kein Beleg. Entscheidend ist der WS08-Lauf über 16 Instanzen.
+
+Tests: `tests/test_lg.py` (11 Tests) prüft die Gültigkeit jeder Masterzeile auch mit S1 und S2, dass p* in S2 immer
+im Speicher liegt und dass das Zweitmodell das Separationsmodell nicht verändert.

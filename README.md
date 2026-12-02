@@ -14,10 +14,10 @@ Privates Repo. Es enthält nicht das ganze Projekt, sondern nur, was die aktuell
 
 ## Aktueller Lauf
 
-**Modifikationen der λ̄-Phase (SSLP, Schritt 3):** Auftrag `BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`, Protokoll
-`BDD3/SSLP/mittel_cuts/PROTOKOLL.md` (Abschnitt „Schritt 3“).
+**Startpunkt der λ̄-MILPs (SSLP, Warmstart-Verdacht):** Auftrag `BDD3/SSLP/mittel_cuts/AUFTRAG_STARTPUNKT.md`,
+Protokoll `BDD3/SSLP/mittel_cuts/PROTOKOLL.md` (Abschnitt „Folgelauf: Startpunkt der λ̄-MILPs“).
 
-Frühere Läufe: Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test
+Frühere Läufe: Modifikationen der λ̄-Phase (`BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`), Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test
 (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_ONLINE.md`). Die Orakel-Labels (`BDD3/SSLP/netz_sslp/orakel_labels/`) bleiben im
 Repo, weil auf ihnen Netze trainiert und getestet werden.
 
