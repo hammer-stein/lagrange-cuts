@@ -37,6 +37,11 @@
 !/BDD3/SSLP/netz_sslp/instanzen.py
 !/BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_ONLINE.md
 !/BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md
+!/BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_RICHTUNG.md
+!/BDD3/SSLP/netz_sslp/zentriert.py
+!/BDD3/SSLP/netz_sslp/zentriert_offline.py
+!/BDD3/SSLP/netz_sslp/AUFTRAG_ZENTRIERT_OFFLINE.md
+/BDD3/SSLP/netz_sslp/orakel_labels/zentriert_rauch/
 !/BDD3/SSLP/netz_sslp/orakel_online/
 /BDD3/SSLP/netz_sslp/orakel_online/*_rauch*/
 
