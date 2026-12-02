@@ -226,3 +226,44 @@ aber kein Beleg. Entscheidend ist der WS08-Lauf über 16 Instanzen.
 
 Tests: `tests/test_lg.py` (11 Tests) prüft die Gültigkeit jeder Masterzeile auch mit S1 und S2, dass p* in S2 immer
 im Speicher liegt und dass das Zweitmodell das Separationsmodell nicht verändert.
+
+# Folgelauf: Kontrolle M4 und Kombination M3 + M4 (vorab festgelegt, 02.12.2026)
+
+Anlass: Der Folgelauf Startpunkt hat den Warmstart-Verdacht nicht bestätigt (`AUSWERTUNG_STARTPUNKT.md`); Grundlage
+bleibt S0, die Ergebnisse von Schritt 3 gelten. Offen waren dort zwei Punkte: M4 (`_b0.2`, Sieger nach Protokoll) ist
+ohne Kontrolle nicht zuzuordnen, weil die Batchgröße auch die eigentliche Separation ändert (Befund 5), und M3
+(`_v0.5`, kleinste Zahl an Ausreißern) wurde nicht mit M4 kombiniert. Beschluss des Nutzers (02.12.): beides in einem
+Paket.
+
+## Arme (alle mit Startpunkt S0; sonst wie Schritt 3)
+
+| Arm | Inhalt | Rolle |
+|---|---|---|
+| `lg` | Lbb, β = 5 % | Bezug für R1 (Beschluss 01.12.: Bezug bleibt Lbb mit β = 5 %) |
+| `lg_b0.1`, `lg_b0.2` | Lbb, β = 10 / 20 %, ohne λ̄ | Kontrolle: reiner Batcheffekt |
+| `lg_sicher_b0.1`, `lg_sicher_b0.2` | M4 wie in Schritt 3 | λ̄-Beitrag bei gleichem Batch |
+| `lg_sicher_v0.5` | M3 wie in Schritt 3 | Bezug für die Kombination |
+| `lg_sicher_v0.5_b0.1`, `lg_sicher_v0.5_b0.2` | M3 + M4 | Kombination |
+
+Die drei Arme aus Schritt 3 laufen erneut mit, weil Zeiten nur innerhalb eines Laufs vergleichbar sind.
+
+## Instanzen und Ablauf
+
+Die 16 Instanzen der Baselines, je Instanz alle 8 Arme gleichzeitig, 3.600 s, 1 Thread. Drei Teile wie in Schritt 3
+(`--teil 1/3`: 6 Instanzen, `2/3` und `3/3`: je 5), je höchstens 48 Kerne, nacheinander.
+
+## Regeln
+
+- **R1 je λ̄-Arm** gegen `lg` wie in Schritt 3.
+- **Zuordnung M4:** Batcheffekt = `lg_b<β>` gegen `lg`; λ̄-Beitrag = `lg_sicher_b<β>` gegen `lg_b<β>` (SGM-Verhältnis
+  der Zeit bis 1 %, dazu schneller/langsamer je Instanz). Ein Gewinn von M4 gilt nur dann als Gewinn der λ̄-Cuts, wenn
+  der λ̄-Beitrag bei gleichem Batch ein SGM-Verhältnis < 1 hat; sonst ist er ein reiner Batcheffekt.
+- **Kombination:** `lg_sicher_v0.5_b<β>` gegen `lg` (R1), gegen `lg_b<β>` (λ̄-Beitrag) und gegen `lg_sicher_v0.5`.
+- **Sieger für Schritt 4** wie in Schritt 3: kleinstes SGM-Verhältnis zu `lg` unter den λ̄-Armen; ob Schritt 4 ohne
+  bestandenes R1 läuft, entscheidet der Nutzer.
+- Ist eine Kontrolle `lg_b<β>` schneller als `lg` (SGM-Verhältnis < 1), ist das ein Befund über Lbb selbst. Ob sich
+  dann der Bezug (Goldstandard) ändert, entscheidet der Nutzer; es geschieht nicht automatisch.
+
+Bericht: `python -m mittel_cuts.baseline bericht <teil 1> <teil 2> <teil 3>`; die Kontrollen erscheinen dort in der
+Tabelle „Gleiche Batchgröße“, nicht unter R1. Rauchtest Mac (`sslp1_20_100_50`, 120 s, 8 Arme gleichzeitig): alle
+Rückgaben 0, Bericht vollständig. Tests: `tests/test_lg.py` (12 Tests) prüft die Gültigkeit auch für M3 + M4.

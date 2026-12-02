@@ -46,31 +46,37 @@ SHIFT = 10.0            # verschobenes geometrisches Mittel
 
 
 def konfig(arm: str, zeit: float) -> dict:
-    """Arme: cl, lg, lg_mittel (Baselines) und lg_sicher[_t<s>|_b<β>|_z<a>|_v<a>] (Schritt 3, je eine Modifikation
-    auf der sicheren Regel): _t = M1 Zeitlimit je λ̄-MILP, _b = M4 Batchgröße, _z = M2 Zufallsanteil,
-    _v = M3 Top-k-Anteil nach Vorhersage. Folgelauf: Endung _g (S1, eigenes Modell für λ̄-MILPs) oder _gs (S2, dazu
-    MIP-Start aus dem inneren Modell)."""
+    """Arme: cl, lg, lg_mittel (Baselines), lg_sicher (λ̄ mit sicherer Regel) und Endungen, auch kombiniert:
+    _t<s> = M1 Zeitlimit je λ̄-MILP, _b<β> = M4 Batchgröße, _z<a> = M2 Zufallsanteil, _v<a> = M3 Top-k-Anteil nach
+    Vorhersage, _g / _gs = Startpunkt S1 / S2 (Folgelauf Startpunkt). lg_b<β> ohne „sicher“ = Lbb mit Batch β ohne λ̄
+    (Kontrolle zu M4). Beispiel: lg_sicher_v0.5_b0.2 = M3 + M4."""
     if arm == "cl":
         return dict(early=True, zeitlimit=zeit)
-    k = dict(zeitlimit=zeit, beta=0.05, eps=0.0, mittel=(arm != "lg"))
-    if arm in ("lg", "lg_mittel"):
-        return k
+    k = dict(zeitlimit=zeit, beta=0.05, eps=0.0, mittel=False)
     teile = arm.split("_")
-    assert teile[:2] == ["lg", "sicher"] and len(teile) <= 4, f"unbekannter Arm {arm}"
-    k["sicher"] = True
-    if teile[-1] in ("g", "gs"):
-        k["mittel_modell"] = "getrennt" if teile.pop() == "g" else "start"
-    if len(teile) == 3:
-        art, wert = teile[2][0], float(teile[2][1:])
+    assert teile[0] == "lg", f"unbekannter Arm {arm}"
+    teile = teile[1:]
+    if teile and teile[0] in ("mittel", "sicher"):
+        k["mittel"] = True
+        if teile.pop(0) == "sicher":
+            k["sicher"] = True
+    gesehen = set()
+    for tk in teile:
+        art = "g" if tk in ("g", "gs") else tk[0]
+        if art in gesehen or art not in "gtbzv" or (art != "b" and not k.get("sicher")):
+            raise ValueError(f"unbekannter Arm {arm}")
+        gesehen.add(art)
+        if art == "g":
+            k["mittel_modell"] = "getrennt" if tk == "g" else "start"
+            continue
+        wert = float(tk[1:])
         if art == "t":
             k["mittel_zeit"] = wert
         elif art == "b":
             k["beta"] = wert
-        elif art in "zv":
-            k.update(mittel_anteil=wert, mittel_auswahl="zufall" if art == "z" else "vorhersage")
         else:
-            raise ValueError(f"unbekannter Arm {arm}")
-    elif len(teile) > 3:
+            k.update(mittel_anteil=wert, mittel_auswahl="zufall" if art == "z" else "vorhersage")
+    if "z" in gesehen and "v" in gesehen:
         raise ValueError(f"unbekannter Arm {arm}")
     return k
 
@@ -201,7 +207,8 @@ def bericht(laeufe: list[Path]) -> str:
         return q, max(einzel), sum(e > 1.25 for e in einzel), ", ".join(f"{e:.2f}" for e in einzel)
 
     md += ["## Vorab-Regeln", ""]
-    mittel_arme = [a for a in arme if a not in ("cl", "lg")]
+    kontrollen = [a for a in arme if a.startswith("lg_b")]          # Lbb mit anderem Batch, ohne λ̄
+    mittel_arme = [a for a in arme if a not in ("cl", "lg") and a not in kontrollen]
     if "lg" in arme and mittel_arme:
         md += ["R1 je Arm mit λ̄-Cuts gegen lg: (a) SGM-Verhältnis der Zeit bis 1 % ≤ 1,10 und kein Einzelverhältnis "
                "> 1,25; (b) auf Instanzen, auf denen keiner der beiden 1 % erreicht, Endlücke ≤ 1,25 × lg.", "",
@@ -219,6 +226,19 @@ def bericht(laeufe: list[Path]) -> str:
                 sieger = (a, q)
         md += ["", f"Kleinstes SGM-Verhältnis zu lg (Sieger für Schritt 4 nach Protokoll): **{sieger[0]}** "
                f"({sieger[1]:.3f})."]
+    if "lg" in arme and kontrollen:
+        md += ["", "**Gleiche Batchgröße** (Kontrolle zu M4): jede Kontrolle lg_b<β> gegen lg (reiner Batcheffekt) und "
+               "jeder λ̄-Arm mit Batch β gegen lg_b<β> (λ̄-Beitrag bei gleichem Batch). Verhältnis < 1 = schneller.", "",
+               "| Arm | Bezug | SGM-Verhältnis | schlechtestes Einzelverhältnis | Instanzen > 1,25 | schneller / langsamer |",
+               "|---|---|--:|--:|--:|--:|"]
+        beta_von = lambda a: konfig(a, 1.0)["beta"]
+        paare = [(c, "lg") for c in kontrollen]
+        paare += [(a, c) for c in kontrollen for a in mittel_arme if beta_von(a) == beta_von(c)]
+        for a, b in paare:
+            q, mx, n_ueber, _ = regel(a, b, namen)
+            schnell = sum(d[n][a]["t1_wert"] < d[n][b]["t1_wert"] for n in namen)
+            langsam = sum(d[n][a]["t1_wert"] > d[n][b]["t1_wert"] for n in namen)
+            md.append(f"| {a} | {b} | {q:.3f} | {mx:.2f} | {n_ueber} | {schnell} / {langsam} |")
     if "lg" in arme and "cl" in arme:
         q, mx, _, _ = regel("lg", "cl", namen)
         md += [f"- **R0 (Kontrolle) lg schneller als cl** (Aussage von L&G): SGM-Verhältnis lg/cl {q:.3f} → "
