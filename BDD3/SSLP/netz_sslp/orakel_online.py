@@ -22,9 +22,27 @@ sk = m / max(|θ̂_s|, 1), slog(v) = sign(v)·log(1 + |v|): dasselbe Maß wie de
 0,03 / 0,12 / 0,43 / 0,78 bei σ = 0,25 / 0,5 / 1 / 1,5). z hängt nur von (Instanz, Runde, Szenario) ab, also gleiche
 Zufallszahlen in allen Armen. Alles andere wie beim Orakel-Arm.
 
+Nur Richtung (`--art richtung`, Beschluss 01.12.2026): Arme `richtung` bzw. `richtung_s<σ>` wie oben, aber
+`KonfigCL.vorschlag_modus = "richtung"`: λ' kommt nur als (K+1)-te Richtung in den Spann, das erste MILP läuft wie bei C&L
+am ersten LP-Punkt. Frage: Ist ein schlechter Vorschlag dann unschädlich, und wie viel vom Orakelgewinn bleibt ohne
+Start? Protokoll zusätzlich: `gewicht_zusatz` = |β_(K+1)|·‖λ'‖₁ / Σ_b |β_b|·‖d_b‖₁ des eingefügten Cuts (Anteil
+von λ' an der Steigung; die Richtungen haben verschiedene Längen, darum mit ‖d_b‖₁ gewichtet).
+
+Zentrierte Suche (`--art zentriert`, Stufe 2, Beschluss 02.12.2026): Arme `zentriert` bzw. `zentriert_s<σ>` mit
+`KonfigCL.vorschlag_modus = "zentriert"`: Separation Z3 um λ' (`sslp_wirte/zentriert.py`; Sieger des Offline-Filters
+Stufe 1). Mehrere Arten in einem Lauf: `--art start,zentriert` (gepaart, gleiche Last und gleiche Zufallszahlen).
+Vorab-Regel Stufe 2 (Nutzer, 02.12.2026), im Bericht ausgewertet, wenn orakel- und zentriert-Arme vorhanden sind:
+- Robustheit (Hauptkriterium): zentriert_s0.1 besteht die Gewinnregel gegen cl (≥ 3/4 früher bei 1 %, SGM −25 %)
+  und hat ein kleineres SGM der Zeit bis 1 % als orakel_s0.1.
+- Nichtunterlegenheit: SGM(zentriert) ≤ 1,10 · SGM(orakel) bei exaktem λ* (σ = 0).
+- Beide erfüllt → die zentrierte Suche ersetzt den bisherigen Ansatz. Lauf mit σ ∈ {0; 0,1; 0,3}; σ = 0,3 nur
+  beschreibend.
+
 Aufruf (aus BDD3/SSLP, Umgebung .venv-g10):
   python -m netz_sslp.orakel_online alle [--pool 12] [--zeit 3600] [--instanzen a,b] [--label orakel] [--sigma 0]
-    --sigma: Liste der Orakel-Arme, z. B. 0,0.25,0.5,1 (0 = exaktes λ*, Arm „orakel“)
+                                         [--art start,richtung,zentriert]
+    --sigma: Liste der Orakel-Arme, z. B. 0,0.25,0.5,1 (0 = exaktes λ*, Arm „orakel“, „richtung“ bzw. „zentriert“)
+    --art: Komma-Liste; je Art und σ ein Arm
   python -m netz_sslp.orakel_online bericht <ordner der Suiten>   (auf dem Mac; braucht die C&L-Ergebnisdateien)
 Ausgabe: netz_sslp/orakel_online/<zeit>_<label>/<arm>/<instanz>/ (ergebnis.json/.txt, stdout.log, orakel.jsonl).
 """
@@ -56,8 +74,12 @@ AUS = HIER / "orakel_online"
 ARME = ("cl", "orakel")                                 # Standard (Lauf 30.11.2026)
 
 
-def arm_name(sigma: float) -> str:
-    return "orakel" if sigma == 0 else f"orakel_s{sigma:g}"
+ARTEN = {"start": "orakel", "richtung": "richtung", "zentriert": "zentriert"}       # Art → Armname
+
+
+def arm_name(sigma: float, art: str = "start") -> str:
+    basis = ARTEN[art]
+    return basis if sigma == 0 else f"{basis}_s{sigma:g}"
 
 
 def stoeren(g: np.ndarray, sigma: float, theta_s: float, z: np.ndarray) -> np.ndarray:
@@ -100,8 +122,8 @@ def _lambda_stern(name: str, s: int, x: np.ndarray, th: float, hist: list) -> di
 
 
 class OrakelHook:
-    def __init__(self, name: str, pool: ProcessPoolExecutor, protokoll: Path, sigma: float = 0.0):
-        self.name, self.pool, self.protokoll, self.sigma = name, pool, protokoll, sigma
+    def __init__(self, name: str, pool: ProcessPoolExecutor, protokoll: Path, sigma: float = 0.0, start: bool = True):
+        self.name, self.pool, self.protokoll, self.sigma, self.start = name, pool, protokoll, sigma, start
         self.futures, self.aktuell, self.runde = {}, {}, 0
 
     def runde_start(self, ktx, auswahl) -> None:
@@ -131,7 +153,12 @@ class OrakelHook:
                      orakel_grund=r.get("grund"), orakel_cut=r.get("cut"), huber=r.get("huber"))
         if ev["cut"]:
             zeile["h_cut"] = float((ev["L"] - np.asarray(ev["pi"]) @ x) / ev["pi0"] - th)
-        if ev["zusatz"] and ev["protokoll"]:
+        if ev.get("n_umz") is not None:
+            zeile["n_umz"] = int(ev["n_umz"])
+        if ev["zusatz"] and ev["cut"] and ev.get("beta") is not None:
+            b = np.abs(np.asarray(ev["beta"], float)) * np.array([np.abs(np.asarray(r, float)).sum() for r in ev["basis"]])
+            zeile["gewicht_zusatz"] = float(b[-1] / b.sum()) if b.sum() > 0 else None
+        if self.start and ev["zusatz"] and ev["protokoll"]:
             sch, pi_s, pi0_s = ev["protokoll"][0]
             zeile["h_start"] = float((sch - np.asarray(pi_s) @ x) / pi0_s - th)
             zeile["start_behalten"] = bool(ev["cut"]) and bool(np.allclose(ev["pi"], pi_s, rtol=0, atol=1e-12)
@@ -148,10 +175,11 @@ def einzellauf(ordner: Path) -> None:
     inst = instanz(a["instanz"])
     k = KonfigCL(**a["konfig"])
     t0 = time.time()
-    if a["arm"].startswith("orakel"):
+    if a["arm"] != "cl":
         (ordner / "orakel.jsonl").unlink(missing_ok=True)
         with ProcessPoolExecutor(a["pool"]) as pool:
-            hook = OrakelHook(a["instanz"], pool, ordner / "orakel.jsonl", a.get("sigma", 0.0))
+            hook = OrakelHook(a["instanz"], pool, ordner / "orakel.jsonl", a.get("sigma", 0.0),
+                              k.vorschlag_modus in ("start", "zentriert"))     # erstes MILP bei λ'
             erg = rstr_lag(inst, k, ausgabe=ordner / "ergebnis", vorschlag=hook.vorschlag,
                            beobachter=hook.beobachter, runde_start=hook.runde_start)
     else:
@@ -160,22 +188,26 @@ def einzellauf(ordner: Path) -> None:
           f"Wandzeit {time.time() - t0:.0f} s", flush=True)
 
 
-def alle(instanzen: list[str], zeit: float, pool: int, label: str, sigmas: list[float]) -> Path:
+def alle(instanzen: list[str], zeit: float, pool: int, label: str, sigmas: list[float],
+         arten: tuple[str, ...] = ("start",)) -> Path:
     import gurobipy
     jetzt = dt.datetime.now().astimezone()
     lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
-    arme = {"cl": None, **{arm_name(s): s for s in sigmas}}
+    arme = {"cl": None, **{arm_name(s, art): s for art in arten for s in sigmas}}
+    art_von = {arm_name(s, art): art for art in arten for s in sigmas}
     jobs = []
     for arm, sigma in arme.items():
         for name in instanzen:                     # alle Läufe gleichzeitig: gleiche Last für alle Arme
             job = lauf / arm / name
             job.mkdir(parents=True)
             konfig = dict(early=True, zeitlimit=zeit, uhr_ohne_vorschlag=(sigma is not None))
+            if sigma is not None:
+                konfig["vorschlag_modus"] = art_von[arm]
             (job / "auftrag.json").write_text(json.dumps({"instanz": name, "arm": arm, "konfig": konfig,
                                                           "pool": pool, "sigma": sigma}, indent=1), encoding="utf-8")
             jobs.append(job)
     meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
-            "arme": arme, "pool": pool, "zeitlimit": zeit, "orakel": dict(alpha_c=ALPHA_C, delta=DELTA, budget=BUDGET),
+            "arme": arme, "arten": list(arten), "pool": pool, "zeitlimit": zeit, "orakel": dict(alpha_c=ALPHA_C, delta=DELTA, budget=BUDGET),
             "verfahren": KonfigCL(early=True, zeitlimit=zeit).name(), "python": platform.python_version(),
             "numpy": np.__version__, "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
             "rechner": {"system": platform.platform(), "cpu": platform.processor() or platform.machine(),
@@ -241,16 +273,18 @@ def bericht(lauf: Path) -> str:
     md = ["# Orakel-Online-Test: Ergebnis", "",
           f"Lauf `{lauf.name}`, Rechner {meta['rechner']['system']}, Gurobi {meta['gurobi']}, Pool {meta['pool']}. "
           "Uhr in den Orakel-Armen ohne Orakelzeit. Lücke in % zu z* (C&L `_BnC.txt`), Zeiten in Wirtszeit.", "",
-          "Arme: cl = C&L-Nachbau; orakel = λ* als Start und 11. Richtung; orakel_s<σ> = λ* gestört mit σ im "
-          "slog-Raum (Huber im Mittel ≈ 0,03 / 0,12 / 0,43 / 0,78 bei σ = 0,25 / 0,5 / 1 / 1,5).", ""]
+          "Arme: cl = C&L-Nachbau; orakel = λ* als Start und 11. Richtung; richtung = λ* nur als 11. Richtung (erstes "
+          "MILP wie C&L); zentriert = zentrierte Suche Z3 um λ*; Suffix _s<σ> = λ* gestört mit σ im slog-Raum (Huber im Mittel ≈ 0,005 / 0,03 / 0,12 / 0,43 "
+          "bei σ = 0,1 / 0,25 / 0,5 / 1).", ""]
 
     md += ["## Zusammenfassung je Arm", "",
            "Vorab-Regel je Orakel-Arm gegen cl: Gewinn, wenn auf mindestens 3 der 4 Instanzen 1 % früher und das "
            "verschobene geometrische Mittel der Zeit bis 1 % (Shift 10 s, nicht erreicht = 3.600 s) um mindestens "
            "25 % sinkt.", "",
            "| Arm | Zeit bis 1 % (SGM, s) | früher als cl | Senkung | Regel | 1 % erreicht | mittlere Endlücke | "
-           "s je MILP (Mittel) | Huber der Störung | Startcut behalten (Runde ≥ 2) | h_start/h* (Runde ≥ 2, Median) | "
-           "Orakelzeit (Wand, s) |", "|---|--:|--:|--:|---|--:|--:|--:|--:|--:|--:|--:|"]
+           "s je MILP (Mittel) | MILPs bis 1 % zu cl (geom.) | Huber der Störung | Startcut behalten (Runde ≥ 2) | "
+           "h_start/h* (Runde ≥ 2, Median) | Gewicht λ' im Cut (Runde ≥ 2, Median) | Orakelzeit (Wand, s) |",
+           "|---|--:|--:|--:|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
     t_cl = sgm([t1(n, "cl") for n in namen])
     for arm in arme:
         t = sgm([t1(n, arm) for n in namen])
@@ -259,6 +293,9 @@ def bericht(lauf: Path) -> str:
         sb = [r["start_behalten"] for r in spaet if "start_behalten" in r]
         hs = _med([r["h_start"] / r["h_stern"] for r in spaet if r.get("h_start") is not None and r.get("h_stern")])
         hu = [r["huber"] for r in prot if r.get("huber") is not None]
+        gw = _med([r.get("gewicht_zusatz") for r in spaet])
+        m1 = [(d[n][arm]["milps_1pz"], d[n]["cl"]["milps_1pz"]) for n in namen]
+        mq = (math.exp(statistics.fmean(math.log(a / b) for a, b in m1)) if all(a and b for a, b in m1) else None)
         if arm == "cl":
             frueher, senkung, regel = "–", "–", "–"
         else:
@@ -269,9 +306,29 @@ def bericht(lauf: Path) -> str:
         md.append(f"| {arm} | {t:.0f} | {frueher} | {senkung} | {regel} | "
                   f"{sum(d[n][arm]['zeit_1pz'] is not None for n in namen)}/{len(namen)} | "
                   f"{statistics.fmean(d[n][arm]['luecke_ende'] for n in namen):.2f} % | "
-                  f"{_f(statistics.fmean(d[n][arm]['spm'] or 0 for n in namen), 3)} | "
+                  f"{_f(statistics.fmean(d[n][arm]['spm'] or 0 for n in namen), 3)} | {_f(mq)} | "
                   f"{_f(statistics.fmean(hu) if hu else None)} | {_f(sum(sb) / len(sb) if sb else None)} | "
-                  f"{_f(hs)} | {sum(d[n][arm]['netz'] for n in namen):.0f} |")
+                  f"{_f(hs)} | {_f(gw)} | {sum(d[n][arm]['netz'] for n in namen):.0f} |")
+
+    if all(a in arme for a in ("orakel", "zentriert", "orakel_s0.1", "zentriert_s0.1")):
+        sg = lambda arm: sgm([t1(nm, arm) for nm in namen])
+        f_n = sum(t1(nm, "zentriert_s0.1") < t1(nm, "cl") for nm in namen)
+        senk = 1 - sg("zentriert_s0.1") / t_cl
+        rob = f_n >= 3 and senk >= 0.25 and sg("zentriert_s0.1") < sg("orakel_s0.1")
+        nicht = sg("zentriert") <= 1.10 * sg("orakel")
+        umz = {arm: statistics.fmean(r["n_umz"] for nm in namen for r in d[nm][arm]["prot"] if "n_umz" in r)
+               for arm in arme if arm.startswith("zentriert") and any("n_umz" in r for nm in namen
+                                                                     for r in d[nm][arm]["prot"])}
+        md += ["", "## Vorab-Regel Stufe 2 (zentrierte Suche gegen bisherigen Ansatz)", "",
+               "| Kriterium | Wert | erfüllt |", "|---|---|---|",
+               f"| Robustheit: zentriert_s0.1 gegen cl (≥ 3/4 früher, SGM −25 %) | {f_n}/{len(namen)} früher, "
+               f"{100 * senk:.0f} % | {'ja' if f_n >= 3 and senk >= 0.25 else 'nein'} |",
+               f"| Robustheit: SGM zentriert_s0.1 < orakel_s0.1 | {sg('zentriert_s0.1'):.0f} gegen "
+               f"{sg('orakel_s0.1'):.0f} s | {'ja' if sg('zentriert_s0.1') < sg('orakel_s0.1') else 'nein'} |",
+               f"| Nichtunterlegenheit: SGM zentriert ≤ 1,10 · orakel (σ = 0) | {sg('zentriert'):.0f} gegen "
+               f"{sg('orakel'):.0f} s ({sg('zentriert') / sg('orakel'):.2f}) | {'ja' if nicht else 'nein'} |", "",
+               f"**Ergebnis: {'die zentrierte Suche ersetzt den bisherigen Ansatz' if rob and nicht else 'kein Ersatz des bisherigen Ansatzes'}.**",
+               "", "Umzentrierungen je Separation (Mittel): " + ", ".join(f"{a}: {v:.2f}" for a, v in umz.items())]
 
     def tabelle(titel: str, wert) -> None:
         nonlocal md
@@ -303,9 +360,13 @@ def main() -> None:
     ap.add_argument("--instanzen", default=",".join(TEST))
     ap.add_argument("--label", default="orakel")
     ap.add_argument("--sigma", default="0", help="Orakel-Arme: Störung σ, Komma-Liste (0 = exaktes λ*)")
+    ap.add_argument("--art", default="start",
+                    help="Komma-Liste aus start (λ' als erster MILP-Punkt und Richtung), richtung (nur (K+1)-te "
+                         "Richtung), zentriert (zentrierte Suche Z3)")
     a = ap.parse_args()
     if a.was == "alle":
-        print(alle(a.instanzen.split(","), a.zeit, a.pool, a.label, [float(s) for s in a.sigma.split(",")]))
+        print(alle(a.instanzen.split(","), a.zeit, a.pool, a.label, [float(s) for s in a.sigma.split(",")],
+                   tuple(a.art.split(","))))
     else:
         print(bericht(a.lauf))
 

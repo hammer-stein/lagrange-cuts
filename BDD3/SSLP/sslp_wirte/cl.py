@@ -27,6 +27,10 @@ Erweiterungspunkte für das Netz (S4), im C&L-Lauf ungenutzt:
   dort λ* für alle Szenarien der Auswahl parallel vor). Zeit zählt wie `vorschlag` als „netz“.
 - `KonfigCL.uhr_ohne_vorschlag`: Zeitlimit und alle Zeitstempel ohne die „netz“-Zeit (Obergrenzentest mit Orakel,
   dessen Rechenzeit nicht zum Verfahren gehört). Standard aus: Uhr wie bisher.
+- `KonfigCL.vorschlag_modus`: wie der Vorschlag wirkt (nicht C&L). "start" (Standard, wie oben): erstes MILP beim
+  Vorschlag, dazu (K+1)-te Richtung; "richtung": nur (K+1)-te Richtung, erstes MILP wie C&L am ersten LP-Punkt (Arm
+  „nur Richtung“, 01.12.2026); "zentriert": zentrierte Suche Z3 um den Vorschlag (`sslp_wirte/zentriert.py`,
+  Stufe 2, 02.12.2026).
 """
 from __future__ import annotations
 
@@ -42,6 +46,7 @@ from gurobipy import GRB
 
 from .benders import Zustand
 from .daten import Instanz
+from .zentriert import zentrierte_separation
 
 
 @dataclass
@@ -59,6 +64,7 @@ class KonfigCL:
     f32: bool = False            # Rechnung wie Original unter NumPy 2, nur zur Prüfung ([K3])
     basis_zeit: float | None = None  # Zeitlimit je Auswahl-MIP in s; None = wie Original (kein Limit), [K5]
     uhr_ohne_vorschlag: bool = False  # Uhr ohne die Zeit von `vorschlag`/`runde_start` (Orakel-Arm); nicht C&L
+    vorschlag_modus: str = "start"    # "start" | "richtung" | "zentriert" (siehe Modulkopf); nicht C&L
 
     def name(self) -> str:
         art = "RstrMIP" if self.mip else ("Rstr2" if self.newn else "Rstr1")
@@ -172,11 +178,17 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
                 tv = time.time()
                 extra = vorschlag(s, ktx, richtungen)
                 zeiten["netz"] = zeiten.get("netz", 0.0) + time.time() - tv
-                start = None if extra is None else np.asarray(extra, dtype=float)
-            if extra is not None:
+                start = (np.asarray(extra, dtype=float) if extra is not None and k.vorschlag_modus == "start"
+                         else None)
+            zentriert = extra is not None and k.vorschlag_modus == "zentriert"
+            if extra is not None and not zentriert:
                 richtungen.append(np.asarray(extra, dtype=float))
             n_hist, n_steig = len(historie[s]), len(z.steigungen[s])   # Zustand vor der Separation (nur Beobachter)
-            erg = _separation(z, s, richtungen, historie[s], xl, thl[s], k, zeit_rest, zeiten, start=start)
+            if zentriert:
+                erg = zentrierte_separation(z, s, richtungen, np.asarray(extra, dtype=float), historie[s], xl,
+                                            thl[s], k, zeit_rest, zeiten, "Z3")
+            else:
+                erg = _separation(z, s, richtungen, historie[s], xl, thl[s], k, zeit_rest, zeiten, start=start)
             if erg["cut"]:
                 ms.lagrange_cut(s, erg["pi"], erg["pi0"], erg["L"])
                 z.n_cuts += 1

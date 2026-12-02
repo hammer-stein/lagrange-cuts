@@ -19,6 +19,9 @@ Vorab-Regel (vom Nutzer am 02.12.2026 festgelegt): Eine Z-Variante kommt online,
   (a) bei σ = 0,1 in Runde ≥ 4 gepaart Median(q_Z − q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0, und
   (b) bei σ = 0 über alle Separationen gepaart Median(q_Z − 0,95·q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0.
 Bestehen mehrere, die einfachste (Z1 < Z2 < Z3); besteht keine, kein Online-Lauf. σ = 0,3 und 0,5 nur beschreibend.
+Nachtrag 02.12.2026 nach Sichtung der Ergebnisse (Entscheidung des Nutzers, nachträgliche Präzisierung): Vergleiche
+mit Gleitkomma-Toleranz TOL = 1e-9 (≥ 0 heißt ≥ −TOL). Betrifft nur Z3 (a): Median Δq = −5,6·10⁻¹⁷, der Median fällt
+in den Block identischer Cuts. Ergebnis damit: Z3 besteht, Z1 und Z2 nicht.
 
 Aufruf (aus BDD3/SSLP, Gurobi 10.0.3, .venv-g10):
   python -m netz_sslp.zentriert_offline alle    [--parallel 20] [--je-instanz 25] [--instanzen a b]
@@ -53,6 +56,7 @@ SIGMAS = (0.0, 0.1, 0.3, 0.5)
 ARTEN = ("Start",) + VARIANTEN
 ARME = ["B10"] + [f"{a}_s{s:g}" for s in SIGMAS for a in ARTEN]
 LIMIT = 600.0
+TOL = 1e-9                                   # Gleitkomma-Toleranz der Regel (Nachtrag 02.12.2026, siehe Kopf)
 GRUENDE = ["delta", "gleich", "ub_klein", "zeit"]
 
 
@@ -135,7 +139,7 @@ def regel(A: dict) -> tuple[list[str], str | None]:
         a0, s0 = i[f"{zv}_s0"], i["Start_s0"]
         dq_b = np.median(A["q"][:, a0] - 0.95 * A["q"][:, s0])
         dn_b = np.median(A["n"][:, a0] - A["n"][:, s0])
-        ok_a, ok_b = dq_a >= 0 and dn_a <= 0, dq_b >= 0 and dn_b <= 0
+        ok_a, ok_b = dq_a >= -TOL and dn_a <= TOL, dq_b >= -TOL and dn_b <= TOL
         if ok_a and ok_b and sieger is None:
             sieger = zv
         zeilen.append(f"| {zv} | {dq_a:+.3f} | {dn_a:+.1f} | {'ja' if ok_a else 'nein'} | {dq_b:+.3f} | {dn_b:+.1f} | "
@@ -161,7 +165,8 @@ def bericht(ordner: Path) -> str:
     zeilen, sieger = regel(A)
     z += ["## Vorab-Regel", "",
           "(a) σ = 0,1, Runde ≥ 4: Median(q_Z − q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0; "
-          "(b) σ = 0, alle: Median(q_Z − 0,95·q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0.", "",
+          "(b) σ = 0, alle: Median(q_Z − 0,95·q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0. "
+          f"Gleitkomma-Toleranz {TOL:g} (Nachtrag 02.12.2026 nach Sichtung, Entscheidung des Nutzers).", "",
           "| Variante | (a) Δq | (a) ΔMILPs | (a) | (b) Δq | (b) ΔMILPs | (b) | Regel |",
           "|---|--:|--:|---|--:|--:|---|---|"] + zeilen
     z += ["", f"**Ergebnis: {'Sieger ' + sieger + ' (einfachste bestehende Variante) → Online-Lauf' if sieger else 'keine Variante besteht → kein Online-Lauf'}.**", ""]

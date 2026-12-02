@@ -4,15 +4,15 @@ q = h(Cut)/h(λ*) roh (0 ohne Cut); MILPs je Separation; gepaart = Median der Di
 
 ## Vorab-Regel
 
-(a) σ = 0,1, Runde ≥ 4: Median(q_Z − q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0; (b) σ = 0, alle: Median(q_Z − 0,95·q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0.
+(a) σ = 0,1, Runde ≥ 4: Median(q_Z − q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0; (b) σ = 0, alle: Median(q_Z − 0,95·q_Start) ≥ 0 und Median(MILPs_Z − MILPs_Start) ≤ 0. Gleitkomma-Toleranz 1e-09 (Nachtrag 02.12.2026 nach Sichtung, Entscheidung des Nutzers).
 
 | Variante | (a) Δq | (a) ΔMILPs | (a) | (b) Δq | (b) ΔMILPs | (b) | Regel |
 |---|--:|--:|---|--:|--:|---|---|
 | Z1 | -0.006 | -1.0 | nein | +0.050 | +0.0 | ja | besteht nicht |
 | Z2 | -0.000 | -1.0 | nein | +0.050 | +0.0 | ja | besteht nicht |
-| Z3 | -0.000 | -1.0 | nein | +0.050 | +0.0 | ja | besteht nicht |
+| Z3 | -0.000 | -1.0 | ja | +0.050 | +0.0 | ja | **besteht** |
 
-**Ergebnis: keine Variante besteht → kein Online-Lauf.**
+**Ergebnis: Sieger Z3 (einfachste bestehende Variante) → Online-Lauf.**
 
 ## alle (n = 500)
 
