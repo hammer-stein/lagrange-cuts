@@ -342,3 +342,60 @@ auf der `lg` stecken bleibt: kein Beleg, aber ein deutliches Signal.
   bessere Steigungen auf der Uhr zu wenig, und die Linie endet mit dem λ̄-Arm.
 - Nebengrößen: Orakel-Arm gegen `lg` (Obergrenze gegen den Goldstandard, R1-Tabelle), MILPs bis 1 %, Endlücke,
   s je λ-MILP, Verletzung bei λ* gegen Vorhersage für λ̄, Orakelzeit und Wandzeit.
+
+# Schritt 4b: Orakel für alle unbearbeiteten Szenarien (vorab festgelegt, 03.12.2026)
+
+Anlass: `AUSWERTUNG_ORAKEL.md`. O1 ist nicht erfüllt, das Ergebnis gilt (Entscheidung des Nutzers). Der Nutzer hat
+einen Konstruktionsfehler im Orakel-Arm von Schritt 4 bemerkt: Dort wählt λ̄ die Szenarien aus (sichere Regel und
+Top-50 % nach der Vorhersage für λ̄), und λ* ersetzt nur die Steigung. Das spätere Verfahren mit Netz wählt aber nach
+der Vorhersage für die Steigung des Netzes. Ein Orakel-Arm, der die Obergrenze für dieses Verfahren zeigen soll, muss
+deshalb auch nach der Vorhersage für λ* auswählen. Die Stillstandsfrage (Nachtrag in `AUSWERTUNG_ORAKEL.md`) ist
+zurückgestellt; der Wirt bleibt unverändert, die λ̄-Phase läuft also weiterhin nur nach einem direkten Cut.
+
+## Arme
+
+| Arm | Inhalt | Instanzen |
+|---|---|---|
+| `lg` | Bezug, Lbb (β = 5 %) | 16 |
+| `lg_sicher_v0.5_b0.2` | λ̄-Arm | 16 |
+| `lg_sicher_v0.5_b0.2_oa` | Orakel für alle (σ = 0) | 16 |
+| `lg_sicher_v0.5_b0.2_oa_s0.1` | wie `_oa`, λ* gestört mit σ = 0,1 | 4 Testinstanzen |
+| `lg_sicher_v0.5_b0.2_oa_s0.3` | wie `_oa`, λ* gestört mit σ = 0,3 | 4 Testinstanzen |
+
+## Orakel für alle (Code: `sslp_wirte/lg.py`, `orakel_auswahl = "alle"`; `mittel_cuts/orakel.py`)
+
+- In jeder λ̄-Phase sucht das Orakel λ* für **jedes** unbearbeitete Szenario. Die Suche ist dieselbe wie in Schritt 4:
+  Start bei λ̄, ganzer Raum, α = 10·‖c‖₁, δ = 0,001, Budget 120 s, angehaltene Uhr.
+- **Vorhersage, sichere Regel und Top-50 %** laufen wie im λ̄-Arm, aber mit der Steigung des Orakels:
+  ĥ_s = min_p(λ*ᵀx_p + y_p) − λ*ᵀx̂ − θ̂_s aus dem inneren Modell. Die echte Verletzung aus der Suche wird bewusst
+  nicht verwendet, denn ein Netz kennt sie später auch nicht. Liefert das Orakel kein λ*, gilt λ̄ mit seiner
+  Vorhersage.
+- Cut-MILP bei λ* auf der Uhr wie in Schritt 4; Achsenabschnitt ObjBound, also gültig.
+- **Störung** (σ > 0): Das Orakel liefert λ' mit slog(λ'·sk) = slog(λ*·sk) + σ·z je Standort, sk = m/max(|θ̂_s|, 1),
+  z ~ N(0, 1). z ist fest je (Instanz, Orakelaufruf, s) gezogen, für alle σ gleich. Das ist dieselbe Störung wie im
+  Robustheitslauf von NRLS (`netz_sslp/orakel_online.py`, Zusammenfassung 2.5.6).
+- Der alte Orakel-Arm `_o` bleibt unverändert und ist bitgleich geprüft.
+
+## Ablauf (WS08, `mittel_cuts/nacht_4b.py`, ohne Zwischenfreigabe)
+
+- **Teil A zuerst:** die 4 Testinstanzen × 5 Arme, je Instanz ein Lauf. Pool je Orakel-Arm nach geschätzten Kosten:
+  `sslp1_50_40_50` 10, `sslp2_30_70_50` 5, `sslp3_40_50_50` 4, `sslp1_20_100_50` 2, zusammen 63 Prozesse plus Wirte.
+  Geschätzte Dauer etwa 4–5 h. Danach Bericht `laeufe/ERGEBNIS_o4b_teilA.md` und ein lokaler Commit; gepusht wird
+  durch die Sitzung bzw. den Nutzer, während Teil B weiterläuft.
+- **Teil B direkt danach:** die 12 Instanzen mit |S| = 200 × 3 Arme, teuerste zuerst, 6 gleichzeitig, Pool 8.
+  Geschätzt etwa 16–20 h. Danach Gesamtbericht `laeufe/ERGEBNIS_o4b_gesamt.md` und ein zweiter lokaler Commit.
+- Die Schätzungen beruhen auf Kandidaten × mittlerer Suchzeit aus Schritt 4 (zusammen etwa 880 CPU-h für σ = 0,
+  dazu etwa 150 CPU-h für die beiden σ-Arme). Weil sich die Bahnen ändern, ist ±30 % möglich.
+
+## Regeln
+
+- **O1 (wie Schritt 4, auf allen 16 Instanzen):** `_oa` gegen den λ̄-Arm: SGM-Verhältnis der Zeit bis 1 % ≤ 0,90 und
+  kein Einzelverhältnis > 1,25. Dann folgt Schritt 5 (Netz). Der Bericht nach Teil A zeigt O1 nur als Zwischenstand
+  auf 4 Instanzen.
+- **S1 (Robustheit, auf den 4 Testinstanzen):** `_oa_s0.1` gegen den λ̄-Arm: SGM-Verhältnis ≤ 0,90 und auf
+  mindestens 3 von 4 Instanzen schneller. Analog zur Gewinnregel des NRLS-Robustheitslaufs (2.5.9), aber mit dem
+  Maßstab von O1. σ = 0,3 wird beschreibend berichtet. Ergebnis: größte geprüfte Störung, bei der S1 noch gilt
+  (σ_max zwischen den Stufen).
+- Nebengrößen wie in Schritt 4. Zusätzlich: Vergleich `_oa` gegen `_o` aus Schritt 4. Das ist nur beschreibend,
+  denn es sind verschiedene Läufe mit anderer Last. Es zeigt, wie viel die Auswahl nach λ* gegenüber der Auswahl nach
+  λ̄ ausmacht.

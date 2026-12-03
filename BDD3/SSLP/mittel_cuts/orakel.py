@@ -47,18 +47,40 @@ def lambda_stern(name: str, s: int, x: np.ndarray, th: float, hist: list, pibar:
     return suche(_INST[name], _ENV, s, x, th, hist, pibar, budget)
 
 
+def stoeren(pi: np.ndarray, sigma: float, theta_s: float, z: np.ndarray) -> np.ndarray:
+    """slog(π'·sk) = slog(π·sk) + σ·z je Standort, sk = m / max(|θ̂_s|, 1), slog(v) = sign(v)·log(1 + |v|); wie
+    `netz_sslp.orakel_online.stoeren` (slog ist ungerade, die Vorzeichenkonvention spielt keine Rolle)."""
+    sk = len(pi) / max(abs(float(theta_s)), 1.0)
+    u = np.sign(pi * sk) * np.log1p(np.abs(pi * sk)) + sigma * z
+    return np.sign(u) * np.expm1(np.abs(u)) / sk
+
+
 class Orakel:
     """Aufrufbar mit einer Liste von Aufgaben (s, x, θ̂_s, inneres Modell, λ̄); rechnet sie parallel im Pool und gibt
-    {s: Ergebnis} zurück. Der Wirt hält währenddessen seine Uhr an."""
+    {s: Ergebnis} zurück. Der Wirt hält währenddessen seine Uhr an.
 
-    def __init__(self, name: str, pool: int, budget: float):
-        self.name, self.budget = name, budget
+    Mit `sigma` > 0 (Schritt 4b) liefert das Orakel λ* gestört (`stoeren`); z ~ N(0, 1) je (Instanz, Aufruf, s) fest
+    gezogen, für alle σ dieselben z. `h` bleibt die Verletzung des ungestörten λ*."""
+
+    def __init__(self, name: str, pool: int, budget: float, sigma: float = 0.0):
+        self.name, self.budget, self.sigma = name, budget, sigma
         self.ex = ProcessPoolExecutor(pool)
+        self.aufruf = 0
 
     def __call__(self, aufgaben: list) -> dict:
+        self.aufruf += 1
         fs = [self.ex.submit(lambda_stern, self.name, s, x, th, hist, pibar, self.budget)
               for s, x, th, hist, pibar in aufgaben]
-        return {r["s"]: r for r in (f.result() for f in fs)}
+        aus = {r["s"]: r for r in (f.result() for f in fs)}
+        if self.sigma > 0:
+            import zlib
+            for s, x, th, hist, pibar in aufgaben:
+                r = aus[s]
+                if r["pi"] is not None:
+                    z = np.random.default_rng([zlib.crc32(self.name.encode()), self.aufruf, s]).standard_normal(
+                        len(r["pi"]))
+                    r["pi"] = stoeren(np.asarray(r["pi"], float), self.sigma, th, z)
+        return aus
 
     def schliessen(self) -> None:
         self.ex.shutdown()

@@ -39,6 +39,10 @@ die ausgewählten Szenarien rechnet `orakel` (aufrufbar, z. B. `mittel_cuts.orak
 das Cut-MILP läuft dann bei λ* statt λ̄ mit laufender Uhr (Achsenabschnitt = ObjBound, gültig). Liefert das Orakel
 kein λ*, bleibt λ̄. Die Orakelzeit steht in `zeiten["orakel"]` und zählt weder zum Zeitlimit noch zu den
 Zeitstempeln.
+
+Orakel für alle (Schritt 4b, `orakel_auswahl = "alle"`): λ* für **jedes** unbearbeitete Szenario (Uhr steht), dann
+Vorhersage, sichere Regel und Top-k mit der Steigung des Orakels statt λ̄, also so, wie das Verfahren später mit
+der Steigung eines Netzes auswählt. Das Orakel kann λ* gestört liefern (`orakel_sigma`, Störung im Orakel).
 """
 from __future__ import annotations
 
@@ -71,6 +75,8 @@ class KonfigLG(KonfigCL):
     orakel: bool = False         # Schritt 4: Steigung λ* aus dem Orakel statt λ̄ (Uhr steht während der Suche)
     orakel_pool: int = 8         # Prozesse für das Orakel (nur Ausführung, nicht Verfahren)
     orakel_budget: float = 120.0       # Zeitbudget je λ*-Suche in s (wie die Orakel-Labels)
+    orakel_auswahl: str = "lambda_bar"  # "lambda_bar" (Schritt 4) oder "alle" (Schritt 4b: λ* für alle, Auswahl nach ĥ(λ*))
+    orakel_sigma: float = 0.0    # Störung von λ* im slog-Maß (Schritt 4b; die Störung rechnet das Orakel selbst)
 
     def name(self) -> str:
         n = f"LG_b{self.beta:g}_e{self.eps:g}" + ("_mittel" if self.mittel else "")
@@ -79,13 +85,30 @@ class KonfigLG(KonfigCL):
             if self.mittel_anteil < 1:
                 n += f"_{'z' if self.mittel_auswahl == 'zufall' else 'v'}{self.mittel_anteil:g}"
             n += {"gemeinsam": "", "getrennt": "_g", "start": "_gs"}[self.mittel_modell]
-            n += "_orakel" if self.orakel else ""
+            if self.orakel:
+                n += "_orakel" + ("_alle" if self.orakel_auswahl == "alle" else "")
+                n += f"_s{self.orakel_sigma:g}" if self.orakel_sigma else ""
         return n + "_" + super().name()
 
 
 def batches(S: int, beta: float) -> list[list[int]]:
     kappa = max(1, math.floor(beta * S + 1e-9))
     return [list(range(i, min(i + kappa, S))) for i in range(0, S, kappa)]
+
+
+def _orakel_fragen(orakel, szen: list[int], x, theta, historie, pibar, zeiten: dict, zaehler: dict,
+                   zeilen: list) -> dict:
+    """λ* für die Szenarien `szen` bei angehaltener Uhr (parallel im Orakel); zählt und protokolliert."""
+    to = time.time()
+    aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]], pibar.copy()) for s in szen])
+    zeiten["orakel"] += time.time() - to
+    for s in szen:
+        r = aus[s]
+        neu = r["pi"] is not None
+        zaehler["n_orakel" if neu else "n_orakel_ohne"] += 1
+        zeilen.append([s, int(neu), None if r["h"] is None else round(float(r["h"]), 6), r["milps"],
+                       round(r["zeit"], 3), r["grund"]])
+    return aus
 
 
 def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand: Zustand | None = None,
@@ -132,6 +155,7 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
 
     # inneres Modell mit voller Information (π = c, π0 = 1), wie C&L
     historie: list[list[list[float]]] = [[] for _ in range(S)]
+    z.historie = historie                # nur zum Lesen nach dem Lauf (Stillstandsprüfung), ändert nichts am Verfahren
     for s, sz in enumerate(z.szen):
         tu = time.time()
         e = sz.lagrange(inst.c, 1.0, zeit_rest())
@@ -198,15 +222,24 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
             pibar = np.mean(np.stack(list(geloest.values())), axis=0)
             fertig = set(bearbeitet)
             zeilen = []
-            # Kandidaten mit Vorhersage aus dem inneren Modell (obere Schranke der Verletzung, ohne MILP)
+            offen = [s for s in range(S) if s not in fertig]
+            steigung = {s: pibar for s in offen}
+            orakel_zeilen = []
+            alle = orakel is not None and k.orakel_auswahl == "alle"
+            if alle and offen and uhr() <= k.zeitlimit:
+                aus = _orakel_fragen(orakel, offen, x, theta, historie, pibar, zeiten, zaehler, orakel_zeilen)
+                for s in offen:
+                    if aus[s]["pi"] is not None:
+                        steigung[s] = np.asarray(aus[s]["pi"], dtype=float)
+            # Kandidaten mit Vorhersage aus dem inneren Modell (obere Schranke der Verletzung, ohne MILP); im Modus
+            # „alle“ für die Steigung des Orakels (sonst λ̄), wie später für die Steigung eines Netzes
             kand = []
-            for s in range(S):
-                if s in fertig:
-                    continue
+            for s in offen:
+                lam = steigung[s]
                 H = np.asarray(historie[s], dtype=float)
-                werte = H[:, :m] @ pibar + H[:, m]
+                werte = H[:, :m] @ lam + H[:, m]
                 p_stern = int(np.argmin(werte))
-                kand.append((s, float(werte[p_stern]) - pibar @ x - theta[s], H[p_stern]))
+                kand.append((s, float(werte[p_stern]) - lam @ x - theta[s], H[p_stern]))
             n_unbearb = len(kand)
             if k.sicher:                     # verlustfrei: echte Verletzung ≤ Vorhersage ≤ Annahmeschwelle
                 kand = [t for t in kand if t[1] > k.tol * (abs(thl[t[0]]) + 1)]
@@ -220,21 +253,13 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                     kand = [kand[i] for i in sorted(rng.choice(len(kand), size=n_wahl, replace=False))]
             zaehler["n_mittel_sicher_aus"] += n_unbearb - n_nach_sicher
             zaehler["n_mittel_auswahl_aus"] += n_nach_sicher - len(kand)
-            steigung = {s: pibar for s, _, _ in kand}
-            orakel_zeilen = []
-            if orakel is not None and kand and uhr() <= k.zeitlimit:
-                to = time.time()                 # Uhr steht: λ* für alle ausgewählten Szenarien parallel
-                aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]], pibar.copy())
-                              for s, _, _ in kand])
-                zeiten["orakel"] += time.time() - to
+            if orakel is not None and not alle and kand and uhr() <= k.zeitlimit:
+                # Schritt 4: Auswahl nach λ̄, λ* nur für die ausgewählten Szenarien
+                aus = _orakel_fragen(orakel, [s for s, _, _ in kand], x, theta, historie, pibar, zeiten, zaehler,
+                                     orakel_zeilen)
                 for s, _, _ in kand:
-                    r = aus[s]
-                    neu = r["pi"] is not None
-                    if neu:
-                        steigung[s] = np.asarray(r["pi"], dtype=float)
-                    zaehler["n_orakel" if neu else "n_orakel_ohne"] += 1
-                    orakel_zeilen.append([s, int(neu), None if r["h"] is None else round(float(r["h"]), 6),
-                                          r["milps"], round(r["zeit"], 3), r["grund"]])
+                    if aus[s]["pi"] is not None:
+                        steigung[s] = np.asarray(aus[s]["pi"], dtype=float)
             for s, vorhersage, punkt in kand:
                 if uhr() > k.zeitlimit:
                     break

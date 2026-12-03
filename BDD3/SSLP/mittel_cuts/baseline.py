@@ -50,7 +50,8 @@ def konfig(arm: str, zeit: float) -> dict:
     _t<s> = M1 Zeitlimit je λ̄-MILP, _b<β> = M4 Batchgröße, _z<a> = M2 Zufallsanteil, _v<a> = M3 Top-k-Anteil nach
     Vorhersage, _g / _gs = Startpunkt S1 / S2 (Folgelauf Startpunkt). lg_b<β> ohne „sicher“ = Lbb mit Batch β ohne λ̄
     (Kontrolle zu M4). Beispiel: lg_sicher_v0.5_b0.2 = M3 + M4. Endung _o = Orakel λ* statt λ̄ (Schritt 4),
-    z. B. lg_sicher_v0.5_b0.2_o."""
+    z. B. lg_sicher_v0.5_b0.2_o. Endung _oa = Orakel für alle unbearbeiteten Szenarien, Auswahl nach ĥ(λ*)
+    (Schritt 4b), danach optional _s<σ> = λ* gestört, z. B. lg_sicher_v0.5_b0.2_oa_s0.1."""
     if arm == "cl":
         return dict(early=True, zeitlimit=zeit)
     k = dict(zeitlimit=zeit, beta=0.05, eps=0.0, mittel=False)
@@ -64,7 +65,8 @@ def konfig(arm: str, zeit: float) -> dict:
     gesehen = set()
     for tk in teile:
         art = "g" if tk in ("g", "gs") else tk[0]
-        if art in gesehen or art not in "gtbzvo" or (art != "b" and not k.get("sicher")) or (art == "o" and tk != "o"):
+        if (art in gesehen or art not in "gtbzvos" or (art != "b" and not k.get("sicher"))
+                or (art == "o" and tk not in ("o", "oa")) or (art == "s" and k.get("orakel_auswahl") != "alle")):
             raise ValueError(f"unbekannter Arm {arm}")
         gesehen.add(art)
         if art == "g":
@@ -72,6 +74,11 @@ def konfig(arm: str, zeit: float) -> dict:
             continue
         if art == "o":
             k["orakel"] = True
+            if tk == "oa":
+                k["orakel_auswahl"] = "alle"
+            continue
+        if art == "s":
+            k["orakel_sigma"] = float(tk[1:])
             continue
         wert = float(tk[1:])
         if art == "t":
@@ -101,7 +108,7 @@ def einzellauf(ordner: Path) -> None:
         orakel = None
         if k.orakel:
             from mittel_cuts.orakel import Orakel
-            orakel = Orakel(inst.name, k.orakel_pool, k.orakel_budget)
+            orakel = Orakel(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma)
         try:
             erg = lg_lag(inst, k, ausgabe=ordner / "ergebnis", orakel=orakel)
         finally:
@@ -199,7 +206,16 @@ def kennzahlen(lauf: Path, arm: str, name: str, z: float, zeitlimit: float) -> d
     return k
 
 
-def bericht(laeufe: list[Path]) -> str:
+def _lambda_bar_arm(arm: str) -> str | None:
+    """Zum Orakel-Arm (_o, _oa, _oa_s<σ>) der λ̄-Arm gleicher Spezifikation, sonst None."""
+    teile = arm.split("_")
+    for i, tk in enumerate(teile):
+        if tk in ("o", "oa"):
+            return "_".join(teile[:i])
+    return None
+
+
+def bericht(laeufe: list[Path], ziel: Path | None = None) -> str:
     """Bericht über einen oder mehrere Läufe (Wellen). Je Instanz liefen alle Arme gleichzeitig im selben Lauf;
     zwischen den Wellen kann die Last verschieden sein, Vergleiche bleiben je Instanz gepaart."""
     from sslp_wirte.auswertung import PAPER, lesen
@@ -266,10 +282,13 @@ def bericht(laeufe: list[Path]) -> str:
             schnell = sum(d[n][a]["t1_wert"] < d[n][b]["t1_wert"] for n in namen)
             langsam = sum(d[n][a]["t1_wert"] > d[n][b]["t1_wert"] for n in namen)
             md.append(f"| {a} | {b} | {q:.3f} | {mx:.2f} | {n_ueber} | {schnell} / {langsam} |")
-    o_paare = [(a, a[:-2]) for a in arme if a.endswith("_o") and a[:-2] in arme]
+    o_paare = [(a, _lambda_bar_arm(a)) for a in arme
+               if _lambda_bar_arm(a) in arme and konfig(a, 1.0).get("orakel_sigma", 0.0) == 0]
     if o_paare:
-        md += ["", "**Regel O1 (Schritt 4):** Orakel-Arm gegen den λ̄-Arm gleicher Spezifikation: SGM-Verhältnis ≤ 0,90 "
-               "und kein Einzelverhältnis > 1,25 → Schritt 5 (Störungstest, Netz).", "",
+        md += ["", "**Regel O1 (Schritt 4 / 4b):** Orakel-Arm gegen den λ̄-Arm gleicher Spezifikation: SGM-Verhältnis "
+               "≤ 0,90 und kein Einzelverhältnis > 1,25 → Schritt 5 (Störungstest, Netz)."
+               + (f" **Zwischenstand auf {len(namen)} Instanzen; O1 gilt auf allen 16.**" if len(namen) < 16 else ""),
+               "",
                "| Orakel-Arm | λ̄-Arm | SGM-Verhältnis | schlechtestes Einzelverhältnis | Instanzen > 1,25 | "
                "schneller / langsamer | O1 |", "|---|---|--:|--:|--:|--:|---|"]
         for a, b in o_paare:
@@ -278,6 +297,23 @@ def bericht(laeufe: list[Path]) -> str:
             langsam = sum(d[n][a]["t1_wert"] > d[n][b]["t1_wert"] for n in namen)
             md.append(f"| {a} | {b} | {q:.3f} | {mx:.2f} | {n_ueber} | {schnell} / {langsam} | "
                       f"{'**erfüllt**' if q <= 0.90 and n_ueber == 0 else 'nicht erfüllt'} |")
+    s_arme = [a for a in arme if konfig(a, 1.0).get("orakel_sigma", 0.0) > 0 and _lambda_bar_arm(a) in arme]
+    if s_arme:
+        md += ["", "**Robustheit (Schritt 4b, gestörtes Orakel):** je σ-Arm gegen den λ̄-Arm und gegen das ungestörte "
+               "Orakel. Regel S1: bei σ = 0,1 SGM-Verhältnis zum λ̄-Arm ≤ 0,90 und mindestens 3 von 4 Instanzen schneller; "
+               "σ = 0,3 beschreibend.", "",
+               "| Arm | Bezug | SGM-Verhältnis | schlechtestes Einzelverhältnis | schneller / langsamer | S1 |",
+               "|---|---|--:|--:|--:|---|"]
+        for a in s_arme:
+            sig = konfig(a, 1.0)["orakel_sigma"]
+            for b in [_lambda_bar_arm(a)] + [x for x in arme if x == a.rsplit("_s", 1)[0]]:
+                q, mx, _, _ = regel(a, b, namen)
+                schnell = sum(d[n][a]["t1_wert"] < d[n][b]["t1_wert"] for n in namen)
+                langsam = sum(d[n][a]["t1_wert"] > d[n][b]["t1_wert"] for n in namen)
+                urteil = "–"
+                if b == _lambda_bar_arm(a) and abs(sig - 0.1) < 1e-9:
+                    urteil = "**erfüllt**" if q <= 0.90 and schnell >= 3 else "nicht erfüllt"
+                md.append(f"| {a} | {b} | {q:.3f} | {mx:.2f} | {schnell} / {langsam} | {urteil} |")
     if "lg" in arme and "cl" in arme:
         q, mx, _, _ = regel("lg", "cl", namen)
         md += [f"- **R0 (Kontrolle) lg schneller als cl** (Aussage von L&G): SGM-Verhältnis lg/cl {q:.3f} → "
@@ -391,7 +427,8 @@ def bericht(laeufe: list[Path]) -> str:
                       f"{_f(t_m / n_m if n_m else None, 3)} | {sum(k.get('n_start', 0) for k in ks)} / "
                       f"{sum(k.get('n_start_fehlt', 0) for k in ks)} |")
     text = "\n".join(md) + "\n"
-    ziel = laeufe[0] / "ERGEBNIS.md" if len(laeufe) == 1 else AUS / f"ERGEBNIS_{'+'.join(l.name for l in laeufe)}.md"
+    if ziel is None:
+        ziel = laeufe[0] / "ERGEBNIS.md" if len(laeufe) == 1 else AUS / f"ERGEBNIS_{'+'.join(l.name for l in laeufe)}.md"
     ziel.write_text(text, encoding="utf-8")
     return text
 
@@ -415,7 +452,7 @@ def main() -> None:
     ap.add_argument("--teil", default=None, help="i/n: jede n-te Instanz ab der i-ten (1-basiert) der Auswahl")
     ap.add_argument("--arme", default=",".join(ARME))
     ap.add_argument("--label", default="baseline")
-    ap.add_argument("--pool", type=int, default=8, help="Prozesse je Orakel-Arm (Endung _o)")
+    ap.add_argument("--pool", type=int, default=8, help="Prozesse je Orakel-Arm (Endung _o/_oa)")
     a = ap.parse_args()
     if a.was == "alle":
         inst = a.instanzen.split(",") if a.instanzen else WELLEN[a.welle]
