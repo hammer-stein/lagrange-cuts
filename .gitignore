@@ -49,6 +49,10 @@
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/
 
+!/BDD3/SSLP/reihung/
+/BDD3/SSLP/reihung/laeufe/*_rauch*/
+/BDD3/SSLP/reihung/laeufe/*_kalib*/
+
 !/BDD3/SSLP/daten/
 /BDD3/SSLP/daten/*
 !/BDD3/SSLP/daten/chen_luedtke/

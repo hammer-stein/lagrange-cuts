@@ -1,0 +1,105 @@
+# Reihungsverfahren: Protokoll (vorab festgelegt, 03.12.2026)
+
+Neues Verfahren aus RLS (Chen & Luedtke) und Lbb (Luo & Gao), mit einem Vorschlag λ'_s je Szenario (später Netz,
+hier Orakel λ*). Beschluss des Nutzers am 03.12.2026 abends; dieser erste Lauf ersetzt die Reihenfolge „erst 4b, dann
+Neues“: Teil A von Schritt 4b läuft im selben Lauf mit, Teil B ist zurückgestellt.
+
+## Herleitung in zwei Sätzen
+
+RLS trägt durch das innere Modell, die Suche in wenigen Dimensionen, den frühen Abbruch (δ) und den Achsenabschnitt
+aus der MILP-Schranke; diese Bausteine bleiben. Die Stillstandsprüfung (`mittel_cuts/AUSWERTUNG_ORAKEL.md`, Nachtrag)
+zeigt, dass die Endlücke von etwa 1 % an der Suche im Benders-Spann liegt; deshalb kommt der Ausgangspunkt der Suche
+und die Auswahl der Szenarien aus dem Vorschlag im ganzen Raum.
+
+## Verfahren (`reihung/wirt.py`)
+
+Gerüst wie Lbb (`sslp_wirte/lg.py`, [L1]–[L4]): Batch κ = ⌊β·|S|⌋, Master neu sobald die gelösten Szenarien einer
+Iteration zusammen positiv verletzt sind (ε = 0), Benders-Nachziehen einmal je τ = ⌈|S|/κ⌉ bearbeitete Batches,
+kein Frühabbruch, Ende nach einem vollen Durchlauf ohne Cut am selben x̂ oder bei 3.600 s.
+
+Je Iteration (Anker x̂, θ̂ aus dem Master):
+1. Vorschlag λ'_s für alle Szenarien.
+2. **Reihung** nach ĥ_s(λ'_s) = min_p(λ'_sᵀx_p + y_p) − λ'_sᵀx̂ − θ̂_s aus dem inneren Modell (kein MILP, kein
+   RstrMIP für alle). Die Batches sind die Abschnitte der Reihung.
+3. Je Szenario des obersten Batches: RstrMIP wählt nur die Basis (K = 10, kein Ausschluss), dann **zentrierte Suche
+   Z3** um λ'_s (wie NRLS, `sslp_wirte/zentriert.py`, δ = 0,5, α = 1). Cut = bester ausgewerteter Punkt,
+   Achsenabschnitt ObjBound, also gültig unabhängig vom Vorschlag.
+4. Kein Cut im Batch → nächster Batch der Reihung am selben x̂.
+
+Festlegungen, wo der Beschluss schweigt:
+- [R1] Szenario ohne Vorschlag (Orakel liefert kein λ*, bisher praktisch nie): Lbb-Separation für dieses Szenario.
+- [R2] Gleichstand in der Reihung: kleinere Szenarionummer zuerst.
+- [R3] Annahmeschwelle, Gewicht p_s im Stoppkriterium und Verletzung wie im Lbb-Wirt.
+
+## Orakel statt Netz (nur Prüfung)
+
+- λ* wie die Orakel-Labels und Schritt 4: ganzer Raum, α = 10·‖c‖₁, δ = 0,001, Budget 120 s, Uhr steht.
+- **Frisch** bekommt jedes Szenario λ*, bevor es separiert wird (am aktuellen x̂ und inneren Modell).
+- **Reihung:** λ* aller Szenarien wird erneuert, sobald seit der letzten Erneuerung |S| Szenarien bearbeitet wurden
+  (einmal je Durchlauf, in Iteration 1 sofort); dazwischen reiht der zuletzt gerechnete Vorschlag. Grund: frisch für
+  alle in jeder Iteration kostete etwa 80 CPU-h je Arm und Instanz. Ein Netz schlüge jede Iteration frisch vor; die
+  Reihung ist hier also eher schlechter als später, der Test also vorsichtig.
+- **Start der Suche** am zuletzt gerechneten exakten λ* des Szenarios (beim ersten Mal an der LP-Lösung wie C&L).
+  Das ändert nur die Rechenzeit des Orakels; die Suche endet wie immer am δ-Test. Kalibrierung siehe unten.
+- **Störung** wie Schritt 4b (`mittel_cuts.orakel.stoeren`, slog-Maß), z fest je (Instanz, Aufruf, Szenario).
+
+## Arme (4 Testinstanzen mit |S| = 50, alle gleichzeitig)
+
+| Arm | Inhalt |
+|---|---|
+| `cl` | RLS (Anschluss an NRLS) |
+| `lg` | Lbb, β = 5 %, **Messlatte** |
+| `lg_sicher_v0.5_b0.2` | NLbb mit λ̄ |
+| `reih_zent_b0.05_s0` | neu, σ = 0 (Obergrenze) |
+| `reih_zent_b0.05_s0.1` | neu, σ = 0,1, **Hauptarm** |
+| `reih_zent_b0.1_s0.1`, `reih_zent_b0.2_s0.1` | Batchgröße |
+| `reih_zent_b0.05_s0.3` | Robustheit, beschreibend |
+| `zykl_zent_b0.05_s0.1` | Ablation A1: Lbb-Batches reihum + zentrierte Suche (was bringt die Reihung?) |
+| `reih_rls_b0.05_s0.1` | Ablation A2: Reihung + Lbb-Separation ohne Vorschlag (was bringt die zentrierte Suche?) |
+| `lg_sicher_v0.5_b0.2_oa`, `_oa_s0.1`, `_oa_s0.3` | Schritt 4b Teil A (Regeln dort, `mittel_cuts/PROTOKOLL.md`) |
+
+## Regeln (vorab)
+
+Hauptgröße Zeit bis 1 % Lücke zu z* (nicht erreicht = 3.600 s), SGM mit Shift 10 s, Einzelverhältnis
+(t_a + 10)/(t_b + 10), alles gepaart im selben Lauf.
+
+- **G1 (Gewinn):** `reih_zent_b0.05_s0.1` gegen `lg`: SGM-Verhältnis ≤ 0,75, auf mindestens 3 von 4 Instanzen
+  schneller, kein Einzelverhältnis > 1,25. Erfüllt → dieselben Arme auf den 12 Instanzen mit |S| = 200, danach Netz.
+- **σ = 0:** `reih_zent_b0.05_s0` gegen `lg`. Präzisierung von „klar besser“ (vorab): SGM-Verhältnis ≤ 0,75. Sonst
+  Abbruchsignal für die Linie (Entscheidung beim Nutzer).
+- **Batch:** β = 5 % bleibt (Lbb-Wert, kein neuer Parameter), außer β = 10 % oder 20 % hat gegen den Hauptarm ein
+  SGM-Verhältnis ≤ 0,90.
+- **Ablation:** Ein Baustein gilt als begründet, wenn sein Wegfall (A1 bzw. A2 gegen den Hauptarm) das SGM-Verhältnis
+  auf ≥ 1,10 bringt.
+- **4b:** O1 (Zwischenstand auf 4 Instanzen) und S1 unverändert aus `mittel_cuts/PROTOKOLL.md`.
+- Beschreibend: σ = 0,3; neues Verfahren gegen 4b bei gleicher Störung; Endlücke, Abbrüche („kein_cut“ =
+  Stillstand), MILPs bis 1 %, s je MILP, Orakelkosten.
+
+## Ende der neuen Arme (Nutzerentscheid 03.12.2026)
+
+Mit Orakel wartet jede Iteration auf die frischen Suchen; die Wandzeit ist ein Vielfaches der Wirtsuhr (Rauchtest:
+120 s Wirtsuhr, 2.060 s Wand). Ohne weiteres Ende liefen die neuen Arme nach 1 % noch tagelang bis „kein_cut“ oder
+3.600 s Wirtsuhr. Deshalb enden die **neuen Arme** zusätzlich, sobald die Lücke zu z* nach einer Iteration
+≤ 0,5 % ist („ziel“), spätestens nach 12 h Wandzeit („wand“). Die Hauptgröße (Zeit bis 1 %) bleibt davon unberührt;
+berichtet wird zusätzlich die Zeit bis 0,5 %. Endlücke und Lücke bei 3.600 s der neuen Arme sind nicht mit den übrigen
+vergleichbar. z* steht fest im Code (`reihung/lauf.py`, aus den C&L-Dateien `_BnC.txt`, wie im Bericht). Bezugs- und
+4b-Arme laufen unverändert.
+
+## Ausführung
+
+Alle 13 Arme × 4 Instanzen gleichzeitig (Nutzerentscheid: alle Arme, Überbelegung am Anfang in Kauf genommen und im
+Bericht vermerkt). Orakel-Prozesse je Arm (nur Wandzeit): neue Arme 3 / 2 / 2 / 1 (sslp1_50_40_50 / sslp3_40_50_50 /
+sslp2_30_70_50 / sslp1_20_100_50), 4b-Arme 4 / 2 / 3 / 1. Siehe `AUFTRAG_REIHUNG.md`. Bericht auf dem Mac:
+`python -m reihung.lauf bericht reihung/laeufe/<lauf>`.
+
+## Kalibrierung (Mac, 03.12.2026)
+
+`reih_zent_b0.05_s0.1` auf sslp1_20_100_50, 120 s Wirtsuhr, Pool 3 (Mac zugleich anders belastet):
+- 108 Iterationen, 216 Separationen, alle mit Cut, alle aus dem obersten Batch; 1,14 MILPs je Separation (meist
+  bleibt der Cut der Vorschlag selbst); 1,1 s Wirtsuhr je Iteration.
+- Suchen: frisch 8,5 s im Mittel (Median 6,6 s), Erneuerung 11,1 s; Erneuerung ab der LP-Lösung 11,8 s, ab dem
+  letzten λ* 10,4 bzw. 11,3 s. Der Start am letzten λ* spart also wenig (5–10 %); er bleibt, weil er nichts ändert
+  außer der Orakelzeit.
+- Wand 2.060 s für 120 s Wirtsuhr. Hochrechnung WS08 (s je Suche aus Schritt 4: 6,8 / 16,5 / 21,8 / 38,2 s): je
+  Iteration etwa 1,3 · t (zwei Suchen parallel) plus anteilig die Erneuerung; sslp1_50_40_50 bis 0,5 % bei
+  300–450 Iterationen etwa 6–10 h, σ = 0,3 länger. Kritischer Pfad also etwa 8–12 h, begrenzt durch die 12-h-Grenze.
