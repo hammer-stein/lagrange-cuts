@@ -1,0 +1,45 @@
+{
+ "start": "2026-12-03T09:49:06+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\mittel_cuts\\baseline.py alle --teil 1/4 --arme lg,lg_sicher_v0.5_b0.2,lg_sicher_v0.5_b0.2_o --pool 10 --label orakel_1",
+ "instanzen": [
+  "sslp1_20_100_50",
+  "sslp1_20_100_200",
+  "sslp2_30_70_200",
+  "sslp3_40_50_200"
+ ],
+ "arme": [
+  "lg",
+  "lg_sicher_v0.5_b0.2",
+  "lg_sicher_v0.5_b0.2_o"
+ ],
+ "zeitlimit": 3600.0,
+ "pool": 10,
+ "verfahren": {
+  "lg": "LG_b0.05_e0_RstrMIP_K10_d0.5",
+  "lg_sicher_v0.5_b0.2": "LG_b0.2_e0_mittel_sicher_v0.5_RstrMIP_K10_d0.5",
+  "lg_sicher_v0.5_b0.2_o": "LG_b0.2_e0_mittel_sicher_v0.5_orakel_RstrMIP_K10_d0.5"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "gurobi": "10.0.3",
+ "rechner": {
+  "system": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 8 Stepping 2, AuthenticAMD",
+  "kerne_logisch": 128
+ },
+ "ende": "2026-12-03T11:18:50+01:00",
+ "rueckgaben": {
+  "lg/sslp1_20_100_50": 0,
+  "lg_sicher_v0.5_b0.2/sslp1_20_100_50": 0,
+  "lg_sicher_v0.5_b0.2_o/sslp1_20_100_50": 0,
+  "lg/sslp1_20_100_200": 0,
+  "lg_sicher_v0.5_b0.2/sslp1_20_100_200": 0,
+  "lg_sicher_v0.5_b0.2_o/sslp1_20_100_200": 0,
+  "lg/sslp2_30_70_200": 0,
+  "lg_sicher_v0.5_b0.2/sslp2_30_70_200": 0,
+  "lg_sicher_v0.5_b0.2_o/sslp2_30_70_200": 0,
+  "lg/sslp3_40_50_200": 0,
+  "lg_sicher_v0.5_b0.2/sslp3_40_50_200": 0,
+  "lg_sicher_v0.5_b0.2_o/sslp3_40_50_200": 0
+ }
+}
