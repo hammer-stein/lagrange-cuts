@@ -12,11 +12,30 @@ Privates Repo. Es enthält nicht das ganze Projekt, sondern nur, was die aktuell
    und auswerten.
 4. **Aufräumen (Mac):** Was kein Folgeschritt mehr braucht, aus dem Repo nehmen (`git rm --cached`, lokal bleibt es).
 
+**Regel für alle neuen Läufe (Nutzerentscheid 04.12.2026): Meilensteine zum Wiederanlauf.** Jeder lange Lauf sichert
+regelmäßig einen Zwischenstand, aus dem er nach einem Abbruch an dieser Stelle weiterlaufen kann, statt von vorn zu
+beginnen, und dokumentiert ausreichend, um Teilstände auswerten zu können. Anlass: Der Reihungslauf
+`20261203-232550_reihung` brach nach 11,2 h ab; 8 von 52 Kombinationen mussten von vorn gerechnet werden, weil die
+Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Mindestens nötig:
+- **Zwischenstand je Meilenstein** (z. B. alle N Iterationen oder alle 15–30 min Wandzeit), atomar geschrieben (erst
+  temporär, dann umbenennen): Master mit allen Lagrange- und Benders-Cuts (Koeffizienten, Achsenabschnitte), inneres
+  Modell je Szenario (Historie), λ*/λ'-Cache des Orakels, λ̄, Zähler, Uhren (Wirtsuhr, Orakelzeit, Wandzeit), Verlauf
+  bisher, Zustand der Batches/Reihung und ggf. Zufallszustände.
+- **Fortsetzen** per Schalter (z. B. `--fortsetzen <ordner>`), der ab dem letzten Meilenstein weiterrechnet und die
+  Uhren fortschreibt; Protokolldateien werden fortgesetzt, nicht gelöscht.
+- **Laufende Dokumentation:** untere Schranke und Uhren je Iteration in die Verlaufsdatei (nicht erst am Ende in
+  `ergebnis.json`), `stdout` ungepuffert; der Treiber schreibt Rückgaben fortlaufend in `meta.json`, nicht erst am
+  Ende.
+- **Rauchtest des Wiederanlaufs** in jedem Auftrag: Lauf nach einigen Meilensteinen abbrechen, fortsetzen, prüfen,
+  dass der Pfad derselbe ist wie ohne Abbruch.
+
 ## Aktuelle Läufe
 
 1. **Reihungsverfahren mit Orakel und Schritt 4b Teil A (SSLP, ein Lauf ohne Zwischenfreigabe):** Auftrag
    `BDD3/SSLP/reihung/AUFTRAG_REIHUNG.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md`. Belegt fast alle Kerne,
    nichts daneben starten. **Ersetzt vorerst den 4b-Nachtlauf:** dessen Teil A läuft hier mit.
+   **Stand 04.12.2026:** Teil 1 im Repo (9 vollständige Arme, `reihung/laeufe/20261203-232550_reihung/STAND.md`); die
+   4 übrigen Arme (8 Kombinationen) laufen nach einem Abbruch neu, Teil 2 folgt.
 2. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; Auftrag
    `BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL_ALLE.md`, Protokoll `BDD3/SSLP/mittel_cuts/PROTOKOLL.md`, „Schritt 4b“).
    `mittel_cuts.nacht_4b` nicht starten, bis der Nutzer es freigibt.
