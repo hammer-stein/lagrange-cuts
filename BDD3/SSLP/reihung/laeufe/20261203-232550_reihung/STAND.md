@@ -44,6 +44,20 @@ mit dem Hauptlauf exakt überein. Das Verfahren ist offenbar deterministisch; de
 nur die Wandzeiten unterscheiden sich. Erwartetes Ende: 04.12. etwa 23 Uhr (neue Arme an der 12-h-Grenze) bis 2 Uhr
 (4b-Arme, ohne Zeitgrenze).
 
+## Teil 2 (04.12.2026, nachmittags): Nachläufe beendet
+
+Auf Nutzerentscheid (Auftrag `reihung/AUFTRAG_VERGLEICH.md`, Phase 0) wurden alle 8 Nachläufe am 04.12. um 13:51
+beendet (`taskkill /T` auf den Starter, danach keine `python.exe` mehr). Sie werden ersetzt durch den Vergleichslauf
+(neue Arme `reih_zent_b0.05_s0.3`, `reih_rls_b0.05_s0.1`, mit `lg` und Hauptarm unter gleicher Last) und den
+4b-Neulauf (Arme `lg_sicher_v0.5_b0.2_oa_s0.1`, `_oa_s0.3`, Auftrag der NLbb-Sitzung).
+
+**In Teil 2 committet:** die im Hauptlauf fertigen Instanzen der 4 unvollständigen Arme, nur als Vergleich der
+MILP-Zahlen: `reih_zent_b0.05_s0.3` (sslp1_20_100, sslp2_30_70, sslp3_40_50), `reih_rls_b0.05_s0.1` (sslp1_20_100,
+sslp3_40_50), `lg_sicher_v0.5_b0.2_oa_s0.1` (sslp1_20_100, sslp3_40_50), `lg_sicher_v0.5_b0.2_oa_s0.3` (sslp3_40_50).
+
+**Nicht committet** (nur lokal auf der WS08): die 8 abgebrochenen Kombinationen mit `abgebrochen_20261204/`
+(Hauptlauf) und `nachlauf_beendet_20261204/` (beendeter Nachlauf) sowie `nachlauf.json` (ohne Ende und Rückgaben).
+
 ## Konsequenz (Nutzerentscheid 04.12.2026)
 
 Ab jetzt baut jeder Lauf **Meilensteine** ein: regelmäßig gesicherte Zwischenstände, aus denen er nach einem Abbruch
