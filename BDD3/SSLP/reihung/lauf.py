@@ -1,4 +1,4 @@
-"""Erster Lauf des Reihungsverfahrens mit Orakel (Protokoll `reihung/PROTOKOLL.md`), dazu Teil A von Schritt 4b.
+"""Erster Lauf von NLrb (Reihungsverfahren) mit Orakel (Protokoll `reihung/PROTOKOLL.md`), dazu Teil A von Schritt 4b.
 
 13 Arme auf den 4 Testinstanzen (|S| = 50), alle Arme aller Instanzen gleichzeitig in einem Laufordner, 3.600 s
 Wirtsuhr, Gurobi 10.0.3, 1 Thread je Wirt:
@@ -226,7 +226,7 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
     zl = meta.get("ende_neu", {}).get("ziel_luecke", ZIEL_LUECKE)
     last = (" Anfangs war die WS08 überbelegt (Nutzerentscheid), frühe Arme (cl, lg, λ̄) messen also unter höherer "
             "Last als spät endende." if f"{LBAR}_oa" in meta["arme"] else "")
-    md = [f"# Reihungsverfahren mit Orakel: Ergebnis `{lauf.name}`", "",
+    md = [f"# NLrb (Reihungsverfahren) mit Orakel: Ergebnis `{lauf.name}`", "",
           f"Lauf `{lauf.name}`, Rechner {meta['rechner']['system']}, Gurobi {meta['gurobi']}, Zeitlimit {T:.0f} s "
           f"(Wirtsuhr, Orakel bei angehaltener Uhr), {len(namen)} Instanzen × {len(arme)} Arme, alle gleichzeitig. "
           f"Lücke in % zu z* (C&L `_BnC.txt`). Hauptgröße: Zeit bis {SCHWELLE:g} % Lücke, nicht erreicht = {T:.0f} s, "

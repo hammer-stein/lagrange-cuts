@@ -1,4 +1,10 @@
-# Reihungsverfahren: Protokoll (vorab festgelegt, 03.12.2026)
+# NLrb (Neural Lagrangian cuts by ranked batch): Protokoll (vorab festgelegt, 03.12.2026)
+
+**Name (Nutzerentscheid 04.12.2026):** Das Verfahren heißt **NLrb**, Neural Lagrangian cuts by ranked batch. Es ist
+unser eigenes Verfahren. Das Gerüst stammt aus Lbb, neu sind die Batches als Abschnitte der Reihung nach ĥ_s; das N
+steht wie bei NRLS für die zentrierte Suche um den Netzvorschlag. Auch die Prüfung mit Orakel statt Netz ist NLrb
+(das Orakel vertritt das Netz); eine Variante ohne N gibt es nicht. Im Code heißt es weiter Reihungsverfahren
+(`reihung/`, Arme `reih_zent_…`), damit die Läufe lesbar bleiben.
 
 Neues Verfahren aus RLS (Chen & Luedtke) und Lbb (Luo & Gao), mit einem Vorschlag λ'_s je Szenario (später Netz,
 hier Orakel λ*). Beschluss des Nutzers am 03.12.2026 abends; dieser erste Lauf ersetzt die Reihenfolge „erst 4b, dann

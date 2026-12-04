@@ -31,7 +31,7 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
 
 ## Aktuelle Läufe
 
-1. **Reihungsverfahren mit Orakel und Schritt 4b Teil A (SSLP, ein Lauf ohne Zwischenfreigabe):** Auftrag
+1. **NLrb (Reihungsverfahren) mit Orakel und Schritt 4b Teil A (SSLP, ein Lauf ohne Zwischenfreigabe):** Auftrag
    `BDD3/SSLP/reihung/AUFTRAG_REIHUNG.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md`. Belegt fast alle Kerne,
    nichts daneben starten. **Ersetzt vorerst den 4b-Nachtlauf:** dessen Teil A läuft hier mit.
    **Stand 04.12.2026:** Teil 1 im Repo (9 vollständige Arme, `reihung/laeufe/20261203-232550_reihung/STAND.md`). Alle

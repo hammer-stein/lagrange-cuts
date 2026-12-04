@@ -1,4 +1,4 @@
-"""Wirt des Reihungsverfahrens (Beschluss 03.12.2026, Protokoll `reihung/PROTOKOLL.md`).
+"""Wirt von NLrb, Neural Lagrangian cuts by ranked batch (Beschluss 03.12.2026, Protokoll `reihung/PROTOKOLL.md`).
 
 Gerüst wie Lbb (`sslp_wirte.lg`, Luo & Gao Alg. 3.1, Festlegungen [L1]–[L4]): Batches der Größe κ = ⌊β·|S|⌋, Master
 neu, sobald die in dieser Iteration gelösten Szenarien zusammen eine positive Verletzung haben (ε = 0), Benders-
