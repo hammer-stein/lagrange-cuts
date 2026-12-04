@@ -137,3 +137,23 @@ Rückgaben fortlaufend in `meta.json`).
 
 Geschätzte Dauer 3–3,5 h (kritischer Pfad: σ = 0,3 und Hauptarm auf sslp1_50_40_50, je Iteration zwei Suchen
 nacheinander abzuwarten; Hauptarm dort im Hauptlauf 193 Iterationen bis 1 %).
+
+**Ergebnis (04.12.2026, WS08, Lauf `20261204-135647_vergleich`, 13:57–20:45 Uhr, alle 16 Rückgaben 0; Bericht
+`laeufe/20261204-135647_vergleich/ERGEBNIS.md`):**
+- **G1 bestätigt:** Hauptarm gegen `lg` SGM 0,530 (Hauptlauf 0,591), 4/4 schneller, schlechtestes Einzel 0,86.
+- **A2: zentrierte Suche begründet**, deutlich: `reih_rls_b0.05_s0.1` gegen den Hauptarm 1,858 (Schwelle 1,10),
+  1/3, zwei Einzel > 1,25. A2 gegen `lg` 0,985: Die Reihung allein bringt ohne Vorschlag in der Suche fast nichts;
+  der Gewinn kommt aus der zentrierten Suche um λ'. Mit A1 (1,101, Hauptlauf) trägt die Reihung also etwa 10 %, die
+  zentrierte Suche den Rest. A2 bleibt auf sslp1_50_40_50 wie `lg` hängen (kein_cut bei 1,31 %).
+- **σ = 0,3 (beschreibend):** gegen den Hauptarm 1,424, 0/4 schneller; gegen `lg` 0,755, 2/2, schlechtestes Einzel
+  1,10. Die MILPs bis 1 % liegen mit σ = 0,3 auf dem Niveau von `lg` (1297/2383/1312 gegen 1117/2389/1297), mit
+  σ = 0,1 bei etwa der Hälfte. σ = 0,3 erreicht 1 % aber auch auf sslp1_50_40_50, wo `lg` hängen bleibt. Reihe der
+  SGM gegen `lg`: σ 0 → 0,236 (Hauptlauf), σ 0,1 → 0,53–0,59, σ 0,3 → 0,755. Das Netz sollte also deutlich unter
+  σ = 0,3 liegen.
+- **Determinismus erfüllt:** Für alle 12 Paare aus Arm und Instanz, die in beiden Läufen 1 % erreichen, ist der Pfad der
+  unteren Schranke bis 1 % bitgleich (MILPs bis 1 % und Iteration gleich, nur die Zeiten unterscheiden sich wegen
+  anderer Last, meist um 5–15 % kürzer, einmal länger). `lg` auf sslp1_50_40_50 rechnet bitgleich bis zum
+  Zeitlimit des Hauptlaufs (Iteration 530, dort 3.600 s); ohne Zeitdruck endet `lg` dort nach 547 Iterationen mit
+  kein_cut bei 1,08 %. Das Hängenbleiben von `lg` auf dieser Instanz ist also strukturell, nicht eine Frage der Zeit.
+- **Abdeckung ([R4]):** Hauptarm je LP-Phase im Median 39–48 von 50, längste Wartezeit 62–88 Iterationen; A2 nur
+  12–33 von 50, Wartezeit bis 437 (der RstrMIP-Ausschluss bündelt die Bearbeitung noch stärker).
