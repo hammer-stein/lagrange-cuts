@@ -30,6 +30,15 @@ Festlegungen, wo der Beschluss schweigt:
 - [R1] Szenario ohne Vorschlag (Orakel liefert kein λ*, bisher praktisch nie): Lbb-Separation für dieses Szenario.
 - [R2] Gleichstand in der Reihung: kleinere Szenarionummer zuerst.
 - [R3] Annahmeschwelle, Gewicht p_s im Stoppkriterium und Verletzung wie im Lbb-Wirt.
+- [R4] LP-Phase (Benders-Nachziehen) nach Anzahl wie Lbb [L3]: nach τ bearbeiteten Batches, also nach |S|
+  bearbeiteten Plätzen, nicht erst wenn jedes Szenario einmal dran war. Bei Lbb ist beides dasselbe, weil die Batches
+  reihum laufen. Bei der Reihung kann ein Szenario mehrfach drankommen und ein anderes länger warten. Das ist gewollt
+  (gierige Auswahl nach ĥ). Gültigkeit und Ende sind davon nicht berührt: Die LP-Phase rechnet ohnehin über alle
+  Szenarien, und „kein_cut“ verlangt einen vollen Durchlauf über alle |S| am selben x̂. Der Bericht weist die
+  Abdeckung je LP-Phase und die längste Wartezeit aus (Nachtrag 04.12.2026; Teil 1: nie ein Szenario ausgelassen,
+  im Hauptarm Median 36–44 von 50 je LP-Phase, Wartezeit bis 92 Iterationen bei τ = 25). Mit dem Netz beobachten:
+  Ein schlechter Vorschlag λ_NN senkt ĥ_s und kann genau dort Wartezeit erzeugen, wo das Netz schwach ist. Eine
+  Absicherung (z. B. ein Platz je Batch für das am längsten wartende Szenario) erst bei Bedarf.
 
 ## Orakel statt Netz (nur Prüfung)
 

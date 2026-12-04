@@ -174,6 +174,36 @@ def _reihung_zeilen(lauf: Path, arm: str, name: str) -> tuple[list, list, list]:
             [j["it"] for j in js if j["auffrischung"]])
 
 
+def _abdeckung(lauf: Path, arm: str, name: str, verlauf: list, beta: float) -> dict | None:
+    """Abdeckung der Szenarien: Die Reihung wählt je Iteration neu, die LP-Phase (Benders-Nachziehen, Lbb [L3]) kommt
+    aber wie bei Lbb nach τ = ⌈|S|/κ⌉ bearbeiteten Batches. Gezählt wird, wie viele verschiedene Szenarien zwischen zwei
+    LP-Phasen bearbeitet wurden (Lbb: immer |S|) und wie lange ein Szenario höchstens auf die nächste Bearbeitung wartet
+    (Iterationen, offene Wartezeit bis zum Ende eingeschlossen; Lbb: τ)."""
+    p = lauf / arm / name / "reihung.jsonl"
+    if not p.exists():
+        return None
+    js = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
+    S = int(name.split("_")[-1])
+    kappa = max(1, math.floor(beta * S + 1e-9))
+    tau = math.ceil(S / kappa)
+    batches = {w["runde"]: w["batches"] for w in verlauf}
+    letzte, warte, phasen, aktuell, seit = {}, 0, [], set(), 0
+    for j in js:
+        it = j["it"]
+        for r in j["zeilen"]:
+            s = r[0]
+            warte = max(warte, it - letzte.get(s, 0))         # erste Bearbeitung zählt ab Iteration 0
+            letzte[s] = it
+            aktuell.add(s)
+        seit += batches.get(it, 0)
+        if seit >= tau:
+            phasen.append(len(aktuell))
+            aktuell, seit = set(), 0
+    ende = js[-1]["it"] if js else 0                          # offene Wartezeiten bis zum Ende zählen mit
+    warte = max([warte] + [ende - letzte.get(s, 0) for s in range(S)])
+    return dict(S=S, tau=tau, nie=S - len(letzte), warte=warte, phasen=phasen)
+
+
 def bericht(lauf: Path, ziel: Path | None = None) -> str:
     from mittel_cuts.baseline import SCHWELLE, SHIFT, _f, kennzahlen, sgm
     from sslp_wirte.auswertung import PAPER, lesen
@@ -300,8 +330,8 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
         for a in neue:
             Z, auffr = [], 0
             for n in namen:
-                zl, _, af = _reihung_zeilen(lauf, a, n)
-                Z += zl
+                zz, _, af = _reihung_zeilen(lauf, a, n)
+                Z += zz
                 auffr += len(af)
             sep = [r for r in Z if r[6] != "rstr"]
             cuts = [r for r in sep if r[9]]
@@ -312,6 +342,20 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
                       f"{sum(r[1] == 0 for r in cuts) / max(len(cuts), 1):.0%} | {milps / max(len(sep), 1):.2f} | "
                       f"{_f(t_u / milps if milps else None, 3)} | {_f(float(np.median(quot)) if quot else None)} | "
                       f"{auffr} |")
+        md += ["", "## Neue Arme: Abdeckung der Szenarien", "",
+               "Je Instanz: Szenarien nie bearbeitet / längste Wartezeit eines Szenarios auf die nächste Bearbeitung "
+               "(Iterationen) / verschiedene Szenarien je LP-Phase (Median, Minimum) von |S|. Die LP-Phase kommt wie "
+               "bei Lbb nach τ = ⌈|S|/κ⌉ bearbeiteten Batches; mit festen Batches reihum (Lbb, A1) ist jede LP-Phase "
+               "voll abgedeckt und die Wartezeit höchstens τ. Gezählt sind alle bearbeiteten Szenarien (A2: auch nach "
+               "RstrMIP-Ausschluss); Lauf bis zum Ende des Arms.", "",
+               "| Arm | τ | " + " | ".join(namen) + " |", "|---|--:|" + "---|" * len(namen)]
+        for a in neue:
+            ab = [_abdeckung(lauf, a, n, d[n][a]["e"]["verlauf"], konfig(a, T)["beta"]) for n in namen]
+            zelle = lambda x: ("–" if x is None else f"{x['nie']} / {x['warte']} / "
+                               + (f"{statistics.median(x['phasen']):.0f}, {min(x['phasen'])} von {x['S']}"
+                                  if x["phasen"] else f"– von {x['S']}"))
+            taus = sorted({x["tau"] for x in ab if x})
+            md.append(f"| {a} | {', '.join(map(str, taus))} | " + " | ".join(zelle(x) for x in ab) + " |")
         md += ["", "## Orakel der neuen Arme (Summe über Instanzen)", "",
                "| Arm | Suchen | ohne λ* | s je Suche (Mittel / Median / Max) | MILPs je Suche (Median) | "
                "Orakelzeit (h) | Wandzeit (h) |", "|---|--:|--:|--:|--:|--:|--:|"]
