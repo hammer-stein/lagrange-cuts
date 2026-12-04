@@ -101,7 +101,7 @@ def einzellauf(ordner: Path) -> None:
 
 
 def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: int | None = None,
-         wand: float = WAND_MAX) -> Path:
+         wand: float = WAND_MAX, ziel: float = ZIEL_LUECKE) -> Path:
     import gurobipy
     from reihung.wirt import KonfigR
     from sslp_wirte.cl import KonfigCL
@@ -115,7 +115,7 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: i
             job.mkdir(parents=True)
             kf = konfig(arm, zeit)
             if neu(arm):
-                kf.update(z_stern=Z_STERN.get(name), ziel_luecke=ZIEL_LUECKE, wand_max=wand)
+                kf.update(z_stern=Z_STERN.get(name), ziel_luecke=ziel, wand_max=wand)
             if orakel_arm(arm):
                 kf["orakel_pool"] = pools[f"{arm}/{name}"] = pool_von(arm, name, pool)
             (job / "auftrag.json").write_text(json.dumps({"instanz": name, "arm": arm, "konfig": kf}, indent=1),
@@ -127,7 +127,8 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: i
         return (KonfigR(**kf) if neu(a) else KonfigCL(**kf) if a == "cl" else KonfigLG(**kf)).name()
 
     meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
-            "arme": arme, "zeitlimit": zeit, "pools": pools, "ende_neu": {"ziel_luecke": ZIEL_LUECKE, "wand_max": wand}, "verfahren": {a: verfahren(a) for a in arme},
+            "arme": arme, "zeitlimit": zeit, "pools": pools, "ende_neu": {"ziel_luecke": ziel, "wand_max": wand},
+            "verfahren": {a: verfahren(a) for a in arme},
             "python": platform.python_version(), "numpy": np.__version__,
             "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
             "rechner": {"system": platform.platform(), "cpu": platform.processor() or platform.machine(),
@@ -135,11 +136,21 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: i
     (lauf / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Lauf: {lauf} ({len(jobs)} Läufe gleichzeitig, {sum(pools.values())} Orakel-Prozesse)", flush=True)
 
+    import threading
+    sperre = threading.Lock()
+    meta["rueckgaben"] = {}
+
     def ausfuehren(job: Path) -> int:
         with open(job / "stdout.log", "w", encoding="utf-8") as log:
             r = subprocess.run([sys.executable, "-m", "reihung.lauf", "_einzel", str(job)], cwd=SSLP,
-                               stdout=log, stderr=subprocess.STDOUT, env=os.environ | {"PYTHONUTF8": "1"})
+                               stdout=log, stderr=subprocess.STDOUT,
+                               env=os.environ | {"PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"})
         print(f"[{dt.datetime.now():%H:%M:%S}] {job.parent.name}/{job.name}: Rückgabe {r.returncode}", flush=True)
+        with sperre:                         # Rückgaben fortlaufend in meta.json (Regel 04.12.2026)
+            meta["rueckgaben"][f"{job.parent.name}/{job.name}"] = r.returncode
+            tmp = lauf / "meta.json.tmp"
+            tmp.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp, lauf / "meta.json")
         return r.returncode
 
     with ThreadPoolExecutor(len(jobs)) as ex:
@@ -168,6 +179,9 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
     from sslp_wirte.auswertung import PAPER, lesen
     meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
     T, arme, namen = meta["zeitlimit"], meta["arme"], meta["instanzen"]
+    # Teilbericht: nur Arme, die auf allen Instanzen fertig sind (z. B. nach Abbruch, Lauf 03./04.12.)
+    fehlen = [a for a in arme if not all((lauf / a / n / "ergebnis.json").exists() for n in namen)]
+    arme = [a for a in arme if a not in fehlen]
     d = {n: {a: kennzahlen(lauf, a, n, lesen(PAPER / f"{n}_BnC.txt")[1], T) for a in arme} for n in namen}
 
     def vergleich(a: str, b: str) -> dict:
@@ -179,17 +193,22 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
                     einzel=", ".join(f"{e:.2f}" for e in einzel))
 
     da = lambda a: a in arme
-    md = ["# Reihungsverfahren mit Orakel und Schritt 4b Teil A: Ergebnis", "",
+    zl = meta.get("ende_neu", {}).get("ziel_luecke", ZIEL_LUECKE)
+    last = (" Anfangs war die WS08 überbelegt (Nutzerentscheid), frühe Arme (cl, lg, λ̄) messen also unter höherer "
+            "Last als spät endende." if f"{LBAR}_oa" in meta["arme"] else "")
+    md = [f"# Reihungsverfahren mit Orakel: Ergebnis `{lauf.name}`", "",
           f"Lauf `{lauf.name}`, Rechner {meta['rechner']['system']}, Gurobi {meta['gurobi']}, Zeitlimit {T:.0f} s "
           f"(Wirtsuhr, Orakel bei angehaltener Uhr), {len(namen)} Instanzen × {len(arme)} Arme, alle gleichzeitig. "
           f"Lücke in % zu z* (C&L `_BnC.txt`). Hauptgröße: Zeit bis {SCHWELLE:g} % Lücke, nicht erreicht = {T:.0f} s, "
           f"SGM mit Shift {SHIFT:g} s. Einzelverhältnis = (t_a + {SHIFT:g}) / (t_b + {SHIFT:g}). Regeln aus "
           "`reihung/PROTOKOLL.md` bzw. `mittel_cuts/PROTOKOLL.md` (Schritt 4b). Neue Arme enden zusätzlich bei "
-          f"Lücke ≤ {ZIEL_LUECKE:g} % („ziel“) oder nach {meta.get('ende_neu', {}).get('wand_max', WAND_MAX) / 3600:.1f} h "
+          f"Lücke ≤ {zl:g} % („ziel“) oder nach {meta.get('ende_neu', {}).get('wand_max', WAND_MAX) / 3600:.1f} h "
           "Wandzeit („wand“); Endlücke und Lücke bei 3.600 s sind für sie daher nicht mit den übrigen Armen "
-          "vergleichbar. Alle Arme liefen gleichzeitig; anfangs war die WS08 überbelegt (Nutzerentscheid), frühe "
-          "Arme (cl, lg, λ̄) messen also unter höherer Last als spät endende.", "",
-          "Verfahren: " + "; ".join(f"{a} = `{meta['verfahren'][a]}`" for a in arme), "", "## Vorab-Regeln", ""]
+          f"vergleichbar. Alle Arme liefen gleichzeitig.{last}", "",
+          "Verfahren: " + "; ".join(f"{a} = `{meta['verfahren'][a]}`" for a in arme), ""]
+    if fehlen:
+        md += [f"**Teilbericht:** noch nicht auf allen Instanzen fertig und hier weggelassen: {', '.join(fehlen)}.", ""]
+    md += ["## Vorab-Regeln", ""]
     zeile = lambda a, b, v, urteil: (f"| {a} | {b} | {v['q']:.3f} | {v['mx']:.2f} | {v['ueber']} | "
                                      f"{v['schnell']} / {v['langsam']} | {urteil} |")
     kopf = ["| Arm | Bezug | SGM-Verhältnis | schlechtestes Einzelverhältnis | Einzel > 1,25 | schneller / langsamer | "
@@ -230,6 +249,9 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
     for a in arme:
         if a != "lg" and da("lg"):
             md.append(zeile(a, "lg", vergleich(a, "lg"), "–"))
+    if da("reih_zent_b0.05_s0.3") and da(HAUPT):
+        md += ["", "**σ = 0,3 gegen den Hauptarm (σ = 0,1; beschreibend):**", ""] + kopf
+        md.append(zeile("reih_zent_b0.05_s0.3", HAUPT, vergleich("reih_zent_b0.05_s0.3", HAUPT), "–"))
     paare = [(f"reih_zent_b0.05_s{s}", f"{LBAR}_oa" + ("" if s == "0" else f"_s{s}")) for s in ("0", "0.1", "0.3")]
     paare = [(a, b) for a, b in paare if da(a) and da(b)]
     if paare:
@@ -257,11 +279,12 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
         md.extend(f"| {a} | " + " | ".join(wert(d[n][a]) for n in namen) + " |" for a in arme)
 
     def t05(k) -> str:
-        w = next((w for w in k["e"]["verlauf"] if 100 * (k["z"] - w["lb"]) / abs(k["z"]) <= ZIEL_LUECKE), None)
+        w = next((w for w in k["e"]["verlauf"] if 100 * (k["z"] - w["lb"]) / abs(k["z"]) <= zl), None)
         return _f(w["zeit"], 0) if w else "–"
 
     tabelle("Zeit bis 1 % (s)", lambda k: _f(k["t1"], 0))
-    tabelle(f"Zeit bis {ZIEL_LUECKE:g} % (s; neue Arme enden dort, Endlücken daher nicht vergleichbar)", t05)
+    if zl < 1:
+        tabelle(f"Zeit bis {zl:g} % (s; neue Arme enden dort, Endlücken daher nicht vergleichbar)", t05)
     tabelle("MILPs bis 1 %", lambda k: str(k["milps_1"]) if k["milps_1"] else "–")
     tabelle("Iterationen / Abbruch / Ende (s) / Endlücke (%)",
             lambda k: f"{k['runden']} / {k['abbruch']} / {k['zeit_ende']:.0f} / {_f(k['luecke_ende'])}")
@@ -318,9 +341,10 @@ def main() -> None:
     ap.add_argument("--label", default="reihung")
     ap.add_argument("--pool", type=int, default=None, help="einheitliche Poolgröße je Orakel-Arm (Rauchtest)")
     ap.add_argument("--wand", type=float, default=WAND_MAX, help="Wandzeitgrenze der neuen Arme in s")
+    ap.add_argument("--ziel", type=float, default=ZIEL_LUECKE, help="Ziel-Lücke der neuen Arme in %%")
     a = ap.parse_args()
     if a.was == "alle":
-        print(alle(a.instanzen.split(","), a.arme.split(","), a.zeit, a.label, a.pool, a.wand))
+        print(alle(a.instanzen.split(","), a.arme.split(","), a.zeit, a.label, a.pool, a.wand, a.ziel))
     else:
         print(bericht(a.lauf))
 

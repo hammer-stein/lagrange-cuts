@@ -103,3 +103,28 @@ sslp2_30_70_50 / sslp1_20_100_50), 4b-Arme 4 / 2 / 3 / 1. Siehe `AUFTRAG_REIHUNG
 - Wand 2.060 s für 120 s Wirtsuhr. Hochrechnung WS08 (s je Suche aus Schritt 4: 6,8 / 16,5 / 21,8 / 38,2 s): je
   Iteration etwa 1,3 · t (zwei Suchen parallel) plus anteilig die Erneuerung; sslp1_50_40_50 bis 0,5 % bei
   300–450 Iterationen etwa 6–10 h, σ = 0,3 länger. Kritischer Pfad also etwa 8–12 h, begrenzt durch die 12-h-Grenze.
+
+## Vergleichslauf σ = 0,3 und A2 (vorab festgelegt, 04.12.2026)
+
+**Anlass:** Der Hauptlauf `20261203-232550_reihung` brach nach 11,2 h ab (`STAND.md` dort). Die Arme
+`reih_zent_b0.05_s0.3` und `reih_rls_b0.05_s0.1` (A2) fehlten auf 1 bzw. 2 Instanzen; ihr Nachlauf unter viel
+geringerer Last hätte Zeiten geliefert, die nicht mit dem Hauptlauf vergleichbar sind, und wäre erst nachts fertig.
+Nutzerentscheid: eigener Vergleichslauf, in dem alle nötigen Vergleiche unter gleicher Last laufen.
+
+**Arme:** `lg`, `reih_zent_b0.05_s0.1` (Hauptarm), `reih_zent_b0.05_s0.3`, `reih_rls_b0.05_s0.1` auf den 4
+Testinstanzen, alle gleichzeitig, Orakel-Pool 12 je Arm (die WS08 ist fast frei; die Poolgröße ändert nur die
+Wandzeit). Neue Arme enden schon bei 1 % Lücke (`--ziel 1`) oder 12 h; die Hauptgröße bleibt unberührt, die Zeit bis
+0,5 % entfällt. Code unverändert bis auf die laufende Dokumentation (Ausnahme von der Meilenstein-Regel der README,
+Nutzerentscheid: kurzer Lauf, nur laufende Dokumentation: `verlauf.jsonl` je Iteration, ungepufferte Ausgabe,
+Rückgaben fortlaufend in `meta.json`).
+
+**Regeln:**
+- **A2 (Ablation zentrierte Suche):** wie oben, `reih_rls_b0.05_s0.1` gegen den Hauptarm in diesem Lauf; begründet bei
+  SGM-Verhältnis ≥ 1,10.
+- **σ = 0,3:** beschreibend gegen `lg` und gegen den Hauptarm.
+- **Bestätigung G1:** Hauptarm gegen `lg` in diesem Lauf (unter anderer Last als im Hauptlauf), beschreibend.
+- **Determinismus:** `lg` und Hauptarm müssen dieselben Pfade wie im Hauptlauf rechnen (MILPs bis 1 % gleich); eine
+  Abweichung wird berichtet.
+
+Geschätzte Dauer 3–3,5 h (kritischer Pfad: σ = 0,3 und Hauptarm auf sslp1_50_40_50, je Iteration zwei Suchen
+nacheinander abzuwarten; Hauptarm dort im Hauptlauf 193 Iterationen bis 1 %).

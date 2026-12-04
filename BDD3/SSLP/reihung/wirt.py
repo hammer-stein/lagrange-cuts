@@ -76,6 +76,7 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
         ausgabe.parent.mkdir(parents=True, exist_ok=True)
         protokoll = ausgabe.parent / "reihung.jsonl"
         protokoll.unlink(missing_ok=True)
+        (ausgabe.parent / "verlauf.jsonl").unlink(missing_ok=True)
 
     def uhr() -> float:                  # Wirtsuhr: ohne die Zeit des Orakels
         return time.time() - t0 - zeiten["orakel"]
@@ -238,6 +239,10 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
                             basis_mittel=(sum(basisgroessen) / len(basisgroessen)) if basisgroessen else 0,
                             n_cuts=z.n_cuts, n_unter=z.n_unter, auffrischung=int(auffr), **zaehler, **dict(zeiten)))
         if protokoll is not None:
+            # laufende Dokumentation (Regel 04.12.2026): Schranke, Uhren und Zähler je Iteration sofort auf die Platte
+            with open(ausgabe.parent / "verlauf.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(dict(verlauf[-1], wand=time.time() - t0), default=float) + "\n")
+                fh.flush()
             with open(protokoll, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(dict(
                     it=it, auffrischung=int(auffr),
