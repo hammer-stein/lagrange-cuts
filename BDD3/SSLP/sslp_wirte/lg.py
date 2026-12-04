@@ -77,6 +77,7 @@ class KonfigLG(KonfigCL):
     orakel_budget: float = 120.0       # Zeitbudget je λ*-Suche in s (wie die Orakel-Labels)
     orakel_auswahl: str = "lambda_bar"  # "lambda_bar" (Schritt 4) oder "alle" (Schritt 4b: λ* für alle, Auswahl nach ĥ(λ*))
     orakel_sigma: float = 0.0    # Störung von λ* im slog-Maß (Schritt 4b; die Störung rechnet das Orakel selbst)
+    laufend: bool = False        # laufende Dokumentation: verlauf.jsonl je Iteration und Ausgabe (README-Regel 04.12.)
 
     def name(self) -> str:
         n = f"LG_b{self.beta:g}_e{self.eps:g}" + ("_mittel" if self.mittel else "")
@@ -136,6 +137,9 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
         ausgabe.parent.mkdir(parents=True, exist_ok=True)
         protokoll = ausgabe.parent / "mittel.jsonl"
         protokoll.unlink(missing_ok=True)
+    datei_verlauf = ausgabe.parent / "verlauf.jsonl" if (k.laufend and ausgabe is not None) else None
+    if datei_verlauf is not None:
+        datei_verlauf.unlink(missing_ok=True)
 
     def uhr() -> float:                  # Wirtsuhr: ohne die Zeit des Orakels
         return time.time() - t0 - zeiten["orakel"]
@@ -325,6 +329,10 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                             if basisgroessen else 0, n_cuts=z.n_cuts, n_unter=z.n_unter, mittel_milps=n_mittel_it,
                             mittel_cuts=n_mittel_cuts_it, verl_direkt=verl_direkt, verl_mittel=verl_mittel,
                             **zaehler, **dict(zeiten)))
+        if datei_verlauf is not None:
+            with open(datei_verlauf, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(verlauf[-1]) + "\n")
+            print(f"Iteration {it}: Zeit {verlauf[-1]['zeit']:.0f} s, LB {lb}", flush=True)
         if abbruch is None and uhr() >= k.zeitlimit:
             abbruch = "zeit"
 

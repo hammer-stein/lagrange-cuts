@@ -108,56 +108,101 @@ def einzellauf(ordner: Path) -> None:
         orakel = None
         if k.orakel:
             from mittel_cuts.orakel import Orakel
-            orakel = Orakel(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma)
+            orakel = Orakel(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma,
+                            cache=(ordner / "orakel_cache.jsonl") if a.get("cache") else None,
+                            abbruch_nach=a.get("orakel_abbruch", 0))
+            if orakel.alt:
+                print(f"Wiederanlauf: {len(orakel.alt)} Orakelaufrufe im Cache", flush=True)
         try:
             erg = lg_lag(inst, k, ausgabe=ordner / "ergebnis", orakel=orakel)
         finally:
             if orakel is not None:
+                print(f"Orakel-Cache: {orakel.treffer} Treffer, {orakel.abweichungen} Abweichungen, "
+                      f"{orakel.neu} neu gerechnet", flush=True)
                 orakel.schliessen()
     print(f"fertig: LB {erg['lb']}, Iterationen/Runden {erg['runden']}, Abbruch {erg['abbruch']}, "
           f"Zeit {erg['zeit']:.0f} s, Wandzeit {time.time() - t0:.0f} s", flush=True)
 
 
-def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: int = 8) -> Path:
+def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: int = 8, wiederanlauf: bool = False,
+         fortsetzen: Path | None = None, orakel_abbruch: int = 0) -> Path:
+    """Alle Arme × Instanzen gleichzeitig. `wiederanlauf`: Arme des L&G-Wirts dokumentieren laufend
+    (`verlauf.jsonl`) und Orakel-Arme schreiben jeden Orakelaufruf sofort in `orakel_cache.jsonl`. `fortsetzen`:
+    bestehender Laufordner; fertige Jobs (mit `ergebnis.json`) werden übersprungen, die übrigen rechnen von vorn mit
+    den Orakelantworten aus dem Cache (gleicher Pfad, nur die Wirtszeit geht verloren). Rückgaben stehen fortlaufend in
+    `meta.json`. `orakel_abbruch` (nur Rauchtest): Orakel-Arme brechen nach so vielen Orakelaufrufen ab; beim
+    Fortsetzen wird der Schalter in den Aufträgen wieder auf 0 gesetzt."""
+    import threading
     import gurobipy
     from sslp_wirte.cl import KonfigCL
     from sslp_wirte.lg import KonfigLG
     jetzt = dt.datetime.now().astimezone()
-    lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
-    jobs = []
-    for name in instanzen:
-        for arm in arme:
-            job = lauf / arm / name
-            job.mkdir(parents=True)
-            kf = konfig(arm, zeit)
-            if kf.get("orakel"):
-                kf["orakel_pool"] = pool
-            (job / "auftrag.json").write_text(json.dumps({"instanz": name, "arm": arm, "konfig": kf}, indent=1),
-                                              encoding="utf-8")
-            jobs.append(job)
-    meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
-            "arme": arme, "zeitlimit": zeit, "pool": pool if any(konfig(a, zeit).get("orakel") for a in arme) else None,
-            "verfahren": {a: (KonfigCL(**konfig(a, zeit)).name() if a == "cl" else KonfigLG(**konfig(a, zeit)).name())
-                          for a in arme},
-            "python": platform.python_version(), "numpy": np.__version__,
-            "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
-            "rechner": {"system": platform.platform(), "cpu": platform.processor() or platform.machine(),
-                        "kerne_logisch": os.cpu_count()}}
-    (lauf / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+    if fortsetzen is not None:
+        lauf = fortsetzen
+        meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
+        alle_jobs = [lauf / arm / name for name in meta["instanzen"] for arm in meta["arme"]]
+        jobs = [j for j in alle_jobs if not (j / "ergebnis.json").exists()]
+        for j in jobs:
+            af = json.loads((j / "auftrag.json").read_text(encoding="utf-8"))
+            if af.get("orakel_abbruch"):
+                af["orakel_abbruch"] = 0
+                (j / "auftrag.json").write_text(json.dumps(af, indent=1), encoding="utf-8")
+        meta.setdefault("fortsetzungen", []).append(jetzt.isoformat(timespec="seconds"))
+    else:
+        lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
+        jobs = []
+        for name in instanzen:
+            for arm in arme:
+                job = lauf / arm / name
+                job.mkdir(parents=True)
+                kf = konfig(arm, zeit)
+                if kf.get("orakel"):
+                    kf["orakel_pool"] = pool
+                af = {"instanz": name, "arm": arm, "konfig": kf}
+                if wiederanlauf and arm != "cl":
+                    kf["laufend"] = True
+                    if kf.get("orakel"):
+                        af.update(cache=True, orakel_abbruch=orakel_abbruch)
+                (job / "auftrag.json").write_text(json.dumps(af, indent=1), encoding="utf-8")
+                jobs.append(job)
+        meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
+                "arme": arme, "zeitlimit": zeit,
+                "pool": pool if any(konfig(a, zeit).get("orakel") for a in arme) else None,
+                "wiederanlauf": wiederanlauf,
+                "verfahren": {a: (KonfigCL(**konfig(a, zeit)).name() if a == "cl" else KonfigLG(**konfig(a, zeit)).name())
+                              for a in arme},
+                "python": platform.python_version(), "numpy": np.__version__,
+                "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
+                "rechner": {"system": platform.platform(), "cpu": platform.processor() or platform.machine(),
+                            "kerne_logisch": os.cpu_count()}}
+    meta.setdefault("rueckgaben", {})
+    sperre = threading.Lock()
+
+    def meta_schreiben() -> None:
+        tmp = lauf / "meta.json.tmp"
+        tmp.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, lauf / "meta.json")
+
+    meta_schreiben()
     print(f"Lauf: {lauf} ({len(jobs)} Läufe gleichzeitig)", flush=True)
 
     def ausfuehren(job: Path) -> int:
-        with open(job / "stdout.log", "w", encoding="utf-8") as log:
-            r = subprocess.run([sys.executable, "-m", "mittel_cuts.baseline", "_einzel", str(job)], cwd=SSLP,
-                               stdout=log, stderr=subprocess.STDOUT, env=os.environ | {"PYTHONUTF8": "1"})
+        with open(job / "stdout.log", "a" if fortsetzen is not None else "w", encoding="utf-8") as log:
+            r = subprocess.run([sys.executable, "-u", "-m", "mittel_cuts.baseline", "_einzel", str(job)], cwd=SSLP,
+                               stdout=log, stderr=subprocess.STDOUT,
+                               env=os.environ | {"PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"})
         print(f"[{dt.datetime.now():%H:%M:%S}] {job.parent.name}/{job.name}: Rückgabe {r.returncode}", flush=True)
+        with sperre:
+            meta["rueckgaben"][f"{job.parent.name}/{job.name}"] = r.returncode
+            meta_schreiben()
         return r.returncode
 
-    with ThreadPoolExecutor(len(jobs)) as ex:
-        codes = list(ex.map(ausfuehren, jobs))
+    codes = []
+    if jobs:
+        with ThreadPoolExecutor(len(jobs)) as ex:
+            codes = list(ex.map(ausfuehren, jobs))
     meta["ende"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    meta["rueckgaben"] = {f"{j.parent.name}/{j.name}": c for j, c in zip(jobs, codes)}
-    (lauf / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+    meta_schreiben()
     if any(codes):
         raise SystemExit(f"Läufe mit Fehler: {[str(j) for j, c in zip(jobs, codes) if c]}")
     return lauf

@@ -38,10 +38,11 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
    Nachläufe werden beendet (Nutzerentscheid 04.12.); Reihenfolge auf der WS08:
 2. **Zuerst: Vergleichslauf σ = 0,3 und A2 (etwa 3–3,5 h):** Auftrag `BDD3/SSLP/reihung/AUFTRAG_VERGLEICH.md`, Protokoll
    `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitt „Vergleichslauf“). Phase 0 beendet alles, was auf der WS08 läuft.
-   **Danach:** Neulauf Schritt 4b Teil A (5 Arme, Auftrag der NLbb-Sitzung), erst wenn der Vergleichslauf fertig ist.
-3. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; Auftrag
-   `BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL_ALLE.md`, Protokoll `BDD3/SSLP/mittel_cuts/PROTOKOLL.md`, „Schritt 4b“).
-   `mittel_cuts.nacht_4b` nicht starten, bis der Nutzer es freigibt.
+   **Danach:** Neulauf Schritt 4b Teil A (4 Testinstanzen × 5 Arme, etwa 2–4 h, mit Meilensteinen), erst wenn der
+   Vergleichslauf fertig ist: Auftrag `BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL_ALLE.md`, Protokoll
+   `BDD3/SSLP/mittel_cuts/PROTOKOLL.md` („Schritt 4b“ mit „Nachtrag 04.12.2026“).
+3. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
+   starten, bis der Nutzer es freigibt.
 
 Frühere Läufe: Orakel-PoC Schritt 4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL.md`), zentrierte Suche online (`BDD3/SSLP/netz_sslp/AUFTRAG_ZENTRIERT_ONLINE.md`), Kontrolle M4 und Kombination M3 + M4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_KOMBINATION.md`), Startpunkt der λ̄-MILPs (`BDD3/SSLP/mittel_cuts/AUFTRAG_STARTPUNKT.md`), Modifikationen der λ̄-Phase (`BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`), Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test
 (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_ONLINE.md`). Die Orakel-Labels (`BDD3/SSLP/netz_sslp/orakel_labels/`) bleiben im

@@ -399,3 +399,30 @@ zurückgestellt; der Wirt bleibt unverändert, die λ̄-Phase läuft also weiter
 - Nebengrößen wie in Schritt 4. Zusätzlich: Vergleich `_oa` gegen `_o` aus Schritt 4. Das ist nur beschreibend,
   denn es sind verschiedene Läufe mit anderer Last. Es zeigt, wie viel die Auswahl nach λ* gegenüber der Auswahl nach
   λ̄ ausmacht.
+
+## Nachtrag 04.12.2026: Neulauf Teil A (Nutzerentscheid)
+
+- **Anlass:** Teil A lief zuerst im Reihungslauf mit (`reihung/laeufe/20261203-232550_reihung`). Der brach nach 11,2 h
+  ab; die σ-Arme (`_oa_s0.1`, `_oa_s0.3`) sind dort unvollständig. Dazu war die WS08 überbelegt: `lg` und der λ̄-Arm
+  endeten früh unter hoher Last, die Orakel-Arme später unter geringerer. Das verzerrt Verhältnisse auf der Wirtsuhr,
+  vermutlich zugunsten der Orakel-Arme.
+- **Entscheidung des Nutzers:** Teil A wird ganz neu gerechnet. Alle 5 Arme starten je Instanz gleichzeitig, mit
+  größeren Pools nach den gemessenen Orakelkosten des σ = 0-Arms (CPU-h je Arm 9,2 / 7,1 / 4,8 / 2,6; Pool 7 / 6 / 4 / 3
+  für `sslp1_50_40_50` / `sslp2_30_70_50` / `sslp3_40_50_50` / `sslp1_20_100_50`). Er läuft nach dem Vergleichslauf
+  des Reihungsverfahrens. Die Poolgröße ändert nur die Wandzeit; der Pfad ist deterministisch (im Reihungslauf
+  geprüft).
+- **Auswertung:** O1-Zwischenstand und S1 werden aus dem Neulauf bestimmt. Die Werte aus dem Reihungslauf
+  (`_oa` gegen λ̄ 0,594 auf 4 Instanzen) gelten nur noch als Vorab-Signal. Teil B bleibt zurückgestellt bis zur
+  Freigabe durch den Nutzer.
+- **Wiederanlauf (README-Regel 04.12.2026):** Jeder Orakel-Arm schreibt jeden Orakelaufruf sofort als Zeile nach
+  `orakel_cache.jsonl`: die ungestörten Ergebnisse und eine Prüfsumme der Eingaben (Anker, θ̂, inneres Modell, λ̄).
+  Jeder Arm des L&G-Wirts schreibt dazu `verlauf.jsonl` je Iteration; die Rückgaben stehen fortlaufend in
+  `meta.json`, die Ausgabe ist ungepuffert. Nach einem Abbruch rechnet `nacht_4b --fortsetzen` die unfertigen Arme
+  von vorn. Das Orakel antwortet dann aus dem Cache, solange die Prüfsumme stimmt. Der Wirt ist deterministisch, der
+  Pfad ist also derselbe, und jeder Treffer weist das nach. Verloren geht nur die Wirtszeit (≤ 1 h); fast die ganze
+  Wandzeit steckt im Orakel.
+
+  Verworfen wurde ein Meilenstein mit dem vollen Zustand (Cut-Protokoll, Basis des Masters, MIP-Starts): Im Test auf
+  dem Mac wich nach dem Neuaufbau die Masterschranke in der 14. Stelle ab, danach lief der Pfad auseinander. Ohne
+  Wiederanlauf-Schalter bleibt der Wirt bitgleich, das betrifft auch Aufrufe aus dem Reihungsverfahren. Der Cache
+  ist zugleich ein Satz von λ*-Labels.
