@@ -109,7 +109,7 @@ sslp2_30_70_50 / sslp1_20_100_50), 4b-Arme 4 / 2 / 3 / 1. Siehe `AUFTRAG_REIHUNG
 **Anlass:** Der Hauptlauf `20261203-232550_reihung` brach nach 11,2 h ab (`STAND.md` dort). Die Arme
 `reih_zent_b0.05_s0.3` und `reih_rls_b0.05_s0.1` (A2) fehlten auf 1 bzw. 2 Instanzen; ihr Nachlauf unter viel
 geringerer Last hätte Zeiten geliefert, die nicht mit dem Hauptlauf vergleichbar sind, und wäre erst nachts fertig.
-Nutzerentscheid: eigener Vergleichslauf, in dem alle nötigen Vergleiche unter gleicher Last laufen.
+Nutzerentscheid: eigener Vergleichslauf, in dem alle nötigen Vergleiche unter gleicher Last laufen. Danach (Nutzerentscheid) Neulauf von Schritt 4b Teil A durch die NLbb-Sitzung; alle Nachläufe werden beendet.
 
 **Arme:** `lg`, `reih_zent_b0.05_s0.1` (Hauptarm), `reih_zent_b0.05_s0.3`, `reih_rls_b0.05_s0.1` auf den 4
 Testinstanzen, alle gleichzeitig, Orakel-Pool 12 je Arm (die WS08 ist fast frei; die Poolgröße ändert nur die

@@ -34,11 +34,11 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
 1. **Reihungsverfahren mit Orakel und Schritt 4b Teil A (SSLP, ein Lauf ohne Zwischenfreigabe):** Auftrag
    `BDD3/SSLP/reihung/AUFTRAG_REIHUNG.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md`. Belegt fast alle Kerne,
    nichts daneben starten. **Ersetzt vorerst den 4b-Nachtlauf:** dessen Teil A läuft hier mit.
-   **Stand 04.12.2026:** Teil 1 im Repo (9 vollständige Arme, `reihung/laeufe/20261203-232550_reihung/STAND.md`); die
-   4b-Nachläufe (`_oa_s0.1`, `_oa_s0.3`) laufen weiter, Teil 2 folgt. Die Nachläufe von `reih_zent_b0.05_s0.3` und
-   `reih_rls_b0.05_s0.1` werden gestoppt und ersetzt durch:
-2. **Vergleichslauf σ = 0,3 und A2 (etwa 3–3,5 h):** Auftrag `BDD3/SSLP/reihung/AUFTRAG_VERGLEICH.md`, Protokoll
-   `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitt „Vergleichslauf“). Läuft neben den 4b-Nachläufen.
+   **Stand 04.12.2026:** Teil 1 im Repo (9 vollständige Arme, `reihung/laeufe/20261203-232550_reihung/STAND.md`). Alle
+   Nachläufe werden beendet (Nutzerentscheid 04.12.); Reihenfolge auf der WS08:
+2. **Zuerst: Vergleichslauf σ = 0,3 und A2 (etwa 3–3,5 h):** Auftrag `BDD3/SSLP/reihung/AUFTRAG_VERGLEICH.md`, Protokoll
+   `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitt „Vergleichslauf“). Phase 0 beendet alles, was auf der WS08 läuft.
+   **Danach:** Neulauf Schritt 4b Teil A (5 Arme, Auftrag der NLbb-Sitzung), erst wenn der Vergleichslauf fertig ist.
 3. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; Auftrag
    `BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL_ALLE.md`, Protokoll `BDD3/SSLP/mittel_cuts/PROTOKOLL.md`, „Schritt 4b“).
    `mittel_cuts.nacht_4b` nicht starten, bis der Nutzer es freigibt.
