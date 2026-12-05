@@ -426,3 +426,10 @@ zurückgestellt; der Wirt bleibt unverändert, die λ̄-Phase läuft also weiter
   dem Mac wich nach dem Neuaufbau die Masterschranke in der 14. Stelle ab, danach lief der Pfad auseinander. Ohne
   Wiederanlauf-Schalter bleibt der Wirt bitgleich, das betrifft auch Aufrufe aus dem Reihungsverfahren. Der Cache
   ist zugleich ein Satz von λ*-Labels.
+
+## Ergebnis Teil A (05.12.2026)
+
+Auswertung `AUSWERTUNG_ORAKEL_ALLE.md`, Bericht `laeufe/ERGEBNIS_o4b_teilA.md`. O1 (Zwischenstand, 4 Instanzen):
+`_oa` gegen λ̄-Arm 0,574, 4/4 schneller, erfüllt. **S1 nicht erfüllt:** `_oa_s0.1` gegen λ̄-Arm 1,199 (gegen `lg`
+1,007), σ_max < 0,1. Ursache: Bei gestörtem λ erreicht die echte Verletzung im Median nur 35 % der Vorhersage
+(σ = 0,3: 4 %), und es gibt keinen Korrekturschritt. Teil B bleibt zurückgestellt.

@@ -38,9 +38,9 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
    Nachläufe werden beendet (Nutzerentscheid 04.12.); Reihenfolge auf der WS08:
 2. **Zuerst: Vergleichslauf σ = 0,3 und A2 (etwa 3–3,5 h):** Auftrag `BDD3/SSLP/reihung/AUFTRAG_VERGLEICH.md`, Protokoll
    `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitt „Vergleichslauf“). Phase 0 beendet alles, was auf der WS08 läuft.
-   **Danach:** Neulauf Schritt 4b Teil A (4 Testinstanzen × 5 Arme, etwa 2–4 h, mit Meilensteinen), erst wenn der
-   Vergleichslauf fertig ist: Auftrag `BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL_ALLE.md`, Protokoll
-   `BDD3/SSLP/mittel_cuts/PROTOKOLL.md` („Schritt 4b“ mit „Nachtrag 04.12.2026“).
+   **Danach:** Neulauf Schritt 4b Teil A (4 Testinstanzen × 5 Arme), **fertig 05.12.2026**: Auswertung
+   `BDD3/SSLP/mittel_cuts/AUSWERTUNG_ORAKEL_ALLE.md` (O1-Zwischenstand 0,574 erfüllt, S1 nicht erfüllt: NLbb verliert
+   bei σ = 0,1 den ganzen Gewinn).
 3. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
    starten, bis der Nutzer es freigibt.
 
