@@ -7,8 +7,13 @@ Wirtsuhr, Gurobi 10.0.3, 1 Thread je Wirt:
   reihum + zentrierte Suche); reih_rls_… = Ablation A2 (Reihung + Lbb-Separation ohne Vorschlag)
 - Schritt 4b Teil A (`mittel_cuts`, Nutzerentscheid 03.12.): lg_sicher_v0.5_b0.2_oa, _oa_s0.1, _oa_s0.3
 
+Lauf |S| = 200 (Protokoll „Lauf |S| = 200“): `--instanzen s200` nimmt die 12 Instanzen mit |S| = 200 und die Arme
+`ARME_200`, gestaffelt zu 4 Instanzen (`--gruppen`), NLrb-Arme bis 1 %. Wiederanlauf über den Orakel-Cache:
+`alle --fortsetzen <lauf>` (README-Regel 04.12.2026).
+
 Aufruf aus BDD3/SSLP (Umgebung .venv-g10):
-  python -m reihung.lauf alle [--instanzen a,b] [--arme …] [--zeit 3600] [--pool N] [--label reihung]
+  python -m reihung.lauf alle [--instanzen a,b | s200] [--arme …] [--zeit 3600] [--pool N] [--gruppen g] [--label reihung]
+  python -m reihung.lauf alle --fortsetzen <lauf>
   python -m reihung.lauf bericht <lauf>        (auf dem Mac; braucht die C&L-Ergebnisdateien für z*)
 Ausgabe: reihung/laeufe/<zeit>_<label>/<arm>/<instanz>/ (auftrag.json, ergebnis.json/.txt, stdout.log,
 reihung.jsonl bzw. mittel.jsonl).
@@ -41,6 +46,11 @@ ARME_NEU = ["reih_zent_b0.05_s0", HAUPT, "reih_zent_b0.1_s0.1", "reih_zent_b0.2_
             "zykl_zent_b0.05_s0.1", "reih_rls_b0.05_s0.1"]
 ARME_4B = [f"{LBAR}_oa", f"{LBAR}_oa_s0.1", f"{LBAR}_oa_s0.3"]
 ARME = ARME_BEZUG + ARME_NEU + ARME_4B
+# Lauf |S| = 200 (Protokoll „Lauf |S| = 200“): alle 12 Instanzen von C&L, größere Standortzahl zuerst (dort ist Lbb
+# am langsamsten bzw. bleibt stehen), je Instanz RLS, Lbb, Orakel, Hauptvariante und A1
+S200 = [f"sslp{k}_{g}_200" for g in ("50_40", "40_50", "30_70", "20_100") for k in (1, 2, 3)]
+ARME_200 = ["cl", "lg", "reih_zent_b0.05_s0", HAUPT, "zykl_zent_b0.05_s0.1"]
+POOL_200, GRUPPEN_200, ZIEL_200 = 8, 4, 1.0
 # Prozesse je Orakel-Arm und Instanz (nur Wandzeit, nicht Ergebnis); Festlegung nach der Mac-Kalibrierung, siehe
 # PROTOKOLL.md „Ausführung“
 POOL_NEU = {"sslp1_50_40_50": 3, "sslp3_40_50_50": 2, "sslp2_30_70_50": 2, "sslp1_20_100_50": 1}
@@ -48,7 +58,13 @@ POOL_4B = {"sslp1_50_40_50": 4, "sslp3_40_50_50": 2, "sslp2_30_70_50": 3, "sslp1
 # Ende der neuen Arme (Nutzerentscheid 03.12.2026): Lücke zu z* ≤ 0,5 % oder 12 h Wandzeit; z* aus C&L `_BnC.txt`
 # (wie im Bericht), hier fest, weil die WS08 diese Dateien nicht hat
 Z_STERN = {"sslp1_20_100_50": -884.6199764480679, "sslp2_30_70_50": -552.6999844498932,
-           "sslp3_40_50_50": -402.8199897638459, "sslp1_50_40_50": -286.7999939012026}
+           "sslp3_40_50_50": -402.8199897638459, "sslp1_50_40_50": -286.7999939012026,
+           "sslp1_20_100_200": -883.7599763842047, "sslp1_30_70_200": -594.3349840303214,
+           "sslp1_40_50_200": -391.5549885607986, "sslp1_50_40_200": -289.5699915980004,
+           "sslp2_20_100_200": -873.8049773880002, "sslp2_30_70_200": -565.6199877987835,
+           "sslp2_40_50_200": -381.45998921480214, "sslp2_50_40_200": -286.57499146117135,
+           "sslp3_20_100_200": -853.9849763078189, "sslp3_30_70_200": -570.9949846538591,
+           "sslp3_40_50_200": -387.8049906801809, "sslp3_50_40_200": -308.3399930395655}
 ZIEL_LUECKE, WAND_MAX = 0.5, 12 * 3600.0
 
 
@@ -75,6 +91,8 @@ def orakel_arm(arm: str) -> bool:
 def pool_von(arm: str, name: str, pool: int | None) -> int:
     if pool is not None:
         return pool
+    if name.endswith("_200"):
+        return POOL_200
     return (POOL_NEU if neu(arm) else POOL_4B).get(name, 2)
 
 
@@ -91,75 +109,142 @@ def einzellauf(ordner: Path) -> None:
     inst = laden(a["instanz"])
     k = KonfigR(**a["konfig"])
     t0 = time.time()
-    orakel = OrakelR(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma)
+    orakel = OrakelR(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma,
+                     cache=(ordner / "orakel_cache.jsonl") if a.get("cache") else None,
+                     abbruch_nach=a.get("orakel_abbruch", 0))
+    if orakel.alt:
+        print(f"Wiederanlauf: {len(orakel.alt)} Orakelaufrufe im Cache", flush=True)
     try:
         erg = reihung_lag(inst, k, orakel, ausgabe=ordner / "ergebnis")
     finally:
+        if a.get("cache"):
+            print(f"Orakel-Cache: {orakel.treffer} Treffer, {orakel.abweichungen} Abweichungen, "
+                  f"{orakel.neu} neu gerechnet", flush=True)
         orakel.schliessen()
     print(f"fertig: LB {erg['lb']}, Iterationen {erg['runden']}, Abbruch {erg['abbruch']}, Zeit {erg['zeit']:.0f} s, "
           f"Wandzeit {time.time() - t0:.0f} s", flush=True)
 
 
+def _beiseite(job: Path) -> None:
+    """Vor dem Fortsetzen: Ausgaben des abgebrochenen Versuchs nach `abgebrochen_<n>/` verschieben (nicht löschen).
+    Auftrag, Orakel-Cache und stdout.log (wird fortgeschrieben) bleiben liegen."""
+    alt = [f for f in job.iterdir() if f.is_file() and f.name not in ("auftrag.json", "orakel_cache.jsonl", "stdout.log")]
+    if alt:
+        n = 1 + sum(1 for d in job.iterdir() if d.is_dir() and d.name.startswith("abgebrochen_"))
+        ziel = job / f"abgebrochen_{n}"
+        ziel.mkdir()
+        for f in alt:
+            os.replace(f, ziel / f.name)
+
+
 def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool: int | None = None,
-         wand: float = WAND_MAX, ziel: float = ZIEL_LUECKE) -> Path:
+         wand: float = WAND_MAX, ziel: float = ZIEL_LUECKE, gruppen: int | None = None,
+         fortsetzen: Path | None = None, orakel_abbruch: int = 0) -> Path:
+    """Startet alle Arme × Instanzen. Ohne `gruppen` alle gleichzeitig; mit `gruppen` = g laufen höchstens g Instanzen
+    gleichzeitig, je Instanz alle Arme zusammen (gleiche Last für die verglichenen Arme), die nächste Instanz startet,
+    sobald eine fertig ist (Reihenfolge wie `instanzen`).
+
+    Wiederanlauf (README-Regel 04.12.2026): Orakel-Arme schreiben jeden Orakelaufruf sofort in `orakel_cache.jsonl`,
+    Lbb-Arme dokumentieren laufend (`verlauf.jsonl`), NLrb-Arme ohnehin; Rückgaben stehen fortlaufend in `meta.json`.
+    `fortsetzen` = bestehender Laufordner: fertige Jobs (mit `ergebnis.json`) bleiben, die übrigen rechnen von vorn,
+    das Orakel antwortet aus dem Cache (gleicher Pfad, nur die Wirtszeit geht verloren); Ausgaben des abgebrochenen
+    Versuchs wandern nach `abgebrochen_<n>/`. `orakel_abbruch` (nur Rauchtest): Orakel-Arme brechen nach so vielen neu
+    gerechneten Orakelaufrufen ab; beim Fortsetzen wird der Schalter wieder auf 0 gesetzt."""
+    import threading
     import gurobipy
     from reihung.wirt import KonfigR
     from sslp_wirte.cl import KonfigCL
     from sslp_wirte.lg import KonfigLG
     jetzt = dt.datetime.now().astimezone()
-    lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
-    jobs, pools = [], {}
-    for name in instanzen:
-        for arm in arme:
-            job = lauf / arm / name
-            job.mkdir(parents=True)
-            kf = konfig(arm, zeit)
-            if neu(arm):
-                kf.update(z_stern=Z_STERN.get(name), ziel_luecke=ziel, wand_max=wand)
-            if orakel_arm(arm):
-                kf["orakel_pool"] = pools[f"{arm}/{name}"] = pool_von(arm, name, pool)
-            (job / "auftrag.json").write_text(json.dumps({"instanz": name, "arm": arm, "konfig": kf}, indent=1),
-                                              encoding="utf-8")
-            jobs.append(job)
+    if fortsetzen is not None:
+        lauf = fortsetzen
+        meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
+        instanzen, arme, gruppen = meta["instanzen"], meta["arme"], meta.get("gruppen")
+        jobs = [lauf / arm / name for name in instanzen for arm in arme
+                if not (lauf / arm / name / "ergebnis.json").exists()]
+        for j in jobs:
+            af = json.loads((j / "auftrag.json").read_text(encoding="utf-8"))
+            if af.get("orakel_abbruch"):
+                af["orakel_abbruch"] = 0
+                (j / "auftrag.json").write_text(json.dumps(af, indent=1), encoding="utf-8")
+            _beiseite(j)
+        meta.setdefault("fortsetzungen", []).append(jetzt.isoformat(timespec="seconds"))
+    else:
+        lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
+        jobs, pools = [], {}
+        for name in instanzen:
+            for arm in arme:
+                job = lauf / arm / name
+                job.mkdir(parents=True)
+                kf = konfig(arm, zeit)
+                af = {"instanz": name, "arm": arm, "konfig": kf}
+                if neu(arm):
+                    kf.update(z_stern=Z_STERN.get(name), ziel_luecke=ziel, wand_max=wand)
+                elif arm != "cl":
+                    kf["laufend"] = True                  # Lbb-Wirt: verlauf.jsonl je Iteration
+                if orakel_arm(arm):
+                    kf["orakel_pool"] = pools[f"{arm}/{name}"] = pool_von(arm, name, pool)
+                    af.update(cache=True, orakel_abbruch=orakel_abbruch)
+                (job / "auftrag.json").write_text(json.dumps(af, indent=1), encoding="utf-8")
+                jobs.append(job)
 
-    def verfahren(a: str) -> str:
-        kf = konfig(a, zeit)
-        return (KonfigR(**kf) if neu(a) else KonfigCL(**kf) if a == "cl" else KonfigLG(**kf)).name()
+        def verfahren(a: str) -> str:
+            kf = konfig(a, zeit)
+            return (KonfigR(**kf) if neu(a) else KonfigCL(**kf) if a == "cl" else KonfigLG(**kf)).name()
 
-    meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
-            "arme": arme, "zeitlimit": zeit, "pools": pools, "ende_neu": {"ziel_luecke": ziel, "wand_max": wand},
-            "verfahren": {a: verfahren(a) for a in arme},
-            "python": platform.python_version(), "numpy": np.__version__,
-            "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
-            "rechner": {"system": platform.platform(), "cpu": platform.processor() or platform.machine(),
-                        "kerne_logisch": os.cpu_count()}}
-    (lauf / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"Lauf: {lauf} ({len(jobs)} Läufe gleichzeitig, {sum(pools.values())} Orakel-Prozesse)", flush=True)
-
-    import threading
+        meta = {"start": jetzt.isoformat(timespec="seconds"), "befehl": " ".join(sys.argv), "instanzen": instanzen,
+                "arme": arme, "zeitlimit": zeit, "pools": pools, "gruppen": gruppen,
+                "ende_neu": {"ziel_luecke": ziel, "wand_max": wand}, "wiederanlauf": "orakel_cache",
+                "verfahren": {a: verfahren(a) for a in arme},
+                "python": platform.python_version(), "numpy": np.__version__,
+                "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
+                "rechner": {"system": platform.platform(), "cpu": platform.processor() or platform.machine(),
+                            "kerne_logisch": os.cpu_count()}}
+    meta.setdefault("rueckgaben", {})
     sperre = threading.Lock()
-    meta["rueckgaben"] = {}
+
+    def meta_schreiben() -> None:
+        tmp = lauf / "meta.json.tmp"
+        tmp.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, lauf / "meta.json")
+
+    meta_schreiben()
+    print(f"Lauf: {lauf} ({len(jobs)} Läufe, {'alle gleichzeitig' if not gruppen else f'{gruppen} Instanzen gleichzeitig'})",
+          flush=True)
 
     def ausfuehren(job: Path) -> int:
-        with open(job / "stdout.log", "w", encoding="utf-8") as log:
-            r = subprocess.run([sys.executable, "-m", "reihung.lauf", "_einzel", str(job)], cwd=SSLP,
+        with open(job / "stdout.log", "a" if fortsetzen is not None else "w", encoding="utf-8") as log:
+            if fortsetzen is not None:
+                log.write(f"\n=== Fortsetzung {jetzt.isoformat(timespec='seconds')} ===\n")
+                log.flush()
+            r = subprocess.run([sys.executable, "-u", "-m", "reihung.lauf", "_einzel", str(job)], cwd=SSLP,
                                stdout=log, stderr=subprocess.STDOUT,
                                env=os.environ | {"PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"})
         print(f"[{dt.datetime.now():%H:%M:%S}] {job.parent.name}/{job.name}: Rückgabe {r.returncode}", flush=True)
         with sperre:                         # Rückgaben fortlaufend in meta.json (Regel 04.12.2026)
             meta["rueckgaben"][f"{job.parent.name}/{job.name}"] = r.returncode
-            tmp = lauf / "meta.json.tmp"
-            tmp.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
-            os.replace(tmp, lauf / "meta.json")
+            meta_schreiben()
         return r.returncode
 
-    with ThreadPoolExecutor(len(jobs)) as ex:
-        codes = list(ex.map(ausfuehren, jobs))
+    def instanz(name: str) -> list[int]:
+        js = [j for j in jobs if j.name == name]
+        print(f"[{dt.datetime.now():%H:%M:%S}] Start {name} ({len(js)} Arme)", flush=True)
+        with ThreadPoolExecutor(len(js)) as ex:
+            return list(ex.map(ausfuehren, js))
+
+    codes = []
+    if jobs:
+        if gruppen:
+            offen = [n for n in instanzen if any(j.name == n for j in jobs)]
+            with ThreadPoolExecutor(gruppen) as ex:
+                codes = [c for cs in ex.map(instanz, offen) for c in cs]
+        else:
+            with ThreadPoolExecutor(len(jobs)) as ex:
+                codes = list(ex.map(ausfuehren, jobs))
     meta["ende"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    meta["rueckgaben"] = {f"{j.parent.name}/{j.name}": c for j, c in zip(jobs, codes)}
-    (lauf / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+    meta_schreiben()
     if any(codes):
-        raise SystemExit(f"Läufe mit Fehler: {[str(j) for j, c in zip(jobs, codes) if c]}")
+        raise SystemExit(f"Läufe mit Fehler: {[c for c in codes if c]}")
     return lauf
 
 
@@ -246,7 +331,7 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
     regeln = []
     if da(HAUPT) and da("lg"):
         v = vergleich(HAUPT, "lg")
-        ok = v["q"] <= 0.75 and v["schnell"] >= 3 and v["ueber"] == 0
+        ok = v["q"] <= 0.75 and v["schnell"] >= math.ceil(0.75 * len(namen)) and v["ueber"] == 0
         regeln.append(zeile(HAUPT, "lg", v, f"G1 {'**erfüllt**' if ok else 'nicht erfüllt'}"))
     if da("reih_zent_b0.05_s0") and da("lg"):
         v = vergleich("reih_zent_b0.05_s0", "lg")
@@ -270,7 +355,7 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
         ok = v["q"] <= 0.90 and v["schnell"] >= 3
         regeln.append(zeile(f"{LBAR}_oa_s0.1", LBAR, v, f"S1 (4b) {'**erfüllt**' if ok else 'nicht erfüllt'}"))
     md += kopf + regeln
-    md += ["", "Regeln: **G1** Hauptarm gegen lg: SGM ≤ 0,75, mindestens 3 von 4 schneller, kein Einzel > 1,25. "
+    md += ["", "Regeln: **G1** Hauptarm gegen lg: SGM ≤ 0,75, auf mindestens 3/4 der Instanzen schneller, kein Einzel > 1,25. "
            "**σ = 0**: SGM ≤ 0,75 gegen lg, sonst Abbruchsignal. **Batch**: Wechsel von β = 5 % nur bei SGM ≤ 0,90 gegen "
            "den Hauptarm. **Ablation**: Baustein begründet, wenn sein Wegfall das SGM um mindestens 10 % "
            "verschlechtert (≥ 1,10). **O1/S1** wie Schritt 4b (gegen den λ̄-Arm).", ""]
@@ -385,10 +470,18 @@ def main() -> None:
     ap.add_argument("--label", default="reihung")
     ap.add_argument("--pool", type=int, default=None, help="einheitliche Poolgröße je Orakel-Arm (Rauchtest)")
     ap.add_argument("--wand", type=float, default=WAND_MAX, help="Wandzeitgrenze der neuen Arme in s")
-    ap.add_argument("--ziel", type=float, default=ZIEL_LUECKE, help="Ziel-Lücke der neuen Arme in %%")
+    ap.add_argument("--ziel", type=float, default=None, help="Ziel-Lücke der neuen Arme in %% (Standard 0,5; s200: 1)")
+    ap.add_argument("--gruppen", type=int, default=None, help="höchstens so viele Instanzen gleichzeitig")
+    ap.add_argument("--fortsetzen", type=Path, default=None, help="bestehenden Laufordner fortsetzen")
+    ap.add_argument("--rauch-abbruch", type=int, default=0, help="nur Rauchtest: Abbruch nach n Orakelaufrufen")
     a = ap.parse_args()
     if a.was == "alle":
-        print(alle(a.instanzen.split(","), a.arme.split(","), a.zeit, a.label, a.pool, a.wand, a.ziel))
+        s200 = a.instanzen == "s200"
+        inst = S200 if s200 else a.instanzen.split(",")
+        arme = (ARME_200 if s200 and a.arme == ",".join(ARME) else a.arme.split(","))
+        ziel = a.ziel if a.ziel is not None else (ZIEL_200 if s200 else ZIEL_LUECKE)
+        gruppen = a.gruppen if a.gruppen is not None else (GRUPPEN_200 if s200 else None)
+        print(alle(inst, arme, a.zeit, a.label, a.pool, a.wand, ziel, gruppen, a.fortsetzen, a.rauch_abbruch))
     else:
         print(bericht(a.lauf))
 

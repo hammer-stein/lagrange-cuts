@@ -41,7 +41,10 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
    **Danach:** Neulauf Schritt 4b Teil A (4 Testinstanzen × 5 Arme), **fertig 05.12.2026**: Auswertung
    `BDD3/SSLP/mittel_cuts/AUSWERTUNG_ORAKEL_ALLE.md` (O1-Zwischenstand 0,574 erfüllt, S1 nicht erfüllt: NLbb verliert
    bei σ = 0,1 den ganzen Gewinn).
-3. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
+3. **NLrb auf den 12 Instanzen mit |S| = 200 (etwa 15–25 h, mit Wiederanlauf):** Auftrag
+   `BDD3/SSLP/reihung/AUFTRAG_S200.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitt „Lauf |S| = 200“).
+   Belegt bis zu 116 Prozesse, nichts daneben starten.
+4. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
    starten, bis der Nutzer es freigibt.
 
 Frühere Läufe: Orakel-PoC Schritt 4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL.md`), zentrierte Suche online (`BDD3/SSLP/netz_sslp/AUFTRAG_ZENTRIERT_ONLINE.md`), Kontrolle M4 und Kombination M3 + M4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_KOMBINATION.md`), Startpunkt der λ̄-MILPs (`BDD3/SSLP/mittel_cuts/AUFTRAG_STARTPUNKT.md`), Modifikationen der λ̄-Phase (`BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`), Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test

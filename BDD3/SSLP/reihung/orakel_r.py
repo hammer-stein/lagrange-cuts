@@ -8,12 +8,24 @@ gerechneten exakten λ* (`start`), beim ersten Mal wie C&L `IterativeLag` an der
 Störung wie Schritt 4b (`mittel_cuts.orakel.stoeren`, slog-Maß): z ~ N(0, 1) fest je (Instanz, Aufruf, s). Geliefert
 werden das exakte λ* (`pi_exakt`, nur für den nächsten Start) und der gestörte Vorschlag (`pi`, für das Verfahren).
 Konvention wie im Lbb-Wirt: Cut θ_s ≥ L − πᵀx.
+
+Wiederanlauf (README-Regel 04.12.2026, wie `mittel_cuts.orakel.Orakel`): Mit `cache` schreibt jeder Aufruf seine
+ungestörten Ergebnisse sofort als eine Zeile nach `cache` (JSON-Zeilen, mit Prüfsumme der Eingaben: Szenario, Anker,
+θ̂_s, inneres Modell, Start). Nach einem Abbruch rechnet der Wirt von vorn (sein Pfad ist deterministisch), und das
+Orakel antwortet aus dem Cache, solange die Prüfsumme stimmt. Jeder Treffer weist nach, dass der Pfad derselbe ist;
+verloren geht nur die Wirtszeit. Weicht eine Eingabe ab, wird ab dort neu gerechnet (`abweichungen`). Die Störung
+wird aus dem ungestörten λ* neu gezogen (z fest je Instanz, Aufruf, Szenario), ist also ebenfalls dieselbe.
+`abbruch_nach` (nur Rauchtest): nach so vielen neu gerechneten Aufrufen hart abbrechen.
 """
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import time
 import zlib
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
@@ -52,16 +64,61 @@ class OrakelR:
     """Aufrufbar mit [(s, x̂, θ̂_s, inneres Modell, Start oder None)] → {s: dict(pi, pi_exakt, h, milps, zeit, grund)}.
     Die Aufgaben einer Liste laufen parallel im Pool."""
 
-    def __init__(self, name: str, pool: int, budget: float, sigma: float = 0.0):
+    def __init__(self, name: str, pool: int, budget: float, sigma: float = 0.0, cache: Path | None = None,
+                 abbruch_nach: int = 0):
         self.name, self.budget, self.sigma = name, budget, sigma
         self.ex = ProcessPoolExecutor(pool)
         self.aufruf = 0
+        self.cache_datei, self.abbruch_nach = cache, abbruch_nach
+        self.alt: dict = {}
+        self.treffer = self.abweichungen = self.neu = 0
+        self.cache_an = True
+        if cache is not None and cache.exists():
+            for zeile in cache.read_text(encoding="utf-8").splitlines():
+                if zeile.strip():
+                    try:
+                        d = json.loads(zeile)
+                    except json.JSONDecodeError:          # letzte Zeile beim Abbruch unvollständig
+                        continue
+                    self.alt[d["aufruf"]] = d
+
+    @staticmethod
+    def pruefsumme(aufgaben: list) -> str:
+        h = hashlib.sha256()
+        for s, x, th, hist, start in aufgaben:
+            h.update(np.asarray([s, th], float).tobytes())
+            h.update(np.asarray(x, float).tobytes())
+            h.update(np.asarray(hist, float).tobytes())
+            h.update(b"-" if start is None else np.asarray(start, float).tobytes())
+        return h.hexdigest()
 
     def __call__(self, aufgaben: list) -> dict:
         self.aufruf += 1
-        fs = [self.ex.submit(_im_pool, self.name, s, x, th, hist, start, self.budget)
-              for s, x, th, hist, start in aufgaben]
-        aus = {r["s"]: r for r in (f.result() for f in fs)}
+        summe = self.pruefsumme(aufgaben) if self.cache_datei is not None else None
+        c = self.alt.get(self.aufruf) if self.cache_an else None
+        if c is not None and c["eingabe"] == summe:
+            self.treffer += 1
+            roh = {int(s): r for s, r in c["ergebnisse"].items()}
+        else:
+            if c is not None:                           # Pfad weicht ab: Cache ab hier nicht mehr verwenden
+                self.abweichungen += 1
+                self.cache_an = False
+            fs = [self.ex.submit(_im_pool, self.name, s, x, th, hist, start, self.budget)
+                  for s, x, th, hist, start in aufgaben]
+            roh = {}
+            for f in fs:
+                r = f.result()
+                roh[r["s"]] = dict(r, pi_exakt=None if r["pi_exakt"] is None else [float(v) for v in r["pi_exakt"]])
+            self.neu += 1
+            if self.cache_datei is not None:
+                with open(self.cache_datei, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(dict(aufruf=self.aufruf, eingabe=summe, ergebnisse=roh)) + "\n")
+                    fh.flush()
+                    os.fsync(fh.fileno())
+            if self.abbruch_nach and self.neu >= self.abbruch_nach:
+                raise SystemExit(f"Rauchtest: Abbruch nach {self.neu} neu gerechneten Orakelaufrufen")
+        aus = {s: dict(r, pi_exakt=None if r["pi_exakt"] is None else np.asarray(r["pi_exakt"], float))
+               for s, r in roh.items()}
         for s, x, th, hist, start in aufgaben:
             r = aus[s]
             r["pi"] = r["pi_exakt"]

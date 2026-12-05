@@ -163,3 +163,48 @@ nacheinander abzuwarten; Hauptarm dort im Hauptlauf 193 Iterationen bis 1 %).
   kein_cut bei 1,08 %. Das Hängenbleiben von `lg` auf dieser Instanz ist also strukturell, nicht eine Frage der Zeit.
 - **Abdeckung ([R4]):** Hauptarm je LP-Phase im Median 39–48 von 50, längste Wartezeit 62–88 Iterationen; A2 nur
   12–33 von 50, Wartezeit bis 437 (der RstrMIP-Ausschluss bündelt die Bearbeitung noch stärker).
+
+## Lauf |S| = 200 (vorab festgelegt, 05.12.2026)
+
+**Anlass:** G1 ist auf den 4 Testinstanzen erfüllt (Hauptlauf und Vergleichslauf). Nach der Regel G1 folgen dieselben
+Arme auf den 12 Instanzen mit |S| = 200. Nutzerentscheid 04./05.12.: vor einem Bericht, der NLrb als Verfahren
+vertritt, gehört |S| = 200 dazu; nicht alle Arme, sondern die, deren Aussage von |S| abhängt.
+
+**Arme** (`reihung.lauf.ARME_200`): `cl` (RLS), `lg` (Lbb), `reih_zent_b0.05_s0` (Orakel), `reih_zent_b0.05_s0.1`
+(NLrb), `zykl_zent_b0.05_s0.1` (A1). Begründung: Orakel und NLrb zeigen, ob der Gewinn mit |S| trägt; A1, weil der
+Beitrag der Reihung bei |S| = 50 nur knapp über der Schwelle lag und mit mehr Szenarien zur Auswahl wachsen sollte;
+RLS kostet kein Orakel (1 Kern, höchstens 1 h) und hält die Spalte „gegen RLS“. Nicht wiederholt: Batch 10/20 %,
+σ = 0,3 und A2, weil ihre Befunde auf |S| = 50 eindeutig waren und nicht von der Zahl der Szenarien abhängen sollten.
+
+**Einstellungen:** wie im Hauptlauf; Batch β = 5 % = 10 Szenarien; 3.600 s Wirtsuhr. NLrb-Arme enden bei 1 % Lücke zu
+z* (Hauptgröße, wie im Vergleichslauf) oder nach 12 h Wandzeit; z* der 12 Instanzen fest im Code (`Z_STERN`, aus den
+C&L-Dateien `_BnC.txt`).
+
+**Staffelung:** Höchstens 4 Instanzen gleichzeitig (`--gruppen 4`), je Instanz alle 5 Arme zusammen, damit die
+verglichenen Arme dieselbe Last sehen; die nächste Instanz startet, sobald eine fertig ist. Reihenfolge nach
+Standortzahl absteigend (50_40, 40_50, 30_70, 20_100; dort ist Lbb am langsamsten oder bleibt stehen). Orakel-Pool 8
+je NLrb-Arm. Belegung: 4 × (5 Wirte + 3 × 8 Orakel) = 116 Prozesse, davon höchstens 96 Orakelsuchen gleichzeitig, meist
+deutlich weniger. Die Poolgröße ändert nur die Wandzeit, nicht den Pfad.
+
+**Dauer (Schätzung):** Lbb erreicht 1 % auf |S| = 200 nach 95–172 Iterationen (Baseline-Läufe 01.12.). Mit 10 frischen
+Suchen je Iteration (etwa 1 min Wand bei Pool 8) und einer Erneuerung der Reihung je Durchlauf (200 Suchen, etwa
+12 min) etwa 3–8 h je Instanz, also 15–25 h für alle 12. Orakelkosten zusammen grob 300–400 CPU-Stunden.
+
+**Wiederanlauf (README-Regel 04.12.2026):** wie bei NLbb (Schritt 4b) über den Orakel-Cache. Jeder NLrb-Arm schreibt
+jeden Orakelaufruf sofort mit Prüfsumme der Eingaben (Anker, θ̂_s, inneres Modell, Start) nach `orakel_cache.jsonl`.
+Nach einem Abbruch rechnet `reihung.lauf alle --fortsetzen <lauf>` die unfertigen Arme von vorn, das Orakel antwortet
+aus dem Cache, solange die Prüfsumme stimmt; jeder Treffer weist nach, dass der Pfad derselbe ist. Verloren geht nur
+die Wirtszeit. Ausgaben des abgebrochenen Versuchs wandern nach `abgebrochen_<n>/`, `stdout.log` wird fortgeschrieben.
+`lg` dokumentiert laufend (`verlauf.jsonl`), NLrb ohnehin; `cl` rechnet nach einem Abbruch von vorn (kein Orakel,
+höchstens 1 h). Der Cache ist zugleich ein Satz von λ*-Labels an den Ankern von NLrb (für das Netz, Abschnitt 4.5 der
+Zusammenfassung).
+
+**Regeln (vorab):**
+- **G1 auf |S| = 200:** NLrb gegen `lg`: SGM-Verhältnis ≤ 0,75, auf mindestens 3/4 der Instanzen schneller (9 von 12),
+  kein Einzelverhältnis > 1,25.
+- **Orakel:** `reih_zent_b0.05_s0` gegen `lg`: SGM-Verhältnis ≤ 0,75.
+- **A1:** `zykl_zent_b0.05_s0.1` gegen NLrb: Reihung begründet bei SGM-Verhältnis ≥ 1,10.
+- Beschreibend: RLS gegen Lbb; Instanzen, auf denen Lbb über 1 % stehen bleibt (in den Baseline-Läufen
+  sslp1_40_50_200, sslp2_40_50_200, sslp2_30_70_200, sslp1_50_40_200); MILPs bis 1 %; Abdeckung der Szenarien.
+- Zusammen mit den 4 Testinstanzen stehen dann 16 Instanzen; eine gemeinsame Auswertung über 16 ist beschreibend, weil
+  die Läufe zu verschiedenen Zeiten liefen (Verhältnisse je Lauf, MILP-Zahlen übergreifend).
