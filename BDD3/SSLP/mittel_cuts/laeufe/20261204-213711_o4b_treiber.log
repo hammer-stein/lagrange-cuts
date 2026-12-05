@@ -1,0 +1,39 @@
+[2026-12-04 21:37:11] Teil A: ['sslp1_50_40_50', 'sslp2_30_70_50', 'sslp3_40_50_50', 'sslp1_20_100_50'] × ['lg', 'lg_sicher_v0.5_b0.2', 'lg_sicher_v0.5_b0.2_oa', 'lg_sicher_v0.5_b0.2_oa_s0.1', 'lg_sicher_v0.5_b0.2_oa_s0.3']
+[2026-12-04 21:37:11] Start sslp1_50_40_50 (o4b_A, Pool 7)
+[2026-12-04 21:37:11] Start sslp2_30_70_50 (o4b_A, Pool 6)
+[2026-12-04 21:37:11] Start sslp3_40_50_50 (o4b_A, Pool 4)
+[2026-12-04 21:37:11] Start sslp1_20_100_50 (o4b_A, Pool 3)
+[2026-12-05 02:20:54] Ende sslp1_20_100_50: 20261204-213711_o4b_A_sslp1_20_100_50
+[2026-12-05 03:50:38] Ende sslp3_40_50_50: 20261204-213711_o4b_A_sslp3_40_50_50
+[2026-12-05 04:20:45] Ende sslp2_30_70_50: 20261204-213711_o4b_A_sslp2_30_70_50
+[2026-12-05 07:04:56] Ende sslp1_50_40_50: 20261204-213711_o4b_A_sslp1_50_40_50
+[2026-12-05 07:04:56] FEHLER Bericht ERGEBNIS_o4b_teilA.md:
+Traceback (most recent call last):
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\mittel_cuts\nacht_4b.py", line 97, in berichten
+    bericht(laeufe, ziel=ziel)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\mittel_cuts\baseline.py", line 275, in bericht
+    d = {n: {a: kennzahlen(ort[n], a, n, lesen(PAPER / f"{n}_BnC.txt")[1], T) for a in arme} for n in namen}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\mittel_cuts\baseline.py", line 275, in <dictcomp>
+    d = {n: {a: kennzahlen(ort[n], a, n, lesen(PAPER / f"{n}_BnC.txt")[1], T) for a in arme} for n in namen}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\mittel_cuts\baseline.py", line 275, in <dictcomp>
+    d = {n: {a: kennzahlen(ort[n], a, n, lesen(PAPER / f"{n}_BnC.txt")[1], T) for a in arme} for n in namen}
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\sslp_wirte\auswertung.py", line 26, in lesen
+    for z in pfad.read_text().splitlines():
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\daten\\chen_luedtke\\Results_in_the_paper\\sslp1_50_40_50_BnC.txt'
+
+[2026-12-05 07:04:59] Commit (0): [main 3fa1477] Schritt 4b Teil A: Orakel für alle, 4 Testinstanzen × 5 Arme (lg, λ̄, λ*, λ* mit σ 0,1 / 0,3), WS08
+ Committer: ufvsr <ufvsr@student.kit.edu>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can sup 
+[2026-12-05 07:04:59] Teil A fertig und lokal committet (Push durch Sitzung/Nutzer)

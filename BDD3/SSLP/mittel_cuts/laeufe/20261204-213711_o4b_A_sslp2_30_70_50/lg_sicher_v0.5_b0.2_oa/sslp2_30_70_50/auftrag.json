@@ -1,0 +1,19 @@
+{
+ "instanz": "sslp2_30_70_50",
+ "arm": "lg_sicher_v0.5_b0.2_oa",
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "beta": 0.2,
+  "eps": 0.0,
+  "mittel": true,
+  "sicher": true,
+  "mittel_anteil": 0.5,
+  "mittel_auswahl": "vorhersage",
+  "orakel": true,
+  "orakel_auswahl": "alle",
+  "orakel_pool": 6,
+  "laufend": true
+ },
+ "cache": true,
+ "orakel_abbruch": 0
+}

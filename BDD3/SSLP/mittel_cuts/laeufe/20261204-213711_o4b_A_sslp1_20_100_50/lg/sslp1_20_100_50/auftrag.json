@@ -1,0 +1,11 @@
+{
+ "instanz": "sslp1_20_100_50",
+ "arm": "lg",
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "beta": 0.05,
+  "eps": 0.0,
+  "mittel": false,
+  "laufend": true
+ }
+}

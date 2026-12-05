@@ -1,0 +1,36 @@
+Iteration 1: Zeit 70 s, LB -703.0444259016595
+Iteration 2: Zeit 100 s, LB -634.3329841810202
+Iteration 3: Zeit 133 s, LB -593.8741373776298
+Iteration 4: Zeit 151 s, LB -582.6853210788805
+Iteration 5: Zeit 178 s, LB -579.2438484413733
+Iteration 6: Zeit 217 s, LB -572.153926714318
+Iteration 7: Zeit 269 s, LB -568.0126517025764
+Iteration 8: Zeit 309 s, LB -563.9188134565071
+Iteration 9: Zeit 348 s, LB -562.0991829944073
+Iteration 10: Zeit 414 s, LB -559.9674463517928
+Iteration 11: Zeit 463 s, LB -557.1118130001994
+Iteration 12: Zeit 520 s, LB -554.866972607123
+Iteration 13: Zeit 555 s, LB -553.9839832927049
+Iteration 14: Zeit 591 s, LB -553.039426546716
+Iteration 15: Zeit 628 s, LB -552.85763835765
+Iteration 16: Zeit 654 s, LB -552.7342643705164
+Iteration 17: Zeit 692 s, LB -552.712834447003
+Iteration 18: Zeit 718 s, LB -552.7089309894205
+Iteration 19: Zeit 744 s, LB -552.7062055820263
+Iteration 20: Zeit 767 s, LB -552.7053656846367
+Iteration 21: Zeit 784 s, LB -552.7051612248712
+Iteration 22: Zeit 799 s, LB -552.7049385658192
+Iteration 23: Zeit 811 s, LB -552.7049029664257
+Iteration 24: Zeit 824 s, LB -552.7041153469175
+Iteration 25: Zeit 837 s, LB -552.7039109039391
+Iteration 26: Zeit 849 s, LB -552.7037200400084
+Iteration 27: Zeit 861 s, LB -552.7035666098785
+Iteration 28: Zeit 867 s, LB -552.7034195312964
+Iteration 29: Zeit 876 s, LB -552.7033387484456
+Iteration 30: Zeit 884 s, LB -552.70323681032
+Iteration 31: Zeit 891 s, LB -552.7031019449348
+Iteration 32: Zeit 897 s, LB -552.7030469680608
+Iteration 33: Zeit 902 s, LB -552.7030103735499
+Iteration 34: Zeit 908 s, LB -552.7030103735499
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 33 neu gerechnet
+fertig: LB -552.7030103735499, Iterationen/Runden 34, Abbruch kein_cut, Zeit 908 s, Wandzeit 5748 s

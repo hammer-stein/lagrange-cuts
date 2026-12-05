@@ -1,0 +1,40 @@
+{
+ "start": "2026-12-04T21:37:11+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\mittel_cuts\\nacht_4b.py",
+ "instanzen": [
+  "sslp1_20_100_50"
+ ],
+ "arme": [
+  "lg",
+  "lg_sicher_v0.5_b0.2",
+  "lg_sicher_v0.5_b0.2_oa",
+  "lg_sicher_v0.5_b0.2_oa_s0.1",
+  "lg_sicher_v0.5_b0.2_oa_s0.3"
+ ],
+ "zeitlimit": 3600.0,
+ "pool": 3,
+ "wiederanlauf": true,
+ "verfahren": {
+  "lg": "LG_b0.05_e0_RstrMIP_K10_d0.5",
+  "lg_sicher_v0.5_b0.2": "LG_b0.2_e0_mittel_sicher_v0.5_RstrMIP_K10_d0.5",
+  "lg_sicher_v0.5_b0.2_oa": "LG_b0.2_e0_mittel_sicher_v0.5_orakel_alle_RstrMIP_K10_d0.5",
+  "lg_sicher_v0.5_b0.2_oa_s0.1": "LG_b0.2_e0_mittel_sicher_v0.5_orakel_alle_s0.1_RstrMIP_K10_d0.5",
+  "lg_sicher_v0.5_b0.2_oa_s0.3": "LG_b0.2_e0_mittel_sicher_v0.5_orakel_alle_s0.3_RstrMIP_K10_d0.5"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "gurobi": "10.0.3",
+ "rechner": {
+  "system": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 8 Stepping 2, AuthenticAMD",
+  "kerne_logisch": 128
+ },
+ "rueckgaben": {
+  "lg/sslp1_20_100_50": 0,
+  "lg_sicher_v0.5_b0.2/sslp1_20_100_50": 0,
+  "lg_sicher_v0.5_b0.2_oa/sslp1_20_100_50": 0,
+  "lg_sicher_v0.5_b0.2_oa_s0.1/sslp1_20_100_50": 0,
+  "lg_sicher_v0.5_b0.2_oa_s0.3/sslp1_20_100_50": 0
+ },
+ "ende": "2026-12-05T02:20:54+01:00"
+}
