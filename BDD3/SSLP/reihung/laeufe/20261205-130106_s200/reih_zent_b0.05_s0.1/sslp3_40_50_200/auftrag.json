@@ -1,0 +1,17 @@
+{
+ "instanz": "sslp3_40_50_200",
+ "arm": "reih_zent_b0.05_s0.1",
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "reihung": true,
+  "suche": "zentriert",
+  "beta": 0.05,
+  "orakel_sigma": 0.1,
+  "z_stern": -387.8049906801809,
+  "ziel_luecke": 1.0,
+  "wand_max": 43200.0,
+  "orakel_pool": 8
+ },
+ "cache": true,
+ "orakel_abbruch": 0
+}
