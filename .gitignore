@@ -59,6 +59,9 @@
 !/BDD3/SSLP/kipppunkt/
 /BDD3/SSLP/kipppunkt/laeufe/*_rauch*/
 /BDD3/SSLP/kipppunkt/laeufe/**/cuts.npz
+!/BDD3/SSLP/gesamtzeit/
+/BDD3/SSLP/gesamtzeit/laeufe/*_rauch*/
+/BDD3/SSLP/gesamtzeit/laeufe/**/cuts.npz
 
 !/BDD3/SSLP/daten/
 /BDD3/SSLP/daten/*

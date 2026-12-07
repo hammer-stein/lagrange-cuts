@@ -234,3 +234,105 @@ Rückgaben 0, kein Wiederanlauf nötig; Bericht `laeufe/20261205-130106_s200/ERG
   kein Szenario nie bearbeitet; Orakel 160–190, Wartezeit 28–40.
 - **Vergleich mit |S| = 50:** Orakel 0,236 → 0,306, NLrb 0,53–0,59 → 0,766, A1 1,101 → 1,100. Der Gewinn von NLrb
   gegen Lbb wird mit mehr Szenarien kleiner, bleibt aber auf keiner Instanz hinter Lbb zurück.
+
+## Hauptgröße Gesamtzeit bis zum Optimum und Abbruchregel der Wurzel (Nutzerentscheide 07.12.2026)
+
+**Anlass:** Der Kipppunkt-Lauf (`kipppunkt/PROTOKOLL.md`, Ergebnis 07.12.) zeigt, dass B&C ab etwa 1–1,5 % Lücke am
+schnellsten zum Optimum kommt und dass B&C ab dem Cut-Pool von NLrb bei gleicher Lücke 4–7× schneller ist als ab dem
+von Lbb. Die Zeit bis 1 % sieht diesen Unterschied nicht. Wer ein zweistufiges Programm rechnet, will das Optimum;
+die Lösungszeit ist auch bei C&L die Hauptzahl. Der beste Stand des Kipppunkt-Laufs ist aber mit Kenntnis von z*
+gewählt, und NLrb endete bisher bei 1 % Lücke zu z*; beides ist in der Praxis nicht verfügbar.
+
+**Abbruchregel der Wurzel (ohne z*):** Anstieg der unteren Schranke je Phase
+ΔLB = (LB nach der Phase − LB vor der Phase) / |LB vor der Phase| · 100. Die Wurzel endet nach der ersten Phase mit
+ΔLB < Schwelle; dann B&C. Nicht relativ zur verbleibenden Lücke: NLrb schließt je Phase gleichmäßig 40–50 % der
+Lücke, das gibt kein Signal und bräuchte z* oder eine obere Schranke.
+- **Phase = |S| bearbeitete Szenarien, für alle Verfahren gleich:** bei NLrb und Lbb τ = ⌈|S|/κ⌉ = 20 Batches, also
+  die bestehende LP-Phase ([R4]); bei RLS eine Runde (eine Runde geht über alle Szenarien). So zählt die Regel bei
+  jedem Verfahren dieselbe Arbeit. Die erste Phase beginnt an der Benders-LP-Schranke.
+- **Schwelle aus einem vorab festen Gitter, je Verfahren gewählt:** ΔLB < 0,25 / 0,5 / 0,75 / 1 / 1,5 / 2 %, dazu
+  „keine Regel“ (Ende der Wurzel). Ausdrücklich ohne 3 % (B&C wird ab etwa 3 % Lücke in 1 h meist nicht fertig).
+  Alle Verfahren bekommen dasselbe Gitter. Gilt eine Schwelle erst nach dem eigenen Ende des Verfahrens, ist ihr
+  Stand das Ende.
+
+**Hauptgröße:** Gesamtzeit bis zum Optimum = Wirtszeit bis zum Abbruch der Wurzel + B&C-Zeit, **bei der besten
+Schwelle des Verfahrens**: je Verfahren eine Schwelle (kleinstes SGM über alle Instanzen der Stufe), nicht je Instanz.
+B&C wie im Kipppunkt-Lauf (C&L `BendersBnC` nachgebaut, Integer-L-shaped- und Benders-Cuts als Lazy Constraints,
+Heuristics = 0, MIPGap 1e-4, 1 Thread, ohne Aufbau der Modelle). Nicht gelöst: feste Obergrenze Wirtszeitlimit +
+B&C-Limit. SGM mit Shift 10 s wie bisher.
+
+**Zweite Größe:** Gesamtzeit bei der festen Schwelle 1 % für alle Verfahren (frei von der Auswahl).
+
+**Auswahl und Prüfung in zwei Stufen:** Auf denselben Instanzen gewählt und gemessen begünstigt die Auswahl jedes
+Verfahren. Daher:
+1. **|S| = 200 (12 Instanzen):** Schwelle je Verfahren wählen; berichten, wie stark die Gesamtzeit je Verfahren mit
+   der Schwelle schwankt (alle Gitterpunkte).
+2. **|S| = 50 (12 Instanzen):** mit der auf |S| = 200 gewählten Schwelle je Verfahren, vor diesem Lauf fest
+   eingetragen. Diese Stufe ist die belastbare Hauptaussage.
+
+**Diagnosegrößen:** Zeit bis 1 % (bisherige Hauptgröße), Lücke beim Abbruch, B&C-Zeit und Knoten.
+
+**Grundlage** (NLrb σ 0,1, Lauf |S| = 200): Um 1,5 % Lücke steigt die Schranke je Phase um etwa 0,6–0,9 %; mit 1 %
+bräche NLrb bei etwa 1,0–2,1 % Lücke ab, im Median um 1,5 % (bester Stand im Kipppunkt-Lauf). Auf sslp1/2_40_50_200
+bräche NLrb um 2 % ab; laut Kipppunkt-Lauf ist das dort günstiger (2.289 / 3.311 s ab 2 % gegen 2.842 / 3.920 s ab
+1,5 %).
+
+**Einschränkung:** ΔLB ist relativ zu |LB| und damit nicht unabhängig von einer Verschiebung der Zielfunktion um eine
+Konstante. Für SSLP (|LB| etwa 290–1.000) unkritisch; bei anderen Problemklassen vor der Übernahme prüfen.
+
+**Umsetzung:** Die Regel beendet nur, sie ändert den Pfad nicht. Die Wirte rechnen daher ohne eingebaute Regel bis zu
+ihrem eigenen Ende (Zeitlimit 3.600 s Wirtsuhr, Lbb/NLrb kein_cut; NLrb also nicht mehr bei 1 % zu z*). Die Stände an
+jedem Gitterpunkt werden danach aus dem Verlauf (Phasengrenzen aus den bearbeiteten Szenarien) und den gesicherten
+Master-Zeilen bestimmt, wie im Kipppunkt-Lauf; B&C ab jedem dieser Stände, gleiche Stände nur einmal. Kein Eingriff in
+die Wirte. Arme und Vorab-Regeln des Laufs folgen in einem eigenen Abschnitt.
+
+## Lauf Gesamtzeit, Stufe 1: |S| = 200 (vorab festgelegt, 07.12.2026)
+
+**Frage:** Welche Schwelle der Abbruchregel ist je Verfahren die beste, und wie schneiden die Verfahren in der
+Gesamtzeit bis zum Optimum ab, wenn keines z* kennt?
+
+**Instanzen:** die 12 mit |S| = 200 (wie im Lauf |S| = 200 und im Kipppunkt-Lauf).
+
+**Arme (Nutzerentscheid 07.12.):**
+
+| Arm | Code | Wirt | Orakel |
+|---|---|---|---|
+| NLrb σ 0,1 | `reih_zent_b0.05_s0.1` | wie im Lauf \|S\| = 200, aber ohne Ende bei 1 % | Cache des Laufs \|S\| = 200 (gleicher Pfad bis 1 %), danach neu |
+| NLrb σ 0,3 | `reih_zent_b0.05_s0.3` | wie NLrb σ 0,1 | neu |
+| NRLS σ 0,1 | `nrls_s0.1` | RLS (RstrMIP, K = 10, δ = 0,5), ohne Frühabbruch; je Runde λ* für alle Szenarien der Auswahl, gestört wie bei NLrb (σ 0,1, Skala θ̂_s), zentrierte Suche Z3 um λ' | neu, mit Cache für den Wiederanlauf |
+| Lbb | `lg` | wie im Kipppunkt-Lauf (bis kein_cut oder Zeit) | – |
+| RLS mit Regel | `cl_regel` | RLS ohne Frühabbruch | – |
+| RLS wie veröffentlicht | `cl` | RLS mit Frühabbruch (C&L `earlyTmn`) | – |
+
+- Wirtsuhr 3.600 s, bei den Orakel-Armen ohne Orakelzeit (Wandzeit höchstens 12 h). Alle Wirte rechnen bis zu ihrem
+  eigenen Ende; die Regel wird danach angelegt (Abschnitt oben, „Umsetzung“).
+- Lbb mit und ohne Regel kommen aus demselben Wirtslauf (Spalte „Ende“ = ohne Regel).
+- RLS wie veröffentlicht zählt nur am eigenen Ende (Frühabbruch). Bis dahin ist sein Pfad derselbe wie bei RLS mit
+  Regel; seine Gitterstände werden daher nicht eigens gerechnet.
+- Nicht dabei: Orakel σ 0, A1, NRLS λ̄, NLbb λ̄, NLbb σ 0,1 (für später vorgemerkt).
+
+**Ablauf je Arm und Instanz:** Wurzel bis zum eigenen Ende, alle Master-Zeilen sichern; Stände an den Gitterpunkten
+0,25 / 0,5 / 0,75 / 1 / 1,5 / 2 % (Ende der ersten Phase mit ΔLB < g, sonst Ende) und am Ende; Prüfung LP-Wert des
+Stands = Schranke im Verlauf (relativ ≤ 1e-6); B&C je Stand wie im Kipppunkt-Lauf, **Limit 3.600 s**, Leiterregel
+(von der kleinsten zur größten Lücke; nach dem ersten Stand am Limit zählen die Stände mit größerer Lücke als nicht
+gelöst). Nicht gelöst: 3.600 + 3.600 s.
+
+**Vorab-Regeln:**
+- **G1 (Hauptregel, Form wie bisher):** NLrb σ 0,1 gegen Lbb, je an seiner besten Schwelle: SGM-Verhältnis der
+  Gesamtzeit ≤ 0,75, auf mindestens 9 von 12 Instanzen schneller, kein Einzelverhältnis > 1,25. In Stufe 1 wählt der
+  Lauf die Schwellen auf denselben Instanzen, auf denen er misst; das Urteil ist vorläufig, bindend ist Stufe 2.
+- **G1 bei fester Schwelle 1 %** (zweite Größe, frei von der Auswahl).
+- **Beschreibend:** NRLS gegen RLS mit Regel (Wirkung des Orakelvorschlags im RLS-Gerüst); NLrb gegen NRLS (Reihung und
+  Batch gegen RLS-Gerüst, beide mit Orakel); σ 0,3 gegen Lbb und gegen NLrb σ 0,1 (wie viel Orakelgüte nötig ist);
+  NLrb gegen RLS wie veröffentlicht; RLS und Lbb je mit Regel gegen ohne.
+- Je Arm: Gesamtzeit an allen Gitterpunkten und Spanne (größtes / kleinstes SGM), Lücke beim Abbruch, Wirts- und
+  B&C-Zeit, Knoten.
+- **Für Stufe 2:** die gewählte Schwelle je Verfahren wird nach diesem Lauf hier eingetragen, bevor Stufe 2 startet.
+
+**Ausführung:** `python -m gesamtzeit.lauf alle --instanzen s200` (Code `gesamtzeit/lauf.py`, B&C aus
+`kipppunkt/bnc.py`) auf der WS08, weil der Orakel-Cache von NLrb σ 0,1 dort entstanden ist. Belegung: höchstens 6
+Orakel-Jobs gleichzeitig mit je bis zu 8 Suchprozessen, daneben höchstens 12 Jobs ohne Orakel (zusammen etwa 60 der 64
+Kerne). Wiederanlauf `alle --fortsetzen <lauf>`: Orakel-Arme rechnen aus ihrem Cache nach, fertige Stände bleiben.
+Bericht `python -m gesamtzeit.lauf bericht <lauf>`. Der Ablauf auf der WS08 läuft ohne Zwischenfreigabe durch;
+Claude dort darf Fehler im Ablauf nur in `gesamtzeit/lauf.py` beheben, ohne zu ändern, was gemessen wird (Regeln und
+Protokoll der Korrekturen: `gesamtzeit/AUFTRAG_GESAMTZEIT.md`, `gesamtzeit/KORREKTUREN.md`).

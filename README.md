@@ -47,8 +47,13 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
 4. **Kipppunkt Wurzel → Branch & Cut (etwa 6–12 h, mit Wiederanlauf):** Auftrag
    `BDD3/SSLP/kipppunkt/AUFTRAG_KIPPPUNKT.md`, Protokoll `BDD3/SSLP/kipppunkt/PROTOKOLL.md`. RLS, Lbb und NLrb auf den
    12 Instanzen mit |S| = 200, B&C ab den Ständen bei 10 / 5 / 3 / 2 / 1,5 / 1 % und am Ende der Wurzel. Höchstens
-   18 Jobs gleichzeitig, nichts daneben starten.
-5. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
+   18 Jobs gleichzeitig, nichts daneben starten. **Fertig 07.12.2026** (Ergebnis im Protokoll).
+5. **Gesamtzeit bis zum Optimum, Stufe 1 (etwa 15–22 h, mit Wiederanlauf):** Auftrag
+   `BDD3/SSLP/gesamtzeit/AUFTRAG_GESAMTZEIT.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitte „Hauptgröße
+   Gesamtzeit …“ und „Lauf Gesamtzeit, Stufe 1“). 6 Arme auf den 12 Instanzen mit |S| = 200, Wurzel bis zum eigenen
+   Ende, B&C ab den Ständen der Abbruchregel. Etwa 60 Prozesse, nichts daneben starten. Läuft vom Rauchtest bis zur
+   Rückgabe ohne Zwischenfreigabe, mit Selbstkorrektur von Ablauffehlern (nur `gesamtzeit/lauf.py`).
+6. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
    starten, bis der Nutzer es freigibt.
 
 Frühere Läufe: Orakel-PoC Schritt 4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL.md`), zentrierte Suche online (`BDD3/SSLP/netz_sslp/AUFTRAG_ZENTRIERT_ONLINE.md`), Kontrolle M4 und Kombination M3 + M4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_KOMBINATION.md`), Startpunkt der λ̄-MILPs (`BDD3/SSLP/mittel_cuts/AUFTRAG_STARTPUNKT.md`), Modifikationen der λ̄-Phase (`BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`), Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test
