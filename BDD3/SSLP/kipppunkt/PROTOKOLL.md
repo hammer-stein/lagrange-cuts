@@ -65,3 +65,33 @@ Orakel-Cache dort entstanden ist und der Pfad nur auf demselben Rechner sicher g
 gleichzeitig (`--pool`), NLrb zuerst. Wiederanlauf: `alle --fortsetzen <lauf>`; fertige Jobs bleiben, eine Wurzel
 ohne gesicherte Zeilen rechnet von vorn (NLrb aus dem Cache), gerechnete Stände bleiben (`bnc.jsonl`).
 Die gesicherten Zeilen (`cuts.npz`) werden nicht committet.
+
+## Ergebnis (07.12.2026, WS08, Lauf `laeufe/20261207-102453_kipppunkt`, 10:25–16:32 Uhr, 6,1 h)
+
+Alle 36 Rückgaben 0. NLrb: Orakel-Cache auf allen 12 Instanzen ohne Abweichung (67–223 Treffer, 0 neu gerechnet),
+der Pfad ist also derselbe wie im Lauf |S| = 200. Prüfungen: 114 gelöste Stände treffen z* (größte relative Abweichung
+6e-9), LP-Wert der Stände = Schranke im Verlauf (1,8e-11). Bericht `laeufe/20261207-102453_kipppunkt/ERGEBNIS.md`.
+
+- **K1 Kipppunkt:** bester Stand (SGM der Gesamtzeit) bei RLS 1,5 % (3.515 s), Lbb 1 % (3.115 s), NLrb 1,5 %
+  (1.547 s). Die Kurve ist zwischen 1 und 2 % flach (NLrb 1.808 / 1.547 / 2.087 s bei 1 / 1,5 / 2 %); ab 3 % wird
+  B&C in 1 h meist nicht fertig (3 % gelöst: RLS 5/12, Lbb 3/12, NLrb 5/12; 10 %: keiner). Je Instanz liegt der beste
+  Stand bei NLrb zwischen 1 und 3 %, bei Lbb meist bei 1 % oder am Ende. Der Kipppunkt liegt also bei etwa 1–1,5 %,
+  tiefer als nach den C&L-Dateien geschätzt (2–3 %): Bei |S| = 200 kostet jede ganzzahlige Lösung im B&C 200
+  Rekurs-MILPs und -LPs (55–64 % der B&C-Zeit).
+- **K3 Wurzel bis zum Ende:** kostet gegenüber dem besten Stand wenig: RLS +4 %, Lbb +16 %, NLrb +6 % (NLrb endet
+  ohnehin bei 1 %).
+- **Der Kipppunkt hängt vom Cut-Pool ab, nicht nur von der Lücke:** Bei gleicher Lücke ist B&C ab dem Stand von Lbb
+  4–7× langsamer als ab NLrb (geometrisches Mittel der B&C-Zeit NLrb/Lbb 0,13 / 0,15 / 0,19 / 0,24 bei
+  3 / 2 / 1,5 / 1 %, jeweils alle schneller) und ab RLS (0,15–0,29); Lbb erzeugt dabei 3–5× so viele ganzzahlige
+  Lösungen (Median etwa 300 gegen 60–110). NLrb gegen RLS 0,70–0,93. NLrb hat bei gleicher Lücke sogar weniger Zeilen
+  als Lbb (1,5 %: 3.756 gegen 4.041). Ursache nicht geprüft; naheliegend: Cuts nahe λ* sind auch abseits des Ankers
+  straffer als die Cuts der RstrMIP-Suche ohne Vorschlag.
+- **K2 Vergleich der Verfahren, Gesamtzeit bis zum Optimum:** NLrb / Lbb 0,498 je am besten Stand (12/0), bei
+  1,5 % 0,402 (12/0), am Ende 0,456 (12/0); NLrb / RLS 0,442 (12/0); RLS / Lbb 1,128 (2/7). Mit B&C zu Ende gelöst
+  ist der Vorsprung von NLrb deutlich größer als bei der Zeit bis 1 % (G1 0,766): kürzere Wurzel und schnelleres B&C.
+- **Folgerung nach der Vorab-Regel:** Der beste Stand liegt für Lbb (1 %) und NLrb (1,5 %) unter 2 %; der Vorschlag,
+  die Hauptgröße zu wechseln, ist damit nicht ausgelöst. Die Zeit bis 1 % liegt nahe am Kipppunkt und bleibt als
+  Hauptgröße vertretbar; sie unterschätzt aber den Vorteil von NLrb, weil sie die Güte des Cut-Pools für B&C nicht
+  sieht.
+- Bezug C&L (RLS + B&C, anderer Rechner, Gurobi 8.1): 2.321–6.412 s; unser RLS am Ende + B&C 2.089–5.666 s (eine
+  Instanz ungelöst), also dieselbe Größenordnung.
