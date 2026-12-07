@@ -1,0 +1,7 @@
+Wiederanlauf: 112 Orakelaufrufe im Cache
+Orakel-Cache: 112 Treffer, 0 Abweichungen, 0 neu gerechnet
+fertig: LB -862.4567157835302, Iterationen 112, Abbruch ziel, Zeit 1156 s, Wandzeit 1161 s
+Master-Zeilen gesichert: 3384
+Stand [1.0, 'ende'] (Lücke 0.99 %, 3384 Zeilen, Wirt 1156 s): optimal nach 433 s (Aufbau 5 s), 2503 Knoten
+Stand [1.5] (Lücke 1.48 %, 3198 Zeilen, Wirt 784 s): optimal nach 1556 s (Aufbau 7 s), 6155 Knoten
+Stand [2.0] (Lücke 1.95 %, 3072 Zeilen, Wirt 579 s): Limit nach 3600 s (Aufbau 7 s), 6664 Knoten
