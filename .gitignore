@@ -45,6 +45,10 @@
 /BDD3/SSLP/netz_sslp/orakel_labels/zentriert_rauch/
 !/BDD3/SSLP/netz_sslp/orakel_online/
 /BDD3/SSLP/netz_sslp/orakel_online/*_rauch*/
+!/BDD3/SSLP/netz_sslp/mittel_zentrum.py
+!/BDD3/SSLP/netz_sslp/AUFTRAG_MITTEL_ZENTRUM.md
+!/BDD3/SSLP/netz_sslp/mittel_zentrum/
+/BDD3/SSLP/netz_sslp/mittel_zentrum/*_rauch*/
 
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/
