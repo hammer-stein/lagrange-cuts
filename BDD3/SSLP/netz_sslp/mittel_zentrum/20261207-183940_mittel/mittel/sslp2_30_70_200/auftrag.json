@@ -1,0 +1,9 @@
+{
+ "instanz": "sslp2_30_70_200",
+ "arm": "mittel",
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0,
+  "vorschlag_modus": "zentriert"
+ }
+}

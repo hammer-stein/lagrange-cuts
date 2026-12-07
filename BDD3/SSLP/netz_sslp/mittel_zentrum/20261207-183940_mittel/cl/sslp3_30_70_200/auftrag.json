@@ -1,0 +1,8 @@
+{
+ "instanz": "sslp3_30_70_200",
+ "arm": "cl",
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0
+ }
+}
