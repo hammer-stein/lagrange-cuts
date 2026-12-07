@@ -208,3 +208,29 @@ Zusammenfassung).
   sslp1_40_50_200, sslp2_40_50_200, sslp2_30_70_200, sslp1_50_40_200); MILPs bis 1 %; Abdeckung der Szenarien.
 - Zusammen mit den 4 Testinstanzen stehen dann 16 Instanzen; eine gemeinsame Auswertung über 16 ist beschreibend, weil
   die Läufe zu verschiedenen Zeiten liefen (Verhältnisse je Lauf, MILP-Zahlen übergreifend).
+
+**Ergebnis (06.12.2026, WS08, Lauf `20261205-130106_s200`, 05.12. 13:01 bis 06.12. 00:06 Uhr, 11,1 h, alle 60
+Rückgaben 0, kein Wiederanlauf nötig; Bericht `laeufe/20261205-130106_s200/ERGEBNIS.md`):**
+- **G1 knapp nicht erfüllt:** NLrb gegen `lg` SGM 0,766 (Schwelle 0,75), schneller auf 10 von 12 (≥ 9 erfüllt),
+  schlechtestes Einzel 1,00 (≤ 1,25 erfüllt). Die beiden übrigen Instanzen (sslp1/2_40_50_200) erreicht in 3.600 s
+  weder `lg` noch NLrb, sie gehen mit 3.600 : 3.600 als Gleichstand ein. Ohne diese beiden 0,726 (beschreibend, nicht
+  vorab festgelegt). Zeit bis 2 % 0,659, bis 1,5 % 0,713: Der Vorsprung ist früh am größten.
+- **Orakel erfüllt:** σ = 0 gegen `lg` 0,306, 12/12, schlechtestes Einzel 0,73; 1 % auf allen 12 Instanzen, auch dort,
+  wo alle anderen Arme darüber bleiben.
+- **A1: Reihung formal nicht begründet:** reihum gegen NLrb 1,0998 (Schwelle 1,10), aber auf allen 10 entschiedenen
+  Instanzen langsamer (0/10, Einzel 1,00–1,21); ohne die zwei Gleichstände 1,121. MILPs bis 1 % A1/NLrb 1,069 (10).
+  Wie bei |S| = 50 (1,101) trägt die Reihung etwa 10 %; sie wächst mit |S| nicht.
+- **Stillstand von `lg`:** auf sslp1/2_40_50_200 bricht `lg` mit kein_cut bei 2,11/2,95 % ab, RLS endet bei 2,24/2,60 %;
+  NLrb steht bei 3.600 s auf 1,16/1,44 % und fällt noch (bei 2.700 s 1,37/1,79 %). Auf sslp1_50_40_200 und
+  sslp2_30_70_200 erreicht `lg` 1 % in 3.600 s nicht (1,13/1,34 %), NLrb nach 2.347/2.310 s.
+- **MILPs bis 1 % gegen `lg`** (geometrisches Mittel über die 8 Instanzen, auf denen beide 1 % erreichen): NLrb 0,438,
+  Orakel 0,111, A1 0,474; RLS/Lbb 1,955 (7). Das Orakel braucht auf jeder Instanz 500–780 MILPs, unabhängig von der
+  Größe der Instanz.
+- **Warum der Zeitgewinn kleiner ist als der MILP-Gewinn:** Die Wirtszeit liegt bei allen Armen zu 94–98 % in den
+  Unterproblemen; ein MILP kostet bei NLrb im Median 0,51 s, bei `lg` 0,29 s, mit Orakel 1,05 s. Vermutlich sind
+  die Lagrange-Unterprobleme bei λ nahe λ* schwerer (nicht eigens geprüft); der Master spielt keine Rolle.
+- **RLS gegen Lbb:** 1,363, 0/8, sieben Einzel > 1,25; die Reihenfolge RLS < Lbb < NLrb bleibt.
+- **Abdeckung ([R4]):** NLrb je LP-Phase im Median 139–193 von 200 Szenarien, längste Wartezeit 45–126 Iterationen,
+  kein Szenario nie bearbeitet; Orakel 160–190, Wartezeit 28–40.
+- **Vergleich mit |S| = 50:** Orakel 0,236 → 0,306, NLrb 0,53–0,59 → 0,766, A1 1,101 → 1,100. Der Gewinn von NLrb
+  gegen Lbb wird mit mehr Szenarien kleiner, bleibt aber auf keiner Instanz hinter Lbb zurück.

@@ -52,6 +52,9 @@
 !/BDD3/SSLP/reihung/
 /BDD3/SSLP/reihung/laeufe/*_rauch*/
 /BDD3/SSLP/reihung/laeufe/*_kalib*/
+!/BDD3/SSLP/kipppunkt/
+/BDD3/SSLP/kipppunkt/laeufe/*_rauch*/
+/BDD3/SSLP/kipppunkt/laeufe/**/cuts.npz
 
 !/BDD3/SSLP/daten/
 /BDD3/SSLP/daten/*
