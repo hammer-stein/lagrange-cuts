@@ -1,0 +1,9 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 282 neu gerechnet
+fertig: LB -292.3376117074099, Iterationen 274, Abbruch wand, Zeit 3282 s, Wandzeit 43248 s
+Master-Zeilen gesichert: 4639
+Stand ['ende'] (Lücke 0.96 %, 4639 Zeilen, Wirt 3282 s): optimal nach 164 s, 513 Knoten
+Stand [0.25] (Lücke 1.36 %, 4458 Zeilen, Wirt 2555 s): optimal nach 120 s, 518 Knoten
+Stand [0.5] (Lücke 1.57 %, 4386 Zeilen, Wirt 2336 s): optimal nach 174 s, 817 Knoten
+Stand [0.75] (Lücke 1.92 %, 4286 Zeilen, Wirt 2018 s): optimal nach 177 s, 985 Knoten
+Stand [1.0] (Lücke 2.48 %, 4172 Zeilen, Wirt 1701 s): optimal nach 252 s, 1422 Knoten
+Stand [1.5, 2.0] (Lücke 3.39 %, 4016 Zeilen, Wirt 1316 s): optimal nach 643 s, 3002 Knoten

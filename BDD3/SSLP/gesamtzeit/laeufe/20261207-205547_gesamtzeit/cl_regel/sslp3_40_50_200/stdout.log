@@ -1,0 +1,8 @@
+fertig: LB -388.29525754889835, Runden 17, Abbruch zeit, Zeit 3600 s, Wandzeit 3616 s
+Master-Zeilen gesichert: 6863
+Stand ['ende'] (Lücke 0.13 %, 6863 Zeilen, Wirt 3600 s): optimal nach 10 s, 64 Knoten
+Stand [0.25] (Lücke 0.30 %, 6458 Zeilen, Wirt 2811 s): optimal nach 11 s, 46 Knoten
+Stand [0.5] (Lücke 0.45 %, 6293 Zeilen, Wirt 2521 s): optimal nach 15 s, 53 Knoten
+Stand [0.75] (Lücke 1.35 %, 5962 Zeilen, Wirt 1959 s): optimal nach 113 s, 824 Knoten
+Stand [1.0, 1.5] (Lücke 2.87 %, 5622 Zeilen, Wirt 1410 s): optimal nach 631 s, 3095 Knoten
+Stand [2.0] (Lücke 6.12 %, 5284 Zeilen, Wirt 878 s): Limit nach 3600 s, 5400 Knoten

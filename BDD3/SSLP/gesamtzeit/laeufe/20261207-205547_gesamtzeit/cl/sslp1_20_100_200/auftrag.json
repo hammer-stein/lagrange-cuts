@@ -1,0 +1,9 @@
+{
+ "instanz": "sslp1_20_100_200",
+ "arm": "cl",
+ "bnc_limit": 3600.0,
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0
+ }
+}

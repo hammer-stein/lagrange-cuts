@@ -1,0 +1,8 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 13 neu gerechnet
+fertig: LB -387.8435946266329, Runden 13, Abbruch zeit, Zeit 3600 s, Wandzeit 13338 s
+Master-Zeilen gesichert: 6827
+Stand ['ende'] (Lücke 0.01 %, 6827 Zeilen, Wirt 3600 s): optimal nach 9 s, 40 Knoten
+Stand [0.25] (Lücke 0.14 %, 6581 Zeilen, Wirt 2831 s): optimal nach 16 s, 46 Knoten
+Stand [0.5] (Lücke 0.62 %, 6185 Zeilen, Wirt 1899 s): optimal nach 15 s, 52 Knoten
+Stand [0.75, 1.0] (Lücke 3.89 %, 5389 Zeilen, Wirt 573 s): optimal nach 107 s, 460 Knoten
+Stand [1.5, 2.0] (Lücke 5.66 %, 4989 Zeilen, Wirt 368 s): optimal nach 890 s, 2663 Knoten
