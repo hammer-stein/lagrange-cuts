@@ -1,0 +1,9 @@
+{
+ "instanz": "sslp3_50_40_50",
+ "arm": "aktuell",
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0,
+  "vorschlag_modus": "zentriert"
+ }
+}
