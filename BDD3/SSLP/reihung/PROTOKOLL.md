@@ -336,3 +336,10 @@ Kerne). Wiederanlauf `alle --fortsetzen <lauf>`: Orakel-Arme rechnen aus ihrem C
 Bericht `python -m gesamtzeit.lauf bericht <lauf>`. Der Ablauf auf der WS08 läuft ohne Zwischenfreigabe durch;
 Claude dort darf Fehler im Ablauf nur in `gesamtzeit/lauf.py` beheben, ohne zu ändern, was gemessen wird (Regeln und
 Protokoll der Korrekturen: `gesamtzeit/AUFTRAG_GESAMTZEIT.md`, `gesamtzeit/KORREKTUREN.md`).
+
+**Pause und Belegung (Nutzerentscheid 08.12.2026):** Nach 51 von 72 fertigen Jobs wird der Lauf für einen
+anderen Lauf angehalten und danach mit 10 statt 6 Orakel-Jobs gleichzeitig fortgesetzt (die CPU-Last lag bei 6
+Orakel-Jobs nur bei etwa 25 %). Die bei der Pause laufenden Wurzeln rechnen von vorn, Orakel aus dem Cache; die
+Belegungen stehen in `meta.json`. Einschränkung: Die Zeiten der Jobs nach der Fortsetzung entstehen unter anderer
+Last als die der übrigen. Schon im ersten Teil schwanken die Zeiten bei bitgleichen Pfaden um bis zu ±30 % mit der
+Last (RLS veröffentlicht gegen RLS mit Regel 1,09–1,38 bei identischem Pfad); der Bericht nennt das.

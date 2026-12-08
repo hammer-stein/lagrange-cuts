@@ -138,9 +138,11 @@ def wurzel(ordner: Path) -> None:
     c = z.master.cuts
     if z.n_cuts != len(c):
         raise RuntimeError(f"n_cuts {z.n_cuts} != Zeilen im Master {len(c)}")
-    np.savez_compressed(ordner / "cuts.npz", s=np.array([t[0] for t in c], np.int32),
+    tmp = ordner / "cuts.tmp.npz"                      # erst vollständig schreiben, dann umbenennen (Stopp-fest)
+    np.savez_compressed(tmp, s=np.array([t[0] for t in c], np.int32),
                         art=np.array([t[1] for t in c], np.int8), a=np.array([t[2] for t in c], float),
                         b=np.array([t[3] for t in c], float), rhs=np.array([t[4] for t in c], float))
+    os.replace(tmp, ordner / "cuts.npz")
     print(f"Master-Zeilen gesichert: {len(c)}", flush=True)
 
 
@@ -187,6 +189,27 @@ def staende(erg: dict, arm: str, S: int, z_stern: float) -> list[dict]:
     return sorted(aus.values(), key=lambda d: d["luecke"])
 
 
+def cuts_ok(ordner: Path) -> bool:
+    """Gesicherte Master-Zeilen vorhanden und lesbar (eine beim Stopp halb geschriebene Datei zählt als fehlend)."""
+    f = ordner / "cuts.npz"
+    if not f.exists():
+        return False
+    try:
+        with np.load(f) as z:
+            return all(len(z[k]) == len(z["s"]) for k in ("art", "a", "b", "rhs"))
+    except Exception:
+        return False
+
+
+def zeilenende(datei: Path) -> None:
+    """JSONL-Datei endet mit Zeilenumbruch (sonst hinge die nächste Zeile an einer abgeschnittenen)."""
+    if datei.exists() and datei.stat().st_size > 0:
+        with open(datei, "rb+") as fh:
+            fh.seek(-1, os.SEEK_END)
+            if fh.read(1) != b"\n":
+                fh.write(b"\n")
+
+
 def bnc(ordner: Path) -> None:
     from kipppunkt.bnc import branch_and_cut, master_lp_wert
     from reihung.lauf import Z_STERN
@@ -203,7 +226,10 @@ def bnc(ordner: Path) -> None:
     if datei.exists():
         for z in datei.read_text(encoding="utf-8").splitlines():
             if z.strip():
-                d = json.loads(z)
+                try:
+                    d = json.loads(z)
+                except json.JSONDecodeError:              # beim Stopp abgeschnittene Zeile: Stand neu rechnen
+                    continue
                 fertig[d["n"]] = d
     abbruch = any(not d["optimal"] for d in fertig.values())
     for st in st_liste:
@@ -267,7 +293,12 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
     if fortsetzen is not None:
         lauf = fortsetzen
         meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
+        instanzen, arme = meta["instanzen"], meta["arme"]   # wie beim Anlegen, nicht aus der Kommandozeile
         meta.setdefault("fortsetzungen", []).append(jetzt.isoformat(timespec="seconds"))
+        meta.setdefault("belegungen", []).append(dict(ab=jetzt.isoformat(timespec="seconds"), pool_orakel=pool_orakel,
+                                                      pool_wirt=pool_wirt, orakel_pool=orakel_pool))
+        for f in list(lauf.glob("*/*/orakel_cache.jsonl")) + list(lauf.glob("*/*/bnc.jsonl")):
+            zeilenende(f)
         for f in lauf.glob("*/*/auftrag.json"):           # Rauchtest-Abbruch beim Fortsetzen aus
             a = json.loads(f.read_text(encoding="utf-8"))
             if a.get("orakel_abbruch"):
@@ -305,7 +336,7 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
             return
         rc = 0
         with open(o / "stdout.log", "a", encoding="utf-8") as log:
-            if not (o / "cuts.npz").exists():
+            if not cuts_ok(o):
                 if fortsetzen is not None:
                     _beiseite(o)
                     log.write(f"\n=== Fortsetzung {dt.datetime.now().astimezone().isoformat(timespec='seconds')}\n")
@@ -341,14 +372,25 @@ def _sgm(werte: list[float]) -> float:
     return math.exp(sum(math.log(v + SHIFT) for v in werte) / len(werte)) - SHIFT
 
 
+def _jsonl(datei: Path) -> list[dict]:
+    """Zeilen einer JSONL-Datei; eine beim Stopp abgeschnittene Zeile wird übersprungen."""
+    aus = []
+    if datei.exists():
+        for z in datei.read_text(encoding="utf-8").splitlines():
+            try:
+                aus.append(json.loads(z))
+            except json.JSONDecodeError:
+                pass
+    return aus
+
+
 def laden_lauf(lauf: Path) -> tuple[dict, dict]:
     meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
     d = {}
     for arm in meta["arme"]:
         for name in meta["instanzen"]:
             o = lauf / arm / name
-            st = [json.loads(z) for z in (o / "bnc.jsonl").read_text(encoding="utf-8").splitlines() if z.strip()] \
-                if (o / "bnc.jsonl").exists() else []
+            st = _jsonl(o / "bnc.jsonl")
             erg = json.loads((o / "ergebnis.json").read_text(encoding="utf-8")) if (o / "ergebnis.json").exists() else None
             d[arm, name] = dict(staende=st, ergebnis=erg)
     return d, meta

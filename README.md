@@ -52,7 +52,8 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
    `BDD3/SSLP/gesamtzeit/AUFTRAG_GESAMTZEIT.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitte „Hauptgröße
    Gesamtzeit …“ und „Lauf Gesamtzeit, Stufe 1“). 6 Arme auf den 12 Instanzen mit |S| = 200, Wurzel bis zum eigenen
    Ende, B&C ab den Ständen der Abbruchregel. Etwa 60 Prozesse, nichts daneben starten. Läuft vom Rauchtest bis zur
-   Rückgabe ohne Zwischenfreigabe, mit Selbstkorrektur von Ablauffehlern (nur `gesamtzeit/lauf.py`).
+   Rückgabe ohne Zwischenfreigabe, mit Selbstkorrektur von Ablauffehlern (nur `gesamtzeit/lauf.py`). **Ab 08.12.:
+   pausieren, anderen Lauf rechnen, dann mit 10 Orakel-Jobs fortsetzen** (Abschnitt „Neu ab 08.12.2026“ im Auftrag).
 6. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
    starten, bis der Nutzer es freigibt.
 

@@ -20,6 +20,53 @@ dem Ende des Caches bzw. von Anfang an neue λ*-Suchen.
 Suchprozessen, daneben höchstens 12 Jobs ohne Orakel, je Prozess 1 Thread (zusammen etwa 60 der 64 physischen
 Kerne). **Nichts anderes daneben starten.**
 
+## Neu ab 08.12.2026: Pause für einen anderen Lauf, dann beschleunigt fortsetzen (Nutzerentscheid)
+
+**Dieser Abschnitt geht allem anderen vor.** Der Lauf `gesamtzeit/laeufe/20261207-205547_gesamtzeit` wird jetzt
+angehalten. Danach läuft auf der WS08 ein anderer Lauf (eigener Auftrag). Erst wenn der fertig ist, geht dieser Lauf
+weiter, mit 10 statt 6 Orakel-Jobs gleichzeitig. Alles ohne Rückfrage, Schritt für Schritt.
+
+**Schritt 1: Pausieren (sofort).**
+- `git pull` ist dafür unbedenklich: Die neue Fassung von `gesamtzeit/lauf.py` ändert nur den Wiederanlauf (siehe
+  unten), nichts an Wirten, Ständen oder B&C. Neu startende Teilprozesse dürfen sie schon nutzen.
+- Den Treiber finden:
+  `Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -match 'gesamtzeit.lauf alle' } | Select-Object ProcessId, CommandLine`
+- Den Treiber mit allen Teilprozessen beenden (Wurzeln, B&C, Orakel-Suchprozesse): `taskkill /PID <ProcessId> /T /F`.
+- Prüfen: `Get-CimInstance Win32_Process -Filter "Name='python.exe'"` zeigt keinen Prozess dieses Laufs mehr. Übrige
+  Prozesse aus `.venv-g10` (z. B. verwaiste Orakel-Suchprozesse) ebenfalls mit `taskkill /PID <id> /T /F` beenden.
+  Das PowerShell-Fenster des Laufs darf danach geschlossen werden.
+- In `gesamtzeit/laeufe/STAND.md` festhalten: Zeitpunkt der Pause, Zahl der Jobs mit `bnc_fertig`, welche Jobs
+  gerade liefen.
+- Am Laufordner nichts löschen oder verschieben (auch keine `cuts.npz`); nichts committen.
+
+**Schritt 2: der andere Lauf.** Nach seinem eigenen Auftrag. Solange er läuft, diesen Lauf nicht fortsetzen.
+
+**Schritt 3: Fortsetzen, sobald der andere Lauf fertig ist** (alle seine Prozesse beendet, seine Rückgabe erledigt).
+Aus `BDD3\SSLP`:
+
+```powershell
+git pull
+$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"
+Start-Process powershell -ArgumentList '-NoExit', '-Command', '.venv-g10\Scripts\python.exe -m gesamtzeit.lauf alle --fortsetzen gesamtzeit\laeufe\20261207-205547_gesamtzeit --pool-orakel 10 --pool-wirt 2' -WorkingDirectory <Pfad zu BDD3\SSLP>
+```
+
+Was dabei passiert:
+- Jobs mit `bnc_fertig` bleiben unberührt.
+- Die bei der Pause laufenden Wurzeln rechnen von vorn. Die Orakel-Arme nehmen ihre Aufrufe bis zur Pause aus dem
+  Cache (keine neuen λ*-Suchen bis dorthin); die alten Ausgaben kommen nach `abgebrochen_<n>/`.
+- Ein bei der Pause laufender B&C-Stand wird neu gerechnet; fertige Stände (`bnc.jsonl`) bleiben.
+- Der Job NLrb σ 0,1 / sslp3_50_40_200 (Rückgabe 1, Orakelfehler) wird **unverändert nachgerechnet**, wie vom
+  Nutzer am 08.12. entschieden.
+- Je Orakel-Job bleiben es bis zu 8 Suchprozesse; `meta.json` hält die neue Belegung unter `belegungen` fest.
+- Neu im Code: Eine beim Stopp halb geschriebene `cuts.npz` zählt als fehlend (Wurzel neu); abgeschnittene Zeilen in
+  `bnc.jsonl` und `orakel_cache.jsonl` werden übersprungen; beim Fortsetzen gelten Instanzen und Arme aus
+  `meta.json`.
+
+**Dauer nach der Fortsetzung etwa 15 h.** Nach etwa 30 min die Last ansehen: Liegt sie dauerhaft über etwa 50 % aller
+logischen Kerne (mehr als die 64 physischen) oder ist der Speicher fast voll, in `STAND.md` und der Schlussmeldung
+nennen, nicht eingreifen. Danach weiter wie in Phase 2 und Phase 3 unten. Die Pause zählt nicht als Abbruch im Sinne
+von „Treiber bricht ganz ab“; die Regel „einmal ohne Rückfrage fortsetzen“ gilt ab der Fortsetzung neu.
+
 ## Durchgehender Ablauf (Freigabe des Nutzers vom 07.12.2026)
 
 **Alle Phasen laufen ohne Rückfrage nacheinander durch**, von Phase 0 bis Phase 3. Fehler im Ablauf behebst du selbst
