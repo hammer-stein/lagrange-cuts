@@ -48,7 +48,7 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
    `BDD3/SSLP/kipppunkt/AUFTRAG_KIPPPUNKT.md`, Protokoll `BDD3/SSLP/kipppunkt/PROTOKOLL.md`. RLS, Lbb und NLrb auf den
    12 Instanzen mit |S| = 200, B&C ab den Ständen bei 10 / 5 / 3 / 2 / 1,5 / 1 % und am Ende der Wurzel. Höchstens
    18 Jobs gleichzeitig, nichts daneben starten. **Fertig 07.12.2026** (Ergebnis im Protokoll).
-5. **Gesamtzeit bis zum Optimum, Stufe 1 (etwa 15–22 h, mit Wiederanlauf):** Auftrag
+5. **Gesamtzeit bis zum Optimum, Stufe 1 (Fertig 09.12.2026, 33 h; Ergebnis im Protokoll):** Auftrag
    `BDD3/SSLP/gesamtzeit/AUFTRAG_GESAMTZEIT.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitte „Hauptgröße
    Gesamtzeit …“ und „Lauf Gesamtzeit, Stufe 1“). 6 Arme auf den 12 Instanzen mit |S| = 200, Wurzel bis zum eigenen
    Ende, B&C ab den Ständen der Abbruchregel. Etwa 60 Prozesse, nichts daneben starten. Läuft vom Rauchtest bis zur

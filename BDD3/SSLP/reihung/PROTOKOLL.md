@@ -343,3 +343,49 @@ Orakel-Jobs nur bei etwa 25 %). Die bei der Pause laufenden Wurzeln rechnen von 
 Belegungen stehen in `meta.json`. Einschränkung: Die Zeiten der Jobs nach der Fortsetzung entstehen unter anderer
 Last als die der übrigen. Schon im ersten Teil schwanken die Zeiten bei bitgleichen Pfaden um bis zu ±30 % mit der
 Last (RLS veröffentlicht gegen RLS mit Regel 1,09–1,38 bei identischem Pfad); der Bericht nennt das.
+
+**Ergebnis Stufe 1 (09.12.2026, WS08, Lauf `gesamtzeit/laeufe/20261207-205547_gesamtzeit`, 33 h Rechenzeit):** Alle 72
+Rückgaben 0, keine Korrekturen. Der eine Orakelfehler (NLrb σ 0,1 / sslp3_50_40_200, Gurobi-Status 9 in der λ*-Suche)
+lief bei der unveränderten Nachrechnung durch. Orakel-Caches ohne Abweichung. Prüfungen: 250 gelöste Stände treffen z*
+(größte relative Abweichung 6e-9), LP-Wert = Schranke im Verlauf (2e-11). Bericht `ERGEBNIS.md` im Laufordner.
+
+| Verfahren | beste Schwelle | SGM Gesamtzeit (s) | gelöst | Spanne über das Gitter |
+|---|---|--:|--:|--:|
+| NLrb σ 0,1 | 1 % | 1.687 | 12/12 | 2,14 |
+| NLrb σ 0,3 | 0,5 % | 2.388 | 11/12 | 1,82 |
+| Lbb | 0,25 % | 2.412 | 9/12 | 1,99 |
+| NRLS σ 0,1 | 0,75 % | 2.438 | 10/12 | 1,73 |
+| RLS mit Regel | 0,25 % | 2.771 | 12/12 | 2,21 |
+| RLS wie veröffentlicht | Ende | 3.668 | 11/12 | – |
+
+- **G1 an der besten Schwelle: erfüllt (vorläufig).** NLrb / Lbb 0,701, 11 von 12 schneller, schlechtestes Einzel
+  1,11 (sslp3_50_40_200, Lbb dort 1.165 s). Bindend ist Stufe 2.
+- **G1 bei fester Schwelle 1 %: nicht erfüllt** allein wegen des Einzelkriteriums: 0,522, 11 / 1, aber
+  sslp3_50_40_200 1,76 (Lbb 733 s gegen NLrb 1.297 s). Lbb löst bei 1 % nur 6 von 12.
+- Beschreibend: NLrb gegen RLS wie veröffentlicht 0,461 (12 / 0), gegen RLS mit Regel 0,610 (11 / 1), gegen NRLS
+  0,693 (8 / 4). NRLS gegen RLS mit Regel 0,880 (7 / 5). **σ 0,3 gegen Lbb 0,990 (4 / 7), gegen NLrb σ 0,1 1,41
+  (1 / 11):** Mit einem Vorschlag der Güte σ 0,3 ist der Vorsprung vor Lbb weg. Regel gegen ohne Regel: RLS 0,756
+  (größtenteils Lasteffekt, siehe unten), Lbb 0,813.
+- **Lbb und die Leiterregel:** Auf 3 Instanzen ist Lbb bei 0,25 % ungelöst. Auf sslp2_40_50 und sslp2_30_70 erreicht
+  schon der Stand am Ende (kleinste Lücke) das Limit, die übrigen Stände sind übersprungen; auf sslp1_40_50 erreicht
+  der Stand bei 0,25 % (2,37 % Lücke) das Limit. Empfindlichkeit, für Lbb am günstigsten: Lbb je Instanz mit seinem
+  besten Stand (mit Kenntnis der Ergebnisse) gegen NLrb bei 1 % ergibt 0,833 (10 / 2).
+- **Last (Einschränkung, nicht vorab geregelt):** Wirtspfade und B&C sind zwischen Läufen bitgleich, die Zeiten
+  schwanken mit der Last. Gegen den Kipppunkt-Lauf (gleiche Pfade, gleicher Rechner) lief Lbb hier mit Faktor 0,75
+  (0,70–0,79), RLS mit Regel 0,78, NLrb σ 0,1 1,02 (0,75–1,22; die Jobs nach der Fortsetzung mit 10 Orakel-Jobs am
+  langsamsten). RLS wie veröffentlicht brauchte für denselben Pfad 9–38 % länger als RLS mit Regel. Teilt man jede
+  gelöste Gesamtzeit durch den Faktor ihres Jobs, wird G1 0,552 (12 / 0, schlechtestes Einzel 0,88) und NLrb gegen
+  RLS mit Regel 0,471. Die gemessenen Zahlen benachteiligen NLrb also eher.
+- **Abbruchregel bei RLS und NRLS:** Der Anstieg je Runde springt (RLS: Runde 1 bringt 0,6–5,7 %, Runde 2 etwa 17 %).
+  Ab 1,5 % bricht RLS deshalb nach Runde 1 ab (Median 34,6 % Lücke), NRLS bei 0,5 % schon mit 2,7 % Lücke gegenüber
+  0,5 % bei 0,25 %. Bei Lbb und NLrb fällt der Anstieg je Phase gleichmäßig. Die Wahl je Verfahren fängt das ab (RLS
+  wählt 0,25 %), die Regel passt aber zu RLS schlechter.
+- Gegen den Kipppunkt-Lauf (Stand mit Kenntnis von z*): NLrb 1.547 s am besten Stand dort, hier mit der Regel ohne z*
+  1.687 s (andere Last).
+
+**Für Stufe 2 festgelegte Schwellen (nach der Vorab-Regel: kleinstes SGM je Verfahren):** NLrb σ 0,1: 1 %;
+NLrb σ 0,3: 0,5 %; NRLS σ 0,1: 0,75 %; Lbb: 0,25 %; RLS mit Regel: 0,25 %; RLS wie veröffentlicht: Ende.
+
+**Festlegung des Nutzers (09.12.2026): KP* = 0,25 % ist für Lbb und RLS optimal** (KP* = Schwelle der Abbruchregel mit
+dem kleinsten SGM der Gesamtzeit). Sie gilt für Stufe 2 und die weiteren Vergleiche. 0,25 % ist der kleinste
+Gitterpunkt; kleinere Schwellen wurden nicht gemessen.
