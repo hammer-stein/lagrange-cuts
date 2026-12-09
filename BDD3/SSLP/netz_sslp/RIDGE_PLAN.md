@@ -1,0 +1,86 @@
+# Plan: Ridge-Regression als Netz-Baseline für NLrb (SSLP)
+
+Stand 09.12.2026, abgestimmt mit dem Nutzer (Nebenchat). Noch nichts gebaut oder gerechnet.
+
+## Ziel
+
+Eine lineare Ridge-Regression ersetzt in NLrb das Orakel λ*: Sie liefert λ̂ als Zentrum der zentrierten Suche Z3.
+Netz-Test 09.12. (`netz_lernbar/20261209-105624`): MLP und Satz-Netz kaum besser als Ridge (Runde ≥ 4: 0,287 / 0,288
+gegen 0,296), also zuerst Ridge. Entartungstest 09.12. (`entartung/20261209-123605`): gut die Hälfte des Abstands zu λ*
+ist Entartung (σ zu λ* 0,284, zu N_0,01 0,172), darum wird die Zielvariable (ZV) eigens gewählt.
+
+## Instanzen
+
+- **Training:** nur die 12 erzeugten Instanzen gen101–gen112 (|S| = 50, C&L-Schema, je Größe 20_100, 30_70, 40_50,
+  50_40 drei). Zustände mit λ* liegen in `vorversuch_netz/daten_v2` (RLS-Pfade).
+- **Test (Online):** die 12 C&L-Instanzen mit |S| = 50 (= Gesamtzeit Stufe 2), keine davon im Training. Die 8 C&L-
+  Instanzen in `daten_v2` werden **nicht** verwendet. Später zweiter Test: die 12 mit |S| = 200.
+- **Kreuzvalidierung: 3-fold über Instanzen**, je Faltung eine Instanz je Größe:
+  F0 = gen101, gen104, gen107, gen110; F1 = gen102, gen105, gen108, gen111; F2 = gen103, gen106, gen109, gen112.
+  α innen über die 8 Lerninstanzen (2 innere Faltungen, je Größe eine Instanz pro Faltung).
+
+## Merkmale (je Anlage j, gemeinsame Gewichte; Ridge linear und quadratisch, standardisiert, Ziel im slog-Raum mit sk)
+
+- **A Szenariodaten:** z. B. Erlös- und Bedarfssumme der im Szenario anwesenden Kunden, die j bedienen kann; Bedarf /
+  Kapazität; Zahl anwesender Kunden, Gesamtbedarf. Aus der Instanzdatei, online kostenlos.
+- **B Teilproblem-LP bei x̂:** Duale (vorhanden), Auslastung von j, Kapazität bindend, reduzierte Kosten.
+- **C Anker und Schranken:** x_j, Bruchteiligkeit, θ̂_s, LP-Wert, Abstand θ̂ zum LP-Wert, Runde.
+- **D Verlauf:** λ_prev, Mittel anderer Szenarien derselben Runde (nur aus echten Cuts, nie aus eigenen Vorschlägen).
+- Bedingungen: jedes Merkmal online in NLrb gleich berechenbar und billig; instanzweit konstante Merkmale knapp halten.
+
+## Zielvariablen (ZV)
+
+- **λ*** (vorhanden);
+- **Projektionslabel:** Projektion der Modellvorhersage auf N_0,01 = {λ : h(λ) ≥ 0,99·h*}, abwechselnd mit Neuanpassen
+  der Ridge (2–3 Runden); hängt vom Modell ab, Werkzeug wie `entartung.py`;
+- **λ_c:** Punkt in N_0,01 mit größtem Mastergewinn (LB-Anhebung des erzeugenden Masters), Master rekonstruierbar aus
+  `n_master` + Cut-Protokoll (`vorversuch_netz/erfassung.py`).
+  Präzisiert 09.12. (Hauptchat, Probe Mac): x̂ ist das Optimum des erzeugenden Master-LP; bei stehendem Master ist der
+  Gewinn genau h(λ), also wieder λ*. λ_c unterscheidet sich nur über die Ausweichbewegung des Masters. Umsetzung
+  (`n_eps.py`): bis zu 3 Aufstiege; Aufstieg k maximiert über N_0,01 die kleinste Höhe des Cuts über der bisherigen
+  Hülle an den Ausweichpunkten x^1..x^k des Masters (x^1 nach dem λ*-Cut), mit proximalem Strafterm
+  (γ/2)·RMS_slog(λ − λ*)², **γ = 1 (neuer Parameter, vom Nutzer am 09.12. für Schritt 1 bestätigt)**, da das Maximum sonst nicht eindeutig ist
+  (flache Strahlen). Zulässigkeit über Konkavität auf der Strecke λ* → Iterat. λ_c = Kandidat mit größtem
+  normiertem echtem Gewinn LB(Master + Cut) − LB(Master) abzüglich Strafe.
+  Probe (72 Zustände): λ_c ≠ λ* in 90 %, σ(λ_c, λ*) 0,118, Gewinn G_c/G* Median 1,022 (≥ 1,05 in 26 %);
+  Projektionslabel G_p/G* 0,992. Aufwand ≈ 31 MILPs, 22 s je Zustand.
+
+## Pipeline
+
+### 1. Trainingsdatengenerierung
+
+- Zustände der 12 gen-Instanzen aus `daten_v2` (λ*, x̂, θ̂, Cut-Protokoll, n_master).
+- Merkmale A–D je Zustand berechnen (A aus Instanzdatei + Szenarioindex, B per LP bei x̂) und speichern; dieselbe
+  Merkmalsfunktion später online in NLrb nutzen (ein Code-Pfad).
+- Labels: λ_c je Zustand (MILPs + Master-LPs); Projektionslabel vorbereiten (braucht Modellvorhersage: Startmodell =
+  Ridge auf λ*, je Faltung außerhalb der Stichprobe). Rechenaufwand schätzen (≈ 9.000 Zustände × ≈ 30 MILPs), lange
+  Teile als WS08-Lauf.
+- Bewertungsstichprobe für A.ZV festlegen (z. B. 500 Zustände der gen-Instanzen, alle Runden).
+- Prüfungen: h(Label) ≥ 0,99·h* per MILP-Schranke, Master-Rekonstruktion = gespeicherter Masterwert.
+
+### 2. Stufe A.ZV
+
+Je ZV eine Ridge mit allen Familien A–D, 3-fold. Vergleich mit **gemeinsamem Maß** (Abstand zum eigenen Label ist
+zwischen ZVs nicht vergleichbar): Abstand der Vorhersage außerhalb der Stichprobe zu N_0,01 (Hauptmaß) und
+Mastergewinn des Cuts an λ̂ (Zusatz), auf der Bewertungsstichprobe. Bei Gleichstand gewinnt die einfachere ZV
+(λ* vor Projektion vor λ_c).
+
+### 3. Stufe A.F
+
+Mit der gewählten ZV Ablation nach Familien (C, +A, +B, +D), linear / quadratisch, 3-fold, Abstand zum Label je Runde
+(1 / 2–3 / ≥ 4). Einfachster Satz, der nicht deutlich schlechter ist.
+
+### 4. Stufe B
+
+Z3 um die Vorhersage (außerhalb der Stichprobe) des gewählten Modells: Mastergewinn, MILPs (und q), Bezug RLS und Z3 um
+λ* mit σ 0,1 / 0,3. Freigabe für den Online-Test; liegt das Modell klar schlechter als σ 0,3, kein Online-Test
+(Stufe 1 der Gesamtzeit: σ 0,3 nur Gleichstand mit Lbb).
+
+### 5. Online-Test
+
+- Modell einmal auf allen 12 gen-Instanzen anpassen (α per 3-fold über alle 12), danach nichts mehr wählen.
+- NLrb mit Ridge-λ̂ als Z3-Zentrum statt Orakel; Vorhersage auf der Wirtsuhr.
+- Aufbau wie Gesamtzeit Stufe 2 (12 C&L-Instanzen |S| = 50, Wirt bis Ende, B&C an fester Schwelle, alle Jobs zugleich,
+  Lastprobe). Arme: NLrb-Ridge (KP* 1 %), Lbb mit Regel (0,25 %), RLS mit Regel (0,25 %); Bezug NLrb-Orakel σ 0,1 aus
+  Stufe 2.
+- Vorab-Regel (Form G1): NLrb-Ridge / Lbb SGM ≤ 0,75, ≥ 9/12 schneller, kein Einzel > 1,25; Schaden: SGM > 1,00.

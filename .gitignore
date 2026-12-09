@@ -50,6 +50,15 @@
 !/BDD3/SSLP/netz_sslp/AUFTRAG_MITTEL_AKTUELL.md
 !/BDD3/SSLP/netz_sslp/mittel_zentrum/
 /BDD3/SSLP/netz_sslp/mittel_zentrum/*_rauch*/
+!/BDD3/SSLP/netz_sslp/ridge_merkmale.py
+!/BDD3/SSLP/netz_sslp/ridge.py
+!/BDD3/SSLP/netz_sslp/n_eps.py
+!/BDD3/SSLP/netz_sslp/ridge_daten.py
+!/BDD3/SSLP/netz_sslp/RIDGE_PLAN.md
+!/BDD3/SSLP/netz_sslp/AUFTRAG_RIDGE_DATEN.md
+!/BDD3/SSLP/netz_sslp/ridge_daten/
+/BDD3/SSLP/netz_sslp/ridge_daten/*_probe*/
+/BDD3/SSLP/netz_sslp/ridge_daten/*_rauch*/
 
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/
