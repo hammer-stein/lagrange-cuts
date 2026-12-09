@@ -1,0 +1,64 @@
+Wiederanlauf: 67 Orakelaufrufe im Cache
+Orakel-Cache: 67 Treffer, 0 Abweichungen, 114 neu gerechnet
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 60, in _im_pool
+    return suche(_INST[name], _ENV, s, x, th, hist, start, budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 43, in suche
+    e = iterlag_separation(env, Szenario(inst, s, env), inst.m, hist, x, float(th), alpha, DELTA,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\orakel_labels.py", line 97, in iterlag_separation
+    e = sz.lagrange(pi_hat, pi0_hat, zeit_rest())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\sslp_wirte\modell.py", line 116, in lagrange
+    raise RuntimeError(f"Lagrange-Unterproblem s={self.s}: keine Lösung (Status {md.Status})")
+RuntimeError: Lagrange-Unterproblem s=128: keine Lösung (Status 9)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\lauf.py", line 525, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\lauf.py", line 510, in main
+    return wurzel(a.lauf)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\lauf.py", line 135, in wurzel
+    _einzellauf(ordner)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\lauf.py", line 99, in _einzellauf
+    return einzellauf(ordner)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\lauf.py", line 118, in einzellauf
+    erg = reihung_lag(inst, k, orakel, ausgabe=ordner / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 176, in reihung_lag
+    fragen(fehlt, x, theta, orakel_zeilen)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 125, in fragen
+    aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 110, in __call__
+    r = f.result()
+        ^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: Lagrange-Unterproblem s=128: keine Lösung (Status 9)
+
+=== Fortsetzung 2026-12-08T18:49:06+01:00
+Wiederanlauf: 181 Orakelaufrufe im Cache
+Orakel-Cache: 175 Treffer, 0 Abweichungen, 0 neu gerechnet
+fertig: LB -308.34001116647033, Iterationen 160, Abbruch zeit, Zeit 3600 s, Wandzeit 3607 s
+Master-Zeilen gesichert: 4127
+Stand ['ende'] (Lücke 0.00 %, 4127 Zeilen, Wirt 3600 s): optimal nach 1 s, 1 Knoten
+Stand [0.25] (Lücke 0.03 %, 3892 Zeilen, Wirt 2501 s): optimal nach 9 s, 32 Knoten
+Stand [0.5, 0.75] (Lücke 0.14 %, 3703 Zeilen, Wirt 1892 s): optimal nach 6 s, 44 Knoten
+Stand [1.0, 1.5, 2.0] (Lücke 0.55 %, 3519 Zeilen, Wirt 1290 s): optimal nach 7 s, 25 Knoten

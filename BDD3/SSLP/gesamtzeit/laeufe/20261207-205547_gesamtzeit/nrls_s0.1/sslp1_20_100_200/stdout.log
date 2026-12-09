@@ -1,0 +1,9 @@
+
+=== Fortsetzung 2026-12-08T20:29:02+01:00
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 21 neu gerechnet
+fertig: LB -883.7646328860292, Runden 21, Abbruch kein_cut, Zeit 3425 s, Wandzeit 7809 s
+Master-Zeilen gesichert: 8516
+Stand ['ende'] (Lücke 0.00 %, 8516 Zeilen, Wirt 3425 s): optimal nach 1 s, 1 Knoten
+Stand [0.25] (Lücke 0.07 %, 8069 Zeilen, Wirt 2599 s): optimal nach 14 s, 31 Knoten
+Stand [0.5, 0.75, 1.0, 1.5] (Lücke 4.29 %, 6326 Zeilen, Wirt 580 s): optimal nach 1324 s, 4584 Knoten
+Stand [2.0] (Lücke 7.20 %, 5921 Zeilen, Wirt 350 s): Limit nach 3601 s, 3309 Knoten

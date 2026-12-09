@@ -1,0 +1,11 @@
+
+=== Fortsetzung 2026-12-08T19:50:12+01:00
+Wiederanlauf: 95 Orakelaufrufe im Cache
+Orakel-Cache: 95 Treffer, 0 Abweichungen, 107 neu gerechnet
+fertig: LB -571.0396591929307, Iterationen 202, Abbruch zeit, Zeit 3600 s, Wandzeit 9684 s
+Master-Zeilen gesichert: 4407
+Stand ['ende'] (Lücke 0.01 %, 4407 Zeilen, Wirt 3600 s): optimal nach 6 s, 39 Knoten
+Stand [0.25] (Lücke 0.19 %, 4097 Zeilen, Wirt 2384 s): optimal nach 10 s, 62 Knoten
+Stand [0.5] (Lücke 0.41 %, 3955 Zeilen, Wirt 1914 s): optimal nach 15 s, 108 Knoten
+Stand [0.75, 1.0] (Lücke 0.87 %, 3787 Zeilen, Wirt 1401 s): optimal nach 103 s, 451 Knoten
+Stand [1.5, 2.0] (Lücke 1.58 %, 3612 Zeilen, Wirt 907 s): optimal nach 326 s, 1978 Knoten

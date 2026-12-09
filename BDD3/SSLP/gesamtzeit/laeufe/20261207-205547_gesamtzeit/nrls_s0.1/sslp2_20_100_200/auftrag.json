@@ -1,0 +1,16 @@
+{
+ "instanz": "sslp2_20_100_200",
+ "arm": "nrls_s0.1",
+ "bnc_limit": 3600.0,
+ "konfig": {
+  "early": false,
+  "zeitlimit": 3600.0,
+  "uhr_ohne_vorschlag": true,
+  "vorschlag_modus": "zentriert"
+ },
+ "sigma": 0.1,
+ "orakel_pool": 8,
+ "orakel_budget": 120.0,
+ "cache": true,
+ "orakel_abbruch": 0
+}

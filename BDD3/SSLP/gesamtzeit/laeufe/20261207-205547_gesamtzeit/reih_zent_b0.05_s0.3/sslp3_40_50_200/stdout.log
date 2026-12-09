@@ -1,0 +1,9 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 274 neu gerechnet
+fertig: LB -387.8049885512196, Iterationen 236, Abbruch kein_cut, Zeit 3404 s, Wandzeit 27785 s
+Master-Zeilen gesichert: 5018
+Stand ['ende'] (Lücke -0.00 %, 5018 Zeilen, Wirt 3404 s): optimal nach 1 s, 1 Knoten
+Stand [0.25] (Lücke 0.13 %, 4746 Zeilen, Wirt 2555 s): optimal nach 8 s, 44 Knoten
+Stand [0.5] (Lücke 0.24 %, 4626 Zeilen, Wirt 2172 s): optimal nach 12 s, 41 Knoten
+Stand [0.75, 1.0] (Lücke 0.53 %, 4471 Zeilen, Wirt 1769 s): optimal nach 42 s, 166 Knoten
+Stand [1.5] (Lücke 1.23 %, 4305 Zeilen, Wirt 1358 s): optimal nach 108 s, 772 Knoten
+Stand [2.0] (Lücke 2.32 %, 4125 Zeilen, Wirt 979 s): optimal nach 704 s, 3142 Knoten

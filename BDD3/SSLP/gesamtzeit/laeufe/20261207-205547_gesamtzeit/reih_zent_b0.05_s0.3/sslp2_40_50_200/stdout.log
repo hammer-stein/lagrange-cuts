@@ -1,0 +1,6 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 312 neu gerechnet
+fertig: LB -389.51271030786324, Iterationen 299, Abbruch zeit, Zeit 3600 s, Wandzeit 35625 s
+Master-Zeilen gesichert: 4809
+Stand ['ende'] (Lücke 2.11 %, 4809 Zeilen, Wirt 3600 s): optimal nach 846 s, 4230 Knoten
+Stand [0.25] (Lücke 2.59 %, 4553 Zeilen, Wirt 2639 s): optimal nach 2380 s, 6967 Knoten
+Stand [0.5, 0.75] (Lücke 3.14 %, 4358 Zeilen, Wirt 2062 s): Limit nach 3600 s, 8572 Knoten
