@@ -389,3 +389,49 @@ NLrb σ 0,3: 0,5 %; NRLS σ 0,1: 0,75 %; Lbb: 0,25 %; RLS mit Regel: 0,25 %; RLS
 **Festlegung des Nutzers (09.12.2026): KP* = 0,25 % ist für Lbb und RLS optimal** (KP* = Schwelle der Abbruchregel mit
 dem kleinsten SGM der Gesamtzeit). Sie gilt für Stufe 2 und die weiteren Vergleiche. 0,25 % ist der kleinste
 Gitterpunkt; kleinere Schwellen wurden nicht gemessen.
+
+## Lauf Gesamtzeit, Stufe 2: |S| = 50 (vorab festgelegt, 09.12.2026)
+
+**Frage:** Hält der Vorsprung von NLrb vor Lbb mit den in Stufe 1 festgelegten Schwellen auf anderen Instanzen? Das ist
+die bindende Aussage zur Gesamtzeit bis zum Optimum.
+
+**Instanzen:** die 12 mit |S| = 50 (sslp1/2/3 mit 50_40, 40_50, 30_70, 20_100). z* aus den C&L-Dateien `_BnC.txt`
+(fest im Code, `gesamtzeit/lauf.py`, `Z50`). Einschränkung: 4 davon (sslp1_20_100, sslp2_30_70, sslp3_40_50,
+sslp1_50_40) waren die Testinstanzen der Kalibrierung von NLrb (β, σ); die übrigen 8 sind für NLrb frisch.
+
+**Arme (Nutzerentscheid 09.12.): drei Wirtsläufe je Instanz, sechs Verfahren**
+
+| Verfahren | Wirtslauf | Stand |
+|---|---|---|
+| NLrb σ 0,1 | `reih_zent_b0.05_s0.1`, Orakel frisch | KP* = 1 % |
+| Lbb mit Regel | `lg` | KP* = 0,25 % |
+| Lbb ohne Regel | derselbe | Ende (kein_cut oder Zeit) |
+| RLS mit Regel | `cl_regel` (RLS ohne Frühabbruch) | KP* = 0,25 % |
+| RLS ohne Regel | derselbe | Ende |
+| RLS wie veröffentlicht | derselbe | Runde des C&L-Frühabbruchs (sonst Ende) |
+
+- **RLS wie veröffentlicht wird aus dem Pfad von RLS mit Regel abgeleitet, nicht eigens gerechnet.** In Stufe 1 waren
+  die Pfade beider Arme bis zur letzten Runde bitgleich; der Frühabbruch, auf dem Verlauf von `cl_regel` nachgerechnet
+  (Prüfung nach jeder Runde wie im Code), trifft auf allen 4 Frühabbrüchen Runde und Zeilenzahl des eigenen Arms. Ein
+  eigener Job hätte nur Lastrauschen zugefügt (Stufe 1: 9–38 % längere Zeiten für denselben Pfad).
+- KP* aus Stufe 1 (Abschnitt oben): NLrb 1 %, Lbb und RLS 0,25 %.
+- Nicht dabei: NLrb σ 0,3, NRLS, die zweite Größe (feste Schwelle 1 % für alle).
+
+**Ablauf** wie in Stufe 1: Wirt bis zum eigenen Ende (3.600 s Wirtsuhr, NLrb ohne Orakelzeit, Wandzeit höchstens
+12 h), Stände nur an den festen Schwellen und am Ende, Prüfung LP-Wert = Schranke, B&C wie im Kipppunkt-Lauf mit Limit
+3.600 s, Leiterregel; nicht gelöst = 7.200 s. NLrb mit 4 Suchprozessen je Job (die Ergebnisse der Suchen hängen davon
+nicht ab).
+
+**Last (Lehre aus Stufe 1):** Alle 36 Jobs starten gleichzeitig, instanzweise verschränkt, sodass alle Arme anfangs
+dieselbe Last sehen. Eine Lastprobe (feste Rechenarbeit auf einem Kern) läuft alle 5 min; der Bericht nennt je Job den
+Lastfaktor und G1 lastbereinigt als Empfindlichkeit (nicht bindend).
+
+**Vorab-Regel G1 (bindend):** NLrb σ 0,1 (1 %) gegen Lbb mit Regel (0,25 %): SGM-Verhältnis der Gesamtzeit ≤ 0,75,
+auf mindestens 9 von 12 Instanzen schneller, kein Einzelverhältnis (t_a + 10) / (t_b + 10) > 1,25. Sonst nicht
+erfüllt.
+
+**Beschreibend:** NLrb gegen RLS mit Regel, RLS wie veröffentlicht, Lbb ohne Regel und RLS ohne Regel; je Lbb und
+RLS mit gegen ohne Regel; RLS mit Regel gegen wie veröffentlicht. Dazu Lücke beim Abbruch, Wirts- und B&C-Zeit.
+
+**Ausführung:** `python -m gesamtzeit.lauf alle --stufe 2` auf der WS08 (Auftrag `gesamtzeit/AUFTRAG_STUFE2.md`),
+Bericht `python -m gesamtzeit.lauf bericht <lauf>`.

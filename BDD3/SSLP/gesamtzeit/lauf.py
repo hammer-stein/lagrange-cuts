@@ -50,6 +50,24 @@ ZIELE = GITTER + ["ende"]
 QUELLE = SSLP / "reihung" / "laeufe" / "20261205-130106_s200"
 BNC_LIMIT, SHIFT = 3600.0, 10.0
 
+# Stufe 2 (|S| = 50): feste Schwellen aus Stufe 1 (KP*), Protokoll Abschnitt „Lauf Gesamtzeit, Stufe 2“.
+# „frueh“ = Stand, an dem RLS wie veröffentlicht (C&L-Frühabbruch) endet; abgeleitet aus dem Pfad von cl_regel.
+S50 = [f"sslp{k}_{g}_50" for g in ("50_40", "40_50", "30_70", "20_100") for k in (1, 2, 3)]
+STUFE2 = {NLRB: [1.0], "lg": [0.25, "ende"], "cl_regel": [0.25, "ende", "frueh"]}
+ORAKEL_POOL_50 = 4
+# z* der |S|=50-Instanzen: ObjVal aus den C&L-Dateien `<instanz>_BnC.txt` (Results_in_the_paper)
+Z50 = {"sslp1_20_100_50": -884.6199764480679, "sslp2_20_100_50": -883.2399762254155,
+       "sslp3_20_100_50": -876.4399756714702, "sslp1_30_70_50": -586.819984652452,
+       "sslp2_30_70_50": -552.6999844498932, "sslp3_30_70_50": -590.6799884413297,
+       "sslp1_40_50_50": -390.799988068638, "sslp2_40_50_50": -372.93999238729464,
+       "sslp3_40_50_50": -402.8199897638459, "sslp1_50_40_50": -286.7999939012026,
+       "sslp2_50_40_50": -285.67999276789, "sslp3_50_40_50": -312.33999118378506}
+
+
+def z_stern(name: str) -> float:
+    from reihung.lauf import Z_STERN
+    return {**Z_STERN, **Z50}[name]
+
 
 def orakel_arm(arm: str) -> bool:
     return arm.startswith(("reih", "zykl", "nrls"))
@@ -167,9 +185,21 @@ def phasen(erg: dict, arm: str, S: int) -> list[dict]:
     return aus
 
 
-def staende(erg: dict, arm: str, S: int, z_stern: float) -> list[dict]:
-    """Je Gitterpunkt g der Stand am Ende der ersten Phase mit ΔLB < g (sonst Ende); gleiche Stände zusammengefasst,
-    sortiert nach Lücke."""
+def frueh_index(erg: dict) -> int | None:
+    """Index im Verlauf, an dem RLS mit C&L-Frühabbruch (`KonfigCL.early`) endete: Die Schranken-Liste bekommt je
+    Runde zwei Einträge (Rundenbeginn, Rundenende); geprüft wird nach dem Rundenende wie in `sslp_wirte/cl.py`.
+    In Stufe 1 auf allen 4 Frühabbrüchen gleich Runde und Zeilenzahl des eigenen Arms `cl`."""
+    s = erg["schranken"]
+    for r in range(1, len(erg["verlauf"]) + 1):
+        t = s[:2 * r + 1]
+        if len(t) >= 6 and t[-1] - t[-6] < 0.01 * (t[-1] - t[0]):
+            return r - 1
+    return None
+
+
+def staende(erg: dict, arm: str, S: int, z_stern: float, ziele: list | None = None) -> list[dict]:
+    """Je Schwelle g der Stand am Ende der ersten Phase mit ΔLB < g (sonst Ende); gleiche Stände zusammengefasst,
+    sortiert nach Lücke. `ziele` = None: Gitter und Ende (Stufe 1); sonst feste Schwellen, „ende“, „frueh“."""
     v, ph = erg["verlauf"], phasen(erg, arm, S)
     aus: dict[int, dict] = {}
 
@@ -179,13 +209,20 @@ def staende(erg: dict, arm: str, S: int, z_stern: float) -> list[dict]:
                                              luecke=luecke(z_stern, e["lb"])))
         d["ziele"].append(ziel)
 
-    for g in ([] if arm == "cl" else GITTER):        # RLS veröffentlicht: nur das Ende (Gitter = Arm cl_regel)
-        p = next((k for k, q in enumerate(ph) if q["dlb"] < g), None)
-        if p is None:
+    if ziele is None:
+        ziele = ([] if arm == "cl" else GITTER) + ["ende"]   # RLS veröffentlicht: nur das Ende (Gitter = cl_regel)
+    for g in ziele:
+        if g == "ende":
             eintragen(len(v) - 1, g, None)
+        elif g == "frueh":
+            i = frueh_index(erg)
+            eintragen(len(v) - 1 if i is None else i, g, None)
         else:
-            eintragen(ph[p]["i"], g, p + 1)
-    eintragen(len(v) - 1, "ende", None)
+            p = next((k for k, q in enumerate(ph) if q["dlb"] < g), None)
+            if p is None:
+                eintragen(len(v) - 1, g, None)
+            else:
+                eintragen(ph[p]["i"], g, p + 1)
     return sorted(aus.values(), key=lambda d: d["luecke"])
 
 
@@ -212,13 +249,12 @@ def zeilenende(datei: Path) -> None:
 
 def bnc(ordner: Path) -> None:
     from kipppunkt.bnc import branch_and_cut, master_lp_wert
-    from reihung.lauf import Z_STERN
     from sslp_wirte.daten import laden
     a = json.loads((ordner / "auftrag.json").read_text(encoding="utf-8"))
     inst = laden(a["instanz"])
-    zs, limit = Z_STERN[inst.name], float(a["bnc_limit"])
+    zs, limit = z_stern(inst.name), float(a["bnc_limit"])
     erg = json.loads((ordner / "ergebnis.json").read_text(encoding="utf-8"))
-    st_liste = staende(erg, a["arm"], inst.S, zs)
+    st_liste = staende(erg, a["arm"], inst.S, zs, a.get("ziele"))
     (ordner / "staende.json").write_text(json.dumps(dict(phasen=phasen(erg, a["arm"], inst.S), staende=st_liste),
                                                     indent=1, default=float), encoding="utf-8")
     cuts = dict(np.load(ordner / "cuts.npz"))
@@ -260,9 +296,11 @@ def bnc(ordner: Path) -> None:
 
 # ---------- Start ----------
 
-def auftrag(arm: str, name: str, zeit: float, bnc_limit: float, orakel_pool: int) -> dict:
+def auftrag(arm: str, name: str, zeit: float, bnc_limit: float, orakel_pool: int, ziele: list | None = None) -> dict:
     from reihung.lauf import WAND_MAX, konfig
     a = dict(instanz=name, arm=arm, bnc_limit=bnc_limit)
+    if ziele is not None:                            # Stufe 2: feste Schwellen
+        a["ziele"] = ziele
     if arm.startswith(("reih", "zykl")):            # NLrb ohne Ende bei 1 % (kein z*), sonst wie im Lauf |S| = 200
         k = konfig(arm, zeit)
         k.update(wand_max=WAND_MAX, orakel_pool=orakel_pool)
@@ -284,9 +322,22 @@ def auftrag(arm: str, name: str, zeit: float, bnc_limit: float, orakel_pool: int
     return a
 
 
+PROBE_N, PROBE_TAKT = 30_000_000, 300.0
+
+
+def probe() -> None:
+    """Lastprobe: feste Rechenarbeit in einem Prozess mit 1 Thread; die Dauer zeigt, wie schnell ein Kern gerade
+    rechnet (Turbo, geteilte Kerne). Gibt Sekunden aus."""
+    t0 = time.perf_counter()
+    s = 0
+    for i in range(PROBE_N):
+        s += (i * i) % 7
+    print(f"{time.perf_counter() - t0:.4f}")
+
+
 def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_orakel: int, pool_wirt: int,
          orakel_pool: int, bnc_limit: float, quelle: Path | None, fortsetzen: Path | None = None,
-         rauch_abbruch: int = 0) -> Path:
+         rauch_abbruch: int = 0, stufe: int = 1) -> Path:
     import gurobipy
     from reihung.lauf import _beiseite
     jetzt = dt.datetime.now().astimezone()
@@ -306,7 +357,8 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
                 f.write_text(json.dumps(a, indent=1), encoding="utf-8")
     else:
         lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
-        meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv), instanzen=instanzen,
+        meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv), stufe=stufe,
+                    ziele=STUFE2 if stufe == 2 else None, instanzen=instanzen,
                     arme=arme, zeitlimit=zeit, bnc_limit=bnc_limit, gitter=GITTER, pool_orakel=pool_orakel,
                     pool_wirt=pool_wirt, orakel_pool=orakel_pool,
                     quelle=None if quelle is None else str(quelle.relative_to(SSLP)), rechner=platform.platform(),
@@ -315,7 +367,7 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
             for name in instanzen:
                 o = lauf / arm / name
                 o.mkdir(parents=True)
-                a = auftrag(arm, name, zeit, bnc_limit, orakel_pool)
+                a = auftrag(arm, name, zeit, bnc_limit, orakel_pool, STUFE2[arm] if stufe == 2 else None)
                 if rauch_abbruch and orakel_arm(arm):
                     a["orakel_abbruch"] = rauch_abbruch
                 (o / "auftrag.json").write_text(json.dumps(a, indent=1), encoding="utf-8")
@@ -329,11 +381,26 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
 
     schreiben()
     env = dict(os.environ, PYTHONUNBUFFERED="1")
+    halt = threading.Event()
+
+    def lastprobe() -> None:                         # alle 5 min; Ergebnis in lastprobe.jsonl (Zeit = Epoche)
+        while not halt.is_set():
+            try:
+                aus = subprocess.run([sys.executable, "-m", "gesamtzeit.lauf", "probe"], cwd=SSLP, env=env,
+                                     capture_output=True, text=True, timeout=600)
+                with open(lauf / "lastprobe.jsonl", "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(dict(t=time.time(), sekunden=float(aus.stdout.strip()))) + "\n")
+            except Exception as e:                   # die Probe darf den Lauf nie stören
+                print(f"Lastprobe: {e}", flush=True)
+            halt.wait(PROBE_TAKT)
+
+    threading.Thread(target=lastprobe, daemon=True).start()
 
     def job(arm: str, name: str) -> None:
         o = lauf / arm / name
         if (o / "bnc_fertig").exists():
             return
+        t_start = time.time()
         rc = 0
         with open(o / "stdout.log", "a", encoding="utf-8") as log:
             if not cuts_ok(o):
@@ -350,17 +417,19 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
                                      stdout=log, stderr=subprocess.STDOUT, env=env)
         with sperre:
             meta["rueckgaben"][f"{arm}/{name}"] = rc
+            meta.setdefault("jobzeiten", {}).setdefault(f"{arm}/{name}", []).append([t_start, time.time()])
             schreiben()
             print(f"fertig {arm} {name}: Rückgabe {rc}", flush=True)
 
     # Orakel-Arme in eigenem Pool (je Job bis zu 1 + orakel_pool Prozesse), teuerste zuerst; Wirte daneben
-    oj = [(arm, n) for arm in arme if orakel_arm(arm) for n in instanzen]
-    wj = [(arm, n) for arm in arme if not orakel_arm(arm) for n in instanzen]
-    oj.sort(key=lambda t: (instanzen.index(t[1]), arme.index(t[0])))
+    # instanzweise verschränkt über die Arme (gleiche Last für alle Arme einer Instanz; Lehre aus Stufe 1)
+    oj = [(arm, n) for n in instanzen for arm in arme if orakel_arm(arm)]
+    wj = [(arm, n) for n in instanzen for arm in arme if not orakel_arm(arm)]
     with ThreadPoolExecutor(max(pool_orakel, 1)) as eo, ThreadPoolExecutor(max(pool_wirt, 1)) as ew:
         fs = [eo.submit(job, *t) for t in oj] + [ew.submit(job, *t) for t in wj]
         for f in fs:
             f.result()
+    halt.set()
     meta["ende"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
     schreiben()
     return lauf
@@ -414,7 +483,134 @@ def regel_g1(t_a: list[float], t_b: list[float]) -> dict:
     return dict(v=v, schneller=schneller, langsamer=langsamer, max=max(r), ueber=sum(q > 1.25 for q in r), ok=ok)
 
 
+VERFAHREN2 = [("NLrb σ 0,1 (1 %)", NLRB, 1.0), ("Lbb mit Regel (0,25 %)", "lg", 0.25), ("Lbb ohne Regel", "lg", "ende"),
+              ("RLS mit Regel (0,25 %)", "cl_regel", 0.25), ("RLS ohne Regel", "cl_regel", "ende"),
+              ("RLS wie veröffentlicht", "cl_regel", "frueh")]
+
+
+def lastfaktoren(lauf: Path, meta: dict) -> dict:
+    """Je Job: mittlere Dauer der Lastprobe während der Laufzeit des Jobs / Median aller Proben (> 1 = langsamer)."""
+    pr = _jsonl(lauf / "lastprobe.jsonl")
+    if not pr:
+        return {}
+    ref = float(np.median([q["sekunden"] for q in pr]))
+    aus = {}
+    for job, fenster in meta.get("jobzeiten", {}).items():
+        a, b = fenster[-1]
+        w = [q["sekunden"] for q in pr if a <= q["t"] <= b]
+        if w:
+            aus[job] = float(np.mean(w)) / ref
+    return aus
+
+
+def bericht2(lauf: Path, ziel: Path | None = None) -> str:
+    d, meta = laden_lauf(lauf)
+    namen, limit, zeit = meta["instanzen"], meta["bnc_limit"], meta["zeitlimit"]
+    kappe = zeit + limit
+    V = [v for v in VERFAHREN2 if v[1] in meta["arme"]]
+    T = {(v[0], n): gesamtzeit(d[v[1], n], v[2], kappe) for v in V for n in namen}
+    t = lambda name: [T[name, n][0] for n in namen]
+    st = lambda v, n: next((s for s in d[v[1], n]["staende"] if v[2] in s["ziele"]), None)
+    zl = [f"# Gesamtzeit bis zum Optimum, Stufe 2 (|S| = 50): Ergebnis `{lauf.name}`", "",
+          f"Lauf `{lauf.name}`, Rechner {meta['rechner']}, Gurobi {meta['gurobi']}, {len(namen)} Instanzen. Wirt bis "
+          f"{zeit:.0f} s Wirtsuhr (NLrb ohne Orakelzeit), B&C-Limit {limit:.0f} s, Leiterregel. Gesamtzeit = Wirtszeit bis "
+          f"zum Stand + B&C-Zeit (ohne Aufbau); nicht gelöst oder übersprungen: {kappe:.0f} s. SGM mit Shift {SHIFT:g} s. "
+          "Feste Schwellen aus Stufe 1 (KP*); RLS wie veröffentlicht = Stand des C&L-Frühabbruchs auf dem Pfad von RLS "
+          "mit Regel (bzw. Ende). Regeln: `reihung/PROTOKOLL.md`, Abschnitt „Lauf Gesamtzeit, Stufe 2“.", "",
+          "## Gesamtzeit je Verfahren", "",
+          "| Verfahren | SGM (s) | gelöst | Lücke beim Abbruch (Median) | Wirt (s, Median) | B&C (s, Median gelöste) |",
+          "|---|--:|--:|--:|--:|--:|"]
+    for v in V:
+        ss = [st(v, n) for n in namen]
+        ok = [s for s in ss if s and s.get("optimal")]
+        med = lambda w, f="{:.0f}": f.format(float(np.median(w))) if w else "–"
+        zl.append(f"| {v[0]} | {_sgm(t(v[0])):.0f} | {sum(T[v[0], n][1] == 'ok' for n in namen)}/{len(namen)} | "
+                  f"{med([s['luecke'] for s in ss if s], '{:.2f} %')} | {med([s['zeit'] for s in ss if s])} | "
+                  f"{med([s['zeit_bnc'] for s in ok])} |")
+    zl += ["", "## Vorab-Regel und Vergleiche", "",
+           "| Regel | Vergleich | SGM-Verhältnis | schneller / langsamer | schlechtestes Einzel | Urteil |",
+           "|---|---|--:|--:|--:|---|"]
+    lf = lastfaktoren(lauf, meta)
+    vn = {v[0]: v for v in V}
+
+    def vergleich(titel, a, b, bindend=False, zeiten=None):
+        if a not in vn or b not in vn:
+            return None
+        ta, tb = (zeiten or t)(a), (zeiten or t)(b)
+        r = regel_g1(ta, tb)
+        u = ("**erfüllt**" if r["ok"] else "**nicht erfüllt**") if bindend else "–"
+        zl.append(f"| {titel} | {a} / {b} | {r['v']:.3f} | {r['schneller']} / {r['langsamer']} | {r['max']:.2f} | {u} |")
+        return r
+
+    NL, LR = VERFAHREN2[0][0], VERFAHREN2[1][0]
+    vergleich("**G1 (bindend)**", NL, LR, True)
+    for b in [VERFAHREN2[3][0], VERFAHREN2[5][0], VERFAHREN2[2][0], VERFAHREN2[4][0]]:
+        vergleich("beschreibend", NL, b)
+    vergleich("Regel gegen ohne", VERFAHREN2[1][0], VERFAHREN2[2][0])
+    vergleich("Regel gegen ohne", VERFAHREN2[3][0], VERFAHREN2[4][0])
+    vergleich("Regel gegen veröffentlicht", VERFAHREN2[3][0], VERFAHREN2[5][0])
+    zl += ["", "G1: SGM-Verhältnis ≤ 0,75, auf mindestens 3/4 der Instanzen schneller, kein Einzelverhältnis "
+           "(t_a + 10) / (t_b + 10) > 1,25.", ""]
+    zl += ["## Gesamtzeit je Instanz (s; * = nicht gelöst)", "", "| Verfahren | " + " | ".join(namen) + " |",
+           "|---|" + "--:|" * len(namen)]
+    for v in V:
+        zl.append(f"| {v[0]} | " + " | ".join(f"{T[v[0], n][0]:.0f}" + ("" if T[v[0], n][1] == "ok" else "*")
+                                             for n in namen) + " |")
+    zl += ["", "## Wirte", "", "| Arm | " + " | ".join(namen) + " |", "|---|" + "---|" * len(namen)]
+    for arm in meta["arme"]:
+        zellen = []
+        for n in namen:
+            e = d[arm, n]["ergebnis"]
+            zellen.append("–" if e is None else f"{e['runden']} / {e['abbruch']} / {e['zeit']:.0f}")
+        zl.append(f"| {NAMEN.get(arm, arm)} | " + " | ".join(zellen) + " |")
+    zl += ["", "Zelle: Iterationen bzw. Runden / Abbruch / Wirtszeit (s).", ""]
+    # Last
+    zl += ["## Last (Lastprobe alle 5 min, feste Rechenarbeit auf 1 Kern)", ""]
+    if lf:
+        for arm in meta["arme"]:
+            w = [lf[f"{arm}/{n}"] for n in namen if f"{arm}/{n}" in lf]
+            if w:
+                zl.append(f"- {NAMEN.get(arm, arm)}: Lastfaktor geometrisch {math.exp(sum(map(math.log, w)) / len(w)):.2f} "
+                          f"({min(w):.2f}–{max(w):.2f}; 1 = Median aller Proben, größer = langsamer).")
+        arm_von = {v[0]: v[1] for v in V}
+
+        def bereinigt(name):
+            return [T[name, n][0] / lf.get(f"{arm_von[name]}/{n}", 1.0) if T[name, n][1] == "ok" else T[name, n][0]
+                    for n in namen]
+        zl += ["", "Empfindlichkeit (nicht vorab geregelt): gelöste Gesamtzeiten durch den Lastfaktor ihres Jobs:", "",
+               "| Regel | Vergleich | SGM-Verhältnis | schneller / langsamer | schlechtestes Einzel | Urteil |",
+               "|---|---|--:|--:|--:|---|"]
+        vergleich("G1 lastbereinigt", NL, LR, False, bereinigt)
+    else:
+        zl.append("- keine Lastproben vorhanden.")
+    # Prüfungen
+    abw = [abs(s["optimum_abweichung"]) for e in d.values() for s in e["staende"]
+           if s.get("optimal") and s.get("optimum_abweichung") is not None]
+    lp = [abs(s["lp_abweichung"]) for e in d.values() for s in e["staende"] if "lp_abweichung" in s]
+    zl += ["", "## Prüfungen und Orakel", "",
+           f"- Optimum des B&C gegen z*: größte relative Abweichung {max(abw) if abw else float('nan'):.2e} über "
+           f"{len(abw)} gelöste Stände.",
+           f"- LP-Wert der Stände gegen die Schranke im Verlauf: größte relative Abweichung "
+           f"{max(lp) if lp else float('nan'):.2e} über {len(lp)} Stände.",
+           f"- Rückgaben: {sum(v == 0 for v in meta['rueckgaben'].values())} von {len(meta['rueckgaben'])} mit 0."]
+    for arm in meta["arme"]:
+        if not orakel_arm(arm):
+            continue
+        suchen, h = 0, 0.0
+        for n in namen:
+            for x in _jsonl(lauf / arm / n / "orakel_cache.jsonl"):
+                for r in x["ergebnisse"].values():
+                    suchen += 1
+                    h += r["zeit"] / 3600
+        zl.append(f"- {NAMEN.get(arm, arm)}: {suchen} Orakelsuchen, {h:.0f} CPU-h.")
+    text = "\n".join(zl) + "\n"
+    (ziel or lauf / "ERGEBNIS.md").write_text(text, encoding="utf-8")
+    return text
+
+
 def bericht(lauf: Path, ziel: Path | None = None) -> str:
+    if json.loads((lauf / "meta.json").read_text(encoding="utf-8")).get("stufe") == 2:
+        return bericht2(lauf, ziel)
     d, meta = laden_lauf(lauf)
     arme, namen = meta["arme"], meta["instanzen"]
     limit, zeit = meta["bnc_limit"], meta["zeitlimit"]
@@ -534,20 +730,24 @@ def bericht(lauf: Path, ziel: Path | None = None) -> str:
 def main() -> None:
     sys.path.insert(0, str(SSLP))
     ap = argparse.ArgumentParser()
-    ap.add_argument("was", choices=["alle", "bericht", "wurzel", "bnc"])
+    ap.add_argument("was", choices=["alle", "bericht", "wurzel", "bnc", "probe"])
     ap.add_argument("lauf", nargs="?", type=Path)
+    ap.add_argument("--stufe", type=int, choices=[1, 2], default=1,
+                    help="2: |S| = 50, Arme NLrb σ 0,1 / Lbb / RLS mit Regel, feste Schwellen, alle Jobs zugleich")
     ap.add_argument("--zeit", type=float, default=3600.0)
-    ap.add_argument("--instanzen", default="s200")
-    ap.add_argument("--arme", default=",".join(ARME))
-    ap.add_argument("--label", default="gesamtzeit")
-    ap.add_argument("--pool-orakel", type=int, default=6, help="Orakel-Jobs gleichzeitig")
-    ap.add_argument("--pool-wirt", type=int, default=12, help="Jobs ohne Orakel gleichzeitig")
-    ap.add_argument("--orakel-pool", type=int, default=8, help="Suchprozesse je Orakel-Job")
+    ap.add_argument("--instanzen", default=None, help="s200 | s50 | a,b,…")
+    ap.add_argument("--arme", default=None)
+    ap.add_argument("--label", default=None)
+    ap.add_argument("--pool-orakel", type=int, default=None, help="Orakel-Jobs gleichzeitig")
+    ap.add_argument("--pool-wirt", type=int, default=None, help="Jobs ohne Orakel gleichzeitig")
+    ap.add_argument("--orakel-pool", type=int, default=None, help="Suchprozesse je Orakel-Job")
     ap.add_argument("--bnc-limit", type=float, default=BNC_LIMIT)
-    ap.add_argument("--quelle", type=Path, default=QUELLE)
+    ap.add_argument("--quelle", type=Path, default=None)
     ap.add_argument("--fortsetzen", type=Path, default=None)
     ap.add_argument("--rauch-abbruch", type=int, default=0, help="nur Rauchtest: Orakel-Arme brechen nach n Aufrufen ab")
     a = ap.parse_args()
+    if a.was == "probe":
+        return probe()
     if a.was == "wurzel":
         return wurzel(a.lauf)
     if a.was == "bnc":
@@ -556,10 +756,20 @@ def main() -> None:
         print(bericht(a.lauf))
         return
     from reihung.lauf import S200
-    inst = S200 if a.instanzen == "s200" else a.instanzen.split(",")
-    quelle = a.quelle if a.quelle and a.quelle.exists() else None
-    lauf = alle(inst, a.arme.split(","), a.zeit, a.label, a.pool_orakel, a.pool_wirt, a.orakel_pool, a.bnc_limit,
-                quelle, a.fortsetzen, a.rauch_abbruch)
+    stufe = a.stufe
+    if a.fortsetzen is not None:
+        stufe = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8")).get("stufe", 1)
+    if stufe == 2:
+        std = dict(instanzen="s50", arme=",".join(STUFE2), label="stufe2", pool_orakel=12, pool_wirt=24,
+                   orakel_pool=ORAKEL_POOL_50, quelle=None)
+    else:
+        std = dict(instanzen="s200", arme=",".join(ARME), label="gesamtzeit", pool_orakel=6, pool_wirt=12,
+                   orakel_pool=8, quelle=QUELLE)
+    w = {k: (getattr(a, k) if getattr(a, k) is not None else v) for k, v in std.items()}
+    inst = {"s200": S200, "s50": S50}.get(w["instanzen"]) or w["instanzen"].split(",")
+    quelle = w["quelle"] if w["quelle"] and Path(w["quelle"]).exists() else None
+    lauf = alle(inst, w["arme"].split(","), a.zeit, w["label"], w["pool_orakel"], w["pool_wirt"], w["orakel_pool"],
+                a.bnc_limit, quelle, a.fortsetzen, a.rauch_abbruch, stufe)
     print(f"Lauf fertig: {lauf}")
 
 

@@ -54,7 +54,11 @@ Wirte nur Kennzahlen protokollieren, keinen Zustand (siehe `STAND.md` dort). Min
    Ende, B&C ab den Ständen der Abbruchregel. Etwa 60 Prozesse, nichts daneben starten. Läuft vom Rauchtest bis zur
    Rückgabe ohne Zwischenfreigabe, mit Selbstkorrektur von Ablauffehlern (nur `gesamtzeit/lauf.py`). **Ab 08.12.:
    pausieren, anderen Lauf rechnen, dann mit 10 Orakel-Jobs fortsetzen** (Abschnitt „Neu ab 08.12.2026“ im Auftrag).
-6. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
+6. **Gesamtzeit bis zum Optimum, Stufe 2 (etwa 6–10 h, mit Wiederanlauf):** Auftrag
+   `BDD3/SSLP/gesamtzeit/AUFTRAG_STUFE2.md`, Protokoll `BDD3/SSLP/reihung/PROTOKOLL.md` (Abschnitt „Lauf Gesamtzeit,
+   Stufe 2“). NLrb σ 0,1, Lbb und RLS auf den 12 Instanzen mit |S| = 50, feste Schwellen aus Stufe 1, alle 36 Jobs
+   zugleich. Läuft vom Rauchtest bis zur Rückgabe ohne Zwischenfreigabe, mit Selbstkorrektur (nur `gesamtzeit/lauf.py`).
+7. **Zurückgestellt:** Orakel für alle, Teil B (12 Instanzen mit |S| = 200; `mittel_cuts.nacht_4b --mit-b`). Nicht
    starten, bis der Nutzer es freigibt.
 
 Frühere Läufe: Orakel-PoC Schritt 4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_ORAKEL.md`), zentrierte Suche online (`BDD3/SSLP/netz_sslp/AUFTRAG_ZENTRIERT_ONLINE.md`), Kontrolle M4 und Kombination M3 + M4 (`BDD3/SSLP/mittel_cuts/AUFTRAG_KOMBINATION.md`), Startpunkt der λ̄-MILPs (`BDD3/SSLP/mittel_cuts/AUFTRAG_STARTPUNKT.md`), Modifikationen der λ̄-Phase (`BDD3/SSLP/mittel_cuts/AUFTRAG_MODIFIKATIONEN.md`), Baselines Szenarienmittel-Cuts (`BDD3/SSLP/mittel_cuts/AUFTRAG_BASELINE.md`), gestörtes Orakel (`BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_STOERUNG.md`), Orakel-Labels und Spann-Tests (`BDD3/SSLP/netz_sslp/AUFTRAG_IOR.md`), Orakel-Online-Test
