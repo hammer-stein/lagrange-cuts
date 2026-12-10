@@ -1,0 +1,47 @@
+{
+ "start": "2026-12-10T14:42:11",
+ "lauf1": "netz_sslp/ridge_daten/20261209-222232",
+ "lauf_af2": "netz_sslp/ridge_af2/20261210-135330",
+ "lauf_kombi": "netz_sslp/ridge_af2/20261210-142521_kombi_E13467",
+ "ordner": "/Users/maxhammerstein/Projects/lagrange-cuts/BDD3/SSLP/netz_sslp/ridge_b2/20261210-144211",
+ "instanzen": [
+  "gen101_20_100_50",
+  "gen102_20_100_50",
+  "gen103_20_100_50",
+  "gen104_30_70_50",
+  "gen105_30_70_50",
+  "gen106_30_70_50",
+  "gen107_40_50_50",
+  "gen108_40_50_50",
+  "gen109_40_50_50",
+  "gen110_50_40_50",
+  "gen111_50_40_50",
+  "gen112_50_40_50"
+ ],
+ "je": null,
+ "familien": "1467",
+ "ziele": [
+  "kern_E1467"
+ ],
+ "rechner": "wlan-cl-kit-cs-172-17-94-111.scc.kit.edu (macOS-15.8.3-arm64-arm-64bit)",
+ "modelle": {
+  "kern_E1467": {
+   "spalten": 42,
+   "alphas": {
+    "0": 100.0,
+    "1": 1000.0,
+    "2": 1000.0
+   },
+   "zeit_s": 22.938091039657593,
+   "sigma": {
+    "1": 0.08516796391160313,
+    "2–3": 0.2832329568332061,
+    "≥ 4": 0.2384121663189972,
+    "alle": 0.23779923329355687
+   },
+   "lern4": 0.213099585094303
+  }
+ },
+ "fehler": [],
+ "zeit_s": 437.8951733112335
+}

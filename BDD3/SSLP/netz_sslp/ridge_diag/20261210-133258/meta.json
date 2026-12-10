@@ -1,0 +1,37 @@
+{
+ "lauf1": "netz_sslp/ridge_daten/20261209-222232",
+ "lauf_zv": "netz_sslp/ridge_zv/20261210-112457",
+ "instanzen": [
+  "gen101_20_100_50",
+  "gen102_20_100_50",
+  "gen103_20_100_50",
+  "gen104_30_70_50",
+  "gen105_30_70_50",
+  "gen106_30_70_50",
+  "gen107_40_50_50",
+  "gen108_40_50_50",
+  "gen109_40_50_50",
+  "gen110_50_40_50",
+  "gen111_50_40_50",
+  "gen112_50_40_50"
+ ],
+ "je": null,
+ "teile": 2,
+ "rechner": "wlan-cl-kit-cs-172-17-94-111.scc.kit.edu (macOS-15.8.3-arm64-arm-64bit)",
+ "regression": [
+  "## D3 Lernfehler gegen Testfehler (σ zum Label λ_c, gemeinsames Modell)",
+  "",
+  "| Runde | Zustände | Lernfehler | Testfehler | Verhältnis |",
+  "|---|--:|--:|--:|--:|",
+  "| 1 | 599 | 0.070 | 0.099 | 1.41 |",
+  "| 2–3 | 1160 | 0.253 | 0.311 | 1.23 |",
+  "| ≥ 4 | 7321 | 0.224 | 0.237 | 1.06 |",
+  "| alle | 9080 | 0.221 | 0.241 | 1.09 |",
+  "",
+  "## D2 Getrennte Ridge für Runde ≥ 4",
+  "",
+  "Runde ≥ 4 (7321 Zustände), σ zum Label außerhalb der Stichprobe: gemeinsames Modell 0.237, nur auf Runde ≥ 4 gelernt 0.235."
+ ],
+ "fehler": [],
+ "zeit_s": 499.5840971469879
+}

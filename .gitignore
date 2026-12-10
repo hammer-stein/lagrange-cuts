@@ -76,6 +76,26 @@
 !/BDD3/SSLP/netz_sslp/ridge_b/
 /BDD3/SSLP/netz_sslp/ridge_b/*_probe*/
 /BDD3/SSLP/netz_sslp/ridge_b/*_rauch*/
+!/BDD3/SSLP/netz_sslp/ridge_af2.py
+!/BDD3/SSLP/netz_sslp/ridge_af2/
+/BDD3/SSLP/netz_sslp/ridge_af2/*_probe*/
+/BDD3/SSLP/netz_sslp/ridge_af2/*_rauch*/
+!/BDD3/SSLP/netz_sslp/ridge_merkmale_e.py
+!/BDD3/SSLP/netz_sslp/ridge_diag.py
+!/BDD3/SSLP/netz_sslp/ridge_diag/
+/BDD3/SSLP/netz_sslp/ridge_diag/*_probe*/
+/BDD3/SSLP/netz_sslp/ridge_diag/*_rauch*/
+!/BDD3/SSLP/netz_sslp/ridge_af2_kombi.py
+!/BDD3/SSLP/netz_sslp/ridge_b2.py
+!/BDD3/SSLP/netz_sslp/ridge_b3.py
+!/BDD3/SSLP/netz_sslp/ridge_b4.py
+!/BDD3/SSLP/netz_sslp/ridge_b5.py
+!/BDD3/SSLP/netz_sslp/ridge_b2/
+!/BDD3/SSLP/netz_sslp/ridge_b3/
+!/BDD3/SSLP/netz_sslp/ridge_b4/
+!/BDD3/SSLP/netz_sslp/ridge_b5/
+/BDD3/SSLP/netz_sslp/ridge_b[2-5]/*_probe*/
+/BDD3/SSLP/netz_sslp/ridge_b[2-5]/*_rauch*/
 
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/

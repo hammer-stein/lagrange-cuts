@@ -105,6 +105,42 @@ einfacheres Modell erfüllt die Regel; das nächste (CAB_quad) liegt bei σ +5,6
 [−5,4; −2,4]. ΣG/ΣG*: C_lin 0,633 → CABD_lin 0,796; CA_quad 0,795 → CABD_quad 0,830. Jede Familie trägt bei, D vor
 allem in Runde 2–3 (σ 0,363 → 0,311 quad). Volles Modell bitgleich zu A.ZV-Arm λ_c (σ 0,241, ΣG/ΣG* 0,830).
 
+### 3b. Stufe A.F2: neue Merkmalsfamilien (Nebenchat 10.12., vorbereitet, noch nicht gerechnet)
+
+Anlass (`ridge_diag/20261210-133258`): spät Lernfehler 0,224 ≈ Testfehler 0,237, eigene Ridge für Runde ≥ 4 nicht
+besser (0,235), Orakel σ 0,05 spät nur 0,749 ΣG/ΣG* → spät fehlt Information in den Merkmalen oder es ist Entartung.
+Nutzerentscheid: Kern A–D (A.F) immer dabei, sieben neue Familien E1–E7 (`ridge_merkmale_e.py`: Hülle an x̂,
+Ganzzahligkeit des Rekurs-LP, Empfindlichkeit Q_LP bei x_j = 0/1, Jaccard-gewichteter Verlauf, Masterbewegung, Erfolg
+des letzten Cuts, Lage des Laufs; alle online berechenbar) je einzeln zum Kern; sonst wie A.F (`ridge_af2.py`).
+Vorab-Regel (von Claude im Nebenchat gesetzt): Familie signifikant bei ΣG gegen den Kern ≥ +1 % und 90-%-Cluster-
+Bootstrap ganz über 0; σ und Lernfehler beschreibend. Signifikante Familien danach in eine Kombinationsrunde. Kontrolle:
+Arm „kern“ = A.F CABD_quad (σ 0,241, ΣG/ΣG* 0,830). Mac ~20–25 min.
+**Ergebnis A.F2 (Mac 10.12., `ridge_af2/20261210-135330`, 13 min): nur E7 (Lage des Laufs) signifikant**, ΣG +1,0 %
+[+0,2; +1,9], genau an der Schwelle. Übrige Familien ΣG −0,2 … +0,7 %; E3 (Empfindlichkeit) spät am stärksten (σ ≥ 4
+−2,5 %, ΣG ≥ 4 +2,6 %), insgesamt nicht signifikant. Kern trifft A.F (σ 0,241, ΣG/ΣG* 0,829). Lernfehler spät mit
+allen Familien nur 0,217–0,224: Die neuen Merkmale schließen die späte Lücke nicht.
+**Kombination (Nutzerauftrag 10.12., `ridge_af2_kombi.py`, `ridge_af2/20261210-142521_kombi_E13467`, 4 min):**
+Kern + E1, E3, E4, E6, E7 (44 Merkmale) gegen Kern: ΣG +1,9 % [+1,2; +2,8], Runde ≥ 4 +4,5 %, einzeln 223 / 129 →
+signifikant. σ alle 0,241 → 0,232, Runde 2–3 0,311 → 0,283, Runde ≥ 4 0,237 → 0,231; Lernfehler ≥ 4 0,224 → 0,208.
+Vorbehalt: Die Familien wurden nach den Punktschätzern aus A.F2 auf derselben Stichprobe gewählt (Auswahl leicht
+optimistisch); σ auf allen Trainingszuständen bestätigt die Richtung; der Online-Test auf den C&L-Instanzen ist
+unberührt.
+
+### 3c. Merkmalswahl B2–B5 (Nebenchat 10.12., Mac): Online-Modell = Kern A–D + E3 + E7
+
+Je 500 Zustände, Z3 um die Vorhersage, ΣG/ΣG*; jede Stichprobe disjunkt zu allen vorherigen (geprüft), keine
+Fehlschläge, Master-Wiederaufbau ≤ 1,5e-14.
+- B2 (`ridge_b2/20261210-144211`, frische Stichprobe): E13467 gegen Kern +1,9 % [+0,9; +2,8] → Kombination ohne
+  Auswahlverzerrung bestätigt; Beitrag E3 +0,8 % [+0,4; +1,2], Runde ≥ 4 +2,3 %.
+- B3 (`ridge_b3/20261210-145832`, Stichprobe wie B2): je eine Familie weggelassen: E1 schadet (−0,5 %), E4/E6/E7
+  +0,1 … +0,4 %, Intervalle über 0 hinweg. MILP-Zahlen von Z3 nicht deterministisch (ΔMILPs ≈ Rauschen).
+- B4 (`ridge_b4/20261210-154607`, dritte Stichprobe): Kern + E3467 gegen Kern + E3 +1,4 % [+0,5; +2,1].
+- B5 (`ridge_b5/20261210-155534`, vierte Stichprobe), Nutzerregel vor dem Lauf: weiter, solange ΣG steigt. Kern 0,860
+  → +E7 0,867 → +E3 0,871 → +E6 0,871 (−0,03 %) → Stopp. **Gewählt Kern + E3 + E7 (31 Merkmale)**: +1,2 % gegen Kern,
+  Runde ≥ 4 +2,8 %, Lernfehler ≥ 4 0,224 → 0,211.
+- Kosten online: E7 drei globale Zahlen, E3 2m LPs je Separation (40–84 ms bei m = 20/50) gegen gut 1 s Z3 spät.
+- Für den Online-Test (Schritt 5) das Modell K + E37 einmal auf allen 12 gen-Instanzen anpassen.
+
 ### 4. Stufe B
 
 Z3 um die Vorhersage (außerhalb der Stichprobe) des gewählten Modells: Mastergewinn, MILPs (und q), Bezug RLS und Z3 um
