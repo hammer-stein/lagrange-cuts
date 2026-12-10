@@ -157,6 +157,11 @@ Fehlschläge, Master-Wiederaufbau ≤ 1,5e-14.
 - Aufbau, Arme und Vorab-Regeln (G1, Schaden SGM > 1,00): `reihung/PROTOKOLL.md`, „Lauf Gesamtzeit, Stufe 3“;
   Kette `gesamtzeit/kette_stufe3.py`, WS08-Auftrag `gesamtzeit/AUFTRAG_STUFE3.md`.
 - Für morgen (11.12.): A.F2/B5 offline auf NLrb-Zuständen wiederholen (E-Familien, v. a. E7 ist verlaufsabhängig).
+- **NLrb-Datenlauf fertig** (WS08, `nlrb_daten/20261210-120044`, 6,4 h, 12/12 kein_cut, Master-Prüfung ≤ 1,4e-11):
+  22.797 Zustände (RLS-Daten 9.080), Runde ≥ 4 85 % (RLS 81 %), bis 33 Durchläufe, h* ≈ 0 bei 4,3 %.
+  **Transfer (Mac, Ziel λ*, Kern + E7 quad, 3 Faltungen über Instanzen, σ im slog-Maß):** NLrb-Modell auf NLrb 0,362,
+  RLS-Modell auf NLrb 0,471 (Runde 1: 0,329 gegen 0,612; ≥ 4: 0,375 gegen 0,451), RLS-Modell auf RLS 0,256. Die
+  Datenquelle zählt also deutlich; NLrb-λ* ist zugleich schwerer vorherzusagen als RLS-λ*, vor allem spät.
 
 ### 4. Stufe B
 
