@@ -141,6 +141,23 @@ Fehlschläge, Master-Wiederaufbau ≤ 1,5e-14.
 - Kosten online: E7 drei globale Zahlen, E3 2m LPs je Separation (40–84 ms bei m = 20/50) gegen gut 1 s Z3 spät.
 - Für den Online-Test (Schritt 5) das Modell K + E37 einmal auf allen 12 gen-Instanzen anpassen.
 
+### 5a. Online-Test vorbereitet (10.12., Mac; Lauf auf der WS08 als Nachtkette Gesamtzeit Stufe 3)
+
+- Ridge-Vorschlag `RidgeVorschlag` (`ridge_online.py`) ersetzt in NLrb das Orakel (gleiche Schnittstelle, Merkmale
+  wie `nlrb_daten`); Zeit auf der Wirtsuhr (`KonfigR.vorschlag_uhr`). E3/E7 online gleich den Trainingsmerkmalen
+  (`pruefen`: 1,2e-7, float32).
+- RLS-Modelle auf allen 12 gen-Instanzen (α per 3-fold über alle 12): K37 (`ridge_online/20261210-163108_k37`, α 1000,
+  σ 0,229) und K7 (`ridge_online/20261210-163613_k7`, α 1000, σ 0,234).
+- **Rauchtest (sslp3_50_40_50, 120 s, RLS-Modelle): Vorschlag mit E3 31 % der Wirtszeit (E3 = 2m LPs, 65 ms je
+  Vorschlag bei m = 50), ohne E3 1,4 %.** Lücke nach 120 s: mit E3 2,20 %, ohne E3 0,98 %. Nutzerentscheid: K7 bindend.
+- **Nutzerentscheid (Seitenchat, 10.12. abends):** Die RLS-Modelle widersprechen 1b (eingesetzt wird in NLrb). Darum
+  Nachtkette: nach dem NLrb-Datenlauf Labels λ_c + E3/E7 auf allen NLrb-Zuständen (`nlrb_labels.py`), Modelle nur auf
+  NLrb-Daten (NLrb-K7 bindend, NLrb-K37), dazu RLS-K7 beschreibend; kein Mischen der Datenquellen. Ausweichlauf mit
+  RLS-K7/K37, falls die NLrb-Daten nicht rechtzeitig oder nicht vollständig kommen.
+- Aufbau, Arme und Vorab-Regeln (G1, Schaden SGM > 1,00): `reihung/PROTOKOLL.md`, „Lauf Gesamtzeit, Stufe 3“;
+  Kette `gesamtzeit/kette_stufe3.py`, WS08-Auftrag `gesamtzeit/AUFTRAG_STUFE3.md`.
+- Für morgen (11.12.): A.F2/B5 offline auf NLrb-Zuständen wiederholen (E-Familien, v. a. E7 ist verlaufsabhängig).
+
 ### 4. Stufe B
 
 Z3 um die Vorhersage (außerhalb der Stichprobe) des gewählten Modells: Mastergewinn, MILPs (und q), Bezug RLS und Z3 um

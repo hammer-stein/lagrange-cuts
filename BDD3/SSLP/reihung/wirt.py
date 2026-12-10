@@ -18,6 +18,9 @@ Szenario, bevor es separiert wird. Für die Reihung wird λ* aller Szenarien ern
 Erneuerung |S| Szenarien bearbeitet wurden (einmal je Durchlauf; anfangs sofort); dazwischen reiht das zuletzt
 gerechnete λ'. Ein Netz schlüge jede Iteration frisch vor; die Reihung ist hier also eher schlechter als mit Netz.
 
+Vorschlag ohne Orakel (Schalter `vorschlag_uhr`, 10.12.2026): `orakel` darf auch ein Modell sein (Ridge,
+`netz_sslp.ridge_online.RidgeVorschlag`); dann zählt seine Zeit auf der Wirtsuhr (`zeiten["vorschlag"]`).
+
 Ablationen (Schalter): `reihung = False` (A1) nimmt die festen Lbb-Batches reihum statt der Reihung, die Suche bleibt
 Z3 um λ'; `suche = "rls"` (A2) reiht wie oben, separiert aber wie Lbb (RstrMIP mit Ausschluss bei Vorhersage ≤ tol,
 RLS-Suche ohne Vorschlag). Beides aus ist Lbb selbst.
@@ -48,6 +51,7 @@ class KonfigR(KonfigCL):
     orakel_budget: float = 120.0  # Zeitbudget je λ*-Suche in s
     orakel_sigma: float = 0.0    # Störung von λ* im slog-Maß
     orakel_start: str = "cache"  # "cache": Suche ab dem letzten exakten λ* von s; "lp": wie C&L IterativeLag
+    vorschlag_uhr: bool = False  # True: Zeit des Vorschlags zählt auf der Wirtsuhr (Ridge/Netz statt Orakel, 10.12.)
     # Ende nur zur Ausführung mit Orakel (Nutzerentscheid 03.12.2026, Protokoll „Ende der neuen Arme“): Lücke zu z*
     # in % erreicht (Prüfung nach jeder Iteration) oder Wandzeit in s überschritten; None = aus
     z_stern: float | None = None
@@ -69,7 +73,7 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
     ms, m, S = z.master, inst.m, inst.S
     t0 = time.time()
     zeiten = dict(master=0.0, benders=0.0, cut_lp=0.0, basis_mip=0.0, unter=0.0, basis_limit=0, mittel=0.0,
-                  orakel=0.0, reihung=0.0)
+                  orakel=0.0, reihung=0.0, vorschlag=0.0)
     zaehler = dict(n_sep=0, n_orakel=0, n_orakel_ohne=0, n_auffrischung=0, n_ohne_vorschlag=0, n_rstr_aus=0)
     protokoll = None
     if ausgabe is not None:
@@ -124,7 +128,7 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
         to = time.time()
         aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]],
                        exakt.get(s) if k.orakel_start == "cache" else None) for s in szen])
-        zeiten["orakel"] += time.time() - to
+        zeiten["vorschlag" if k.vorschlag_uhr else "orakel"] += time.time() - to
         for s in szen:
             r = aus[s]
             if r["pi"] is not None:

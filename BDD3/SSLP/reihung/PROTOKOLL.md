@@ -456,3 +456,56 @@ Last gleich verteilt (Lastfaktoren 0,98–1,06).
   Lbb 0,622 (11 / 1, sslp2_40_50 1,46), RLS 0,426 (12 / 0); RLS mit Regel gegen veröffentlicht 0,780 (12 / 0).
 - Einschränkung: NLrb σ 0,1 nutzt das gestörte Orakel; die Aussage gilt für einen Vorschlag dieser Güte, nicht für
   ein Netz (Stufe 1: mit σ 0,3 kein Vorsprung vor Lbb).
+
+## Lauf Gesamtzeit, Stufe 3: Online-Test Ridge, |S| = 50 (vorab festgelegt, 10.12.2026)
+
+**Frage:** Hält der Vorsprung von NLrb vor Lbb, wenn das Zentrum der Suche nicht vom Orakel kommt, sondern aus einem
+gelernten Modell (Ridge, `netz_sslp/RIDGE_PLAN.md` Schritt 5), dessen Zeit auf der Wirtsuhr zählt?
+
+**Modelle:** Ridge quadratisch, Ziel λ_c, Merkmale Kern A–D plus E7 (K7) bzw. plus E3 und E7 (K37), einmal auf allen
+12 gen-Instanzen angepasst, α per 3-fold über die 12 (`netz_sslp/ridge_online.py`). Keine Testinstanz war im Training.
+Zwei Datenquellen, **nicht gemischt** (Nutzerentscheid 10.12.: methodisch unsauber):
+- **NLrb-Daten** (RIDGE_PLAN 1b): Zustände aus NLrb σ 0,1 auf gen101–112 (`netz_sslp/nlrb_daten`, WS08, fertig etwa
+  0 Uhr), alle Zustände ohne Vorauswahl, Labels λ_c und E3/E7 in der Nacht (`netz_sslp/nlrb_labels.py`) → NLrb-K7,
+  NLrb-K37. Das ist die Datenquelle, die zum Einsatz passt (NLrb-Anker, NLrb-Verlauf, NLrb-Master).
+- **RLS-Daten** (Schritt 1, `daten_v2`): RLS-K7 (`ridge_online/20261210-163613_k7`), RLS-K37 (`…/20261210-163108_k37`).
+Merkmale online wie beim Mitschreiben der NLrb-Daten; E3/E7 online gleich den Trainingsmerkmalen (Prüfung 1e-7).
+
+**Arme (Nutzerentscheid 10.12.), Hauptlauf:** fünf Wirtsläufe je Instanz, 60 Jobs.
+
+| Verfahren | Wirtslauf | Stand |
+|---|---|---|
+| NLrb-Ridge NLrb-K7 (**bindend**) | `reih_zent_b0.05_ridge_nlrb_k7`: NLrb wie σ 0,1, Vorschlag NLrb-K7 | KP* = 1 % |
+| NLrb-Ridge NLrb-K37 (beschreibend: lohnt E3?) | `reih_zent_b0.05_ridge_nlrb_k37` | KP* = 1 % |
+| NLrb-Ridge RLS-K7 (beschreibend: lohnt die NLrb-Datenquelle?) | `reih_zent_b0.05_ridge_rls_k7` | KP* = 1 % |
+| Lbb mit / ohne Regel | `lg` | 0,25 % / Ende |
+| RLS mit / ohne Regel, wie veröffentlicht | `cl_regel` | 0,25 % / Ende / Frühabbruch |
+
+- Warum K7 bindend: Im Rauchtest (sslp3_50_40_50, 120 s, RLS-Modelle) kostete der Vorschlag mit E3 31 % der
+  Wirtszeit (E3 = 2m LPs je Vorschlag, 65 ms bei m = 50), ohne E3 1,4 %. Offline brachte E3 nur +0,5 % ΣG (B5,
+  Intervall über 0 hinweg). Der Arm mit E3 zeigt, ob E3 online seine Kosten trägt.
+- Vorschläge wie das Orakel in NLrb σ 0,1: alle Szenarien einmal je Durchlauf, sonst je Batch frisch; kein Orakel,
+  keine Störung. Die Zeit des Vorschlags zählt auf der Wirtsuhr (`KonfigR.vorschlag_uhr`).
+
+**Ausweichlauf (Nutzerentscheid 10.12.):** Ist der Datenlauf um 08:00 nicht fertig oder scheitert der Label- oder
+Modellschritt (auch nur teilweise, etwa nur K37), rechnet Stufe 3 ohne NLrb-Arme: RLS-K7 (bindend), RLS-K37
+(beschreibend), Lbb, RLS, 48 Jobs. Keine Mischformen. Der Bericht nennt oben „Ausweichlauf ohne NLrb-Trainingsdaten“
+und den Grund; Laufordner `…_stufe3_ridge_rls`.
+
+**Ablauf** wie Stufe 2 (Wirt bis zum eigenen Ende, 3.600 s Wirtsuhr, B&C-Limit 3.600 s, Leiterregel, nicht gelöst =
+7.200 s); alle Jobs zugleich (WS08: 64 physische Kerne), Lastprobe alle 5 min. Lbb und RLS werden neu gerechnet
+(gleiche Last wie die Ridge-Arme, Lehre aus Stufe 1). Bricht Stufe 3 ab oder hat ein Job Rückgabe ≠ 0: einmal
+`--fortsetzen`.
+
+**Vorab-Regeln (bindend, `RIDGE_PLAN.md` Schritt 5):** der bindende Ridge-Arm (1 %) gegen Lbb mit Regel (0,25 %):
+- **G1:** SGM-Verhältnis ≤ 0,75, auf mindestens 9 von 12 Instanzen schneller, kein Einzel > 1,25;
+- **Schaden:** SGM-Verhältnis > 1,00.
+
+**Beschreibend:** die weiteren Ridge-Arme gegen Lbb und gegen den bindenden Arm; der bindende Arm gegen RLS mit
+Regel, RLS wie veröffentlicht, Lbb und RLS ohne Regel; Anteil des Vorschlags an der Wirtszeit. Bezug auf Stufe 2
+(anderer Lauf, nur beschreibend): bindender Arm gegen NLrb-Orakel σ 0,1, dazu Lbb Stufe 3 gegen Stufe 2 als Maß für
+das Rauschen zwischen Läufen.
+
+**Ausführung:** Nachtkette `gesamtzeit/kette_stufe3.py` auf der WS08 (Auftrag `gesamtzeit/AUFTRAG_STUFE3.md`): Warten
+auf den Datenlauf, `git pull`, Labels, Modelle, Stufe 3 (`gesamtzeit.lauf alle --stufe 3 --ridge …`), Bericht,
+lokaler Commit. Stand in `gesamtzeit/laeufe/STAND_STUFE3.md`.

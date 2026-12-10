@@ -96,6 +96,12 @@
 !/BDD3/SSLP/netz_sslp/ridge_b5/
 /BDD3/SSLP/netz_sslp/ridge_b[2-5]/*_probe*/
 /BDD3/SSLP/netz_sslp/ridge_b[2-5]/*_rauch*/
+!/BDD3/SSLP/netz_sslp/ridge_online.py
+!/BDD3/SSLP/netz_sslp/ridge_online/
+!/BDD3/SSLP/netz_sslp/nlrb_labels.py
+!/BDD3/SSLP/netz_sslp/nlrb_labels/
+/BDD3/SSLP/netz_sslp/nlrb_labels/*_probe*/
+/BDD3/SSLP/netz_sslp/ridge_online/*_probe*/
 
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/
