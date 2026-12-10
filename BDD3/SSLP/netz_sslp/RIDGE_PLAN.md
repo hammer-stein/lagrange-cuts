@@ -110,6 +110,16 @@ allem in Runde 2–3 (σ 0,363 → 0,311 quad). Volles Modell bitgleich zu A.ZV-
 Z3 um die Vorhersage (außerhalb der Stichprobe) des gewählten Modells: Mastergewinn, MILPs (und q), Bezug RLS und Z3 um
 λ* mit σ 0,1 / 0,3. Freigabe für den Online-Test; liegt das Modell klar schlechter als σ 0,3, kein Online-Test
 (Stufe 1 der Gesamtzeit: σ 0,3 nur Gleichstand mit Lbb).
+Umsetzung 10.12. (`ridge_b.py`, Lauf auf dem Mac, Nutzerentscheid: mit p1-Arm): 500 Zustände der
+Bewertungsstichprobe, Arme Z3 um λ̂_c (volles Modell), Z3 um λ̂_p1, Z3 um λ* σ 0,1 / 0,3, RLS (B10); Maße G (Hauptmaß),
+q, MILPs, Zeit. Vorab-Regel (von Claude gesetzt): keine Freigabe nur, wenn ΣG(Z3 λ̂_c) mindestens 3 % unter ΣG(Z3 λ*
+σ 0,3) liegt und das 90-%-Cluster-Bootstrap-Intervall ganz unter 0.
+**Ergebnis B (Mac 10.12., `ridge_b/20261210-132156`, 9 min): Freigabe für den Online-Test.** ΣG/ΣG* alle Runden
+(Runde ≥ 4): Z3 λ̂_c 0,850 (0,670), Z3 λ̂_p1 0,836 (0,653), Z3 λ* σ 0,1 0,783 (0,600), σ 0,3 0,492 (0,277), RLS 0,614
+(0,381). Z3 λ̂_c gegen σ 0,3 +72,6 % [+65,6; +81,8], gegen RLS +38,4 % [+25,3; +54,8], gegen σ 0,1 +8,6 % [+5,7;
++10,7]; p1 gegen λ_c −1,7 %. MILPs Runde ≥ 4: Z3 λ̂_c 2,53, RLS 4,47; Zeit je Separation aber gleich (1,23 s), da die
+MILPs nahe einem guten λ teurer sind. In q (Höhe am Anker) liegt σ 0,1 spät noch vorn (0,55 gegen 0,49): Der Vorsprung
+im Gewinn kommt vom Label λ_c.
 
 ### 5. Online-Test
 
