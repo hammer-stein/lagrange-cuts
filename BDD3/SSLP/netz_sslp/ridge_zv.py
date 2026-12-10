@@ -124,11 +124,12 @@ def bewerten(ordner: Path, name: str, teil: int, teile: int) -> None:
     ks = [k for k, i in enumerate(idx) if int(i) in probe]
     grenzen = np.linspace(0, len(ks), teile + 1).round().astype(int)
     ks = ks[grenzen[teil]:grenzen[teil + 1]]
-    vor = {z: _vorhersage(ordner, z, name) for z in ZIELE}
+    ziele = meta.get("ziele", list(ZIELE))          # A.F nutzt dieselbe Bewertung mit eigenen Modellnamen
+    vor = {z: _vorhersage(ordner, z, name) for z in ziele}
     inst, env = instanz(name), umgebung(1)
     mi = MasterInkr(inst, b, env)
     szen = {}
-    n, A = len(ks), len(ZIELE)
+    n, A = len(ks), len(ziele)
     E = dict(idx=idx[ks], runde=b["runde"][idx[ks]], G_stern=np.full(n, np.nan), lb0=np.full(n, np.nan),
              lb0_gesp=np.full(n, np.nan), h=np.full((n, A), np.nan), G=np.full((n, A), np.nan),
              zeit=np.zeros((n, A)))
@@ -141,7 +142,7 @@ def bewerten(ordner: Path, name: str, teil: int, teile: int) -> None:
         E["lb0_gesp"][a] = float(b["master_wert"][i])
         zn = ZustandN(sz, b, i, h_s[k], EPS)
         E["G_stern"][a] = mi.gewinn(s, lam_s[k], zn.q_von(lam_s[k]))[0]
-        for ja, ziel in enumerate(ZIELE):
+        for ja, ziel in enumerate(ziele):
             t0 = time.time()
             c0 = vor[ziel][i]
             q0 = zn.q_von(c0)
@@ -222,7 +223,7 @@ def bericht(ordner: Path) -> None:
 
 
 # ---------------------------------------------------------------- Ablauf
-def _pool(ordner: Path, auftraege, parallel: int) -> list[str]:
+def _pool(ordner: Path, auftraege, parallel: int, modul: str = "netz_sslp.ridge_zv") -> list[str]:
     env = dict(os.environ, PYTHONUNBUFFERED="1")
     (ordner / "logs").mkdir(exist_ok=True)
     offen, laufend, fehler, t0 = list(auftraege), [], [], time.time()
@@ -230,7 +231,7 @@ def _pool(ordner: Path, auftraege, parallel: int) -> list[str]:
         while offen and len(laufend) < parallel:
             n, args = offen.pop(0)
             log = open(ordner / "logs" / f"{n}.log", "w")
-            laufend.append((subprocess.Popen([sys.executable, "-m", "netz_sslp.ridge_zv"] + args, cwd=SSLP,
+            laufend.append((subprocess.Popen([sys.executable, "-m", modul] + args, cwd=SSLP,
                                              stdout=log, stderr=subprocess.STDOUT, env=env), n, log))
         time.sleep(2)
         for p in [p for p in laufend if p[0].poll() is not None]:

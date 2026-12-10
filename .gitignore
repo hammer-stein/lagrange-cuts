@@ -68,6 +68,10 @@
 !/BDD3/SSLP/netz_sslp/ridge_zv/
 /BDD3/SSLP/netz_sslp/ridge_zv/*_probe*/
 /BDD3/SSLP/netz_sslp/ridge_zv/*_rauch*/
+!/BDD3/SSLP/netz_sslp/ridge_af.py
+!/BDD3/SSLP/netz_sslp/ridge_af/
+/BDD3/SSLP/netz_sslp/ridge_af/*_probe*/
+/BDD3/SSLP/netz_sslp/ridge_af/*_rauch*/
 
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/

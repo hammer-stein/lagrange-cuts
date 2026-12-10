@@ -95,6 +95,15 @@ Projektion aller Trainingszustände (~19 CPU-h), mögliche Erweiterung, falls da
 
 Mit der gewählten ZV Ablation nach Familien (C, +A, +B, +D), linear / quadratisch, 3-fold, Abstand zum Label je Runde
 (1 / 2–3 / ≥ 4). Einfachster Satz, der nicht deutlich schlechter ist.
+Umsetzung 10.12. (`ridge_af.py`, Lauf auf dem Mac): **Ziel λ_c (Nutzerentscheid 10.12.**, abweichend vom A.ZV-Ergebnis
+p1; λ_c hatte dort das größte ΣG). Acht Modelle C, CA, CAB, CABD je linear / quadratisch, nach Spaltenzahl geordnet;
+σ zum Label auf allen Trainingszuständen, dazu G wie in A.ZV auf der Bewertungsstichprobe. Vorab-Regel (von Claude
+gesetzt): einfachstes Modell mit σ (alle Runden und Runde ≥ 4) höchstens 2 % über dem vollen Modell CABD_quad und ΣG
+höchstens 1 % darunter.
+**Ergebnis A.F (Mac 10.12., `ridge_af/20261210-125727`, 6 min): gewählt CABD_quad (volles Modell).** Kein
+einfacheres Modell erfüllt die Regel; das nächste (CAB_quad) liegt bei σ +5,6 % / +2,3 % (alle / ≥ 4) und ΣG −3,9 %
+[−5,4; −2,4]. ΣG/ΣG*: C_lin 0,633 → CABD_lin 0,796; CA_quad 0,795 → CABD_quad 0,830. Jede Familie trägt bei, D vor
+allem in Runde 2–3 (σ 0,363 → 0,311 quad). Volles Modell bitgleich zu A.ZV-Arm λ_c (σ 0,241, ΣG/ΣG* 0,830).
 
 ### 4. Stufe B
 
