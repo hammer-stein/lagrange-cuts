@@ -435,3 +435,24 @@ RLS mit gegen ohne Regel; RLS mit Regel gegen wie veröffentlicht. Dazu Lücke b
 
 **Ausführung:** `python -m gesamtzeit.lauf alle --stufe 2` auf der WS08 (Auftrag `gesamtzeit/AUFTRAG_STUFE2.md`),
 Bericht `python -m gesamtzeit.lauf bericht <lauf>`.
+
+**Ergebnis Stufe 2 (10.12.2026, WS08, Lauf `gesamtzeit/laeufe/20261209-130727_stufe2`, etwa 9 h):** Alle 36 Rückgaben
+0, keine Korrekturen; 71 gelöste Stände treffen z* (größte relative Abweichung 1e-8), Orakel-Caches ohne Abweichung.
+Last gleich verteilt (Lastfaktoren 0,98–1,06).
+
+| Verfahren | SGM Gesamtzeit (s) | gelöst | Lücke beim Abbruch (Median) |
+|---|--:|--:|--:|
+| NLrb σ 0,1 (1 %) | 362 | 12/12 | 1,72 % |
+| Lbb mit Regel (0,25 %) | 571 | 12/12 | 0,80 % |
+| RLS mit Regel (0,25 %) | 806 | 12/12 | 1,02 % |
+| Lbb ohne Regel | 924 | 12/12 | 0,39 % |
+| RLS wie veröffentlicht | 1.036 | 12/12 | 0,53 % |
+| RLS ohne Regel | 1.904 | 12/12 | 0,22 % |
+
+- **G1 (bindend): erfüllt.** NLrb / Lbb 0,641, 12 von 12 schneller, schlechtestes Einzel 0,95 (sslp3_50_40_50);
+  lastbereinigt 0,664. Beschreibend: auf den 8 für NLrb frischen Instanzen etwa 0,63, auf den 4 Kalibrierinstanzen
+  etwa 0,65; am knappsten auf 20_100 (etwa 0,86).
+- Beschreibend: NLrb gegen RLS mit Regel 0,456, gegen RLS wie veröffentlicht 0,356 (je 12 / 0). Regel gegen ohne:
+  Lbb 0,622 (11 / 1, sslp2_40_50 1,46), RLS 0,426 (12 / 0); RLS mit Regel gegen veröffentlicht 0,780 (12 / 0).
+- Einschränkung: NLrb σ 0,1 nutzt das gestörte Orakel; die Aussage gilt für einen Vorschlag dieser Güte, nicht für
+  ein Netz (Stufe 1: mit σ 0,3 kein Vorsprung vor Lbb).

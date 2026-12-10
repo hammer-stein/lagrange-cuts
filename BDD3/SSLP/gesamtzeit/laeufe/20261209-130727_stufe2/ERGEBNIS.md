@@ -67,3 +67,22 @@ Empfindlichkeit (nicht vorab geregelt): gelöste Gesamtzeiten durch den Lastfakt
 - LP-Wert der Stände gegen die Schranke im Verlauf: größte relative Abweichung 9.54e-13 über 71 Stände.
 - Rückgaben: 36 von 36 mit 0.
 - NLrb: 27058 Orakelsuchen, 126 CPU-h.
+
+## Einordnung (Claude, Mac, 10.12.2026)
+
+- **G1 ist erfüllt, deutlicher als in Stufe 1:** NLrb σ 0,1 / Lbb 0,641 (Stufe 1, |S| = 200: 0,701 vorläufig),
+  12 / 0, schlechtestes Einzel 0,95 (sslp3_50_40_50: 409 gegen 430 s). Lastbereinigt 0,664; die Last war diesmal
+  gleich verteilt (Lastfaktoren 0,98–1,06), das verschränkte Starten hat gewirkt.
+- **Nicht von der Kalibrierung getragen:** Auf den 8 für NLrb frischen Instanzen liegt das Verhältnis bei etwa 0,63,
+  auf den 4 Kalibrierinstanzen bei etwa 0,65 (Nachrechnung aus der Tabelle, beschreibend).
+- **Am knappsten bei den kleinen Instanzen:** 20_100 etwa 0,86 (Einzel 0,77–0,91), 40_50 etwa 0,51. Dort sind auch
+  die Gesamtzeiten am kürzesten (186–401 s).
+- **Woher der Vorsprung kommt:** NLrb bricht bei 1,72 % Lücke ab (Median) und braucht im Median 339 s Wirt + 60 s
+  B&C; Lbb bricht bei 0,80 % ab und braucht 491 s + 33 s. NLrb erreicht die Abbruchschwelle also schneller und
+  gibt mehr an den B&C ab, der dafür kaum länger braucht.
+- **Gegen RLS:** mit Regel 0,456, wie veröffentlicht 0,356, beide 12 / 0. Die Abbruchregel allein macht RLS
+  schneller als veröffentlicht (0,780, 12 / 0); RLS ohne Regel läuft auf 4 Instanzen ins Zeitlimit des Wirts.
+- **Einschränkung, entscheidend für das Netz:** NLrb σ 0,1 rechnet mit λ*, das mit σ 0,1 gestört ist (Orakel,
+  126 CPU-h außerhalb der Wirtsuhr). Der Lauf belegt also das Potential mit einem Vorschlag dieser Güte, nicht ein
+  Netz. In Stufe 1 war der Vorsprung mit σ 0,3 weg (σ 0,3 / Lbb 0,990). Die Offline-Netze (`netz_sslp/netz_lernbar`,
+  `netz_sslp/entartung`) liegen umgerechnet bei etwa σ 0,2–0,25.
