@@ -58,6 +58,19 @@ ist Entartung (σ zu λ* 0,284, zu N_0,01 0,172), darum wird die Zielvariable (Z
 - Bewertungsstichprobe für A.ZV festlegen (z. B. 500 Zustände der gen-Instanzen, alle Runden).
 - Prüfungen: h(Label) ≥ 0,99·h* per MILP-Schranke, Master-Rekonstruktion = gespeicherter Masterwert.
 
+### 1b. Orakel-Trainingsdaten aus NLrb-Pfaden (nachgetragen 10.12.2026)
+
+Schritt 1 nutzt nur RLS-Pfade (`daten_v2`); eingesetzt wird das Modell aber in NLrb (Gruppen zu 10 Szenarien,
+andere Anker, anderer Verlauf für Familie D, anderer Master für λ_c). Darum ein eigener Datenlauf:
+- NLrb σ 0,1 (`reih_zent_b0.05_s0.1`, Nutzerentscheid 10.12.: Pfad nahe am Online-Verhalten, Label trotzdem exaktes λ*) auf gen101–gen112, Wirt bis zum Ende wie in der Gesamtzeit;
+  je Separation mitschreiben: Szenario, Anker x̂, θ̂_s, Verlauf (λ_prev, Mittel der echten Cuts anderer Szenarien am
+  Anker), Merkmale über `ridge_merkmale.merkmale`, λ* und h* aus dem Orakel, Master-Stand (Cut-Protokoll + n_master);
+  auch Separationen ohne eingefügten Cut.
+- Umsetzung `netz_sslp/nlrb_daten.py`, Auftrag `AUFTRAG_NLRB_DATEN.md`; mitgeschrieben wird jeder Orakelaufruf.
+- Danach MILP-Teil wie Schritt 1 auf diesen Zuständen, erst wenn A.ZV die Zielvariable festgelegt hat (bei λ* entfällt er).
+- Training später auf RLS- und NLrb-Zuständen; Stufe A.ZV/A.F wird zusätzlich auf NLrb-Zuständen bewertet
+  (getrennt ausgewiesen). Stufe B und der Online-Test erst danach.
+
 ### 2. Stufe A.ZV
 
 Je ZV eine Ridge mit allen Familien A–D, 3-fold. Vergleich mit **gemeinsamem Maß** (Abstand zum eigenen Label ist

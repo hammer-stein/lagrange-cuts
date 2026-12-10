@@ -51,7 +51,7 @@ def suche(inst, env, s: int, x, th: float, hist: list, start, budget: float) -> 
 
 def _im_pool(name: str, s: int, x, th: float, hist: list, start, budget: float) -> dict:
     global _ENV
-    from sslp_wirte.daten import laden
+    from vorversuch_netz.erfassung import instanz as laden     # C&L-Instanzen wie bisher, dazu gen<seed>_… (10.12.)
     from sslp_wirte.modell import umgebung
     if _ENV is None:
         _ENV = umgebung(1)

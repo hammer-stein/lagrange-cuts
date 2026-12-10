@@ -59,6 +59,16 @@
 !/BDD3/SSLP/netz_sslp/ridge_daten/
 /BDD3/SSLP/netz_sslp/ridge_daten/*_probe*/
 /BDD3/SSLP/netz_sslp/ridge_daten/*_rauch*/
+!/BDD3/SSLP/netz_sslp/nlrb_daten.py
+!/BDD3/SSLP/netz_sslp/AUFTRAG_NLRB_DATEN.md
+!/BDD3/SSLP/netz_sslp/nlrb_daten/
+/BDD3/SSLP/netz_sslp/nlrb_daten/*_probe*/
+/BDD3/SSLP/netz_sslp/nlrb_daten/*_rauch*/
+!/BDD3/SSLP/netz_sslp/ridge_zv.py
+!/BDD3/SSLP/netz_sslp/AUFTRAG_RIDGE_ZV.md
+!/BDD3/SSLP/netz_sslp/ridge_zv/
+/BDD3/SSLP/netz_sslp/ridge_zv/*_probe*/
+/BDD3/SSLP/netz_sslp/ridge_zv/*_rauch*/
 
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/
