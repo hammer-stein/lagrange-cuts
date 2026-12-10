@@ -1,0 +1,123 @@
+=== 2026-12-10T21:16:49+01:00: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\.venv-g10\Scripts\python.exe -m gesamtzeit.lauf alle --stufe 3 --ridge nlrb_k7=netz_sslp/ridge_online/20261210-190747_nlrb_k7/modell.npz,nlrb_k37=netz_sslp/ridge_online/20261210-190747_nlrb_k37/modell.npz,rls_k7=netz_sslp/ridge_online/20261210-163613_k7/modell.npz --label stufe3_ridge
+C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\laeufe\20261210-211649_stufe3_ridge
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp1_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp1_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp1_50_40_50
+Start Wurzel lg sslp1_50_40_50
+Start Wurzel cl_regel sslp1_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp2_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp2_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp2_50_40_50
+Start Wurzel cl_regel sslp2_50_40_50
+Start Wurzel lg sslp2_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp3_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp3_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp3_50_40_50
+Start Wurzel cl_regel sslp3_50_40_50
+Start Wurzel lg sslp3_50_40_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp1_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp1_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp1_40_50_50
+Start Wurzel cl_regel sslp1_40_50_50
+Start Wurzel lg sslp1_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp2_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp2_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp2_40_50_50
+Start Wurzel cl_regel sslp2_40_50_50
+Start Wurzel lg sslp2_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp3_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp3_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp3_40_50_50
+Start Wurzel lg sslp3_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp1_30_70_50
+Start Wurzel cl_regel sslp3_40_50_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp1_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp1_30_70_50
+Start Wurzel cl_regel sslp1_30_70_50
+Start Wurzel lg sslp1_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp2_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp2_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp2_30_70_50
+Start Wurzel lg sslp2_30_70_50
+Start Wurzel cl_regel sslp2_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp3_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp3_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp3_30_70_50
+Start Wurzel lg sslp3_30_70_50
+Start Wurzel cl_regel sslp3_30_70_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp1_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp1_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp1_20_100_50
+Start Wurzel lg sslp1_20_100_50
+Start Wurzel cl_regel sslp1_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp2_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp2_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp2_20_100_50
+Start Wurzel lg sslp2_20_100_50
+Start Wurzel cl_regel sslp2_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k7 sslp3_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_nlrb_k37 sslp3_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_rls_k7 sslp3_20_100_50
+Start Wurzel lg sslp3_20_100_50
+Start Wurzel cl_regel sslp3_20_100_50
+fertig lg sslp1_20_100_50: Rückgabe 0
+fertig lg sslp2_20_100_50: Rückgabe 0
+fertig lg sslp3_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp3_50_40_50: Rückgabe 0
+fertig lg sslp3_20_100_50: Rückgabe 0
+fertig cl_regel sslp2_20_100_50: Rückgabe 0
+fertig lg sslp3_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp3_40_50_50: Rückgabe 0
+fertig lg sslp1_30_70_50: Rückgabe 0
+fertig cl_regel sslp3_20_100_50: Rückgabe 0
+fertig cl_regel sslp1_30_70_50: Rückgabe 0
+fertig lg sslp3_30_70_50: Rückgabe 0
+fertig lg sslp1_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp3_50_40_50: Rückgabe 0
+fertig cl_regel sslp1_20_100_50: Rückgabe 0
+fertig lg sslp2_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp3_50_40_50: Rückgabe 0
+fertig lg sslp2_50_40_50: Rückgabe 0
+fertig cl_regel sslp3_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp1_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp1_20_100_50: Rückgabe 0
+fertig cl_regel sslp3_40_50_50: Rückgabe 0
+fertig cl_regel sslp2_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp1_20_100_50: Rückgabe 0
+fertig cl_regel sslp2_40_50_50: Rückgabe 0
+fertig lg sslp2_40_50_50: Rückgabe 0
+fertig lg sslp1_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp3_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp3_40_50_50: Rückgabe 0
+fertig cl_regel sslp3_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp2_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp2_50_40_50: Rückgabe 0
+fertig cl_regel sslp2_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp1_50_40_50: Rückgabe 0
+fertig cl_regel sslp1_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp1_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp3_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp2_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp3_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp1_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp1_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp2_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp3_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp2_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp2_20_100_50: Rückgabe 0
+fertig cl_regel sslp1_50_40_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp1_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp1_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp2_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp3_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp1_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp3_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp2_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k7 sslp2_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp3_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp1_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_nlrb_k37 sslp2_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp2_30_70_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp2_40_50_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_rls_k7 sslp1_50_40_50: Rückgabe 0
+Lauf fertig: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\laeufe\20261210-211649_stufe3_ridge

@@ -1,0 +1,18 @@
+{
+ "instanz": "sslp1_50_40_50",
+ "arm": "reih_zent_b0.05_ridge_rls_k7",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  1.0
+ ],
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "reihung": true,
+  "suche": "zentriert",
+  "beta": 0.05,
+  "orakel_sigma": 0.0,
+  "wand_max": 43200.0,
+  "vorschlag_uhr": true
+ },
+ "modell": "netz_sslp/ridge_online/20261210-163613_k7/modell.npz"
+}

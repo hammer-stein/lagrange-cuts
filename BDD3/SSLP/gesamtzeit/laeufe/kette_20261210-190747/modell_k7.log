@@ -1,0 +1,2 @@
+=== 2026-12-10T21:05:51+01:00: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\.venv-g10\Scripts\python.exe -m netz_sslp.ridge_online anpassen --quelle nlrb --lauf netz_sslp/nlrb_labels/20261210-190747 --familien 7 --aus netz_sslp/ridge_online/20261210-190747_nlrb_k7
+Endmodell nlrb K7: α 10000.0 (3-fold über 12 Instanzen, σ 0.345), 777770 Zeilen, 464 Spalten → C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\ridge_online\20261210-190747_nlrb_k7

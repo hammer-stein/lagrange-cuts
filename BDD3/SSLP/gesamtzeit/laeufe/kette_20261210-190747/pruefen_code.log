@@ -1,0 +1,39 @@
+=== 2026-12-10T19:07:48+01:00: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\.venv-g10\Scripts\python.exe -m gesamtzeit.lauf --help
+usage: lauf.py [-h] [--stufe {1,2,3}] [--zeit ZEIT] [--instanzen INSTANZEN]
+               [--arme ARME] [--label LABEL] [--pool-orakel POOL_ORAKEL]
+               [--pool-wirt POOL_WIRT] [--orakel-pool ORAKEL_POOL]
+               [--bnc-limit BNC_LIMIT] [--quelle QUELLE]
+               [--fortsetzen FORTSETZEN] [--rauch-abbruch RAUCH_ABBRUCH]
+               [--ridge RIDGE] [--hinweis HINWEIS]
+               {alle,bericht,wurzel,bnc,probe} [lauf]
+
+positional arguments:
+  {alle,bericht,wurzel,bnc,probe}
+  lauf
+
+options:
+  -h, --help            show this help message and exit
+  --stufe {1,2,3}       2: |S| = 50, Arme NLrb σ 0,1 / Lbb / RLS mit Regel,
+                        feste Schwellen, alle Jobs zugleich; 3: wie 2, aber
+                        NLrb-Ridge statt NLrb-Orakel
+  --zeit ZEIT
+  --instanzen INSTANZEN
+                        s200 | s50 | a,b,…
+  --arme ARME
+  --label LABEL
+  --pool-orakel POOL_ORAKEL
+                        Orakel-Jobs gleichzeitig
+  --pool-wirt POOL_WIRT
+                        Jobs ohne Orakel gleichzeitig
+  --orakel-pool ORAKEL_POOL
+                        Suchprozesse je Orakel-Job
+  --bnc-limit BNC_LIMIT
+  --quelle QUELLE
+  --fortsetzen FORTSETZEN
+  --rauch-abbruch RAUCH_ABBRUCH
+                        nur Rauchtest: Orakel-Arme brechen nach n Aufrufen ab
+  --ridge RIDGE         Stufe 3: kennung=pfad,… (Modelle, Arm
+                        reih_zent_b0.05_ridge_<kennung>, der erste bindend);
+                        ohne: RLS-K7, RLS-K37
+  --hinweis HINWEIS     Stufe 3: Zeile oben im Bericht (z. B. Ausweichlauf und
+                        Grund)

@@ -1,0 +1,5 @@
+fertig: LB -312.4654002742082, Runden 36, Abbruch zeit, Zeit 3604 s, Wandzeit 3607 s
+Master-Zeilen gesichert: 2550
+Stand ['ende'] (Lücke 0.04 %, 2550 Zeilen, Wirt 3604 s): optimal nach 0 s, 1 Knoten
+Stand ['frueh'] (Lücke 0.06 %, 2086 Zeilen, Wirt 1239 s): optimal nach 1 s, 3 Knoten
+Stand [0.25] (Lücke 0.13 %, 1991 Zeilen, Wirt 1039 s): optimal nach 3 s, 20 Knoten

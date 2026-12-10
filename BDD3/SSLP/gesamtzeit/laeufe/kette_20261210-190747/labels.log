@@ -1,0 +1,201 @@
+=== 2026-12-10T19:07:48+01:00: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\.venv-g10\Scripts\python.exe -m netz_sslp.nlrb_labels alle C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten\20261210-120044 --parallel 60 --teile 15 --aus netz_sslp/nlrb_labels/20261210-190747
+gen102_20_100_50_t3: Rückgabe 0 nach 815 s
+gen102_20_100_50_t1: Rückgabe 0 nach 843 s
+gen102_20_100_50_t4: Rückgabe 0 nach 875 s
+gen102_20_100_50_t2: Rückgabe 0 nach 907 s
+gen102_20_100_50_t0: Rückgabe 0 nach 961 s
+gen101_20_100_50_t4: Rückgabe 0 nach 967 s
+gen101_20_100_50_t2: Rückgabe 0 nach 1051 s
+gen101_20_100_50_t3: Rückgabe 0 nach 1075 s
+gen101_20_100_50_t0: Rückgabe 0 nach 1187 s
+gen101_20_100_50_t1: Rückgabe 0 nach 1229 s
+gen108_40_50_50_t1: Rückgabe 0 nach 1283 s
+gen108_40_50_50_t4: Rückgabe 0 nach 1311 s
+gen108_40_50_50_t3: Rückgabe 0 nach 1429 s
+gen108_40_50_50_t2: Rückgabe 0 nach 1473 s
+gen111_50_40_50_t4: Rückgabe 0 nach 1521 s
+gen102_20_100_50_t5: Rückgabe 0 nach 1661 s
+gen101_20_100_50_t5: Rückgabe 0 nach 1771 s
+gen103_20_100_50_t4: Rückgabe 0 nach 1911 s
+gen111_50_40_50_t2: Rückgabe 0 nach 1953 s
+gen108_40_50_50_t5: Rückgabe 0 nach 1965 s
+gen111_50_40_50_t3: Rückgabe 0 nach 1977 s
+gen107_40_50_50_t1: Rückgabe 0 nach 2113 s
+gen107_40_50_50_t4: Rückgabe 0 nach 2155 s
+gen107_40_50_50_t2: Rückgabe 0 nach 2179 s
+gen106_30_70_50_t1: Rückgabe 0 nach 2243 s
+gen111_50_40_50_t1: Rückgabe 0 nach 2283 s
+gen102_20_100_50_t6: Rückgabe 0 nach 2357 s
+gen107_40_50_50_t3: Rückgabe 0 nach 2363 s
+gen103_20_100_50_t5: Rückgabe 0 nach 2455 s
+gen103_20_100_50_t3: Rückgabe 0 nach 2473 s
+gen101_20_100_50_t6: Rückgabe 0 nach 2545 s
+gen106_30_70_50_t4: Rückgabe 0 nach 2549 s
+gen106_30_70_50_t2: Rückgabe 0 nach 2595 s
+gen106_30_70_50_t5: Rückgabe 0 nach 2611 s
+gen106_30_70_50_t3: Rückgabe 0 nach 2623 s
+gen110_50_40_50_t2: Rückgabe 0 nach 2647 s
+gen103_20_100_50_t0: Rückgabe 0 nach 2653 s
+gen107_40_50_50_t0: Rückgabe 0 nach 2663 s
+gen104_30_70_50_t3: Rückgabe 0 nach 2665 s
+gen104_30_70_50_t4: Rückgabe 0 nach 2689 s
+gen103_20_100_50_t2: Rückgabe 0 nach 2825 s
+gen108_40_50_50_t6: Rückgabe 0 nach 2825 s
+gen110_50_40_50_t0: Rückgabe 0 nach 2827 s
+gen110_50_40_50_t3: Rückgabe 0 nach 2833 s
+gen111_50_40_50_t0: Rückgabe 0 nach 2843 s
+gen108_40_50_50_t0: Rückgabe 0 nach 2863 s
+gen103_20_100_50_t1: Rückgabe 0 nach 2889 s
+gen103_20_100_50_t6: Rückgabe 0 nach 2917 s
+gen106_30_70_50_t0: Rückgabe 0 nach 2953 s
+gen104_30_70_50_t2: Rückgabe 0 nach 2993 s
+gen104_30_70_50_t1: Rückgabe 0 nach 3035 s
+gen109_40_50_50_t4: Rückgabe 0 nach 3051 s
+gen102_20_100_50_t7: Rückgabe 0 nach 3071 s
+gen110_50_40_50_t1: Rückgabe 0 nach 3093 s
+gen104_30_70_50_t5: Rückgabe 0 nach 3153 s
+gen101_20_100_50_t7: Rückgabe 0 nach 3170 s
+gen107_40_50_50_t5: Rückgabe 0 nach 3186 s
+gen104_30_70_50_t0: Rückgabe 0 nach 3194 s
+gen111_50_40_50_t5: Rückgabe 0 nach 3290 s
+gen110_50_40_50_t4: Rückgabe 0 nach 3324 s
+gen108_40_50_50_t7: Rückgabe 0 nach 3336 s
+gen102_20_100_50_t8: Rückgabe 0 nach 3388 s
+gen109_40_50_50_t3: Rückgabe 0 nach 3412 s
+gen101_20_100_50_t8: Rückgabe 0 nach 3470 s
+gen112_50_40_50_t3: Rückgabe 0 nach 3604 s
+gen101_20_100_50_t9: Rückgabe 0 nach 3620 s
+gen102_20_100_50_t9: Rückgabe 0 nach 3632 s
+gen108_40_50_50_t8: Rückgabe 0 nach 3662 s
+gen109_40_50_50_t2: Rückgabe 0 nach 3684 s
+gen112_50_40_50_t4: Rückgabe 0 nach 3684 s
+gen106_30_70_50_t6: Rückgabe 0 nach 3754 s
+gen111_50_40_50_t6: Rückgabe 0 nach 3772 s
+gen103_20_100_50_t7: Rückgabe 0 nach 3774 s
+gen108_40_50_50_t9: Rückgabe 0 nach 3802 s
+gen101_20_100_50_t10: Rückgabe 0 nach 3812 s
+gen102_20_100_50_t10: Rückgabe 0 nach 3842 s
+gen112_50_40_50_t2: Rückgabe 0 nach 3868 s
+gen107_40_50_50_t6: Rückgabe 0 nach 3876 s
+gen109_40_50_50_t1: Rückgabe 0 nach 3882 s
+gen104_30_70_50_t6: Rückgabe 0 nach 3918 s
+gen111_50_40_50_t7: Rückgabe 0 nach 3936 s
+gen103_20_100_50_t8: Rückgabe 0 nach 3936 s
+gen112_50_40_50_t1: Rückgabe 0 nach 3944 s
+gen106_30_70_50_t7: Rückgabe 0 nach 3970 s
+gen110_50_40_50_t5: Rückgabe 0 nach 4020 s
+gen107_40_50_50_t7: Rückgabe 0 nach 4034 s
+gen104_30_70_50_t7: Rückgabe 0 nach 4036 s
+gen111_50_40_50_t8: Rückgabe 0 nach 4044 s
+gen107_40_50_50_t8: Rückgabe 0 nach 4052 s
+gen108_40_50_50_t11: Rückgabe 0 nach 4140 s
+gen101_20_100_50_t11: Rückgabe 0 nach 4160 s
+gen101_20_100_50_t12: Rückgabe 0 nach 4238 s
+gen107_40_50_50_t9: Rückgabe 0 nach 4264 s
+gen102_20_100_50_t11: Rückgabe 0 nach 4268 s
+gen109_40_50_50_t5: Rückgabe 0 nach 4276 s
+gen108_40_50_50_t10: Rückgabe 0 nach 4330 s
+gen104_30_70_50_t9: Rückgabe 0 nach 4332 s
+gen104_30_70_50_t8: Rückgabe 0 nach 4338 s
+gen102_20_100_50_t12: Rückgabe 0 nach 4364 s
+gen103_20_100_50_t9: Rückgabe 0 nach 4384 s
+gen112_50_40_50_t0: Rückgabe 0 nach 4394 s
+gen106_30_70_50_t8: Rückgabe 0 nach 4406 s
+gen111_50_40_50_t9: Rückgabe 0 nach 4418 s
+gen101_20_100_50_t13: Rückgabe 0 nach 4420 s
+gen105_30_70_50_t0: Rückgabe 0 nach 4440 s
+gen109_40_50_50_t0: Rückgabe 0 nach 4454 s
+gen112_50_40_50_t5: Rückgabe 0 nach 4460 s
+gen103_20_100_50_t10: Rückgabe 0 nach 4468 s
+gen106_30_70_50_t9: Rückgabe 0 nach 4474 s
+gen107_40_50_50_t10: Rückgabe 0 nach 4492 s
+gen101_20_100_50_t14: Rückgabe 0 nach 4508 s
+gen108_40_50_50_t12: Rückgabe 0 nach 4510 s
+gen105_30_70_50_t4: Rückgabe 0 nach 4530 s
+gen102_20_100_50_t14: Rückgabe 0 nach 4556 s
+gen104_30_70_50_t10: Rückgabe 0 nach 4580 s
+gen111_50_40_50_t11: Rückgabe 0 nach 4592 s
+gen102_20_100_50_t13: Rückgabe 0 nach 4630 s
+gen111_50_40_50_t10: Rückgabe 0 nach 4678 s
+gen108_40_50_50_t14: Rückgabe 0 nach 4680 s
+gen108_40_50_50_t13: Rückgabe 0 nach 4698 s
+gen109_40_50_50_t6: Rückgabe 0 nach 4714 s
+gen111_50_40_50_t13: Rückgabe 0 nach 4738 s
+gen105_30_70_50_t1: Rückgabe 0 nach 4742 s
+gen111_50_40_50_t14: Rückgabe 0 nach 4744 s
+gen104_30_70_50_t12: Rückgabe 0 nach 4766 s
+gen105_30_70_50_t2: Rückgabe 0 nach 4770 s
+gen107_40_50_50_t11: Rückgabe 0 nach 4772 s
+gen111_50_40_50_t12: Rückgabe 0 nach 4802 s
+gen107_40_50_50_t13: Rückgabe 0 nach 4814 s
+gen107_40_50_50_t14: Rückgabe 0 nach 4876 s
+gen104_30_70_50_t11: Rückgabe 0 nach 4914 s
+gen103_20_100_50_t11: Rückgabe 0 nach 4970 s
+gen105_30_70_50_t3: Rückgabe 0 nach 5015 s
+gen104_30_70_50_t13: Rückgabe 0 nach 5053 s
+gen106_30_70_50_t10: Rückgabe 0 nach 5081 s
+gen107_40_50_50_t12: Rückgabe 0 nach 5091 s
+gen106_30_70_50_t11: Rückgabe 0 nach 5101 s
+gen110_50_40_50_t6: Rückgabe 0 nach 5141 s
+gen109_40_50_50_t8: Rückgabe 0 nach 5171 s
+gen103_20_100_50_t12: Rückgabe 0 nach 5173 s
+gen105_30_70_50_t5: Rückgabe 0 nach 5227 s
+gen104_30_70_50_t14: Rückgabe 0 nach 5259 s
+gen109_40_50_50_t7: Rückgabe 0 nach 5355 s
+gen110_50_40_50_t7: Rückgabe 0 nach 5381 s
+gen105_30_70_50_t7: Rückgabe 0 nach 5383 s
+gen103_20_100_50_t13: Rückgabe 0 nach 5439 s
+gen106_30_70_50_t12: Rückgabe 0 nach 5481 s
+gen112_50_40_50_t7: Rückgabe 0 nach 5493 s
+gen105_30_70_50_t6: Rückgabe 0 nach 5503 s
+gen110_50_40_50_t10: Rückgabe 0 nach 5553 s
+gen103_20_100_50_t14: Rückgabe 0 nach 5593 s
+gen106_30_70_50_t13: Rückgabe 0 nach 5649 s
+gen110_50_40_50_t14: Rückgabe 0 nach 5677 s
+gen112_50_40_50_t6: Rückgabe 0 nach 5695 s
+gen106_30_70_50_t14: Rückgabe 0 nach 5697 s
+gen110_50_40_50_t8: Rückgabe 0 nach 5717 s
+gen105_30_70_50_t8: Rückgabe 0 nach 5719 s
+gen109_40_50_50_t9: Rückgabe 0 nach 5745 s
+gen112_50_40_50_t8: Rückgabe 0 nach 5773 s
+gen109_40_50_50_t10: Rückgabe 0 nach 5809 s
+gen110_50_40_50_t9: Rückgabe 0 nach 5947 s
+gen112_50_40_50_t9: Rückgabe 0 nach 6135 s
+gen105_30_70_50_t9: Rückgabe 0 nach 6137 s
+gen110_50_40_50_t12: Rückgabe 0 nach 6177 s
+gen109_40_50_50_t11: Rückgabe 0 nach 6179 s
+gen110_50_40_50_t11: Rückgabe 0 nach 6179 s
+gen110_50_40_50_t13: Rückgabe 0 nach 6455 s
+gen109_40_50_50_t12: Rückgabe 0 nach 6475 s
+gen109_40_50_50_t14: Rückgabe 0 nach 6491 s
+gen109_40_50_50_t13: Rückgabe 0 nach 6527 s
+gen112_50_40_50_t10: Rückgabe 0 nach 6565 s
+gen105_30_70_50_t11: Rückgabe 0 nach 6581 s
+gen112_50_40_50_t11: Rückgabe 0 nach 6703 s
+gen105_30_70_50_t10: Rückgabe 0 nach 6745 s
+gen105_30_70_50_t12: Rückgabe 0 nach 6877 s
+gen112_50_40_50_t13: Rückgabe 0 nach 6945 s
+gen105_30_70_50_t14: Rückgabe 0 nach 6945 s
+gen112_50_40_50_t12: Rückgabe 0 nach 7001 s
+gen112_50_40_50_t14: Rückgabe 0 nach 7077 s
+gen105_30_70_50_t13: Rückgabe 0 nach 7081 s
+# NLrb-Zustände: Labels λ_c und Merkmale E3/E7
+
+Lauf `20261210-190747`, ior-sop-ws08 (Windows-10-10.0.26300-SP0), Daten `netz_sslp\nlrb_daten\20261210-120044` (alle Zustände), Dauer 1.97 h. Vollständig: ja (22797 Zustände, 0 mit Fehler). Verfahren im Kopf von `netz_sslp/nlrb_labels.py`.
+
+| Instanz | Zustände | Fehler | h* ≤ 1e-9 | Master-Prüfung (max rel.) | LP-Prüfung (max) | h(λ*)/h* Median | Master steht | λ_c ≠ λ* | G_c / G* Median | MILPs je Zustand | CPU-h |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| gen101_20_100_50 | 1332 | 0 | 186 | 1.2e-15 | 0.0e+00 | 1.000 | 0.02 | 0.72 | 1.030 | 16.8 | 3.10 |
+| gen102_20_100_50 | 1032 | 0 | 61 | 9.1e-16 | 0.0e+00 | 1.000 | 0.02 | 0.73 | 1.018 | 17.3 | 2.73 |
+| gen103_20_100_50 | 3298 | 0 | 0 | 7.8e-16 | 0.0e+00 | 1.000 | 0.01 | 0.72 | 1.006 | 10.7 | 7.01 |
+| gen104_30_70_50 | 2211 | 0 | 135 | 9.8e-16 | 0.0e+00 | 1.000 | 0.06 | 0.64 | 1.017 | 16.1 | 7.77 |
+| gen105_30_70_50 | 2794 | 0 | 0 | 1.0e-15 | 0.0e+00 | 1.000 | 0.00 | 0.80 | 1.019 | 16.7 | 15.03 |
+| gen106_30_70_50 | 2030 | 0 | 0 | 7.4e-16 | 0.0e+00 | 1.000 | 0.01 | 0.71 | 1.012 | 14.4 | 7.58 |
+| gen107_40_50_50 | 1441 | 0 | 118 | 2.3e-11 | 0.0e+00 | 1.000 | 0.02 | 0.70 | 1.021 | 17.2 | 6.30 |
+| gen108_40_50_50 | 1559 | 0 | 253 | 3.6e-11 | 0.0e+00 | 1.000 | 0.10 | 0.56 | 1.004 | 11.3 | 3.85 |
+| gen109_40_50_50 | 2152 | 0 | 0 | 7.4e-16 | 0.0e+00 | 1.000 | 0.01 | 0.83 | 1.009 | 15.8 | 11.79 |
+| gen110_50_40_50 | 1602 | 0 | 101 | 8.1e-16 | 0.0e+00 | 1.000 | 0.02 | 0.82 | 1.047 | 24.0 | 10.53 |
+| gen111_50_40_50 | 1054 | 0 | 135 | 5.2e-13 | 0.0e+00 | 1.000 | 0.05 | 0.64 | 1.013 | 19.2 | 5.61 |
+| gen112_50_40_50 | 2292 | 0 | 0 | 9.8e-16 | 0.0e+00 | 1.000 | 0.01 | 0.84 | 1.010 | 17.1 | 13.25 |
+
+Labels fertig: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_labels\20261210-190747 (vollständig: 22797 Zustände, 0 mit Fehler)
