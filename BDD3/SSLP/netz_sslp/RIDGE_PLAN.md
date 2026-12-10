@@ -77,6 +77,19 @@ Je ZV eine Ridge mit allen Familien A–D, 3-fold. Vergleich mit **gemeinsamem M
 zwischen ZVs nicht vergleichbar): Abstand der Vorhersage außerhalb der Stichprobe zu N_0,01 (Hauptmaß) und
 Mastergewinn des Cuts an λ̂ (Zusatz), auf der Bewertungsstichprobe. Bei Gleichstand gewinnt die einfachere ZV
 (λ* vor Projektion vor λ_c).
+Umsetzung und Nutzerentscheide 10.12. (`ridge_zv.py`, Lauf auf dem Mac): Ridge quadratisch, alle Familien,
+speicherarm über Summen je Instanz (bitgleich zum Startmodell aus Schritt 1). **Der Mastergewinn G entscheidet für
+alle ZVs**; der Abstand zu N_0,01 entfällt (im Kern ein Maß am Anker, bevorzugt das Projektionslabel von vornherein).
+**Projektionslabel nur mit einer Runde (p1)**; Proben: p1 ≈ p3. Vorab-Regel: In der Reihenfolge λ* → p1 → λ_c ersetzt
+die aufwendigere ZV die gewählte nur bei ΣG ≥ 3 % höher und 90-%-Cluster-Bootstrap über Instanzen ganz über 0.
+Schritt-1-Befunde: ΣG_c/ΣG* 1,05 (Runde ≥ 4 1,11); Familien linear auf λ*, R ≥ 4: C 0,346 → +A 0,294 → +B 0,281 →
++D 0,272.
+**Ergebnis A.ZV (Mac 10.12., `ridge_zv/20261210-112457`, 500 Zustände, 4 min): gewählt p1 (Projektionslabel,
+eine Runde).** ΣG/ΣG*: λ* 0,789, p1 0,818, λ_c 0,830. p1 gegen λ* +3,6 % [+2,6; +5,1] → ersetzt; λ_c gegen p1 +1,4 %
+[+0,1; +2,4] → bleibt p1. Runde ≥ 4: Cut an der Vorhersage selbst in 38–47 % nicht verletzt (G = 0), ΣG/ΣG* 0,53–0,61;
+Runde 1–3: 0,87–0,97. Wie beim gestörten Orakel trägt die Vorhersage spät als Cut kaum, also entscheidet Stufe B
+(Z3 um die Vorhersage). Weitere Projektionsrunden (p2, p3) sind zurückgestellt (Nutzer 10.12.): je Runde eine volle
+Projektion aller Trainingszustände (~19 CPU-h), mögliche Erweiterung, falls das Zentrum-Label später der Engpass ist.
 
 ### 3. Stufe A.F
 
