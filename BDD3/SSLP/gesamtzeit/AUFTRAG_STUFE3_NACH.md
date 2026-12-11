@@ -1,5 +1,7 @@
 # Auftrag für Claude auf der WS08: Stufe 3, B&C an weiteren Ständen nachrechnen (beschreibend)
 
+**Nicht mehr ausführbar (11.12.2026):** Die `cuts.npz` von Stufe 3 sind gelöscht. Ersatz: `gesamtzeit/AUFTRAG_STUFE3B.md`.
+
 Stand 11.12.2026, geschrieben von Claude auf dem Mac des Nutzers. Regeln wie in `netz_sslp/AUFTRAG_IOR.md` (Abschnitt
 „Regeln“), soweit dieser Auftrag nichts anderes sagt.
 - Umgebung `.venv-g10` (Gurobi 10.0.3), Lizenz über `GRB_LICENSE_FILE` = `C:\Users\ufvsr\Documents\gurobi.lic`.

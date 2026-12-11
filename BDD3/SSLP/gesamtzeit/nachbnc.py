@@ -7,12 +7,12 @@ derselben Wirtsläufe, und wie stark stützen die Ridge-Cuts den B&C bei gleiche
 Keine neuen Wirtsläufe: Die Master-Zeilen (`cuts.npz`) und Verläufe des Stufe-3-Laufs werden gelesen, nicht
 geändert. Ein Stand ist ein Anfangsstück der Zeilen (Zahl n aus dem Verlauf), genau wie im Lauf selbst.
 
-Stände je Wirtslauf, gleiche Stände zusammengefasst:
+Stände je Wirtslauf (`lauf.staende`), gleiche Stände zusammengefasst:
 - **Regel-Stände** (umsetzbar, ohne z*): KP ∈ {0,25; 0,5; 0,75; 1; 1,5; 2} % wie im Gitter von Stufe 1, dazu „ende“;
 - **Lücken-Stände** (nur Diagnose, braucht z*): erster Stand mit Lücke zu z* ≤ 1 %, 0,5 %, 0,25 % („L1“, „L0.5“,
   „L0.25“).
 
-B&C wie im Lauf (`kipppunkt/bnc.py`, 1 Thread, Limit 3.600 s, LP-Prüfung ≤ 1e-6), **Leiterregel**: Stände nach
+B&C wie im Lauf (`lauf.bnc_rechnen`: 1 Thread, Limit 3.600 s, LP-Prüfung ≤ 1e-6, Diagnose Stütze am Optimum), **Leiterregel**: Stände nach
 Lücke aufsteigend; nach dem ersten Stand ohne Optimum werden alle Stände mit größerer Lücke übersprungen.
 Gesamtzeit = Wirtszeit bis zum Stand (aus dem Lauf) + B&C-Zeit (dieser Lauf). Alle Jobs zugleich, Lastprobe wie im
 Lauf.
@@ -40,78 +40,29 @@ from pathlib import Path
 
 import numpy as np
 
-from gesamtzeit.lauf import (AUS, GITTER, NAMEN, SHIFT, SSLP, VERFAHREN2, _jsonl, _sgm, cuts_ok, luecke, regel_g1,
-                             ridge_arm, staende, z_stern, zeilenende)
-
-LUECKEN = [1.0, 0.5, 0.25]
-REGEL = GITTER + ["ende"]
+from gesamtzeit.lauf import (AUS, GITTER, LUECKEN, SHIFT, SSLP, X_STERN, _jsonl, bnc_rechnen, cuts_ok,
+                             ridge_arm, staende, tafeln_staende, z_stern, zeilenende)
 
 
 def ziele_je_arm() -> list:
-    return REGEL + [f"L{g:g}" for g in LUECKEN]
-
-
-def staende_nach(erg: dict, arm: str, S: int, zs: float) -> list[dict]:
-    """Regel-Stände (`lauf.staende` mit dem Gitter) und Lücken-Stände, gleiche n zusammengefasst, nach Lücke sortiert."""
-    st = {d["n"]: d for d in staende(erg, arm, S, zs, REGEL)}
-    v = erg["verlauf"]
-    for g in LUECKEN:
-        i = next((k for k, e in enumerate(v) if luecke(zs, e["lb"]) <= g), None)
-        if i is None:
-            continue
-        e = v[i]
-        d = st.setdefault(e["n_cuts"], dict(n=e["n_cuts"], zeit=e["zeit"], lb=e["lb"], i=i, ziele=[], phase=None,
-                                            luecke=luecke(zs, e["lb"])))
-        d["ziele"].append(f"L{g:g}")
-    return sorted(st.values(), key=lambda d: d["luecke"])
+    return GITTER + ["ende"] + [f"L{g:g}" for g in LUECKEN]
 
 
 def job(ordner: Path) -> None:
-    """B&C an allen Ständen eines Wirtslaufs (eigener Prozess)."""
-    from kipppunkt.bnc import branch_and_cut, master_lp_wert
+    """B&C an allen Ständen eines Wirtslaufs (eigener Prozess), Diagnose Stütze am Optimum wie in Stufe 3b."""
     from sslp_wirte.daten import laden
     a = json.loads((ordner / "auftrag.json").read_text(encoding="utf-8"))
     quelle = SSLP / a["quelle"]
     inst = laden(a["instanz"])
-    zs, limit = z_stern(inst.name), float(a["bnc_limit"])
+    zs = z_stern(inst.name)
     erg = json.loads((quelle / "ergebnis.json").read_text(encoding="utf-8"))
-    st_liste = staende_nach(erg, a["arm"], inst.S, zs)
+    st_liste = staende(erg, a["arm"], inst.S, zs, ziele_je_arm())
     (ordner / "staende.json").write_text(json.dumps(st_liste, indent=1, default=float), encoding="utf-8")
     if not cuts_ok(quelle):
         raise RuntimeError(f"cuts.npz fehlt oder ist unlesbar: {quelle}")
-    cuts = dict(np.load(quelle / "cuts.npz"))
-    datei, fertig = ordner / "bnc.jsonl", {}
-    if datei.exists():
-        for z in datei.read_text(encoding="utf-8").splitlines():
-            try:
-                d = json.loads(z)
-                fertig[d["n"]] = d
-            except json.JSONDecodeError:
-                continue
-    abbruch = any(not d["optimal"] for d in fertig.values())
-    for st in st_liste:
-        if st["n"] in fertig:
-            continue
-        zeile = dict(st)
-        if abbruch:
-            zeile.update(optimal=False, uebersprungen=True)
-        else:
-            lp = master_lp_wert(inst, cuts, st["n"])
-            zeile["lp_abweichung"] = (lp - st["lb"]) / max(abs(st["lb"]), 1.0)
-            if abs(zeile["lp_abweichung"]) > 1e-6:
-                raise RuntimeError(f"Stand {st['n']}: LP {lp} != Verlauf {st['lb']}")
-            r = branch_and_cut(inst, cuts, st["n"], limit)
-            zeile.update({f"bnc_{k}": v for k, v in r.items() if k != "optimal"}, optimal=r["optimal"],
-                         uebersprungen=False, zeit_bnc=r["zeit"] - r["aufbau"],
-                         optimum_abweichung=None if r["wert"] is None else (r["wert"] - zs) / abs(zs))
-            print(f"Stand {st['ziele']} (Lücke {st['luecke']:.2f} %, {st['n']} Zeilen, Wirt {st['zeit']:.0f} s): "
-                  f"{'optimal' if r['optimal'] else 'Limit'} nach {zeile['zeit_bnc']:.0f} s, {r['knoten']} Knoten",
-                  flush=True)
-            abbruch = not r["optimal"]
-        with open(datei, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(zeile, default=float) + "\n")
-            fh.flush()
-            os.fsync(fh.fileno())
+    x_stern = json.loads(X_STERN.read_text(encoding="utf-8"))["x"].get(inst.name)
+    bnc_rechnen(ordner / "bnc.jsonl", inst, dict(np.load(quelle / "cuts.npz")), st_liste, float(a["bnc_limit"]), zs,
+                x_stern)
     (ordner / "bnc_fertig").write_text("1", encoding="utf-8")
 
 
@@ -196,69 +147,18 @@ def alle(quelle: Path | None, arme: list[str] | None, instanzen: list[str] | Non
 # ---------------------------------------------------------------- Bericht
 def bericht(lauf: Path) -> str:
     meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
-    quelle = SSLP / meta["quelle"]
     namen, arme = meta["instanzen"], meta["arme"]
     kappe = meta["quelle_meta"]["zeitlimit"] + meta["bnc_limit"]
     D = {(a, n): _jsonl(lauf / a / n / "bnc.jsonl") for a in arme for n in namen}
-
-    def eintrag(a, n, ziel):
-        return next((s for s in D[a, n] if ziel in s["ziele"]), None)
-
-    def gz(a, n, ziel):
-        s = eintrag(a, n, ziel)
-        if s is None:
-            return np.nan if str(ziel).startswith("L") else kappe       # Lücke nie erreicht: keine Zeit
-        return s["zeit"] + s["zeit_bnc"] if s.get("optimal") else kappe
-
-    nm = lambda a: NAMEN.get(a, a)
     zl = [f"# Gesamtzeit Stufe 3, Nachrechnung des B&C an weiteren Ständen: `{lauf.name}`", "",
           f"Quelle `{meta['quelle']}` (Wirtsläufe und Master-Zeilen unverändert), Rechner {meta['rechner']}, Gurobi "
           f"{meta['gurobi']}, {len(namen)} Instanzen, B&C-Limit {meta['bnc_limit']:.0f} s, Leiterregel; nicht gelöst "
           f"oder übersprungen: {kappe:.0f} s. SGM mit Shift {SHIFT:.0f} s. **Beschreibend** (Stand nachträglich gewählt). "
-          "Verfahren im Kopf von `gesamtzeit/nachbnc.py`.", "",
-          "## Regel-Stände: Gesamtzeit (SGM, s) und gelöst je KP", "",
-          "| Arm | " + " | ".join(f"KP {g}" if g != "ende" else "Ende" for g in REGEL) + " |",
-          "|---|" + "--:|" * len(REGEL)]
-    for a in arme:
-        zellen = []
-        for g in REGEL:
-            t = [gz(a, n, g) for n in namen]
-            ok = sum(bool(eintrag(a, n, g) and eintrag(a, n, g).get("optimal")) for n in namen)
-            zellen.append(f"{_sgm(t):.0f} ({ok}/{len(namen)})")
-        zl.append(f"| {nm(a)} | " + " | ".join(zellen) + " |")
-    zl += ["", "## Gegen Lbb mit Regel (0,25 %, in diesem Lauf nachgerechnet)", "",
-           "| Arm, Stand | SGM-Verhältnis | schneller / langsamer | schlechtestes Einzel |", "|---|--:|--:|--:|"]
-    if "lg" in arme:
-        tb = [gz("lg", n, 0.25) for n in namen]
-        for a in [x for x in arme if x != "lg"]:
-            for g in REGEL:
-                r = regel_g1([gz(a, n, g) for n in namen], tb)
-                zl.append(f"| {nm(a)}, KP {g} | {r['v']:.3f} | {r['schneller']} / {r['langsamer']} | {r['max']:.2f} |")
-    zl += ["", "## Gleiche Lücke zu z*: B&C-Zeit und Knoten (Median über Instanzen, die die Lücke erreichen)", "",
-           "| Arm | " + " | ".join(f"L ≤ {g:g} %: B&C s / Knoten / Zeilen / Wirt s (n)" for g in LUECKEN) + " |",
-           "|---|" + "--:|" * len(LUECKEN)]
-    for a in arme:
-        zellen = []
-        for g in LUECKEN:
-            e = [eintrag(a, n, f"L{g:g}") for n in namen]
-            e = [x for x in e if x is not None and not x.get("uebersprungen")]
-            if not e:
-                zellen.append("–")
-                continue
-            bz = [x["zeit_bnc"] if x["optimal"] else meta["bnc_limit"] for x in e]
-            zellen.append(f"{np.median(bz):.0f} / {np.median([x['bnc_knoten'] for x in e]):.0f} / "
-                          f"{np.median([x['n'] for x in e]):.0f} / {np.median([x['zeit'] for x in e]):.0f} "
-                          f"({len(e)}, {sum(not x['optimal'] for x in e)} Limit)")
-        zl.append(f"| {nm(a)} | " + " | ".join(zellen) + " |")
-    zl += ["", "## Je Instanz: Gesamtzeit am Stand mit KP 0,25 % und 1 % (s; * = nicht gelöst)", "",
-           "| Arm, KP | " + " | ".join(namen) + " |", "|---|" + "--:|" * len(namen)]
-    for a in arme:
-        for g in (1.0, 0.25):
-            zl.append(f"| {nm(a)}, {g} | " + " | ".join(
-                f"{gz(a, n, g):.0f}" + ("" if (eintrag(a, n, g) or {}).get("optimal") else "*") for n in namen) + " |")
+          "Verfahren im Kopf von `gesamtzeit/nachbnc.py`.", ""]
+    zl += tafeln_staende(D, arme, namen, kappe, meta["bnc_limit"])
     alle_st = [s for v in D.values() for s in v if not s.get("uebersprungen")]
     opt = [abs(s["optimum_abweichung"]) for s in alle_st if s.get("optimal") and s.get("optimum_abweichung") is not None]
-    zl += ["", "## Prüfungen", "",
+    zl += ["## Prüfungen", "",
            f"- Optimum des B&C gegen z*: größte relative Abweichung {max(opt) if opt else float('nan'):.2e} über "
            f"{len(opt)} gelöste Stände.",
            f"- LP-Wert der Stände gegen den Verlauf: größte relative Abweichung "

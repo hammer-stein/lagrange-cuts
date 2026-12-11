@@ -553,3 +553,60 @@ Wirtszeit aus dem Lauf + B&C-Zeit dieses Laufs; Lbb mit Regel (0,25 %) wird im s
 **Alles beschreibend:** Der beste Stand wird nachträglich auf denselben Instanzen gewählt; eine neue Vorab-Regel
 bräuchte frische Instanzen oder einen neuen Lauf. Ausführung auf der WS08: `gesamtzeit/AUFTRAG_STUFE3_NACH.md`;
 Voraussetzung: die `cuts.npz` von Stufe 3 liegen dort noch.
+
+**Nicht ausgeführt (11.12.2026):** Die WS08 hatte die 48 `cuts.npz` nach dem Push gelöscht, wie es
+`gesamtzeit/AUFTRAG_STUFE3.md` vorsah; Phase 0 fand 0 statt 48 und hielt an. Ersatz ist Stufe 3b (unten).
+`gesamtzeit/nachbnc.py` bleibt als Werkzeug für Läufe, deren `cuts.npz` noch da sind. Künftige Aufträge löschen
+`cuts.npz` nicht mehr; das tut nur der Nutzer.
+
+## Lauf Gesamtzeit, Stufe 3b: Wiederholung mit allen Ständen, |S| = 50 (vorab festgelegt, 11.12.2026)
+
+**Anlass:** Stufe 3 ergab Schaden (NLrb-K7 / Lbb 1,507). Die Schranke war nicht die Ursache, sondern der B&C am
+Stand der 1-%-Regel (9× länger als beim Orakel σ 0,1 bei gleicher Lücke und Zeilenzahl). Bis zum 1-%-Stand trennen
+Ridge und Orakel gleich: Cut-Quote 1,00 gegen 0,99, alle 50 Szenarien mit Cuts, höchstens 8–10 Cuts je Szenario.
+Die Verletzung je Cut am Masterpunkt ist bei Ridge sogar größer (Median 20,1 gegen 16,6). **Vermutung:** Die Cuts um
+das Ridge-Zentrum sind am gebrochenen Masterpunkt steil, an den ganzzahligen Punkten um x* aber locker. Nachrechnen
+ging nicht mehr, weil die `cuts.npz` von Stufe 3 gelöscht waren.
+
+**Arme** (48 Jobs, alle zugleich, `gesamtzeit.lauf alle --stufe 4`, Nutzerentscheid 11.12.):
+- **NLrb-Ridge NLrb-K37** (Kern A–D + E3 + E7, `netz_sslp/ridge_online/20261210-190747_nlrb_k37`), **bindend**.
+  Gewählt nach Stufe 3 (K7 / K37 1,225); da der Lauf neu ist, ist die Regel vorab gesetzt.
+- NLrb-Ridge NLrb-K7 (`…_nlrb_k7`), beschreibend.
+- Lbb und RLS wie in Stufe 2 und 3.
+- Ohne RLS-K7 (Stufe 3: 3,364) und ohne Orakelarm (Lbb ist die Referenz; weniger Last als mit 60 Jobs).
+
+Wirte, Wirtsuhr, B&C (1 Thread, Limit 3.600 s, Leiterregel), Lastprobe und Phasen wie in Stufe 3.
+
+**Vorab-Regeln (bindend, wie Stufe 3):** NLrb-K37 mit KP 1 % gegen Lbb mit KP* 0,25 %.
+- **G1:** SGM-Verhältnis ≤ 0,75, auf mindestens 9 von 12 Instanzen schneller, kein Einzelverhältnis über 1,25.
+- **Schaden:** SGM-Verhältnis > 1,00.
+
+**Neu, alles beschreibend:**
+1. **B&C an allen Ständen:**
+   - die Stände der Abbruchregel mit KP 0,25 / 0,5 / 0,75 / 1 / 1,5 / 2 % und am Ende;
+   - die Lücken-Stände „L1“, „L0.5“, „L0.25“ (erster Stand mit Lücke zu z* ≤ g, nur Diagnose);
+   - bei RLS zusätzlich „frueh“.
+   Damit sieht man, welche Schwelle für Ridge die beste wäre. Gewählt wird sie nachträglich, also nur beschreibend.
+   Eine Schwelle für Ridge bräuchte einen eigenen Lauf.
+2. **Diagnose „Stütze am Optimum“** (`gesamtzeit/lauf.py`, `stuetze`), an jedem Stand, auch an übersprungenen. Die
+   Masterschranke M(y) der Cuts des Stands wird an ganzzahligen Punkten ausgewertet, ohne LP:
+   - die Lücke bei x*;
+   - der Anteil der Nachbarn von x* (eine Anlage auf oder zu, ein Tausch) mit M(y) < z*;
+   - ihr Median-Abstand zu z*.
+   x* je Instanz steht in `gesamtzeit/x_stern_s50.json`. Es ist in Stufe 3 für alle Arme und gelösten Stände gleich;
+   der Lauf prüft das erneut (`x_gleich`). **Die Vermutung gilt als gestützt**, wenn NLrb-K37 an den Lücken-Ständen
+   L1 und L0.5 im Median eine größere Lücke bei x* oder mehr nicht abschneidbare Nachbarn hat als Lbb. Hält sie,
+   wäre das nächste Trainingsziel der Mastergewinn an ganzzahligen Punkten statt im LP.
+3. **Bezug Stufe 3:** dieselben Arme in beiden Läufen; das schätzt das Rauschen zwischen den Läufen.
+
+**Rauchtests (Mac, 11.12.):**
+- sslp1_40_50_50 mit allen vier Armen, 300 s: 4/4 mit Rückgabe 0; Diagnose auch an übersprungenen Ständen.
+- sslp3_50_40_50 mit K37 und Lbb, 300 s, B&C-Limit 120 s:
+  - alle 12 Stände gelöst, alle Lücken-Stände erreicht;
+  - B&C-Lösung = x* auf 12 von 12;
+  - LP-Prüfung 5e-16.
+- Fortsetzen und `nachbnc` auf den gemeinsamen Funktionen geprüft.
+- Die Berichte von Stufe 2 und 3 bleiben mit dem neuen Code unverändert.
+
+**Dauer auf der WS08:** geschätzt 2,5–3,5 h. Der Wirt läuft 3.600 s. Danach kommt der B&C an bis zu 10 Ständen je
+Job, von der kleinsten Lücke an; nach dem ersten Limit bricht er ab. Ausführung: `gesamtzeit/AUFTRAG_STUFE3B.md`.

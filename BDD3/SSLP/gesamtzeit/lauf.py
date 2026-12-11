@@ -68,6 +68,21 @@ NAMEN.update({RIDGE + k: v for k, v in RIDGE_NAMEN.items()})
 STUFE3_REST = {"lg": STUFE2["lg"], "cl_regel": STUFE2["cl_regel"]}
 
 
+# Stufe 3b (11.12.2026, Protokoll „Stufe 3b“): Wiederholung von Stufe 3 ohne RLS-Modelle, NLrb-K37 bindend (1 %),
+# NLrb-K7 beschreibend, Lbb und RLS wie Stufe 2. B&C an allen Ständen (Gitter, Ende, Lücken-Stände „L<g>“ = erster
+# Stand mit Lücke zu z* ≤ g, nur Diagnose) und je Stand die Diagnose „Stütze am Optimum“ (`stuetze`).
+NLRB_MODELLE = {"nlrb_k37": "netz_sslp/ridge_online/20261210-190747_nlrb_k37/modell.npz",
+                "nlrb_k7": "netz_sslp/ridge_online/20261210-190747_nlrb_k7/modell.npz"}
+LUECKEN = [1.0, 0.5, 0.25]
+STUFE3_LAUF = HIER / "laeufe" / "20261210-211649_stufe3_ridge"
+X_STERN = HIER / "x_stern_s50.json"
+
+
+def ziele4(arme: list[str]) -> dict:
+    z = GITTER + ["ende"] + [f"L{g:g}" for g in LUECKEN]
+    return {a: z + (["frueh"] if a == "cl_regel" else []) for a in arme}
+
+
 def ridge_arm(arm: str) -> bool:
     return arm.startswith(RIDGE)
 
@@ -243,6 +258,10 @@ def staende(erg: dict, arm: str, S: int, z_stern: float, ziele: list | None = No
         elif g == "frueh":
             i = frueh_index(erg)
             eintragen(len(v) - 1 if i is None else i, g, None)
+        elif isinstance(g, str) and g.startswith("L"):        # Diagnose: erster Stand mit Lücke ≤ g (braucht z*)
+            i = next((k for k, e in enumerate(v) if luecke(z_stern, e["lb"]) <= float(g[1:])), None)
+            if i is not None:                                  # Lücke nie erreicht: kein Stand
+                eintragen(i, g, None)
         else:
             p = next((k for k, q in enumerate(ph) if q["dlb"] < g), None)
             if p is None:
@@ -273,18 +292,43 @@ def zeilenende(datei: Path) -> None:
                 fh.write(b"\n")
 
 
-def bnc(ordner: Path) -> None:
+def stuetze(inst, cuts: dict, n: int, x_stern, zs: float) -> dict:
+    """Diagnose „Stütze am Optimum“ (Stufe 3b): Masterschranke der ersten n Cuts an ganzzahligen Punkten y,
+    M(y) = cᵀy + Σ_s p_s max_k (rhs_k − b_kᵀy) / a_k über die Cuts k von s (reine Auswertung, kein LP).
+    - stuetze_x: Lücke bei x*, (z* − M(x*)) / |z*| in %;
+    - Nachbarn von x* (eine Anlage auf oder zu, ein Tausch offen ↔ zu): Anteil mit M(y) < z* (per Schranke nicht
+      abschneidbar, der B&C muss sie anders ausschließen) und Median ihrer Lücke (z* − M(y)) / |z*| in %."""
+    s, a, b, r = (np.asarray(cuts[k][:n]) for k in ("s", "a", "b", "rhs"))
+    if np.any(a < -1e-12):
+        raise RuntimeError("Cut mit negativem Faktor vor θ")
+    x = np.asarray(x_stern, float)
+    Y = [x]
+    for j in range(len(x)):
+        y = x.copy()
+        y[j] = 1 - y[j]
+        Y.append(y)
+    for i in np.flatnonzero(x > 0.5):
+        for k in np.flatnonzero(x < 0.5):
+            y = x.copy()
+            y[i], y[k] = 0.0, 1.0
+            Y.append(y)
+    Y = np.array(Y)
+    ok = a > 1e-12
+    th = np.full((inst.S, len(Y)), -np.inf)
+    np.maximum.at(th, s[ok].astype(int), (r[ok, None] - b[ok] @ Y.T) / a[ok, None])
+    M = Y @ np.asarray(inst.c, float) + np.asarray(inst.p, float) @ th
+    lu = 100 * (zs - M) / abs(zs)
+    return dict(stuetze_x=float(lu[0]), nachbarn=len(Y) - 1,
+                nachbarn_offen=float(np.mean(M[1:] < zs - 1e-9 * abs(zs))), nachbarn_luecke=float(np.median(lu[1:])))
+
+
+def bnc_rechnen(datei: Path, inst, cuts: dict, st_liste: list[dict], limit: float, zs: float,
+                x_stern: list | None = None) -> None:
+    """B&C je Stand von der kleinsten zur größten Lücke (Leiterregel: nach dem ersten Stand ohne Optimum werden alle
+    weiteren übersprungen); fertige Stände aus `datei` bleiben (Wiederanlauf). Mit `x_stern` je Stand auch die Diagnose
+    `stuetze` (auch an übersprungenen Ständen) und ob die B&C-Lösung x* ist."""
     from kipppunkt.bnc import branch_and_cut, master_lp_wert
-    from sslp_wirte.daten import laden
-    a = json.loads((ordner / "auftrag.json").read_text(encoding="utf-8"))
-    inst = laden(a["instanz"])
-    zs, limit = z_stern(inst.name), float(a["bnc_limit"])
-    erg = json.loads((ordner / "ergebnis.json").read_text(encoding="utf-8"))
-    st_liste = staende(erg, a["arm"], inst.S, zs, a.get("ziele"))
-    (ordner / "staende.json").write_text(json.dumps(dict(phasen=phasen(erg, a["arm"], inst.S), staende=st_liste),
-                                                    indent=1, default=float), encoding="utf-8")
-    cuts = dict(np.load(ordner / "cuts.npz"))
-    datei, fertig = ordner / "bnc.jsonl", {}
+    fertig = {}
     if datei.exists():
         for z in datei.read_text(encoding="utf-8").splitlines():
             if z.strip():
@@ -298,6 +342,8 @@ def bnc(ordner: Path) -> None:
         if st["n"] in fertig:
             continue
         zeile = dict(st)
+        if x_stern is not None:
+            zeile.update(stuetze(inst, cuts, st["n"], x_stern, zs))
         if abbruch:
             zeile.update(optimal=False, uebersprungen=True)
         else:
@@ -309,14 +355,32 @@ def bnc(ordner: Path) -> None:
             zeile.update({f"bnc_{k}": v for k, v in r.items() if k != "optimal"}, optimal=r["optimal"],
                          uebersprungen=False, zeit_bnc=r["zeit"] - r["aufbau"],
                          optimum_abweichung=None if r["wert"] is None else (r["wert"] - zs) / abs(zs))
+            if x_stern is not None and r["optimal"]:
+                zeile["x_gleich"] = r["x"] == list(x_stern)
             print(f"Stand {st['ziele']} (Lücke {st['luecke']:.2f} %, {st['n']} Zeilen, Wirt {st['zeit']:.0f} s): "
-                  f"{'optimal' if r['optimal'] else 'Limit'} nach {zeile['zeit_bnc']:.0f} s, {r['knoten']} Knoten",
-                  flush=True)
+                  f"{'optimal' if r['optimal'] else 'Limit'} nach {zeile['zeit_bnc']:.0f} s, {r['knoten']} Knoten"
+                  + (f", Lücke bei x* {zeile['stuetze_x']:.2f} %, Nachbarn offen {zeile['nachbarn_offen']:.2f}"
+                     if x_stern is not None else ""), flush=True)
             abbruch = not r["optimal"]
         with open(datei, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(zeile, default=float) + "\n")
             fh.flush()
             os.fsync(fh.fileno())
+
+
+def bnc(ordner: Path) -> None:
+    from sslp_wirte.daten import laden
+    a = json.loads((ordner / "auftrag.json").read_text(encoding="utf-8"))
+    inst = laden(a["instanz"])
+    zs, limit = z_stern(inst.name), float(a["bnc_limit"])
+    erg = json.loads((ordner / "ergebnis.json").read_text(encoding="utf-8"))
+    st_liste = staende(erg, a["arm"], inst.S, zs, a.get("ziele"))
+    (ordner / "staende.json").write_text(json.dumps(dict(phasen=phasen(erg, a["arm"], inst.S), staende=st_liste),
+                                                    indent=1, default=float), encoding="utf-8")
+    x_stern = None
+    if a.get("stuetze"):
+        x_stern = json.loads(X_STERN.read_text(encoding="utf-8"))["x"][inst.name]
+    bnc_rechnen(ordner / "bnc.jsonl", inst, dict(np.load(ordner / "cuts.npz")), st_liste, limit, zs, x_stern)
     (ordner / "bnc_fertig").write_text("1", encoding="utf-8")
 
 
@@ -389,7 +453,7 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
     else:
         lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
         meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv), stufe=stufe,
-                    ziele={2: STUFE2, 3: ziele3(arme)}.get(stufe), instanzen=instanzen, ridge_modelle=modelle,
+                    ziele={2: STUFE2, 3: ziele3(arme), 4: ziele4(arme)}.get(stufe), instanzen=instanzen, ridge_modelle=modelle,
                     hinweis=hinweis,
                     arme=arme, zeitlimit=zeit, bnc_limit=bnc_limit, gitter=GITTER, pool_orakel=pool_orakel,
                     pool_wirt=pool_wirt, orakel_pool=orakel_pool,
@@ -399,8 +463,10 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
             for name in instanzen:
                 o = lauf / arm / name
                 o.mkdir(parents=True)
-                zz = {2: STUFE2, 3: ziele3(arme)}.get(stufe)
+                zz = {2: STUFE2, 3: ziele3(arme), 4: ziele4(arme)}.get(stufe)
                 a = auftrag(arm, name, zeit, bnc_limit, orakel_pool, zz[arm] if zz else None, modelle)
+                if stufe == 4:
+                    a["stuetze"] = True
                 if rauch_abbruch and orakel_arm(arm):
                     a["orakel_abbruch"] = rauch_abbruch
                 (o / "auftrag.json").write_text(json.dumps(a, indent=1), encoding="utf-8")
@@ -536,25 +602,94 @@ def lastfaktoren(lauf: Path, meta: dict) -> dict:
     return aus
 
 
+def tafeln_staende(D: dict, arme: list[str], namen: list[str], kappe: float, limit: float) -> list[str]:
+    """Beschreibende Tafeln über alle Stände (Stufe 3b, `gesamtzeit.nachbnc`): Gesamtzeit je Schwelle, jeder Stand
+    gegen Lbb mit Regel (0,25 %), gleiche Lücke zu z* (B&C), Diagnose Stütze am Optimum. D[(arm, instanz)] = Stände."""
+    nm = lambda a: NAMEN.get(a, a)
+    regel = GITTER + ["ende"]
+    gname = lambda g: "Ende" if g == "ende" else f"KP {g:g} %"
+
+    def eintrag(a, n, ziel):
+        return next((s for s in D.get((a, n), []) if ziel in s["ziele"]), None)
+
+    def gz(a, n, ziel):
+        s = eintrag(a, n, ziel)
+        return s["zeit"] + s["zeit_bnc"] if s and s.get("optimal") else kappe
+
+    med = lambda w, f: f.format(float(np.median(w))) if len(w) else "–"
+    zl = ["## Alle Stände der Abbruchregel (beschreibend, Schwelle nachträglich gewählt)", "",
+          "Zelle: SGM der Gesamtzeit (s) und gelöste Instanzen.", "",
+          "| Arm | " + " | ".join(gname(g) for g in regel) + " |", "|---|" + "--:|" * len(regel)]
+    for a in arme:
+        zl.append(f"| {nm(a)} | " + " | ".join(
+            f"{_sgm([gz(a, n, g) for n in namen]):.0f} ({sum(bool((eintrag(a, n, g) or {}).get('optimal')) for n in namen)}"
+            f"/{len(namen)})" for g in regel) + " |")
+    if "lg" in arme:
+        tb = [gz("lg", n, 0.25) for n in namen]
+        zl += ["", "Gegen Lbb mit Regel (0,25 %): SGM-Verhältnis (schneller / langsamer, schlechtestes Einzel).", "",
+               "| Arm | " + " | ".join(gname(g) for g in regel) + " |", "|---|" + "--:|" * len(regel)]
+        for a in [x for x in arme if x != "lg"]:
+            z = []
+            for g in regel:
+                r = regel_g1([gz(a, n, g) for n in namen], tb)
+                z.append(f"{r['v']:.3f} ({r['schneller']}/{r['langsamer']}, {r['max']:.2f})")
+            zl.append(f"| {nm(a)} | " + " | ".join(z) + " |")
+    zl += ["", "## Gleiche Lücke zu z* (Diagnose, erster Stand mit Lücke ≤ g)", "",
+           "Zelle: Median über die Instanzen, die die Lücke erreichen: B&C (s, Limit zählt "
+           f"{limit:.0f}) / Knoten / Zeilen / Wirt (s); in Klammern erreicht, davon ohne Optimum oder übersprungen.", "",
+           "| Arm | " + " | ".join(f"Lücke ≤ {g:g} %" for g in LUECKEN) + " |", "|---|" + "--:|" * len(LUECKEN)]
+    for a in arme:
+        z = []
+        for g in LUECKEN:
+            e = [x for x in (eintrag(a, n, f"L{g:g}") for n in namen) if x is not None]
+            ge = [x for x in e if not x.get("uebersprungen")]
+            if not e:
+                z.append("–")
+                continue
+            z.append(f"{med([x['zeit_bnc'] if x['optimal'] else limit for x in ge], '{:.0f}')} / "
+                     f"{med([x['bnc_knoten'] for x in ge], '{:.0f}')} / {med([x['n'] for x in e], '{:.0f}')} / "
+                     f"{med([x['zeit'] for x in e], '{:.0f}')} ({len(e)}, {sum(not x['optimal'] for x in e)})")
+        zl.append(f"| {nm(a)} | " + " | ".join(z) + " |")
+    if any("stuetze_x" in s for v in D.values() for s in v):
+        punkte = [("KP 1 %", 1.0), ("KP 0,25 %", 0.25)] + [(f"Lücke ≤ {g:g} %", f"L{g:g}") for g in LUECKEN]
+        zl += ["", "## Stütze am Optimum (Diagnose, `stuetze` in `gesamtzeit/lauf.py`)", "",
+               "Zelle: Median über Instanzen: Lücke bei x* (%) / Anteil der Nachbarn von x* mit Masterschranke < z* / "
+               "Median von (z* − M(y)) / |z*| über die Nachbarn (%; > 0 = per Schranke nicht abschneidbar). Nachbarn: eine "
+               "Anlage auf oder zu, ein Tausch offen ↔ zu.", "",
+               "| Arm | " + " | ".join(p[0] for p in punkte) + " |", "|---|" + "--:|" * len(punkte)]
+        for a in arme:
+            z = []
+            for _, g in punkte:
+                e = [x for x in (eintrag(a, n, g) for n in namen) if x is not None and "stuetze_x" in x]
+                z.append("–" if not e else f"{med([x['stuetze_x'] for x in e], '{:.2f}')} / "
+                         f"{med([x['nachbarn_offen'] for x in e], '{:.2f}')} / "
+                         f"{med([x['nachbarn_luecke'] for x in e], '{:.2f}')}")
+            zl.append(f"| {nm(a)} | " + " | ".join(z) + " |")
+        xg = [s["x_gleich"] for v in D.values() for s in v if "x_gleich" in s]
+        zl += ["", f"B&C-Lösung = x*: {sum(xg)} von {len(xg)} gelösten Ständen."]
+    return zl + [""]
+
+
 def bericht2(lauf: Path, ziel: Path | None = None) -> str:
     d, meta = laden_lauf(lauf)
     namen, limit, zeit = meta["instanzen"], meta["bnc_limit"], meta["zeitlimit"]
     kappe = zeit + limit
     stufe = meta.get("stufe", 2)
     rid = [a for a in meta["arme"] if ridge_arm(a)]  # Stufe 3: bindend ist der erste Ridge-Arm in meta["arme"]
-    VV = ([(f"{NAMEN.get(a, a)} (1 %)", a, 1.0) for a in rid] + VERFAHREN2[1:]) if stufe == 3 else VERFAHREN2
+    VV = ([(f"{NAMEN.get(a, a)} (1 %)", a, 1.0) for a in rid] + VERFAHREN2[1:]) if stufe in (3, 4) else VERFAHREN2
     V = [v for v in VV if v[1] in meta["arme"]]
 
     T = {(v[0], n): gesamtzeit(d[v[1], n], v[2], kappe) for v in V for n in namen}
     t = lambda name: [T[name, n][0] for n in namen]
     st = lambda v, n: next((s for s in d[v[1], n]["staende"] if v[2] in s["ziele"]), None)
-    zl = [f"# Gesamtzeit bis zum Optimum, Stufe {stufe} (|S| = 50): Ergebnis `{lauf.name}`", "",
+    titel = {4: "3b"}.get(stufe, str(stufe))
+    zl = [f"# Gesamtzeit bis zum Optimum, Stufe {titel} (|S| = 50): Ergebnis `{lauf.name}`", "",
           f"Lauf `{lauf.name}`, Rechner {meta['rechner']}, Gurobi {meta['gurobi']}, {len(namen)} Instanzen. Wirt bis "
-          f"{zeit:.0f} s Wirtsuhr ({'NLrb-Ridge mit Vorhersagezeit' if stufe == 3 else 'NLrb ohne Orakelzeit'}), "
+          f"{zeit:.0f} s Wirtsuhr ({'NLrb-Ridge mit Vorhersagezeit' if stufe in (3, 4) else 'NLrb ohne Orakelzeit'}), "
           f"B&C-Limit {limit:.0f} s, Leiterregel. Gesamtzeit = Wirtszeit bis "
           f"zum Stand + B&C-Zeit (ohne Aufbau); nicht gelöst oder übersprungen: {kappe:.0f} s. SGM mit Shift {SHIFT:g} s. "
           "Feste Schwellen aus Stufe 1 (KP*); RLS wie veröffentlicht = Stand des C&L-Frühabbruchs auf dem Pfad von RLS "
-          f"mit Regel (bzw. Ende). Regeln: `reihung/PROTOKOLL.md`, Abschnitt „Lauf Gesamtzeit, Stufe {stufe}“.", "",
+          f"mit Regel (bzw. Ende). Regeln: `reihung/PROTOKOLL.md`, Abschnitt „Lauf Gesamtzeit, Stufe {titel}“.", "",
           "## Gesamtzeit je Verfahren", "",
           "| Verfahren | SGM (s) | gelöst | Lücke beim Abbruch (Median) | Wirt (s, Median) | B&C (s, Median gelöste) |",
           "|---|--:|--:|--:|--:|--:|"]
@@ -584,7 +719,7 @@ def bericht2(lauf: Path, ziel: Path | None = None) -> str:
 
     NL, LR = V[0][0], VERFAHREN2[1][0]
     r_g1 = vergleich("**G1 (bindend)**", NL, LR, True)
-    if stufe == 3 and r_g1 is not None:
+    if stufe in (3, 4) and r_g1 is not None:
         zl.append(f"| **Schaden (bindend)** | {NL} / {LR} | {r_g1['v']:.3f} | – | – | "
                   f"{'**Schaden** (SGM-Verhältnis > 1,00)' if r_g1['v'] > 1.0 else 'kein Schaden'} |")
     for b in [VERFAHREN2[3][0], VERFAHREN2[5][0], VERFAHREN2[2][0], VERFAHREN2[4][0]]:
@@ -598,8 +733,21 @@ def bericht2(lauf: Path, ziel: Path | None = None) -> str:
     vergleich("Regel gegen veröffentlicht", VERFAHREN2[3][0], VERFAHREN2[5][0])
     zl += ["", "G1: SGM-Verhältnis ≤ 0,75, auf mindestens 3/4 der Instanzen schneller, kein Einzelverhältnis "
            "(t_a + 10) / (t_b + 10) > 1,25." + (" Schaden: SGM-Verhältnis > 1,00 (RIDGE_PLAN.md Schritt 5)."
-                                                if stufe == 3 else ""), ""]
-    if stufe == 3 and (STUFE2_LAUF / "meta.json").exists():
+                                                if stufe in (3, 4) else ""), ""]
+    if stufe == 4 and (STUFE3_LAUF / "meta.json").exists():
+        d3, m3 = laden_lauf(STUFE3_LAUF)
+        k3 = m3["zeitlimit"] + m3["bnc_limit"]
+        zl += ["## Bezug Stufe 3 (gleiche Wirte und Modelle, anderer Lauf, `" + STUFE3_LAUF.name + "`; beschreibend)",
+               "", "| Arm, Stand | SGM-Verhältnis Stufe 3b / Stufe 3 | schneller / langsamer | schlechtestes Einzel |",
+               "|---|--:|--:|--:|"]
+        for v in V:
+            if v[1] in m3["arme"] and all((v[1], n) in d3 for n in namen):
+                r = regel_g1(t(v[0]), [gesamtzeit(d3[v[1], n], v[2], k3)[0] for n in namen])
+                zl.append(f"| {v[0]} | {r['v']:.3f} | {r['schneller']} / {r['langsamer']} | {r['max']:.2f} |")
+        zl.append("")
+    if stufe == 4:
+        zl += tafeln_staende({k: e["staende"] for k, e in d.items()}, meta["arme"], namen, kappe, limit)
+    if stufe in (3, 4) and (STUFE2_LAUF / "meta.json").exists():
         d2, m2 = laden_lauf(STUFE2_LAUF)
         k2 = m2["zeitlimit"] + m2["bnc_limit"]
         t2 = lambda arm, g: [gesamtzeit(d2[arm, n], g, k2)[0] for n in namen]
@@ -608,7 +756,7 @@ def bericht2(lauf: Path, ziel: Path | None = None) -> str:
                "| Vergleich | SGM-Verhältnis | schneller / langsamer | schlechtestes Einzel |", "|---|--:|--:|--:|"]
         for titel, ta, tb in ((f"{NL} / NLrb-Orakel σ 0,1 (Stufe 2)", t(NL), t2(NLRB, 1.0)),
                               ("NLrb-Orakel σ 0,1 (Stufe 2) / Lbb mit Regel (Stufe 2)", t2(NLRB, 1.0), t2("lg", 0.25)),
-                              ("Lbb mit Regel: Stufe 3 / Stufe 2", t(LR), t2("lg", 0.25))):
+                              (f"Lbb mit Regel: Stufe {titel} / Stufe 2", t(LR), t2("lg", 0.25))):
             r = regel_g1(ta, tb)
             zl.append(f"| {titel} | {r['v']:.3f} | {r['schneller']} / {r['langsamer']} | {r['max']:.2f} |")
         zl.append("")
@@ -678,7 +826,7 @@ def bericht2(lauf: Path, ziel: Path | None = None) -> str:
 
 
 def bericht(lauf: Path, ziel: Path | None = None) -> str:
-    if json.loads((lauf / "meta.json").read_text(encoding="utf-8")).get("stufe") in (2, 3):
+    if json.loads((lauf / "meta.json").read_text(encoding="utf-8")).get("stufe") in (2, 3, 4):
         return bericht2(lauf, ziel)
     d, meta = laden_lauf(lauf)
     arme, namen = meta["arme"], meta["instanzen"]
@@ -801,9 +949,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("was", choices=["alle", "bericht", "wurzel", "bnc", "probe"])
     ap.add_argument("lauf", nargs="?", type=Path)
-    ap.add_argument("--stufe", type=int, choices=[1, 2, 3], default=1,
+    ap.add_argument("--stufe", type=int, choices=[1, 2, 3, 4], default=1,
                     help="2: |S| = 50, Arme NLrb σ 0,1 / Lbb / RLS mit Regel, feste Schwellen, alle Jobs zugleich; "
-                         "3: wie 2, aber NLrb-Ridge statt NLrb-Orakel")
+                         "3: wie 2, aber NLrb-Ridge statt NLrb-Orakel; 4: Stufe 3b (NLrb-Modelle, K37 bindend, "
+                         "B&C an allen Ständen, Diagnose Stütze am Optimum)")
     ap.add_argument("--zeit", type=float, default=3600.0)
     ap.add_argument("--instanzen", default=None, help="s200 | s50 | a,b,…")
     ap.add_argument("--arme", default=None)
@@ -833,18 +982,18 @@ def main() -> None:
     if a.fortsetzen is not None:
         stufe = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8")).get("stufe", 1)
     modelle = None
-    if stufe == 3:
+    if stufe in (3, 4):
         if a.fortsetzen is not None:
             modelle = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8"))["ridge_modelle"]
         elif a.ridge:
             modelle = dict(kv.split("=", 1) for kv in a.ridge.split(","))
         else:
-            modelle = dict(RLS_MODELLE)
+            modelle = dict(NLRB_MODELLE if stufe == 4 else RLS_MODELLE)
         for k, pfad in modelle.items():
             if not (SSLP / pfad).exists():
                 sys.exit(f"Modell {k} fehlt: {pfad}")
         arme3 = [RIDGE + k for k in modelle] + list(STUFE3_REST)
-        std = dict(instanzen="s50", arme=",".join(arme3), label="stufe3_ridge", pool_orakel=1, pool_wirt=len(arme3) * 12,
+        std = dict(instanzen="s50", arme=",".join(arme3), label="stufe3b" if stufe == 4 else "stufe3_ridge", pool_orakel=1, pool_wirt=len(arme3) * 12,
                    orakel_pool=1, quelle=None)
     elif stufe == 2:
         std = dict(instanzen="s50", arme=",".join(STUFE2), label="stufe2", pool_orakel=12, pool_wirt=24,

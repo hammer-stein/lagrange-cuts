@@ -171,6 +171,9 @@ Fehlschläge, Master-Wiederaufbau ≤ 1,5e-14.
   Zeilen). Offene Frage: Warum stützen Cuts um das Ridge-Zentrum den B&C schlechter (ganzzahlige Punkte, Steilheit,
   Abdeckung der Szenarien)? Das Trainingsziel (λ_c, Mastergewinn im LP) misst genau das nicht.
 - NLrb-Daten schlagen RLS-Daten online klar (NLrb-K7 / RLS-K7 0,448). E3 lohnt online (K7 / K37 1,225).
+- **Stufe 3b (vorbereitet 11.12., Nutzerentscheid):** Wiederholung mit NLrb-K37 bindend, K7 beschreibend, Lbb, RLS
+  (48 Jobs), B&C an allen Ständen und Diagnose „Stütze am Optimum“ (Masterschranke bei x* und seinen Nachbarn).
+  Grund: Die `cuts.npz` von Stufe 3 waren gelöscht. Regeln: `reihung/PROTOKOLL.md`, „Lauf Gesamtzeit, Stufe 3b“.
 
 ### 4. Stufe B
 
