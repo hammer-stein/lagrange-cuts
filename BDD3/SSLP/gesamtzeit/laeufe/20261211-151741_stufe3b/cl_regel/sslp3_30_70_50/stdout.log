@@ -1,0 +1,10 @@
+fertig: LB -590.6806981333604, Runden 26, Abbruch kein_cut, Zeit 1803 s, Wandzeit 1804 s
+Master-Zeilen gesichert: 2361
+Stand ['ende'] (Lücke 0.00 %, 2361 Zeilen, Wirt 1803 s): optimal nach 1 s, 5 Knoten, Lücke bei x* 0.00 %, Nachbarn offen 0.00
+Stand ['frueh'] (Lücke 0.08 %, 2194 Zeilen, Wirt 1337 s): optimal nach 3 s, 40 Knoten, Lücke bei x* 0.02 %, Nachbarn offen 0.00
+Stand ['L0.25'] (Lücke 0.17 %, 2154 Zeilen, Wirt 1245 s): optimal nach 4 s, 52 Knoten, Lücke bei x* 0.03 %, Nachbarn offen 0.00
+Stand ['L0.5'] (Lücke 0.41 %, 2076 Zeilen, Wirt 1059 s): optimal nach 16 s, 196 Knoten, Lücke bei x* 0.12 %, Nachbarn offen 0.00
+Stand [0.25] (Lücke 0.61 %, 2028 Zeilen, Wirt 950 s): optimal nach 23 s, 292 Knoten, Lücke bei x* 0.25 %, Nachbarn offen 0.00
+Stand ['L1'] (Lücke 0.83 %, 1982 Zeilen, Wirt 864 s): optimal nach 28 s, 384 Knoten, Lücke bei x* 0.34 %, Nachbarn offen 0.02
+Stand [0.5] (Lücke 1.99 %, 1841 Zeilen, Wirt 565 s): optimal nach 194 s, 3686 Knoten, Lücke bei x* 0.88 %, Nachbarn offen 0.29
+Stand [0.75] (Lücke 7.61 %, 1546 Zeilen, Wirt 117 s): Limit nach 3601 s, 6869 Knoten, Lücke bei x* 4.17 %, Nachbarn offen 0.96

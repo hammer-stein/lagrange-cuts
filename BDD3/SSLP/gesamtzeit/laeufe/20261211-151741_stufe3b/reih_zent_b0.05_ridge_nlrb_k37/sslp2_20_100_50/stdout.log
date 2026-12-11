@@ -1,0 +1,11 @@
+Ridge-Vorschlag: 6906 Vorschläge in 1677 Aufrufen, 699.8 s (auf der Wirtsuhr), gekappt 0
+fertig: LB -883.8989465470955, Iterationen 504, Abbruch zeit, Zeit 3600 s, Wandzeit 3602 s
+Master-Zeilen gesichert: 1330
+Stand ['ende'] (Lücke 0.07 %, 1330 Zeilen, Wirt 3600 s): optimal nach 3 s, 44 Knoten, Lücke bei x* 0.06 %, Nachbarn offen 0.00
+Stand ['L0.25'] (Lücke 0.25 %, 1209 Zeilen, Wirt 1748 s): optimal nach 5 s, 85 Knoten, Lücke bei x* 0.19 %, Nachbarn offen 0.04
+Stand ['L0.5'] (Lücke 0.50 %, 1006 Zeilen, Wirt 487 s): optimal nach 17 s, 390 Knoten, Lücke bei x* 0.38 %, Nachbarn offen 0.12
+Stand [0.25] (Lücke 0.61 %, 949 Zeilen, Wirt 342 s): optimal nach 38 s, 651 Knoten, Lücke bei x* 0.46 %, Nachbarn offen 0.25
+Stand [0.5] (Lücke 0.68 %, 921 Zeilen, Wirt 278 s): optimal nach 51 s, 882 Knoten, Lücke bei x* 0.51 %, Nachbarn offen 0.30
+Stand [0.75] (Lücke 0.95 %, 876 Zeilen, Wirt 203 s): optimal nach 124 s, 1921 Knoten, Lücke bei x* 0.78 %, Nachbarn offen 0.58
+Stand ['L1'] (Lücke 0.99 %, 870 Zeilen, Wirt 193 s): optimal nach 166 s, 2190 Knoten, Lücke bei x* 0.79 %, Nachbarn offen 0.60
+Stand [1.0, 1.5, 2.0] (Lücke 1.47 %, 826 Zeilen, Wirt 126 s): optimal nach 991 s, 5986 Knoten, Lücke bei x* 1.17 %, Nachbarn offen 0.85

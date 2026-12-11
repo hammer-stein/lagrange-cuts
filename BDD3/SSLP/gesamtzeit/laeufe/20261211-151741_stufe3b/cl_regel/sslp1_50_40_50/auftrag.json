@@ -1,0 +1,23 @@
+{
+ "instanz": "sslp1_50_40_50",
+ "arm": "cl_regel",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  "ende",
+  "L1",
+  "L0.5",
+  "L0.25",
+  "frueh"
+ ],
+ "konfig": {
+  "early": false,
+  "zeitlimit": 3600.0
+ },
+ "stuetze": true
+}
