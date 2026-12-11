@@ -509,3 +509,47 @@ das Rauschen zwischen Läufen.
 **Ausführung:** Nachtkette `gesamtzeit/kette_stufe3.py` auf der WS08 (Auftrag `gesamtzeit/AUFTRAG_STUFE3.md`): Warten
 auf den Datenlauf, `git pull`, Labels, Modelle, Stufe 3 (`gesamtzeit.lauf alle --stufe 3 --ridge …`), Bericht,
 lokaler Commit. Stand in `gesamtzeit/laeufe/STAND_STUFE3.md`.
+
+**Ergebnis Stufe 3 (11.12.2026, WS08, Nachtkette `kette_20261210-190747`, Lauf
+`gesamtzeit/laeufe/20261210-211649_stufe3_ridge`, Hauptlauf):** Labels 1,97 h (22.797 Zustände, 0 Fehler), Modelle
+NLrb-K7 / NLrb-K37 (α 10.000, σ zu λ_c 0,345 / 0,343), Stufe 3 2,0 h, 60/60 Rückgaben 0; 85 gelöste Stände treffen
+z* (1,4e-8). Last gleich verteilt (Lastfaktoren 1,02–1,06).
+
+| Verfahren | SGM Gesamtzeit (s) | gelöst | Lücke beim Abbruch (Median) | Wirt / B&C (s, Median) |
+|---|--:|--:|--:|--:|
+| NLrb-Ridge NLrb-K7 (1 %) | 1.099 | 10/12 | 1,65 % | 272 / 524 |
+| NLrb-Ridge NLrb-K37 (1 %) | 895 | 11/12 | 1,56 % | 346 / 314 |
+| NLrb-Ridge RLS-K7 (1 %) | 2.466 | 5/12 | 2,10 % | 205 / 368 |
+| Lbb mit Regel (0,25 %) | 726 | 12/12 | 0,80 % | 667 / 34 |
+| RLS mit Regel (0,25 %) | 1.010 | 12/12 | 1,02 % | 1.114 / 45 |
+
+- **G1 (bindend): nicht erfüllt; Schaden (bindend): ja.** NLrb-K7 / Lbb 1,507, 5 / 7, schlechtestes Einzel 6,06
+  (lastbereinigt 1,566).
+- Beschreibend: NLrb-K37 / Lbb 1,230; NLrb-K7 / NLrb-K37 1,225 (E3 trägt online trotz 19 % Vorschlagszeit);
+  NLrb-K7 / RLS-K7 0,448 (die NLrb-Datenquelle zählt stark); NLrb-K7 gegen RLS wie veröffentlicht 0,860.
+- **Ursache ist der B&C, nicht die Schranke** (Nachrechnung Mac, Mediane über 12 Instanzen): Bis 2 % Lücke braucht
+  NLrb-Ridge so lange wie NLrb-Orakel σ 0,1 (213 gegen 212 s Wirtsuhr), bis 1 % 420 gegen 349 s, Lbb 517 s. Am Stand
+  der 1-%-Regel sind Lücke (1,65 gegen 1,72 %) und Masterzeilen (1.027 gegen 983) fast gleich wie beim Orakel, der
+  B&C braucht aber 526 gegen 61 s (Knoten 4.400 gegen 1.600). Die Cuts um das Ridge-Zentrum heben das LP gleich gut,
+  helfen dem B&C aber deutlich weniger. Dazu trennt NLrb-Ridge 6,4 Szenarien je Iteration (Orakel 3,4), findet also
+  seltener einen Cut, und endet fast nie mit kein_cut (Wirt bis 3.600 s).
+- Lbb Stufe 3 / Stufe 2: 1,268 (0 / 12), die WS08 rechnete mit 60 Jobs langsamer als in Stufe 2; Vergleiche nur
+  innerhalb eines Laufs.
+
+## Stufe 3, Nachrechnung des B&C an weiteren Ständen (beschreibend, vorbereitet 11.12.2026)
+
+**Frage:** Wie lange bräuchte der B&C an späteren Ständen derselben Wirtsläufe der Ridge-Arme, und stützen die
+Ridge-Cuts den B&C bei gleicher Lücke schlechter als Lbb-Cuts?
+
+**Verfahren** (`gesamtzeit/nachbnc.py`): kein neuer Wirtslauf, die Master-Zeilen (`cuts.npz`) und Verläufe von
+`gesamtzeit/laeufe/20261210-211649_stufe3_ridge` werden gelesen. Je Wirtslauf (drei Ridge-Arme und Lbb, 48 Jobs)
+B&C an
+- den Ständen der Abbruchregel mit KP 0,25 / 0,5 / 0,75 / 1 / 1,5 / 2 % und am Ende (umsetzbar, ohne z*);
+- dem ersten Stand mit Lücke zu z* ≤ 1 / 0,5 / 0,25 % (nur Diagnose).
+
+B&C wie im Lauf (1 Thread, Limit 3.600 s, LP-Prüfung, Leiterregel), alle Jobs zugleich, Lastprobe. Gesamtzeit =
+Wirtszeit aus dem Lauf + B&C-Zeit dieses Laufs; Lbb mit Regel (0,25 %) wird im selben Lauf mitgerechnet.
+
+**Alles beschreibend:** Der beste Stand wird nachträglich auf denselben Instanzen gewählt; eine neue Vorab-Regel
+bräuchte frische Instanzen oder einen neuen Lauf. Ausführung auf der WS08: `gesamtzeit/AUFTRAG_STUFE3_NACH.md`;
+Voraussetzung: die `cuts.npz` von Stufe 3 liegen dort noch.

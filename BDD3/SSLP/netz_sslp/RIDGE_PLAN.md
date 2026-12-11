@@ -163,6 +163,15 @@ Fehlschläge, Master-Wiederaufbau ≤ 1,5e-14.
   RLS-Modell auf NLrb 0,471 (Runde 1: 0,329 gegen 0,612; ≥ 4: 0,375 gegen 0,451), RLS-Modell auf RLS 0,256. Die
   Datenquelle zählt also deutlich; NLrb-λ* ist zugleich schwerer vorherzusagen als RLS-λ*, vor allem spät.
 
+### 5b. Online-Test Ergebnis (11.12., WS08, `gesamtzeit/laeufe/20261210-211649_stufe3_ridge`)
+
+- **Schaden:** NLrb-Ridge NLrb-K7 / Lbb 1,507 (G1 nicht erfüllt, 2 Instanzen ungelöst). NLrb-K37 1,230, RLS-K7 3,364.
+- **Die Schranke ist nicht das Problem:** Bis 2 % Lücke so schnell wie das Orakel σ 0,1, bis 1 % schneller als Lbb.
+  **Der B&C am Stand der 1-%-Regel braucht 9× so lange wie beim Orakel** (526 gegen 61 s, gleiche Lücke, gleich viele
+  Zeilen). Offene Frage: Warum stützen Cuts um das Ridge-Zentrum den B&C schlechter (ganzzahlige Punkte, Steilheit,
+  Abdeckung der Szenarien)? Das Trainingsziel (λ_c, Mastergewinn im LP) misst genau das nicht.
+- NLrb-Daten schlagen RLS-Daten online klar (NLrb-K7 / RLS-K7 0,448). E3 lohnt online (K7 / K37 1,225).
+
 ### 4. Stufe B
 
 Z3 um die Vorhersage (außerhalb der Stichprobe) des gewählten Modells: Mastergewinn, MILPs (und q), Bezug RLS und Z3 um
