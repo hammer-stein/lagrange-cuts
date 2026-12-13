@@ -248,3 +248,61 @@ Mac-Rauchtests (bestanden):
 - online auf gen101 mit 150 s: 5 von 6 Armen mit Rückgabe 0; den Orakel-Arm habe ich wegen der Dauer abgebrochen.
 
 Netz 3 braucht dort etwa 0,7 der Wirtszeit für den Vorschlag, Netz 1 und 2 nur 0,02–0,03, K37 0,19.
+
+## Ergebnis Training (WS08, `netz13/20261213-150129_netz13`, 2,3 h) und Zwischenentscheide beim Halt
+
+Der Lauf rechnete mit Fassung `22e958b` (siehe `netz13/STAND.md`), mit torch 2.8.0 statt 2.15.0. Die VC++-Laufzeit
+der WS08 ist zu alt für 2.9 und neuer. Für den Online-Lauf ist das ohne Belang, dort rechnet numpy.
+
+σ zu λ* außerhalb der Stichprobe (slog):
+
+| Modell | alle | Runde 1 | Runde 2–3 | Runde ≥ 4 | ≥ 4 gegen K37 |
+|---|--:|--:|--:|--:|--:|
+| K37 (Bezug) | 0,365 | 0,332 | 0,255 | 0,378 | – |
+| 1 GNN mit E3 | 0,353 | 0,257 | 0,222 | 0,371 | −1,9 % |
+| 1 GNN ohne E3 | 0,381 | 0,268 | 0,240 | 0,401 | +6,1 % |
+| 2 Szenario-Attention mit E3 | 0,358 | 0,266 | 0,231 | 0,376 | −0,5 % |
+| 2 Szenario-Attention ohne E3 | 0,365 | 0,279 | 0,235 | 0,383 | +1,3 % |
+| Kontrolle ohne Szenario-Attention, mit E3 | 0,359 | 0,278 | 0,226 | 0,376 | −0,5 % |
+| 3 Unrolling | 0,359 | 0,287 | 0,241 | 0,376 | −0,5 % |
+
+Prüfpunkte (PROTOKOLL, „Halt nach dem Training“):
+- **P1 Rechnung:** bestanden für die 3 Modelle, die die erste Fassung prüft (≤ 4,4e-7). gnn ohne E3, szen mit E3 und
+  die Kontrolle prüft Teil 2 vor dem Entscheid (`netz13 pruefen`).
+- **P2 Training gelaufen:** bestanden. Nur 2 von 18 Modellen liegen bei 2 Epochen, beide aus dem Unrolling (F0, F1).
+  - Die übrigen Modelle liegen bei 5–27 Epochen.
+  - Beim Unrolling sinkt das Prüfmaß in F0 und F1 nur um 1–2 % unter den K37-Start: Der Korrekturschritt lernt dort
+    fast nichts.
+  - Beim GNN springt das Prüfmaß in F0 zwischendurch auf das 4–5-Fache (Epoche 9–10). Die frühe beste Epoche fängt das
+    ab; nach den Regeln wird nichts abgestimmt.
+- **P3 Plausibilität:** bestanden. Kein Netz ist mehr als 25 % schlechter als K37.
+  - **Befund:** In Runde ≥ 4 liegen alle Netze innerhalb von −2 % bis +6 % um K37.
+  - Gewinne gibt es nur früh: Das GNN mit E3 ist in Runde 1 um 23 % und in Runde 2–3 um 13 % besser als K37.
+  - Die Szenario-Attention ist offline genau so gut wie die Kontrolle ohne sie (0,376 = 0,376).
+- **P4 Kosten Netz 3:** Die Zwischenrelaxation braucht auf der WS08 im Median 0,40 s (90 %: 0,79 s) je Auswertung.
+  - Im Mac-Rauchtest kostete ein Unrolling-Vorschlag 1,31 s, gegen 0,08 s bei K37 und 0,007–0,015 s bei den Netzen 1
+    und 2 (dort ohne E3).
+  - Damit kam Netz 3 in 150 s auf 84 Vorschläge, K37 auf 368.
+
+Was daraus folgt:
+1. **E3 (Entscheid Nutzer):** Nach der Vorab-Regel ist für das GNN die Variante **mit** E3 empfohlen
+   (0,371 / 0,401 = 0,925 ≤ 0,95), für die Szenario-Attention die Variante **ohne** E3 (0,376 / 0,383 = 0,981).
+   - Mit E3 kostet das GNN online etwa so viel wie K37, nämlich rund 19 % der Wirtszeit für Merkmale.
+2. **Netz 3 (Entscheid Nutzer):** Offline bringt es gegenüber K37 nichts (−0,5 %, in 2 von 3 Faltungen ein flaches
+   Prüfmaß), online kostet es pro Vorschlag etwa 17-mal so viel wie K37.
+   - Die Freigaberegel (≤ 0,90 gegen K37) kann es praktisch nicht erfüllen.
+   - **Empfehlung:** nicht online. Der Befund steht so fest: Ein Unrolling-Schritt über die Zwischenrelaxation lernt
+     auf diesen Merkmalen nichts dazu.
+3. **Erwartung an den Online-Lauf:** In den späten Runden sind die Netze offline gleichauf mit K37. Ein Vorsprung
+   online kann deshalb nur aus den frühen Runden kommen, wo das GNN 13–23 % besser ist. Genau das prüft der Lauf. Nach
+   Schritt 0 sagt σ online ohnehin wenig voraus. Der Lauf bleibt sinnvoll.
+4. **Deutung (Hypothese):** Mehr Information senkt den Fehler in Runde ≥ 4 nicht. Das spricht dafür, dass dort das
+   Label begrenzt, nicht die Architektur: λ* ist zum Teil pfadabhängig, und etwa 60 % des Abstands liegen in flachen
+   Richtungen.
+   - Falls kein Netz freigegeben wird, ist der nächste Schritt eher das pfadunabhängige Label (Entscheid 1, Rückfall)
+     als die Lernkurve.
+   - Das lässt sich offline vor oder neben dem Online-Lauf prüfen: Zerlegung des Restfehlers in flache und steile
+     Richtungen.
+
+**Entscheid (Nutzer, 13.12.):** Die Empfehlung ist übernommen: GNN mit E3, Szenario-Attention ohne E3, Netz 3 nicht
+online. Teil 2 steht in `netz_sslp/AUFTRAG_NETZ13_TEIL2.md`.

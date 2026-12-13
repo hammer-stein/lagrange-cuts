@@ -783,3 +783,12 @@ Wirtszeit.
   ist erst |S| = 200 (Nutzerentscheid 13.12.).
 - Im Mac-Rauchtest (gen101, 150 s, Probemodelle) braucht Netz 3 rund 0,7 der Wirtszeit für den Vorschlag, die anderen
   beiden Netze 0,02–0,03, K37 0,19. Die Kosten gehen ungekürzt in die Gesamtzeit ein.
+
+**Entscheid beim Halt (Nutzer, 13.12.2026), nach dem Training auf der WS08 (`netz_sslp/netz13/20261213-150129_netz13`,
+P1–P4 bestanden, Auswertung in `netz_sslp/NETZ13_LUECKEN.md`):**
+- Netz 1 (GNN) **mit E3**, Netz 2 (Szenario-Attention) **ohne E3**, wie von der Vorab-Regel empfohlen.
+- Netz 3 (Unrolling) geht **nicht online**:
+  - Offline ist es gegenüber K37 nur 0,5 % besser, in 2 von 3 Faltungen bleibt das Prüfmaß flach.
+  - Ein Vorschlag kostet etwa 17-mal so viel wie bei K37.
+- Der Freigabelauf hat damit 5 Arme: Netz 1, Netz 2, K37 mit Faltungen, Orakel σ 0,1 und Lbb. Die Freigaberegel gilt
+  unverändert je Netz.
