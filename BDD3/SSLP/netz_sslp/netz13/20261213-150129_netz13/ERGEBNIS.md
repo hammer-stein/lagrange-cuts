@@ -14,12 +14,13 @@ Lauf `20261213-150129_netz13`, ior-sop-ws08 (Windows-10-10.0.26300-SP0), 22797 N
 | Kontrolle: Attention nur über Anlagen (DeepSets), mit E3 | 0.359 | 0.278 | 0.226 | 0.376 | 0.329 |
 | 3 Unrolling (1 Schritt ab K37) | 0.359 | 0.287 | 0.241 | 0.376 | 0.325 |
 
-## Wahl E3 (Vorab-Regel: mit E3 nur bei σ Runde ≥ 4 ≤ 0.95 × ohne)
+## E3 (Empfehlung nach der Vorab-Regel: mit E3 nur bei σ Runde ≥ 4 ≤ 0.95 × ohne)
 
-- gnn: mit E3 0.371, ohne 0.401 → **mit E3**
-- szen: mit E3 0.376, ohne 0.383 → **ohne E3**
+- gnn: mit E3 0.371, ohne 0.401 → Empfehlung **mit E3**; Entscheid **mit E3**
+- szen: mit E3 0.376, ohne 0.383 → Empfehlung **ohne E3**; Entscheid **ohne E3**
+- Entscheid Nutzer: Netze gnn, szen (2026-12-13T18:38:22): Nutzerentscheid 13.12.2026 beim Halt: Empfehlung der Vorab-Regel übernommen; Unrolling nicht online (offline -0,5 % gegen K37, Vorschlag etwa 17 x teurer)
 
-Prüfung numpy (Wirt) gegen torch, größte Abweichung in slog: gnn 3.4e-07, szen_ohne_e3 4.4e-07, unroll 2.1e-07 (alle unter 1e-4).
+Prüfung numpy (Wirt) gegen torch, größte Abweichung in slog: gnn 3.4e-07, gnn_ohne_e3 8.6e-07, szen 5.3e-07, szen_ohne_e3 4.4e-07, szen0 4.9e-07, unroll 2.1e-07 (alle unter 1e-4).
 Zwischenrelaxation: Median 396 ms, 90-%-Quantil 793 ms je Auswertung.
 
 Epochen (beste auf den Prüfinstanzen): gnn_F0 5, gnn_F1 6, gnn_F2 9, gnn_ohne_e3_F0 6, gnn_ohne_e3_F1 8, gnn_ohne_e3_F2 9, szen0_F0 15, szen0_F1 20, szen0_F2 17, szen_F0 15, szen_F1 27, szen_F2 17, szen_ohne_e3_F0 9, szen_ohne_e3_F1 24, szen_ohne_e3_F2 24, unroll_F0 2, unroll_F1 2, unroll_F2 16.

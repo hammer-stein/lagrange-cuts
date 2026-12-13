@@ -1,0 +1,15 @@
+{
+ "gnn": {
+  "mit_e3": true,
+  "sigma_mit": 0.37099970066708526,
+  "sigma_ohne": 0.4013628344733622
+ },
+ "szen": {
+  "mit_e3": false,
+  "sigma_mit": 0.3758167629643906,
+  "sigma_ohne": 0.3830725634901346
+ },
+ "unroll": {
+  "mit_e3": true
+ }
+}

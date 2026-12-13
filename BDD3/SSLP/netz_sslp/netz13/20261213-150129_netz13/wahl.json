@@ -1,15 +1,24 @@
 {
+ "entschieden": true,
  "gnn": {
-  "mit_e3": true,
+  "empfehlung_mit_e3": true,
   "sigma_mit": 0.37099970066708526,
-  "sigma_ohne": 0.4013628344733622
+  "sigma_ohne": 0.4013628344733622,
+  "mit_e3": true
  },
  "szen": {
-  "mit_e3": false,
+  "empfehlung_mit_e3": false,
   "sigma_mit": 0.3758167629643906,
-  "sigma_ohne": 0.3830725634901346
+  "sigma_ohne": 0.3830725634901346,
+  "mit_e3": false
  },
  "unroll": {
-  "mit_e3": true
- }
+  "empfehlung_mit_e3": true
+ },
+ "netze": [
+  "gnn",
+  "szen"
+ ],
+ "grund": "Nutzerentscheid 13.12.2026 beim Halt: Empfehlung der Vorab-Regel übernommen; Unrolling nicht online (offline -0,5 % gegen K37, Vorschlag etwa 17 x teurer)",
+ "zeit": "2026-12-13T18:38:22"
 }

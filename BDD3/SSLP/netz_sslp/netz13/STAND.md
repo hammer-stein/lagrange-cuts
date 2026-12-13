@@ -34,3 +34,32 @@ Auftrag `netz_sslp/AUFTRAG_NETZ13.md`, Paket 22e958b.
 
 ## Phase 4 und 5
 Nicht gestartet: Der Nutzer hat am 13.12. angewiesen, nach Phase 3 anzuhalten.
+
+# Teil 2 (Auftrag `netz_sslp/AUFTRAG_NETZ13_TEIL2.md`, Paket 7c617e3)
+
+## Phase 0: Stand prüfen
+- Beginn/Ende: 2026-12-13 18:38
+- Ergebnis: bestanden. `daten.npz`, `vorhersagen/` (21 Dateien) und alle `modelle/gnn*`/`szen*` vorhanden; kein python.exe aktiv.
+- Korrekturen: keine
+
+## Phase 1: Prüfung neu und Entscheid eintragen
+- Beginn/Ende: 2026-12-13 18:38
+- Ergebnis: bestanden. `netz13 pruefen`: Prüfung numpy gegen torch für 6 Modelle, höchstens 8,6e-07 (gnn_ohne_e3), alle unter 1e-4. Empfehlung gnn mit E3, szen ohne E3, gleich dem Entscheid. Automatische Wahl umbenannt in `wahl_automatisch.json`/`modelle_automatisch.json`. `netz13 waehlen`: `modelle.json` enthält genau gnn (`gnn_F{f}`), szen (`szen_ohne_e3_F{f}`) und k37; `ERGEBNIS.md` nennt den Entscheid.
+- Korrekturen: keine
+
+## Phase 2: Rauchtest online
+- Beginn: 2026-12-13 18:38
+- Ende: 2026-12-13 18:45
+- Ergebnis: bestanden (`gesamtzeit/laeufe/20261213-183832_rauch_netz13`): 5/5 „fertig … Rückgabe 0“ (netz_gnn, netz_szen, ridge_k37, s0.1, lg); `vorschlaege` gnn 776, szen 868 (k37 686); Bericht zeigt „Gesamtzeit“ und „Freigabe“. Alle 5 Arme bei KP 0,5 % gelöst; Optimalwerte über Arme gleich.
+- Korrekturen: keine
+
+## Phase 3: Freigabelauf
+- Beginn: 2026-12-13 18:46 (GRB_LICENSE_FILE vor Start-Process gesetzt, nicht im -Command)
+- Fenster PID 30312, Lauf `gesamtzeit/laeufe/20261213-184607_freigabe_netz13`, Konsole `gesamtzeit/laeufe/konsole_freigabe_netz13.log` (UTF-16, nicht committet).
+- Ende: 2026-12-13 21:13, Dauer 2,5 h
+- Ergebnis: „Lauf fertig“, Rückgabe 0 in 60/60 Jobs, kein Fortsetzen nötig. Alle 5 Arme 12/12 gelöst bei KP 0,5 %. Optimalwerte über Arme und Stände: Spanne 1,4e-08; Lastfaktoren 1,03–1,17.
+- Freigabe (Netz / K37, KP 0,5 %): GNN 1,009, 5/7 → **nein**; Szenario-Attention 0,889, 9/3 → **ja**.
+- Korrekturen: keine
+
+## Phase 4: Rückgabe
+- 2026-12-13 21:15: `gesamtzeit.lauf bericht` → `ERGEBNIS.md`; Commit lokal, Push nach Rückfrage.
