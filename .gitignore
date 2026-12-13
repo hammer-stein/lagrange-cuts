@@ -102,6 +102,22 @@
 !/BDD3/SSLP/netz_sslp/nlrb_labels/
 /BDD3/SSLP/netz_sslp/nlrb_labels/*_probe*/
 /BDD3/SSLP/netz_sslp/ridge_online/*_probe*/
+# Netzverfahren 1–3 (13.12.2026): Code, Schritt 0, Faltungsmodelle; große Zwischendaten bleiben lokal
+!/BDD3/SSLP/netz_sslp/NETZ13_LUECKEN.md
+!/BDD3/SSLP/netz_sslp/AUFTRAG_NETZ13.md
+!/BDD3/SSLP/netz_sslp/schritt0.py
+!/BDD3/SSLP/netz_sslp/schritt0/
+/BDD3/SSLP/netz_sslp/schritt0/*_rauch*/
+!/BDD3/SSLP/netz_sslp/netz13.py
+!/BDD3/SSLP/netz_sslp/netz13_np.py
+!/BDD3/SSLP/netz_sslp/netz13_torch.py
+!/BDD3/SSLP/netz_sslp/netz13_online.py
+!/BDD3/SSLP/netz_sslp/netz13/
+/BDD3/SSLP/netz_sslp/netz13/*_rauch*/
+/BDD3/SSLP/netz_sslp/netz13/*/daten.npz
+/BDD3/SSLP/netz_sslp/netz13/*/unroll_F*.npz
+/BDD3/SSLP/netz_sslp/netz13/*/zwischen/
+/BDD3/SSLP/netz_sslp/netz13/*/vorhersagen/
 
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/

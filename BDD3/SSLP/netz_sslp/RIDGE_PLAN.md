@@ -175,6 +175,17 @@ Fehlschläge, Master-Wiederaufbau ≤ 1,5e-14.
   (48 Jobs), B&C an allen Ständen und Diagnose „Stütze am Optimum“ (Masterschranke bei x* und seinen Nachbarn).
   Grund: Die `cuts.npz` von Stufe 3 waren gelöscht. Regeln: `reihung/PROTOKOLL.md`, „Lauf Gesamtzeit, Stufe 3b“.
 
+### 5c. Stufe 3b Ergebnis (12.12., WS08, `gesamtzeit/laeufe/20261211-151741_stufe3b`)
+
+- **Schaden:** NLrb-K37 / Lbb 1,383 (G1 nicht erfüllt), K7 1,762. Gegen Stufe 3 stabil (K37 1,03, K7 1,07).
+- **Mit kleiner Schwelle gleichauf mit Lbb** (beschreibend): K37 bei KP 0,25 / 0,5 % 1,007 / 0,980, K7 0,910 / 0,971.
+  Ohne Vorschlagszeit (E3 = 19 %) geschätzt K37 bei KP 0,25 % etwa 0,84.
+- **Bei gleicher Lücke stützen Ridge-Cuts den B&C fast wie Lbb-Cuts**: Lücke ≤ 1 % 104 gegen 52 s, ≤ 0,5 % gleich;
+  Stütze am Optimum gepaart nur wenig schlechter. **Orakel-Cuts (σ 0,1, Stufe 2) brauchen bei der gleichen Lücke etwa
+  6× weniger B&C** (46 gegen 259 / 276 s). KP* = 1 % passt deshalb nur zu Orakel-Cuts.
+- **Folgerung:** Ridge (σ 0,34 zu λ*) verhält sich wie NLrb σ 0,3 in Stufe 1 (/ Lbb 0,990). Engpass ist die Güte des
+  Vorschlags; für einen Vorsprung braucht es etwa σ 0,1.
+
 ### 4. Stufe B
 
 Z3 um die Vorhersage (außerhalb der Stichprobe) des gewählten Modells: Mastergewinn, MILPs (und q), Bezug RLS und Z3 um

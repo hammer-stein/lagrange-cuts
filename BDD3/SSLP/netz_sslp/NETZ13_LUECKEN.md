@@ -1,0 +1,250 @@
+# Netzverfahren 1–3: offene Lücken vor dem Bau (13.12.2026)
+
+Grundlage: `today/netztypen-fuer-lambda-vorschlag.md` (1 bipartites GNN, 2 Set Transformer / DeepSets, 3 Algorithm
+Unrolling; 4–7 später, 7 nur als Teilnetz für Merkmale oder Startwerte). Nutzerauftrag: 1–3 detailliert aufbauen,
+zuerst offline prüfen, ob das Verfahren grundsätzlich funktioniert, dann online die Leistung messen. Hier ist **noch
+nichts gebaut**. Das Dokument sammelt, was vorher geklärt sein muss; die Fragen an den Nutzer stehen am Ende.
+
+## Fünf Befunde aus den bisherigen Läufen, die die Planung verschieben
+
+**B1. Gleiche Information bringt das gleiche Ergebnis.**
+- Im Netz-Test vom 09.12. (`netz_lernbar/20261209-105624`, RLS-Zustände) hatten MLP und Satz-Netz dieselben Merkmale
+  wie Ridge. Das Satz-Netz ist im Kern DeepSets: Austauschblöcke über die Anlagen.
+- Ergebnis Runde ≥ 4: 0,287 bzw. 0,288 gegen 0,296 für Ridge. Schon der Lernfehler lag bei 0,25.
+- Ein Netz gewinnt also nur, wenn es **neue Information** sieht:
+  - die Rohdaten des Szenarios (Kosten q_ij, Bedarfe, anwesende Kunden h_i^s) → GNN (1);
+  - die anderen Szenarien am selben Anker → Attention über die Szenarien (2);
+  - Auswertungen bei Probe-λ → Unrolling (3).
+- Verfahren 2 nur über die Anlagen, mit den Ridge-Merkmalen, würde den Test vom 09.12. wiederholen.
+
+**B2. Ein Teil des Labels ist Zufall.**
+- Etwa 60 % des Abstands zu λ* liegt in flachen Richtungen des Duals. Entartungstest 09.12.: σ 0,284 zu λ*, aber nur
+  0,172 zur Menge N_0,01 = {λ : h(λ) ≥ 0,99·h*}.
+- In den NLrb-Daten startet das Orakel am letzten λ* desselben Szenarios. Welches der gleich guten λ es liefert, hängt
+  also vom Pfad ab, nicht vom Zustand. Diesen Anteil lernt kein Netz; er setzt eine Untergrenze für σ zu λ*.
+- λ_c erbt das, weil es proximal zu λ* gebildet wird.
+
+**B3. Der Mastergewinn ΣG hat online falsch vorhergesagt; q und σ lagen richtig.**
+- Stufe B (10.12.): Z3 um die Ridge-Vorhersage kam auf ΣG/ΣG* 0,850, also mehr als Z3 um λ* mit σ 0,1 (0,783).
+  Online lag Ridge aber auf dem Niveau von σ 0,3.
+- Die Höhe nach Z3 (q = h/h*, Runde ≥ 4, 09.12.) ordnet richtig: Ridge 0,41, σ 0,3 0,41, σ 0,1 0,56. Auch σ zu λ*
+  (0,34) passt zum Online-Befund.
+- Der Mastergewinn im LP misst also nicht, was den B&C stützt.
+- **Vorbehalt:** Die q-Zahlen stammen von RLS-Zuständen und einem älteren Ridge-Modell. Mit NLrb-K37 auf
+  NLrb-Zuständen ist das noch nicht nachgeprüft (Schritt 0 unten).
+
+**B4. Unter KP 0,5 % erreicht selbst das Orakel σ 0,1 G1 vermutlich nicht.**
+- Offline-Schätzung aus Stufe 1 (|S| = 200): σ 0,1 / Lbb ist 0,87 unter der gemeinsamen Regel, gegen 0,65 mit eigener
+  Schwelle. G1 verlangt 0,75.
+- Für |S| = 50 unter KP 0,5 % gibt es keine Orakelzahl.
+- Ein Netz auf dem Niveau σ 0,1 würde G1 also wahrscheinlich verfehlen.
+
+**B5. LP-Subgradienten zeigen auf das LP-Dual.**
+- Das Lagrange-Dual der LP-Relaxation wird von den LP-Dualen der Kopierbedingung maximiert; sein Wert ist Q_LP(x̂).
+  Diese Duale sind schon Merkmal B (`lam_hat`).
+- Ein Unrolling mit LP-Subgradienten läuft also auf λ_LP zu und liefert kaum Information über Merkmal B hinaus.
+- Was fehlt, ist die Ganzzahligkeit. Sie steckt nur in MILP-Auswertungen oder in stärkeren Relaxationen.
+
+## Lücken nach Thema (Vorschlag; „N“ = entscheidet der Nutzer)
+
+### 1. Trainingsziel und Labels
+
+- **L1.1 Label (N).** Zur Wahl stehen:
+  - λ* (vorhanden);
+  - λ_c (vorhanden, `nlrb_labels/20261210-190747`, alle 22.797 Zustände);
+  - ein neues, vom Pfad unabhängiges Label, z. B. die Projektion von λ_LP auf N_0,01. λ_LP ist eine feste Funktion des
+    Zustands, die Wahl unter gleich guten λ wird also eindeutig (wie p1, aber ohne Modell). Kosten wie p1: etwa 2 CPU-h
+    je 1.000 Zustände, also WS08 3–5 h für alle.
+  - Wegen B3 spricht viel gegen λ_c als alleiniges Ziel.
+- **L1.2 Verlust.**
+  - Für 1 und 2: MSE im slog-Maß wie bei Ridge, mit sk = m / max(|θ̂_s|, 1) und Kappung u_max.
+  - Für 3: Verlust am Ende der Kette, wahlweise mit Gewichten je Schritt.
+  - Ein Verlust über N_ε (bei Entartung nicht bestrafen) ist im Training nicht billig auszuwerten; dafür gibt es das
+    Label aus L1.1.
+- **L1.3 Datenmenge.**
+  - 22.797 Zustände, aber nur 12 Instanzen. Je Faltung lernt das Netz auf 8 Instanzen.
+  - Vorschlag: zuerst eine Lernkurve über die Zahl der Lerninstanzen (4 → 8). Steigt sie noch, weitere gen-Instanzen
+    erzeugen (WS08: Datenlauf 6,4 h und Labels 2 h je 12 Instanzen). **N**, aber erst nach der Lernkurve.
+- **L1.4 Für 3** lassen sich die Auswertungen nicht vorab speichern, weil λ_k von θ abhängt. Das Training braucht sie
+  in der Schleife (siehe 5).
+
+### 2. Eingaben je Verfahren
+
+- **1 GNN.**
+  - Bei SSLP ist der Graph vollständig bipartit: Jeder Kunde kann jede Anlage nutzen. Das geht mit dichten
+    m×n-Matrizen; PyTorch Geometric ist nicht nötig.
+  - Anlagenknoten: x̂_j, c_j, u_j, λ_LP,j, Auslastung, reduzierte Kosten, λ_prev,j und die Kernspalten je Anlage.
+  - Kundenknoten: h_i^s, Bedarf, LP-Zuordnung.
+  - Kanten: q_ij, d_ij, LP-Fluss y_ij.
+  - Global: θ̂_s, Runde, E7. Abwesende Kunden (h_i^s = 0) werden maskiert.
+- **2 Set Transformer.** Wegen B1 schlage ich vor, dass 2 die **Attention über die Szenarien am selben Anker** ist,
+  mit einer Zusammenfassung je Szenario als Token (Ridge-Merkmale oder der Encoder aus 1). Die Attention nur über die
+  Anlagen läuft als Kontrolle mit. **N.**
+  - Online werden bei jeder Erneuerung alle S Szenarien am selben Anker gemeinsam vorhergesagt; in den Daten
+    gruppierbar über (`runde`, `n_master`). Für Teilaufrufe mit weniger als S Szenarien ist der Umgang noch offen.
+  - Keine λ aus Cuts derselben Runde als Eingabe, wenn diese Cuts selbst aus dem Vorschlag stammen. Lehre aus dem
+    λ̄-Lauf 2: Diese Rückkopplung machte alle Steigungen einer Runde gleich.
+- **3 Unrolling: Startpunkt und Auswertung.**
+  - Start: NLrb-K37, damit 3 unabhängig von 1 und 2 ist; die Kombination kommt später.
+  - Die Auswertung je Schritt ist die eigentliche Lücke (**N**):
+    - **(a) LP:** billig, aber nach B5 kaum neue Information.
+    - **(b) Zwischenrelaxation:** Kopien z ganzzahlig, Zuordnungen y stetig, also ein MILP mit nur m Binärvariablen.
+      Das sieht die Ganzzahligkeit der Öffnungen.
+    - **(c) Volles MILP:** Dann ist 3 ein gelerntes Z3. Das greift in die Separation selbst ein, nicht nur in den
+      Vorschlag. Die Gültigkeit bleibt, denn jeder Cut kommt weiter aus einem exakten MILP.
+- **E3 (19 % der Wirtszeit).** Vorschlag: jedes Verfahren offline mit und ohne E3. Das GNN sieht die Kosten selbst und
+  könnte E3 ersetzen. Die Entscheidung fällt nach der Vorab-Regel, einschließlich der Kosten. **N**, ob die Netze E3
+  überhaupt bekommen dürfen.
+- **7 als Teilnetz:** erst nach 1–3. Die Schnittstelle (zusätzliche Knotenmerkmale bzw. Startwert) wird gleich
+  vorgesehen.
+
+### 3. Offline-Test
+
+- Gleiche Faltungen F0–F2 über gen101–gen112, NLrb-Zustände, slog-Maß. Bezug ist NLrb-K37 mit derselben
+  Faltungsrechnung.
+- Hyperparameter je Verfahren vorab festlegen und nur klein über die innere Faltung wählen. Die Epochenwahl richtet
+  sich nach je Instanz normierten Verlusten (Lehre aus der entarteten 1-SD-Regel).
+- **Maße:**
+  - σ zu λ* (alle Runden, Runde ≥ 4);
+  - Abstand zu N_0,01 (rechnet die Entartung heraus; braucht MILPs, auf einer Stichprobe);
+  - Lernfehler (Informationsgrenze, B1);
+  - **Stufe B auf 500 frischen NLrb-Zuständen:** q nach Z3 und MILPs, mit Eichpunkten Z3 um λ* σ 0,1 / 0,2 / 0,3 auf
+    denselben Zuständen. ΣG nur beschreibend (B3).
+- **Schritt 0, vor jedem Netz (Mac, etwa 15–30 min):** Stufe B mit NLrb-K37 und den Eichpunkten auf NLrb-Zuständen.
+  Die Frage: Ordnet q das Modell K37 wie online bei etwa σ 0,3 ein? Wenn ja, ist q das Freigabemaß. Wenn nicht,
+  fehlt uns noch ein Offline-Maß, das online vorhersagt.
+- **Vorab-Regel für die Freigabe (N).** Vorschlag:
+  - q nach Z3 in Runde ≥ 4 mindestens auf halbem Weg von σ 0,3 zu σ 0,1, also „online-äquivalent σ ≤ 0,2“;
+  - das 90-%-Cluster-Bootstrap-Intervall über Instanzen liegt dabei ganz über K37.
+  - Der Nutzer hat am 07.12. festgelegt, die Mindestgüte nicht ohne Rückfrage als slog-Schwelle zu formulieren.
+
+### 4. Online-Test
+
+- **Abbruchregel:** KP 0,5 % für alle (Entscheid 12.12.). Ein Abbruch aus der Unsicherheit des Netzes kommt erst mit
+  Verfahren 5.
+- **Arme:**
+  - NLrb mit dem Offline-Sieger (vorab: nur Modelle mit Freigabe);
+  - NLrb-Ridge K37 als Brücke;
+  - Lbb und RLS, beide mit KP 0,5 %, zusätzlich wie veröffentlicht (Entscheid 12.12.).
+- **G1 unter KP 0,5 % (N).** Nach B4 ist 0,75 vielleicht selbst für σ 0,1 nicht erreichbar. Zwei Wege:
+  - vorher ein Orakel-Eichlauf (NLrb σ 0,1 und σ 0,2, KP 0,5 %, |S| = 50, WS08 etwa 3 h), danach G1 festlegen;
+  - oder G1 lassen, wie es ist, und einen Gleichstand als mögliches Ergebnis hinnehmen.
+- **Instanzen (N).** Die 12 C&L-Instanzen mit |S| = 50 liefen schon in Stufe 2, 3 und 3b, und KP* wurde an ihnen
+  gewählt. Vorschlag: bindend die 12 mit |S| = 200 (bisher nur Stufe 1), |S| = 50 beschreibend; oder neue
+  Testinstanzen erzeugen.
+- **Technik und Ablauf:**
+  - Vorschlagszeit auf der Wirtsuhr wie bei Ridge.
+  - Jobs instanzweise verschränkt starten (WS08-Lastrauschen).
+  - `cuts.npz` bleiben liegen.
+
+### 5. Technik
+
+- **Training:** torch 2.15 liegt in `BDD3/netz_prototyp/anchor/.venv-netz` (Mac, MPS vorhanden) und wird wie bei
+  `netz_lernbar` als Unterprozess aufgerufen. PyG ist nicht installiert und nicht nötig.
+- **Wirt:** bleibt ohne torch. Die Vorwärtsrechnung läuft in numpy (Vorbild `netz_np.py`), mit einer Prüfung gegen
+  torch wie `ridge_online pruefen`. Dann braucht auch die WS08 kein torch.
+- **Gurobi:** `.venv-netz` hat Gurobi 13, SSLP-Auswertungen sollen mit Gurobi 10 laufen. Für 3 mit Auswertungen in der
+  Schleife braucht es deshalb torch in `.venv-g10` oder einen G10-Hilfsprozess. 1 und 2 brauchen im Training kein
+  Gurobi.
+- **Ort und Kosten:**
+  - 1 und 2 auf dem Mac (kleine Netze, 22,8k Zustände: Minuten bis wenige Stunden).
+  - 3 mit K = 5 Schritten und etwa 30 Epochen: rund 3,4 Mio. Auswertungen. Mit LP sind das etwa 5–20 CPU-h, mit
+    Zwischenrelaxation mehr. Darum WS08, oder auf einer Teilmenge der Zustände trainieren.
+
+### 6. Reihenfolge und Anbindung
+
+- **Vorschlag:**
+  1. Schritt 0: Eichung des Offline-Maßes, optional der Orakel-Eichlauf online.
+  2. 1 GNN.
+  3. 2 Szenario-Attention, wiederverwendet den Encoder aus 1, als Token-Quelle sind auch Ridge-Merkmale möglich.
+  4. 3 Unrolling, Start K37.
+- 1 und 3 sind unabhängig voneinander; 2 hängt nur an 1, wenn es dessen Encoder nutzt.
+- **Anbindung:** eine Klasse `NetzVorschlag` mit der Schnittstelle von `RidgeVorschlag` (`__call__(aufgaben)` →
+  `{s: pi, …}`, `einhaengen`, Zeit auf der Wirtsuhr).
+  - Für 2 passt der Gruppenaufruf: Bei der Erneuerung enthält `aufgaben` alle S Szenarien.
+  - Für 3 (c) ändert sich Z3 selbst, nicht nur der Vorschlag.
+
+## Entscheide (Nutzer, 13.12.2026): alle Empfehlungen übernommen
+
+1. **Label:** zuerst λ*. Das vom Pfad unabhängige Label (λ_LP projiziert auf N_0,01) kommt nur, wenn der Zufallsanteil
+   (B2) sich als Grenze zeigt.
+2. **Freigabe offline:** q nach Z3, geeicht an λ* mit σ 0,1 / 0,2 / 0,3, Schwelle „online-äquivalent σ ≤ 0,2“. Vorher
+   kommt Schritt 0.
+3. **Verfahren 2:** Attention über die Szenarien ist die Hauptform, die Attention über die Anlagen nur Kontrolle.
+4. **Verfahren 3:** Auswertung je Schritt mit der Zwischenrelaxation (z ganzzahlig, y stetig).
+5. **G1:** Vor dem Netz-Online-Test kommt ein Orakel-Eichlauf σ 0,1 / 0,2 unter KP 0,5 % auf der WS08; G1 wird danach
+   festgelegt.
+6. **Testinstanzen online:** bindend die 12 mit |S| = 200, |S| = 50 beschreibend.
+7. **E3:** Jedes Netz wird offline mit und ohne E3 gerechnet; die Kosten gehen in die Regel ein.
+8. **Trainingsinstanzen:** Erst die Lernkurve über 4 bzw. 8 Lerninstanzen, dann über neue Instanzen entscheiden.
+
+Start mit Schritt 0 (`netz_sslp/schritt0.py`).
+
+## Fragen an den Nutzer (beantwortet, siehe oben)
+
+1. **Label:** λ*, λ_c oder ein neues, vom Pfad unabhängiges Label (Projektion von λ_LP auf N_0,01, WS08 3–5 h)?
+2. **Freigabe offline:** q nach Z3 mit Eichung σ 0,1 / 0,2 / 0,3 und Schwelle „online-äquivalent σ ≤ 0,2“, nach
+   Schritt 0? Oder ein anderes Maß bzw. eine andere Schwelle?
+3. **Verfahren 2:** Attention über die Szenarien als Hauptform, die über die Anlagen nur als Kontrolle?
+4. **Verfahren 3:** Auswertung je Schritt mit LP, Zwischenrelaxation oder vollem MILP (= gelerntes Z3)?
+5. **G1 unter KP 0,5 %:** erst ein Orakel-Eichlauf σ 0,1 / 0,2 auf der WS08, oder G1 unverändert?
+6. **Testinstanzen online:** |S| = 200 bindend, |S| = 50 erneut, oder neue Instanzen?
+7. **E3 als Eingabe:** erlaubt, mit Kosten in der Regel, oder Netze grundsätzlich ohne E3?
+8. **Mehr Trainingsinstanzen:** erst nach der Lernkurve entscheiden?
+
+## Ergebnis Schritt 0 (Mac, 13.12.2026, `schritt0/20261213-135936`, 10 min)
+
+504 NLrb-Zustände (42 je Instanz, 404 davon in Runde ≥ 4), Z3 wie im Wirt. K37 wird je Faltung auf den 8 anderen
+Instanzen angepasst und liegt bei σ 0,365 zu λ*, in Runde ≥ 4 bei 0,378.
+
+| Runde ≥ 4 | K37 | λ* σ 0,1 | σ 0,2 | σ 0,3 | σ 0,5 | Lbb | λ* exakt |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| q Median | 0,159 | 0,158 | 0 | 0 | 0 | 0 | 1,000 |
+| q Mittel | 0,274 | 0,292 | 0,227 | 0,208 | 0,194 | 0,154 | 1,006 |
+| ohne Cut | 0,46 | 0,46 | 0,53 | 0,58 | 0,59 | 0,67 | 0,01 |
+| ΣG/ΣG* | 0,369 | 0,287 | 0,226 | 0,205 | 0,182 | 0,161 | 1,000 |
+| MILPs | 2,87 | 3,24 | 3,36 | 3,40 | 3,48 | 2,23 | 1,06 |
+
+**Vorab-Regel: nicht erfüllt.** Nach dem q-Median entspricht K37 einem σ unter 0,1 (90-%-Intervall [< 0,1; 0,20]).
+Gefordert war [0,25; 0,45]. Nach dem q-Mittel liegt K37 bei 0,13, nach ΣG ebenfalls unter 0,1. **Kein Maß, das eine
+einzelne Separation bewertet, gibt die Online-Rangfolge wieder:**
+- Je Separation ist K37 so gut wie das Orakel σ 0,1, online lag es aber deutlich dahinter.
+- Lbb ist hier am schwächsten, unter σ 0,5. Online ist Lbb bei KP 0,5 % gleichauf mit K37 und bei KP 1 % sogar vor
+  ihm.
+
+Mögliche Gründe:
+1. Die Zustände stammen vom Pfad des Orakels σ 0,1; online erzeugt jedes Verfahren seinen eigenen Pfad.
+2. Den Online-Unterschied macht vor allem die Stütze des ganzen Cut-Pools im B&C (Stufe 3b: Orakel-Cuts brauchen etwa
+   6× weniger B&C). Das ist keine Eigenschaft eines einzelnen Cuts.
+3. Spät ist das Signal je Separation schwach. h* ist klein, und in fast der Hälfte der Fälle findet auch σ 0,1 keinen
+   Cut.
+
+Prüfungen: Der Master wird auf 3,6e-11 genau wieder aufgebaut. Z3 um λ* ohne Störung trifft G* im Median exakt
+(ΣG/ΣG* 0,99999); in 10 % der Fälle weicht es um mehr als 2 % ab, weil das MILP nahe λ* mehrere gleich gute Lösungen
+hat.
+
+**Folge:** Eine Offline-Freigabe über einzelne Separationen trägt nicht. Neuer Vorschlag: die Freigabe über einen
+Online-Lauf auf den gen-Instanzen (Training), mit Faltungsmodellen, KP 0,5 % und Gesamtzeit bis zum Optimum. Arme:
+Netz, K37, Orakel σ 0,1 und Lbb. Etwa 3–4 h auf der WS08 je Netz; der Nutzer entscheidet.
+
+## Freigabe online (Nutzerentscheid 13.12.2026): Paket für die WS08
+
+Die Freigabe läuft über einen Online-Lauf auf den 12 gen-Instanzen mit Faltungsmodellen, unter KP 0,5 %. Gemessen
+wird die Gesamtzeit bis zum Optimum. Die Regeln stehen vorab in `reihung/PROTOKOLL.md`, Abschnitt „Freigabelauf
+Netzverfahren 1–3“, der Auftrag in `netz_sslp/AUFTRAG_NETZ13.md`.
+
+Code:
+- `netz13.py`: Daten, K37 je Faltung, Zwischenrelaxation, Training, E3-Wahl, Prüfung, Bericht;
+- `netz13_torch.py`: Training;
+- `netz13_np.py`: Vorwärtsrechnung im Wirt, ohne torch;
+- `netz13_online.py`: Vorschlag im Wirt;
+- `gesamtzeit/lauf.py --stufe 5`.
+
+Unrolling mit **K = 1**: Eine Auswertung der Zwischenrelaxation kostet 0,1–1,3 s, und ein Lauf hat 4.000–6.000
+Vorschläge.
+
+Mac-Rauchtests (bestanden):
+- offline mit 30 Zuständen je Instanz und 2 Epochen: numpy gegen torch ≤ 3e-7;
+- online auf gen101 mit 150 s: 5 von 6 Armen mit Rückgabe 0; den Orakel-Arm habe ich wegen der Dauer abgebrochen.
+
+Netz 3 braucht dort etwa 0,7 der Wirtszeit für den Vorschlag, Netz 1 und 2 nur 0,02–0,03, K37 0,19.

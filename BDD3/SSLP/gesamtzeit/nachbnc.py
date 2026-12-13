@@ -171,6 +171,7 @@ def bericht(lauf: Path) -> str:
 
 def main():
     sys.path.insert(0, str(SSLP))
+    sys.stdout.reconfigure(encoding="utf-8")              # Windows-Pipe (cp1252) kennt „≤“ nicht
     ap = argparse.ArgumentParser()
     ap.add_argument("was", choices=["alle", "job", "bericht"])
     ap.add_argument("lauf", nargs="?", type=Path)

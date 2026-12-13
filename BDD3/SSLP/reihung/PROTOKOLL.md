@@ -610,3 +610,156 @@ Wirte, Wirtsuhr, B&C (1 Thread, Limit 3.600 s, Leiterregel), Lastprobe und Phase
 
 **Dauer auf der WS08:** geschätzt 2,5–3,5 h. Der Wirt läuft 3.600 s. Danach kommt der B&C an bis zu 10 Ständen je
 Job, von der kleinsten Lücke an; nach dem ersten Limit bricht er ab. Ausführung: `gesamtzeit/AUFTRAG_STUFE3B.md`.
+
+### Ergebnis Stufe 3b (WS08, 11.12.2026, `gesamtzeit/laeufe/20261211-151741_stufe3b`)
+
+**Lauf:** 48/48 Jobs mit Rückgabe 0, 3,2 h, keine Korrekturen. Die Lastfaktoren liegen zwischen 1,00 und 1,02, also
+gleich verteilt. Prüfungen:
+- B&C-Optimum gegen z*: Abweichung ≤ 2,2e-8;
+- LP gegen Verlauf: Abweichung ≤ 9,5e-13;
+- B&C-Lösung = x* auf 300 von 300 gelösten Ständen.
+
+| Verfahren | SGM (s) | gelöst | Lücke beim Abbruch | Wirt (s) | B&C (s) |
+|---|--:|--:|--:|--:|--:|
+| NLrb-Ridge NLrb-K37 (1 %, bindend) | 922 | 11/12 | 1,56 % | 280 | 402 |
+| NLrb-Ridge NLrb-K7 (1 %) | 1.178 | 10/12 | 1,65 % | 209 | 934 |
+| Lbb mit Regel (0,25 %) | 664 | 12/12 | 0,80 % | 577 | 37 |
+| RLS mit Regel (0,25 %) | 930 | 12/12 | 1,02 % | 1.028 | 50 |
+
+Lücke, Wirt und B&C sind Mediane; beim B&C nur über die gelösten Instanzen.
+
+**Urteile (vorab festgelegt):**
+- **G1 nicht erfüllt.**
+- **Schaden:** NLrb-K37 / Lbb 1,383; 7 Instanzen schneller, 5 langsamer; schlechtestes Einzelverhältnis 6,02;
+  lastbereinigt 1,384.
+
+Gegen Stufe 3 (beschreibend):
+- K37 1,030 und K7 1,070, beide wie in Stufe 3;
+- Lbb 0,916, mit 48 statt 60 Jobs etwas schneller als in Stufe 3.
+
+Hinweis: K37 / K7 ist hier 0,785, in Stufe 3 war es 1 / 1,225 = 0,816.
+
+**Alle Stände (beschreibend, Schwelle nachträglich gewählt):**
+
+| NLrb-Ridge / Lbb mit Regel | KP 0,25 % | KP 0,5 % | KP 1 % |
+|---|--:|--:|--:|
+| K37 | 1,007 | 0,980 | 1,383 |
+| K7 | 0,910 | 0,971 | 1,762 |
+
+- Mit kleiner Schwelle ist NLrb-Ridge also gleichauf mit Lbb. Zum Beispiel K37 bei KP 0,25 %: Lücke 0,78 % gegen
+  0,80 %, Wirt 583 gegen 577 s, B&C 51 gegen 37 s (Mediane).
+- Ohne die Vorschlagszeit wäre K37 bei KP 0,25 % etwa 0,84 (10 Instanzen schneller, 2 langsamer). Das ist eine grobe
+  Schätzung: Wirtszeit × (1 − Anteil des Vorschlags); E3 kostet 19 % der Wirtszeit.
+
+**B&C bei gleicher Lücke zu z*** (Median über die Instanzen, die die Lücke erreichen):
+
+| Arm | ≤ 1 % | ≤ 0,5 % | ≤ 0,25 % |
+|---|--:|--:|--:|
+| K37 | 104 s | 9 s | 3 s |
+| Lbb | 52 s | 9 s | 3 s |
+| RLS | 27 s | 11 s | 3 s |
+
+**Vergleich mit dem Orakel (andere Läufe, beschreibend):** An der Lücke, an der NLrb-Orakel σ 0,1 in Stufe 2
+abbrach (Median 1,72 %), braucht der B&C mit Orakel-Cuts 46 s (SGM). Aus den Ständen dieses Laufs interpoliert
+(log-linear) brauchen bei derselben Lücke:
+- K37 259 s (10 der 12 Instanzen haben einen Stand jenseits dieser Lücke);
+- Lbb 276 s;
+- RLS 84 s.
+
+**Diagnose Stütze am Optimum:** Das vorab gesetzte Kriterium ist formal erfüllt. Im Median gilt:
+- bei L1: Lücke bei x* 0,67 gegen 0,75 % (K37 gegen Lbb), nicht abschneidbare Nachbarn 0,28 gegen 0,23;
+- bei L0.5: Lücke bei x* 0,39 gegen 0,30 %, nicht abschneidbare Nachbarn 0,05 gegen 0,04.
+
+Gepaart je Instanz ist der Unterschied aber klein:
+- L1: +0,03 Prozentpunkte Lücke bei x*, +0,06 beim Anteil offener Nachbarn, B&C-Faktor 1,92 (9 Instanzen);
+- L0.5: +0,05, +0,01, B&C-Faktor 1,09 (6 Instanzen).
+
+Die Ridge-Cuts stützen den B&C an ganzzahligen Punkten also nur etwas schlechter als die Lbb-Cuts.
+
+**Einordnung (Claude, Mac, 12.12.2026):**
+- Die Vermutung aus Stufe 3 („Ridge-Cuts stützen den B&C schlechter“) ist zu eng. **Ridge-Cuts verhalten sich im
+  B&C fast wie Lbb-Cuts. Besonders sind die Orakel-Cuts (λ* mit σ 0,1):** Bei gleicher Lücke braucht der B&C mit
+  ihnen etwa 6× weniger Zeit als mit Lbb-Cuts.
+- Die Schwelle KP* = 1 % für NLrb wurde mit Orakel-Cuts gewählt; nur mit ihnen ist ein Abbruch bei 1,5–2 % Lücke
+  billig. Mit Ridge-Cuts gilt dieselbe Lage wie bei Lbb: Erst eine kleine Schwelle (0,25–0,5 %) macht den B&C billig,
+  und dann ist NLrb-Ridge gleichauf mit Lbb.
+- Das passt zu Stufe 1 der Gesamtzeit: NLrb σ 0,3 / Lbb 0,990. Das Ridge-Modell liegt bei σ 0,34 zu λ* (slog-Maß,
+  NLrb-Daten), also im Bereich von σ 0,3. **Der Engpass ist die Güte des Vorschlags, nicht die Abbruchregel oder die
+  Merkmale.** Für einen Vorsprung braucht es etwa σ 0,1, also die Güte des Orakels.
+- Was sich ohne bessere Vorschläge holen ließe, ist beschreibend und klein: Schwelle 0,25–0,5 % für NLrb-Ridge und
+  ein billigeres E3 (geschätzt etwa 0,84). G1 (0,75) würde das nicht erreichen.
+
+## Einheitliche Abbruchregel KP 0,5 % (Nutzerentscheid 12.12.2026, vorläufig)
+
+**Entscheid:** Ab sofort gilt für alle Verfahren (NLrb in jeder Form, Lbb, RLS) dieselbe Abbruchregel der Wurzel:
+Abbruch nach der ersten Phase mit ΔLB < **0,5 %** von |LB vor der Phase|, danach B&C. Sie ersetzt die je Verfahren
+gewählten Schwellen (NLrb 1 %, Lbb/RLS KP* 0,25 %). Lbb und RLS werden zusätzlich wie veröffentlicht verglichen
+(RLS mit dem C&L-Frühabbruch, Lbb bis kein Cut). Die Regel gilt **vorerst**: Ein Abbruchkriterium aus der
+Unsicherheit (UQ) des späteren Netzes ist vorgemerkt.
+
+**Grund:** Der richtige Abbruchzeitpunkt hängt davon ab, wie gut die Cuts den B&C stützen; bei gleicher Lücke
+brauchen Orakel-Cuts etwa 6× weniger B&C als Lbb- oder Ridge-Cuts (Stufe 3b). Die NLrb-Schwelle 1 % passte deshalb
+nur zum Orakel und war auf denselben Instanzen gewählt.
+
+**Offline-Vergleich (Claude, Mac, beschreibend, B&C-Zeit log-linear zwischen gerechneten Ständen geschätzt; Stufe 1
+`20261207-205547_gesamtzeit`, Stufe 3b `20261211-151741_stufe3b`).** Verhältnis zu Lbb mit KP 0,25 %:
+
+| Regel (für alle gleich) | NLrb Orakel σ 0,1 (S1) | NLrb σ 0,3 (S1) | NLrb-K37 (S3b) | NLrb-K7 (S3b) | Lbb selbst (S1 / S3b) |
+|---|--:|--:|--:|--:|--:|
+| KP 0,25 % | 1,09 | 1,11 | 1,01 | 0,91 | 1,00 / 1,00 |
+| **KP 0,5 %** | **0,87** | **1,05** | **0,98** | **0,97** | 1,07 / 1,14 |
+| KP 1 % | 0,75 | 1,14 | 1,32 | 1,60 | 1,16 / 1,70 |
+| C&L (Anstieg über 5 Phasen < ρ · Gesamtanstieg, bestes ρ 5 %) | 1,30 | 1,24 | 1,14 | 1,05 | 1,03 / 1,02 |
+| Grenzertrag je s < α · erste Phase (α 1 %) | 0,84 | 1,01 | 0,95 | 0,95 | 1,04 / 1,13 |
+| B&C-Probe nach jeder Phase (bestes Budget) | 1,08 | 1,39 | 1,64 | 1,56 | 1,21 / 1,33 |
+| Vorhersage ĥ des nächsten Batches (beste Schwelle je Arm) | 0,78 (2 %) | 1,06 (0,5 %) | 1,00 (0,5 %) | 0,92 (0,05 %) | – |
+
+KP 0,5 % liegt für jedes Verfahren nahe an seinem Bestwert, auf beiden Instanzgrößen, mit einem Parameter. C&L
+bricht zu spät ab, die Probe scheitert an ihren Kosten, die Vorhersage-Regel braucht je Vorschlagsgüte eine andere
+Schwelle (ĥ ist in 58–80 % der Iterationen 0; Rangkorrelation zum tatsächlichen Anstieg 0,94 beim Orakel, 0,25–0,28
+bei Ridge). Preis: Unter einer gemeinsamen Regel schrumpft der Vorsprung des Orakels gegen Lbb in Stufe 1 von 0,65
+(eigene Schwelle) auf 0,87. Zeiten zwischen Stufe 1 und 3b sind nicht direkt vergleichbar (|S|, Uhr, Last); belastbar
+sind nur Rangfolgen und Verhältnisse innerhalb eines Laufs. Skripte nur im Scratchpad.
+
+## Freigabelauf Netzverfahren 1–3 (gen-Instanzen, vorab festgelegt 13.12.2026)
+
+**Anlass:** Schritt 0 (`netz_sslp/NETZ13_LUECKEN.md`) zeigt, dass Maße einer einzelnen Separation (q, ΣG) die
+Online-Rangfolge nicht vorhersagen: K37 ist dort gleichauf mit dem Orakel σ 0,1, online aber nicht. Der Nutzer hat
+deshalb entschieden (13.12.), die Netze **online** freizugeben, auf den 12 gen-Instanzen mit Faltungsmodellen, unter
+KP 0,5 %, mit Gesamtzeit bis zum Optimum.
+
+**Netze** (Code `netz_sslp/netz13*.py`, Verfahren im Kopf von `netz_sslp/netz13.py`):
+1. bipartites GNN über Anlagen und Kunden des Szenarios (2 Runden);
+2. Attention über die Szenarien eines Aufrufs (2 Schichten, ein Kopf), Kontrolle ohne Szenario-Attention nur offline;
+3. Unrolling: K37-Start, eine Auswertung der Zwischenrelaxation (z ganzzahlig, y stetig), ein Korrekturschritt.
+
+Ziel ist slog(λ*·sk), Merkmale Kern A–D (+ E3), Training je Faltung auf den 8 anderen Instanzen, Epochenzahl aus 6/2,
+dann Neutraining auf allen 8. Keine weitere Wahl von Architektur, Breite oder Lernrate nach Sicht von Ergebnissen.
+
+**E3-Regel (offline, vor dem Online-Lauf):** Für Netz 1 und 2 gilt die Variante mit E3 nur, wenn ihr σ zu λ* außerhalb
+der Stichprobe in Runde ≥ 4 höchstens 0,95 × das σ ohne E3 ist (E3 kostet online etwa 19 % der Wirtszeit). Netz 3
+nutzt E3, weil der K37-Start es braucht.
+
+**Arme** (instanzweise verschränkt): NLrb-Netz 1, 2, 3; NLrb-Ridge K37 mit Faltungsmodellen (Bezug); NLrb-Orakel σ 0,1;
+Lbb. Für alle Arme gilt Wirt bis 3.600 s Wirtsuhr. Vorschlagszeit der Netze und von K37 wird gezählt, Orakelzeit
+nicht. Stände an KP 0,25 / 0,5 / 1 %, B&C mit Limit 3.600 s.
+
+**Freigaberegel (bindend, KP 0,5 %):** Ein Netz ist für den Lauf auf |S| = 200 freigegeben, wenn beide Bedingungen
+gelten:
+- SGM(Netz) / SGM(K37) ≤ **0,90**;
+- es ist auf mindestens **7 von 12** Instanzen schneller als K37.
+
+Mehrere freigegebene Netze werden alle auf |S| = 200 geprüft. Kein Netz freigegeben heißt: Die Netztypen bringen bei
+diesen Merkmalen und dieser Datenmenge nichts gegenüber Ridge. Nächster Schritt wäre dann die Lernkurve
+(8 → mehr Instanzen) oder ein anderes Trainingsziel, nicht eine Abstimmung der Netze.
+
+**Beschreibend:** Verhältnisse zu Lbb und zum Orakel σ 0,1; KP 0,25 % und 1 %; Anteil der Vorschlagszeit an der
+Wirtszeit.
+
+**Einschränkungen:**
+- z* der gen-Instanzen ist unbekannt, Lücken gibt es nur über den besten Optimalwert der B&C.
+- Die Instanzen sind Trainingsinstanzen der Label-Läufe; die Faltungen halten je Instanz ihr Modell fern, die Bahnen
+  der Labels stammen aber aus NLrb σ 0,1 auf denselben Instanzen. Die Freigabe gilt deshalb nur unter Vorbehalt, bindend
+  ist erst |S| = 200 (Nutzerentscheid 13.12.).
+- Im Mac-Rauchtest (gen101, 150 s, Probemodelle) braucht Netz 3 rund 0,7 der Wirtszeit für den Vorschlag, die anderen
+  beiden Netze 0,02–0,03, K37 0,19. Die Kosten gehen ungekürzt in die Gesamtzeit ein.

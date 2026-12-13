@@ -54,7 +54,11 @@ def _mtx(zeile: str) -> np.ndarray:
 
 
 def laden(name: str, ordner: Path | None = None) -> Instanz:
-    """Instanz `name` (z. B. sslp1_50_40_50) aus dem C&L-Ordner laden; Werte float32 → float64."""
+    """Instanz `name` (z. B. sslp1_50_40_50) aus dem C&L-Ordner laden; Werte float32 → float64. Erzeugte Instanzen
+    gen<seed>_<m>_<n>_<S> werden nachgebaut (wie `vorversuch_netz.erfassung.instanz`, 13.12.2026)."""
+    if name.startswith("gen") and ordner is None:
+        seed, m, n, S = (int(v) for v in name[3:].split("_"))
+        return erzeugen(m, n, S, seed=seed)
     pfad = (ordner or INSTANZORDNER) / f"{name}.txt"
     z = pfad.read_text().splitlines()
     m, n, S = (int(v) for v in _vek(z[0], np.int32))
