@@ -12,17 +12,24 @@ Ablauf (`alle`, Ordner netz_sslp/netz13/<zeit>_<label>/):
    `unroll_F<f>.npz` (Eingabe von Netz 3, K = 1 Schritt).
 4. **training** (Unterprozesse mit torch, `netz13_torch`): je Faltung gnn und szen mit und ohne E3, szen0 (Kontrolle
    ohne Attention, mit E3), unroll (mit E3, Start K37).
-5. **wahl** (Vorab-Regel, Nutzerentscheid 13.12.: jedes Netz offline mit und ohne E3, Kosten gehen ein): Für gnn und
-   szen gilt die Variante mit E3 nur, wenn ihr σ zu λ* außerhalb der Stichprobe in Runde ≥ 4 höchstens 0,95-mal so
-   groß ist wie ohne E3 (E3 kostet online etwa 19 % der Wirtszeit); sonst ohne E3.
-6. **pruefen:** numpy-Vorwärtsrechnung (`netz13_np`, so läuft es im Wirt) gegen die torch-Vorhersagen.
-7. **bericht:** σ zu λ* je Netz (außerhalb der Stichprobe, Runden) und Lernfehler; `modelle.json` für den
-   Freigabelauf (`gesamtzeit.lauf --stufe 5`).
+5. **Empfehlung E3** (Regel vorab, Nutzerentscheid 13.12.: jedes Netz offline mit und ohne E3, Kosten gehen ein):
+   Für gnn und szen wird die Variante mit E3 empfohlen, wenn ihr σ zu λ* außerhalb der Stichprobe in Runde ≥ 4
+   höchstens 0,95-mal so groß ist wie ohne E3 (E3 kostet online etwa 19 % der Wirtszeit); sonst ohne E3.
+6. **pruefen:** numpy-Vorwärtsrechnung (`netz13_np`, so läuft es im Wirt) gegen die torch-Vorhersagen, für alle
+   trainierten Modelle (jede Variante kann online gehen).
+7. **bericht:** σ zu λ* je Netz (außerhalb der Stichprobe, Runden), Lernfehler, Epochen, Kosten der
+   Zwischenrelaxation. **Danach Halt** (Nutzerentscheid 13.12.): Prüfung nach `reihung/PROTOKOLL.md`, „Halt nach dem
+   Training“; der Nutzer entscheidet E3 je Netz und die Netze für den Online-Lauf.
+8. **waehlen** (erst nach dem Entscheid): schreibt den Entscheid in `wahl.json` und `modelle.json` für den
+   Freigabelauf (`gesamtzeit.lauf --stufe 5`, der ohne Entscheid nicht startet).
 
 Aufruf (aus BDD3/SSLP, .venv-g10; torch in der Umgebung von --torch-python):
   python -m netz_sslp.netz13 alle [--label L] [--parallel 12] [--threads 4] [--torch-python PFAD] [--je N --epochen N]
   python -m netz_sslp.netz13 alle --fortsetzen netz_sslp/netz13/<ordner>
   python -m netz_sslp.netz13 bericht netz_sslp/netz13/<ordner>
+  python -m netz_sslp.netz13 pruefen netz_sslp/netz13/<ordner>      (Empfehlung und Prüfung aller Modelle neu)
+  python -m netz_sslp.netz13 waehlen netz_sslp/netz13/<ordner> --gnn mit|ohne --szen mit|ohne [--netze gnn,szen,unroll]
+         --grund "…"
 """
 from __future__ import annotations
 
@@ -238,23 +245,48 @@ def sigmas(lauf: Path, kn: str) -> dict:
     return aus
 
 
-def wahl(lauf: Path) -> dict:
-    w = {}
+def empfehlung(lauf: Path) -> dict:
+    """Empfehlung E3 nach der Vorab-Regel; entschieden wird nach dem Halt (`waehlen`). Eine automatische Wahl der
+    ersten Fassung (Commit 22e958b, ohne Feld „entschieden“) wird zu `*_automatisch.json` umbenannt, nicht gelöscht."""
+    alt = lauf / "wahl.json"
+    if alt.exists() and "entschieden" not in json.loads(alt.read_text(encoding="utf-8")):
+        for n in ("wahl", "modelle"):
+            if (lauf / f"{n}.json").exists():
+                os.replace(lauf / f"{n}.json", lauf / f"{n}_automatisch.json")
+    w = dict(entschieden=False)
     for netz in ("gnn", "szen"):
         mit, ohne = sigmas(lauf, kenn(netz, True))["≥ 4"], sigmas(lauf, kenn(netz, False))["≥ 4"]
-        w[netz] = dict(mit_e3=bool(mit <= E3_FAKTOR * ohne), sigma_mit=mit, sigma_ohne=ohne)
-    w["unroll"] = dict(mit_e3=True)
+        w[netz] = dict(empfehlung_mit_e3=bool(mit <= E3_FAKTOR * ohne), sigma_mit=mit, sigma_ohne=ohne)
+    w["unroll"] = dict(empfehlung_mit_e3=True)
     (lauf / "wahl.json").write_text(json.dumps(w, indent=1), encoding="utf-8")
     return w
 
 
-def pruefen(lauf: Path, w: dict, je: int = 8) -> dict:
-    """numpy (Wirt) gegen torch: je gewähltem Modell und Faltung `je` Zustände bzw. Gruppen der Testinstanzen."""
+def waehlen(lauf: Path, gnn: str, szen: str, netze: list[str], grund: str) -> dict:
+    """Entscheid des Nutzers nach dem Halt: E3 je Netz und Netze für den Online-Lauf → wahl.json, modelle.json."""
+    w = json.loads((lauf / "wahl.json").read_text(encoding="utf-8"))
+    p = json.loads((lauf / "pruefung.json").read_text(encoding="utf-8"))
+    wahl_e3 = dict(gnn=gnn == "mit", szen=szen == "mit", unroll=True)
+    if not netze or set(netze) - set(wahl_e3):
+        sys.exit(f"--netze muss aus gnn, szen, unroll bestehen: {netze}")
+    for netz in netze:
+        kn = kenn(netz, wahl_e3[netz])
+        if p.get(kn, 1.0) > PRUEF_TOL:
+            sys.exit(f"{kn}: Prüfung numpy gegen torch nicht bestanden ({p.get(kn)})")
+        w[netz]["mit_e3"] = wahl_e3[netz]
+    w.update(entschieden=True, netze=netze, grund=grund, zeit=dt.datetime.now().isoformat(timespec="seconds"))
+    (lauf / "wahl.json").write_text(json.dumps(w, indent=1, ensure_ascii=False), encoding="utf-8")
+    modelle_json(lauf, w)
+    return w
+
+
+def pruefen(lauf: Path, je: int = 8) -> dict:
+    """numpy (Wirt) gegen torch: je trainiertem Modell und Faltung `je` Zustände bzw. Gruppen der Testinstanzen."""
     Z = np.load(lauf / "daten.npz")
     F, m, inst, fal, s, x, grp = Z["F"], Z["m"], Z["inst"], Z["faltung"], Z["s"], Z["x"], Z["grp"]
     aus = {}
-    for netz in ("gnn", "szen", "unroll"):
-        kn = kenn(netz, w[netz]["mit_e3"])
+    for netz, e3 in TRAIN:
+        kn = kenn(netz, e3)
         d = 0.0
         for f in FALTEN:
             W = N.laden(lauf / "modelle" / f"{kn}_F{f}.npz")
@@ -262,11 +294,11 @@ def pruefen(lauf: Path, w: dict, je: int = 8) -> dict:
             P = np.load(lauf / "vorhersagen" / f"{kn}_F{f}.npz")["P"]
             test = np.flatnonzero(fal[inst] == f)
             wahl_k = test[np.linspace(0, len(test) - 1, je).round().astype(int)]
-            if netz == "szen":
+            if netz in ("szen", "szen0"):
                 for g in np.unique(grp[wahl_k]):
                     ks = np.flatnonzero(grp == g)
                     mm = int(m[ks[0]])
-                    u = N.szen(W, F[ks][:, :mm][:, :, sp].astype(float), attention=True)
+                    u = N.szen(W, F[ks][:, :mm][:, :, sp].astype(float), attention=netz == "szen")
                     d = max(d, float(np.abs(u - P[ks, :mm]).max()))
                 continue
             if netz == "unroll":
@@ -288,8 +320,9 @@ def pruefen(lauf: Path, w: dict, je: int = 8) -> dict:
 
 def modelle_json(lauf: Path, w: dict) -> dict:
     rel = lauf.relative_to(SSLP).as_posix()
-    mj = {netz: dict(modell=f"{rel}/modelle/{kenn(netz, w[netz]['mit_e3'])}_F{{f}}.npz") for netz in ("gnn", "szen", "unroll")}
-    mj["unroll"]["start_modell"] = f"{rel}/modelle/k37_F{{f}}.npz"
+    mj = {netz: dict(modell=f"{rel}/modelle/{kenn(netz, w[netz]['mit_e3'])}_F{{f}}.npz") for netz in w["netze"]}
+    if "unroll" in mj:
+        mj["unroll"]["start_modell"] = f"{rel}/modelle/k37_F{{f}}.npz"
     mj["k37"] = dict(modell=f"{rel}/modelle/k37_F{{f}}.npz")
     (lauf / "modelle.json").write_text(json.dumps(mj, indent=1), encoding="utf-8")
     return mj
@@ -313,11 +346,15 @@ def bericht(lauf: Path) -> str:
             zl.append(f"| {txt} | " + " | ".join(f"{sg[r]:.3f}" for r, _, _ in RUNDEN) + f" | {sg['lern']:.3f} |")
     w = json.loads((lauf / "wahl.json").read_text(encoding="utf-8")) if (lauf / "wahl.json").exists() else None
     if w:
-        zl += ["", f"## Wahl E3 (Vorab-Regel: mit E3 nur bei σ Runde ≥ 4 ≤ {E3_FAKTOR:g} × ohne)", ""]
+        zl += ["", f"## E3 (Empfehlung nach der Vorab-Regel: mit E3 nur bei σ Runde ≥ 4 ≤ {E3_FAKTOR:g} × ohne)", ""]
         for netz in ("gnn", "szen"):
             v = w[netz]
-            zl.append(f"- {netz}: mit E3 {v['sigma_mit']:.3f}, ohne {v['sigma_ohne']:.3f} → "
-                      f"**{'mit E3' if v['mit_e3'] else 'ohne E3'}**")
+            zl.append(f"- {netz}: mit E3 {v['sigma_mit']:.3f}, ohne {v['sigma_ohne']:.3f} → Empfehlung "
+                      f"**{'mit E3' if v['empfehlung_mit_e3'] else 'ohne E3'}**"
+                      + (f"; Entscheid **{'mit E3' if v['mit_e3'] else 'ohne E3'}**" if w["entschieden"] and "mit_e3" in v
+                         else ""))
+        zl.append("- Entscheid Nutzer: " + (f"Netze {', '.join(w['netze'])} ({w['zeit']}): {w['grund']}" if w["entschieden"]
+                                             else "**offen** (Halt nach dem Training)"))
     if (lauf / "pruefung.json").exists():
         p = json.loads((lauf / "pruefung.json").read_text(encoding="utf-8"))
         zl += ["", "Prüfung numpy (Wirt) gegen torch, größte Abweichung in slog: "
@@ -385,9 +422,8 @@ def alle(label: str | None, parallel: int, threads: int, torch_py: str, je: int 
         sys.exit(f"Training fehlgeschlagen: {fehler}")
     meta["schritte"]["training_s"] = time.time() - t0
     schreiben()
-    w = wahl(lauf)
-    p = pruefen(lauf, w)
-    modelle_json(lauf, w)
+    empfehlung(lauf)
+    p = pruefen(lauf)
     meta["ende"] = dt.datetime.now().isoformat(timespec="seconds")
     meta["pruefung_ok"] = all(v <= PRUEF_TOL for v in p.values())
     schreiben()
@@ -395,12 +431,13 @@ def alle(label: str | None, parallel: int, threads: int, torch_py: str, je: int 
     if not meta["pruefung_ok"]:
         sys.exit("numpy weicht von torch ab (siehe pruefung.json)")
     print(f"Lauf fertig: {lauf}", flush=True)
+    print("HALT: Ergebnisse committen und pushen, dann auf den Entscheid des Nutzers warten (E3, Netze).", flush=True)
     return lauf
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("modus", choices=["alle", "job_zwischen", "bericht"])
+    ap.add_argument("modus", choices=["alle", "job_zwischen", "bericht", "pruefen", "waehlen"])
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--label", default=None)
     ap.add_argument("--parallel", type=int, default=12)
@@ -409,10 +446,25 @@ def main():
     ap.add_argument("--je", type=int, default=None, help="nur Probe: Zustände je Instanz")
     ap.add_argument("--epochen", type=int, default=None, help="nur Probe: höchstens so viele Epochen")
     ap.add_argument("--fortsetzen", type=Path, default=None)
+    ap.add_argument("--gnn", choices=["mit", "ohne"], default=None, help="waehlen: E3 für Netz 1")
+    ap.add_argument("--szen", choices=["mit", "ohne"], default=None, help="waehlen: E3 für Netz 2")
+    ap.add_argument("--netze", default="gnn,szen,unroll", help="waehlen: Netze für den Online-Lauf")
+    ap.add_argument("--grund", default="", help="waehlen: Begründung des Entscheids")
     a = ap.parse_args()
     if a.modus == "alle":
         tp = str(Path(a.torch_python).resolve()) if os.sep in a.torch_python or "/" in a.torch_python else a.torch_python
         alle(a.label, a.parallel, a.threads, tp, a.je, a.epochen, a.fortsetzen)
+    elif a.modus == "pruefen":                   # Empfehlung und Prüfung aller Modelle neu (Läufe der ersten Fassung)
+        lauf = Path(a.rest[0]).resolve()
+        empfehlung(lauf)
+        pruefen(lauf)
+        print(bericht(lauf))
+    elif a.modus == "waehlen":
+        if a.gnn is None or a.szen is None or not a.grund:
+            sys.exit("waehlen braucht --gnn, --szen und --grund")
+        lauf = Path(a.rest[0]).resolve()
+        waehlen(lauf, a.gnn, a.szen, [n for n in a.netze.split(",") if n], a.grund)
+        print(bericht(lauf))
     elif a.modus == "job_zwischen":
         job_zwischen(Path(a.rest[0]), a.rest[1], int(a.rest[2]))
     else:

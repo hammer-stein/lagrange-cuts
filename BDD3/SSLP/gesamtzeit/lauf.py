@@ -1132,6 +1132,9 @@ def main() -> None:
         else:
             if a.netz13 is None:
                 sys.exit("Stufe 5 braucht --netz13 <Lauf von netz_sslp.netz13>")
+            wj = a.netz13 / "wahl.json"
+            if not wj.exists() or not json.loads(wj.read_text(encoding="utf-8")).get("entschieden"):
+                sys.exit("Stufe 5: Entscheid des Nutzers fehlt (python -m netz_sslp.netz13 waehlen …)")
             modelle = json.loads((a.netz13 / "modelle.json").read_text(encoding="utf-8"))
         for k, e in modelle.items():
             for f in (0, 1, 2):
@@ -1139,7 +1142,7 @@ def main() -> None:
                     pf = e.get(sl)
                     if pf and not (SSLP / pf.replace("{f}", str(f))).exists():
                         sys.exit(f"Modell {k} fehlt: {pf} (Faltung {f})")
-        arme5 = [NETZ + k for k in NETZ_ARTEN] + [RIDGE + "k37", NLRB, "lg"]
+        arme5 = [NETZ + k for k in NETZ_ARTEN if k in modelle] + [RIDGE + "k37", NLRB, "lg"]   # Netze laut Entscheid
         std = dict(instanzen="gen12", arme=",".join(arme5), label="freigabe_netz13", pool_orakel=6, pool_wirt=48,
                    orakel_pool=1, quelle=None)          # 48 + 6 × 2 ≤ 64 physische Kerne der WS08
     elif stufe in (3, 4):

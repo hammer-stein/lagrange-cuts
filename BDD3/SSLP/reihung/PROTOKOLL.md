@@ -736,9 +736,29 @@ KP 0,5 %, mit Gesamtzeit bis zum Optimum.
 Ziel ist slog(λ*·sk), Merkmale Kern A–D (+ E3), Training je Faltung auf den 8 anderen Instanzen, Epochenzahl aus 6/2,
 dann Neutraining auf allen 8. Keine weitere Wahl von Architektur, Breite oder Lernrate nach Sicht von Ergebnissen.
 
-**E3-Regel (offline, vor dem Online-Lauf):** Für Netz 1 und 2 gilt die Variante mit E3 nur, wenn ihr σ zu λ* außerhalb
-der Stichprobe in Runde ≥ 4 höchstens 0,95 × das σ ohne E3 ist (E3 kostet online etwa 19 % der Wirtszeit). Netz 3
-nutzt E3, weil der K37-Start es braucht.
+**E3 (offline, vor dem Online-Lauf; Nutzerentscheid 13.12.: Entscheid nach dem Training):** Netz 1 und 2 werden mit
+und ohne E3 trainiert. Empfohlen wird die Variante mit E3, wenn ihr σ zu λ* außerhalb der Stichprobe in Runde ≥ 4
+höchstens 0,95 × das σ ohne E3 ist (E3 kostet online etwa 19 % der Wirtszeit). Entscheiden tut der Nutzer beim Halt
+nach dem Training. Netz 3 nutzt E3, weil der K37-Start es braucht.
+
+**Halt nach dem Training (Nutzerentscheid 13.12.):** Die WS08 hält nach dem Training an und pusht die Netzergebnisse.
+Der Online-Lauf startet erst nach dem Entscheid (`netz_sslp.netz13 waehlen`; `--stufe 5` verweigert sonst den Start).
+Claude prüft auf dem Mac und legt dem Nutzer vor:
+- **P1 Rechnung:** Für alle Modelle weicht numpy von torch um höchstens 1e-4 ab (sonst Fehler, kein Online-Lauf).
+- **P2 Training gelaufen:** die gewählten Epochen je Modell und Faltung. Liegt die Hälfte der Modelle bei höchstens
+  2 Epochen, wird ein Fehler gesucht (vgl. die entartete Epochenwahl im Cluster-Lauf P1.2).
+- **P3 Plausibilität:** σ zu λ* außerhalb der Stichprobe gegen K37 und gegen den Lernfehler. Ist ein Netz in Runde ≥ 4
+  um mehr als 25 % schlechter als K37, wird ein Fehler gesucht. Gibt es keinen, ist das ein Befund, kein Grund zum
+  Abstimmen.
+- **P4 Kosten Netz 3:** Zeit der Zwischenrelaxation auf der WS08 (Median, 90-%-Quantil) und der daraus erwartete
+  Anteil an der Wirtszeit.
+
+Der Nutzer entscheidet dann zwei Dinge:
+- E3 je Netz 1 und 2;
+- welche Netze online gehen (ein Netz darf wegfallen, etwa Netz 3 wegen der Kosten).
+
+Nach dem Halt sind nur Fehlerbehebungen erlaubt. Architektur, Breite, Lernrate und Epochen werden nicht nach den σ-Werten
+abgestimmt. Freigaberegel, Bezug K37, KP und Limits bleiben fest.
 
 **Arme** (instanzweise verschränkt): NLrb-Netz 1, 2, 3; NLrb-Ridge K37 mit Faltungsmodellen (Bezug); NLrb-Orakel σ 0,1;
 Lbb. Für alle Arme gilt Wirt bis 3.600 s Wirtsuhr. Vorschlagszeit der Netze und von K37 wird gezählt, Orakelzeit

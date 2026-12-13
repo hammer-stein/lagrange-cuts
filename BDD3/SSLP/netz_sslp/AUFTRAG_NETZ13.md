@@ -1,6 +1,12 @@
-# Auftrag für Claude auf der WS08: Netzverfahren 1–3, Training und Freigabelauf
+# Auftrag für Claude auf der WS08: Netzverfahren 1–3, Teil 1 (Training, dann Halt)
 
 Stand 13.12.2026, geschrieben von Claude auf dem Mac des Nutzers.
+
+> **Hinweis zum laufenden Lauf:** Die WS08 rechnet seit dem 13.12. nach der ersten Fassung dieses Auftrags (Commit
+> `22e958b`). Dort folgten auf das Training ohne Halt der Online-Rauchtest und der Freigabelauf. Den Halt nach dem
+> Training hat der Nutzer der WS08-Sitzung während Phase 3 direkt mitgeteilt; diese Fassung hält ihn fest.
+> Mit dem Code aus `22e958b` schreibt Phase 3 eine automatische E3-Wahl in `wahl.json` und `modelle.json`. Sie gilt
+> nicht: Teil 2 rechnet Empfehlung und Prüfung mit `netz13 pruefen` neu, dann entscheidet der Nutzer.
 - Regeln wie in `netz_sslp/AUFTRAG_IOR.md`, Abschnitt „Regeln“, soweit dieser Auftrag nichts anderes sagt.
 - Umgebung `.venv-g10` (Gurobi 10.0.3), Lizenz über `GRB_LICENSE_FILE` = `C:\Users\ufvsr\Documents\gurobi.lic`.
 - Training mit torch in einer **eigenen** Umgebung `.venv-torch`; `.venv-g10` bleibt unverändert.
@@ -9,14 +15,17 @@ Stand 13.12.2026, geschrieben von Claude auf dem Mac des Nutzers.
 
 ## Ziel
 
+**Dieser Auftrag umfasst nur Teil 1, das Training. Danach anhalten** (Nutzerentscheid 13.12.2026). Der Nutzer
+entscheidet nach Sicht der Ergebnisse, ob die Netze mit oder ohne E3 online gehen und welche Netze mitlaufen. Den
+Online-Lauf (Teil 2) gibt es als eigenen Auftrag erst danach. **Kein `gesamtzeit.lauf --stufe 5` starten.**
+
 1. **Offline:** drei Netze je Faltung F0–F2 trainieren und das K37-Bezugsmodell je Faltung anpassen, dazu den
    Offline-Bericht schreiben. Die Netze sind GNN, Szenario-Attention und Unrolling, Netz 1 und 2 je mit und ohne E3.
    Daten sind die NLrb-Zustände aus `netz_sslp/nlrb_daten/20261210-120044` und die Labels aus
    `netz_sslp/nlrb_labels/20261210-190747`, beide im Repo.
-2. **Online:** der Freigabelauf, Gesamtzeit Stufe 5 auf den 12 gen-Instanzen (|S| = 50) mit 6 Armen: Netz 1, 2, 3,
-   K37 mit Faltungen, Orakel σ 0,1 und Lbb. Alle Arme laufen unter KP 0,5 %, je Job folgt B&C an allen Ständen.
+2. **Später, Teil 2 (nicht in diesem Auftrag):** der Freigabelauf, Gesamtzeit Stufe 5 auf den 12 gen-Instanzen.
 
-**Dauer etwa 7–11 h** (offline 2–4 h, online 4–7 h). **Nichts anderes daneben starten.**
+**Dauer etwa 2,5–4,5 h. Nichts anderes daneben starten.**
 
 ## Nichts löschen
 
@@ -46,6 +55,7 @@ Phase mit Beginn, Ende, Ergebnis und Korrekturen.
 ## Phase 0: Stand prüfen
 
 `git pull`, dann prüfen:
+- es gibt noch keinen Ordner `netz_sslp\netz13\*_netz13` (sonst melden statt neu starten);
 - die Daten sind vorhanden:
   - `netz_sslp\nlrb_daten\20261210-120044\gen101_20_100_50\zustaende.npz`, ebenso für alle 12 Instanzen;
   - `netz_sslp\nlrb_labels\20261210-190747\meta.json` und `teile\`;
@@ -106,57 +116,19 @@ Bricht der Lauf ab (z. B. Rückgabe ≠ 0 eines Jobs), einmal fortsetzen. Fertig
 .venv-g10\Scripts\python.exe -m netz_sslp.netz13 alle --fortsetzen netz_sslp\netz13\<zeit>_netz13 --parallel 56 --threads 4 --torch-python .venv-torch\Scripts\python.exe
 ```
 
-**Bestanden**, wenn die Ausgabe mit „Lauf fertig“ endet und die Prüfung unter 1e-4 liegt. Dann ohne Rückfrage weiter.
+**Bestanden**, wenn die Ausgabe mit „Lauf fertig“ endet und die Prüfung unter 1e-4 liegt.
 
-## Phase 4: Rauchtest online (etwa 15–30 min)
+## Phase 4: Rückgabe und Halt
 
-```powershell
-$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"
-.venv-g10\Scripts\python.exe -m gesamtzeit.lauf alle --stufe 5 --netz13 netz_sslp\netz13\<zeit>_netz13 --instanzen gen101_20_100_50 --zeit 300 --bnc-limit 120 --label rauch_netz13
-```
-
-**Bestanden**, wenn alle diese Punkte zutreffen:
-- 6 Zeilen „fertig … Rückgabe 0“;
-- je Netz-Arm gibt es `vorschlag.json` mit `vorschlaege` > 0;
-- `… -m gesamtzeit.lauf bericht gesamtzeit\laeufe\<zeit>_rauch_netz13` zeigt die Abschnitte „Gesamtzeit“ und
-  „Freigabe“.
-
-Der Orakel-Arm ist der langsamste. Ein „nicht gelöst“ im Rauchtest ist kein Fehler. Ohne Rückfrage weiter.
-
-## Phase 5: Freigabelauf (etwa 4–7 h)
-
-```powershell
-$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"
-Start-Process powershell -ArgumentList '-NoExit', '-Command', '$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"; .venv-g10\Scripts\python.exe -m gesamtzeit.lauf alle --stufe 5 --netz13 netz_sslp\netz13\<zeit>_netz13' -WorkingDirectory <Pfad zu BDD3\SSLP>
-```
-
-Die Voreinstellungen von `--stufe 5` sind:
-- 12 gen-Instanzen, die Arme in der Reihenfolge Netz 1, 2, 3, K37, Orakel σ 0,1, Lbb;
-- Wirtsuhr 3.600 s, B&C-Limit 3.600 s;
-- 48 Wirt-Jobs zugleich, dazu 6 Orakel-Jobs mit je 1 Orakel-Prozess;
-- Label `freigabe_netz13`.
-
-Der Orakel-Arm übernimmt den Orakel-Cache aus `nlrb_daten`.
-
-**Das Fenster nicht schließen.** Die Verbindung zu trennen ist in Ordnung, **abmelden beendet den Lauf**.
-
-Hat ein Job eine Rückgabe ≠ 0, nach dem Ende des Treibers einmal fortsetzen:
-
-```powershell
-.venv-g10\Scripts\python.exe -m gesamtzeit.lauf alle --stufe 5 --fortsetzen gesamtzeit\laeufe\<zeit>_freigabe_netz13
-```
-
-## Phase 6: Rückgabe
-
-1. `… -m gesamtzeit.lauf bericht gesamtzeit\laeufe\<zeit>_freigabe_netz13` schreibt `ERGEBNIS.md`.
-2. Committen. Die großen Dateien schließt die `.gitignore` aus.
-   - den Netzlauf `netz_sslp\netz13\<zeit>_netz13` (Modelle, Berichte, Logs);
-   - den Gesamtzeitlauf ohne `cuts.npz`;
+1. Committen. Die großen Dateien (`daten.npz`, `vorhersagen\`, `zwischen\`, `unroll_F*.npz`) schließt die
+   `.gitignore` aus:
+   - den Netzlauf `netz_sslp\netz13\<zeit>_netz13` (Modelle, `ERGEBNIS.md`, `wahl.json`, `pruefung.json`,
+     `meta.json`, Logs);
    - `netz_sslp/netz13/STAND.md`;
    - `netz_sslp/netz13/KORREKTUREN.md`, falls vorhanden.
-3. Dem Nutzer melden:
+2. Dem Nutzer melden:
    - Rückgaben, Dauer, torch-Version, Korrekturen;
-   - aus dem Netz-`ERGEBNIS.md`: die σ-Tabelle und die E3-Wahl;
-   - aus dem Gesamtzeit-`ERGEBNIS.md`: die Tabellen „Gesamtzeit“, „Freigabe“ und „Beschreibend“, dazu die Prüfungen.
-4. **Pushen nach Rückfrage**, vorher `git pull`.
-5. **Nichts löschen** (siehe oben).
+   - aus `ERGEBNIS.md` die σ-Tabelle, die E3-Empfehlung, die Prüfung, die Zeit der Zwischenrelaxation und die Epochen.
+3. **Pushen nach Rückfrage**, vorher `git pull`.
+4. **Dann anhalten.** Nicht `netz13 waehlen` aufrufen und keinen Online-Lauf starten. Das kommt mit Teil 2.
+5. **Nichts löschen** (siehe oben). Auch der Rauchordner aus Phase 2 bleibt liegen.
