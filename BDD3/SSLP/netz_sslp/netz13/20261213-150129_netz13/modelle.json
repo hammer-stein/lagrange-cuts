@@ -1,0 +1,15 @@
+{
+ "gnn": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/gnn_F{f}.npz"
+ },
+ "szen": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/szen_ohne_e3_F{f}.npz"
+ },
+ "unroll": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/unroll_F{f}.npz",
+  "start_modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/k37_F{f}.npz"
+ },
+ "k37": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/k37_F{f}.npz"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "start": "2026-12-13T15:01:29",
+ "daten": "netz_sslp/nlrb_daten/20261210-120044",
+ "labels": "netz_sslp/nlrb_labels/20261210-190747",
+ "je": null,
+ "epochen": null,
+ "rechner": "ior-sop-ws08 (Windows-10-10.0.26300-SP0)",
+ "schritte": {
+  "daten_k37_s": 389.3857364654541,
+  "zwischen_s": 1892.890334367752,
+  "training_s": 6045.354402780533
+ },
+ "ende": "2026-12-13T17:20:18",
+ "pruefung_ok": true
+}
