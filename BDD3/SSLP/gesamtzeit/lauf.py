@@ -101,6 +101,11 @@ STUFE5_ZIELE = [0.25, 0.5, 1.0]
 STUFE5_BINDEND = 0.5
 FREIGABE_V, FREIGABE_N = 0.90, 7        # Netz / K37: SGM ≤ 0,90 und mindestens 7 von 12 schneller
 NLRB_DATEN_LAUF = SSLP / "netz_sslp" / "nlrb_daten" / "20261210-120044"   # Orakel-Cache von NLrb σ 0,1 auf gen
+# Stufe 6 (14.12.2026, Protokoll „Lauf |S| = 200“): bindender Lauf für Netz 2 (Szenario-Attention ohne E3) auf den 12
+# C&L-Instanzen mit |S| = 200, Endmodelle auf allen 12 gen-Instanzen (`netz13 endmodelle`, modelle_s200.json).
+# Bindend G1 Netz 2 / Lbb und Schaden; Zuschreibung Netz 2 / Kern-Ridge (gleiche Eingaben, gleich billig); K37 beschreibend.
+ARME6 = [NETZ + "szen", RIDGE + "kern", RIDGE + "k37", "lg"]
+NAMEN[RIDGE + "kern"] = "NLrb-Ridge Kern (Kostenkontrolle)"
 
 
 def netz_arm(arm: str) -> bool:
@@ -124,7 +129,8 @@ def ziele5(arme: list[str]) -> dict:
 
 
 def ziele_stufe(stufe: int, arme: list[str]) -> dict | None:
-    f = {2: lambda: STUFE2, 3: lambda: ziele3(arme), 4: lambda: ziele4(arme), 5: lambda: ziele5(arme)}.get(stufe)
+    f = {2: lambda: STUFE2, 3: lambda: ziele3(arme), 4: lambda: ziele4(arme), 5: lambda: ziele5(arme),
+         6: lambda: ziele5(arme)}.get(stufe)
     return f() if f else None
 
 
@@ -886,7 +892,9 @@ def bericht5(lauf: Path, ziel: Path | None = None) -> str:
     arme, namen = meta["arme"], meta["instanzen"]
     limit, zeit = meta["bnc_limit"], meta["zeitlimit"]
     kappe = zeit + limit
-    kurz = lambda a: "NLrb-Orakel σ 0,1" if a == NLRB else NAMEN.get(a, a)
+    s6 = meta.get("stufe") == 6
+    kurz = lambda a: ("NLrb-Orakel σ 0,1" if a == NLRB else "NLrb-Ridge K37" if s6 and a == RIDGE + "k37"
+                      else NAMEN.get(a, a))
     T = {(a, n, g): gesamtzeit(d[a, n], g, kappe) for a in arme for n in namen for g in STUFE5_ZIELE}
     sgm = {(a, g): _sgm([T[a, n, g][0] for n in namen]) for a in arme for g in STUFE5_ZIELE}
     b = STUFE5_BINDEND
@@ -901,12 +909,14 @@ def bericht5(lauf: Path, ziel: Path | None = None) -> str:
             return None
         return json.loads(f.read_text(encoding="utf-8"))["zeit_vorschlag"] / max(e["zeit"], 1e-9)
 
-    zl = [f"# Freigabelauf Netzverfahren 1–3 (gen-Instanzen, Faltungsmodelle): `{lauf.name}`", "",
+    zl = [(f"# Lauf |S| = 200, Netz 2 (Endmodelle): `{lauf.name}`" if s6 else
+           f"# Freigabelauf Netzverfahren 1–3 (gen-Instanzen, Faltungsmodelle): `{lauf.name}`"), "",
           f"Rechner {meta['rechner']}, Gurobi {meta['gurobi']}, Wirt bis {zeit:.0f} s Wirtsuhr (Orakelzeit nicht "
-          f"gezählt, Vorschlagszeit der Netze und von K37 gezählt), B&C-Limit {limit:.0f} s, {len(namen)} Instanzen × "
+          f"gezählt, Zeit gelernter Vorschläge gezählt), B&C-Limit {limit:.0f} s, {len(namen)} Instanzen × "
           f"{len(arme)} Arme. Gesamtzeit = Wirtszeit bis zum Stand + B&C-Zeit; nicht gelöst: {kappe:.0f} s. SGM mit "
           f"Shift {SHIFT:g} s. Bindend KP {b:g} % für alle Verfahren. Modelle: `{meta.get('netz13', '?')}`. Regeln: "
-          "`reihung/PROTOKOLL.md`, „Freigabelauf Netzverfahren 1–3“.", "",
+          + ("`reihung/PROTOKOLL.md`, „Lauf |S| = 200“." if s6 else
+             "`reihung/PROTOKOLL.md`, „Freigabelauf Netzverfahren 1–3“."), "",
           "## Gesamtzeit (SGM, s)", "",
           "| Arm | " + " | ".join(f"KP {g:g} %" for g in STUFE5_ZIELE) + f" | gelöst bei {b:g} % | Wirt bis Stand (Median, s) "
           "| B&C (Median, s) | Vorschlag / Wirtszeit (Median) |", "|---|" + "--:|" * (len(STUFE5_ZIELE) + 4)]
@@ -920,11 +930,13 @@ def bericht5(lauf: Path, ziel: Path | None = None) -> str:
                   + (f"{np.median(wz):.0f}" if wz else "–") + " | " + (f"{np.median(bz):.0f}" if bz else "–") + " | "
                   + (f"{np.median(an):.2f}" if an else "–") + " |")
     k37 = RIDGE + "k37"
-    zl += ["", f"## Freigabe (Vorab-Regel): Netz / NLrb-Ridge K37 bei KP {b:g} %: SGM-Verhältnis ≤ {FREIGABE_V:g} und "
+    if s6:
+        zl += bindend6(T, arme, namen, b, kurz)
+    zl += [] if s6 else ["", f"## Freigabe (Vorab-Regel): Netz / NLrb-Ridge K37 bei KP {b:g} %: SGM-Verhältnis ≤ {FREIGABE_V:g} und "
            f"mindestens {FREIGABE_N} von {len(namen)} Instanzen schneller", "",
            "| Netz | SGM-Verhältnis | schneller / langsamer | größtes Einzelverhältnis | Freigabe |", "|---|--:|--:|--:|---|"]
     frei = {}
-    for a in [a for a in arme if netz_arm(a)]:
+    for a in [a for a in arme if netz_arm(a) and not s6]:
         if k37 not in arme:
             break
         r = regel_g1([T[a, n, b][0] for n in namen], [T[k37, n, b][0] for n in namen])
@@ -932,9 +944,9 @@ def bericht5(lauf: Path, ziel: Path | None = None) -> str:
         frei[a] = ok
         zl.append(f"| {kurz(a)} | {r['v']:.3f} | {r['schneller']} / {r['langsamer']} | {r['max']:.2f} | "
                   f"**{'ja' if ok else 'nein'}** |")
-    zl += ["", f"## Beschreibend: Verhältnis zu Lbb und zum Orakel σ 0,1 (KP {b:g} %, Form G1)", "",
+    zl += [] if s6 else ["", f"## Beschreibend: Verhältnis zu Lbb und zum Orakel σ 0,1 (KP {b:g} %, Form G1)", "",
            "| Arm | / Lbb | schneller / langsamer | / NLrb-Orakel σ 0,1 | schneller / langsamer |", "|---|--:|--:|--:|--:|"]
-    for a in arme:
+    for a in ([] if s6 else arme):
         if a in ("lg", NLRB):
             continue
         zz = []
@@ -964,9 +976,35 @@ def bericht5(lauf: Path, ziel: Path | None = None) -> str:
     return txt
 
 
+def bindend6(T: dict, arme: list, namen: list, b: float, kurz) -> list[str]:
+    """Stufe 6: G1 und Schaden Netz 2 / Lbb (bindend), Zuschreibung Netz 2 / Kern-Ridge (Form der Freigaberegel)."""
+    sz, kern = NETZ + "szen", RIDGE + "kern"
+    zl = ["", f"## Bindend (Vorab-Regel, KP {b:g} %)", "", "| Regel | Paar | SGM-Verhältnis | schneller / langsamer | "
+          "größtes Einzelverhältnis | Ergebnis |", "|---|---|--:|--:|--:|---|"]
+    if sz in arme and "lg" in arme:
+        r = regel_g1([T[sz, n, b][0] for n in namen], [T["lg", n, b][0] for n in namen])
+        zl.append(f"| G1 (≤ 0,75, ≥ 9/12 schneller, kein Einzel > 1,25) | {kurz(sz)} / Lbb | {r['v']:.3f} | "
+                  f"{r['schneller']} / {r['langsamer']} | {r['max']:.2f} | **{'erfüllt' if r['ok'] else 'nicht erfüllt'}** |")
+        zl.append(f"| Schaden (> 1,00) | {kurz(sz)} / Lbb | {r['v']:.3f} | – | – | "
+                  f"**{'Schaden' if r['v'] > 1.0 else 'kein Schaden'}** |")
+    if sz in arme and kern in arme:
+        r = regel_g1([T[sz, n, b][0] for n in namen], [T[kern, n, b][0] for n in namen])
+        ok = r["v"] <= FREIGABE_V and r["schneller"] >= FREIGABE_N
+        zl.append(f"| Zuschreibung (≤ {FREIGABE_V:g}, ≥ {FREIGABE_N}/12 schneller) | {kurz(sz)} / {kurz(kern)} | "
+                  f"{r['v']:.3f} | {r['schneller']} / {r['langsamer']} | {r['max']:.2f} | "
+                  f"**{'Architektur trägt bei' if ok else 'kein Beitrag der Architektur nachgewiesen'}** |")
+    zl += ["", "## Beschreibend: Verhältnisse je Paar (KP 0,5 %)", "", "| Paar | SGM-Verhältnis | schneller / langsamer |",
+           "|---|--:|--:|"]
+    for x, y in [(sz, RIDGE + "k37"), (kern, "lg"), (RIDGE + "k37", "lg"), (kern, RIDGE + "k37")]:
+        if x in arme and y in arme:
+            r = regel_g1([T[x, n, b][0] for n in namen], [T[y, n, b][0] for n in namen])
+            zl.append(f"| {kurz(x)} / {kurz(y)} | {r['v']:.3f} | {r['schneller']} / {r['langsamer']} |")
+    return zl
+
+
 def bericht(lauf: Path, ziel: Path | None = None) -> str:
     st = json.loads((lauf / "meta.json").read_text(encoding="utf-8")).get("stufe")
-    if st == 5:
+    if st in (5, 6):
         return bericht5(lauf, ziel)
     if st in (2, 3, 4):
         return bericht2(lauf, ziel)
@@ -1092,7 +1130,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("was", choices=["alle", "bericht", "wurzel", "bnc", "probe"])
     ap.add_argument("lauf", nargs="?", type=Path)
-    ap.add_argument("--stufe", type=int, choices=[1, 2, 3, 4, 5], default=1,
+    ap.add_argument("--stufe", type=int, choices=[1, 2, 3, 4, 5, 6], default=1,
                     help="2: |S| = 50, Arme NLrb σ 0,1 / Lbb / RLS mit Regel, feste Schwellen, alle Jobs zugleich; "
                          "3: wie 2, aber NLrb-Ridge statt NLrb-Orakel; 4: Stufe 3b (NLrb-Modelle, K37 bindend, "
                          "B&C an allen Ständen, Diagnose Stütze am Optimum)")
@@ -1145,6 +1183,18 @@ def main() -> None:
         arme5 = [NETZ + k for k in NETZ_ARTEN if k in modelle] + [RIDGE + "k37", NLRB, "lg"]   # Netze laut Entscheid
         std = dict(instanzen="gen12", arme=",".join(arme5), label="freigabe_netz13", pool_orakel=6, pool_wirt=48,
                    orakel_pool=1, quelle=None)          # 48 + 6 × 2 ≤ 64 physische Kerne der WS08
+    elif stufe == 6:
+        if a.fortsetzen is not None:
+            modelle = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8"))["ridge_modelle"]
+        else:
+            if a.netz13 is None or not (a.netz13 / "modelle_s200.json").exists():
+                sys.exit("Stufe 6 braucht --netz13 <Lauf> mit modelle_s200.json (python -m netz_sslp.netz13 endmodelle …)")
+            modelle = json.loads((a.netz13 / "modelle_s200.json").read_text(encoding="utf-8"))
+        for k, e in modelle.items():
+            if not (SSLP / e["modell"]).exists():
+                sys.exit(f"Modell {k} fehlt: {e['modell']}")
+        std = dict(instanzen="s200", arme=",".join(ARME6), label="s200_netz2", pool_orakel=1, pool_wirt=48,
+                   orakel_pool=1, quelle=None)          # 4 Arme × 12 Instanzen zugleich
     elif stufe in (3, 4):
         if a.fortsetzen is not None:
             modelle = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8"))["ridge_modelle"]
@@ -1169,7 +1219,7 @@ def main() -> None:
     quelle = w["quelle"] if w["quelle"] and Path(w["quelle"]).exists() else None
     lauf = alle(inst, w["arme"].split(","), a.zeit, w["label"], w["pool_orakel"], w["pool_wirt"], w["orakel_pool"],
                 a.bnc_limit, quelle, a.fortsetzen, a.rauch_abbruch, stufe, modelle, a.hinweis)
-    if stufe == 5 and a.fortsetzen is None and a.netz13 is not None:
+    if stufe in (5, 6) and a.fortsetzen is None and a.netz13 is not None:
         m = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
         m["netz13"] = str(a.netz13.resolve().relative_to(SSLP))
         (lauf / "meta.json").write_text(json.dumps(m, indent=1), encoding="utf-8")

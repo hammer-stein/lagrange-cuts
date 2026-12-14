@@ -1,0 +1,44 @@
+Median je Arm (KP 0,5 %):
+netz_gnn     T    366 wirt   315 vorschl  52.3 unter   251 basis    1 rest     9 bnc    19 phase   6 runden  135 MILPs   276 cuts  1002 ms/MILP   956
+netz_szen    T    324 wirt   267 vorschl   3.1 unter   255 basis    1 rest     9 bnc    38 phase   6 runden  149 MILPs   300 cuts  1046 ms/MILP   850
+ridge_k37    T    398 wirt   341 vorschl  51.7 unter   279 basis    1 rest     9 bnc    18 phase   6 runden  136 MILPs   275 cuts   998 ms/MILP   972
+s0.1         T    389 wirt   354 vorschl   0.0 unter   344 basis    1 rest     8 bnc     7 phase   6 runden  149 MILPs   300 cuts  1050 ms/MILP  1147
+lg           T    393 wirt   306 vorschl   0.0 unter   292 basis    2 rest    10 bnc    45 phase   7 runden  169 MILPs   350 cuts  1049 ms/MILP   806
+
+je Instanz szen / K37:  T, wirt, wirt ohne Vorschlag, bnc, Phasen, MILPs
+gen101_20_100_50   T 0.97 wirt 0.94 netto 1.06 bnc     10/     3 ph 6/5 MILPs 300/250
+gen102_20_100_50   T 0.91 wirt 0.87 netto 1.05 bnc     17/    11 ph 5/5 MILPs 250/250
+gen103_20_100_50   T 0.36 wirt 1.14 netto 1.36 bnc    308/  1306 ph 6/5 MILPs 300/250
+gen104_30_70_50    T 0.85 wirt 0.75 netto 0.86 bnc     55/    25 ph 6/6 MILPs 300/300
+gen105_30_70_50    T 2.19 wirt 0.93 netto 1.07 bnc   1647/   530 ph 6/6 MILPs 300/300
+gen106_30_70_50    T 1.00 wirt 1.03 netto 1.20 bnc    144/   151 ph 6/5 MILPs 300/250
+gen107_40_50_50    T 0.77 wirt 0.76 netto 0.88 bnc      7/     4 ph 6/6 MILPs 300/300
+gen108_40_50_50    T 1.01 wirt 1.00 netto 1.30 bnc      5/     3 ph 5/4 MILPs 252/200
+gen109_40_50_50    T 0.98 wirt 0.73 netto 0.83 bnc    177/    70 ph 6/6 MILPs 300/300
+gen110_50_40_50    T 0.83 wirt 0.79 netto 0.95 bnc     21/     9 ph 6/6 MILPs 300/300
+gen111_50_40_50    T 0.63 wirt 0.63 netto 0.75 bnc      1/     2 ph 5/5 MILPs 250/250
+gen112_50_40_50    T 1.01 wirt 0.92 netto 1.12 bnc     73/    40 ph 7/6 MILPs 350/300
+
+SGM ridge_k37 ohne Vorschlagszeit: 351 (mit 406); szen 360; szen/ridge_k37-ohne 1.025, schneller 5/12
+
+SGM netz_gnn ohne Vorschlagszeit: 350 (mit 410); szen 360; szen/netz_gnn-ohne 1.027, schneller 5/12
+
+SGM nur Wirt bis Stand: {'netz_gnn': 319, 'netz_szen': 255, 'ridge_k37': 296, 's0.1': 350, 'lg': 303}
+SGM nur B&C: {'netz_gnn': 33, 'netz_szen': 53, 'ridge_k37': 39, 's0.1': 11, 'lg': 60}
+
+Leave-one-out SGM szen/K37:
+gen101_20_100_50 0.879 8
+gen102_20_100_50 0.884 8
+gen103_20_100_50 0.964 8
+gen104_30_70_50 0.89 8
+gen105_30_70_50 0.815 9
+gen106_30_70_50 0.877 8
+gen107_40_50_50 0.898 8
+gen108_40_50_50 0.876 9
+gen109_40_50_50 0.879 8
+gen110_50_40_50 0.892 8
+gen111_50_40_50 0.914 8
+gen112_50_40_50 0.876 9
+ohne gen103, gen105: 0.887
+Bootstrap 90 %: [0.731 0.886 1.072] P(>0,90) 0.45
+B&C-Anteil an T (Median): {'netz_gnn': 0.05, 'netz_szen': 0.13, 'ridge_k37': 0.06, 's0.1': 0.02, 'lg': 0.14}

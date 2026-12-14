@@ -244,7 +244,8 @@ def trainieren(lauf: Path, netz: str, falte: int, mit_e3: bool, threads: int) ->
     alle = np.arange(len(D_.U))
     lern8 = alle[np.isin(D_.inst, lern_inst)]
     lern6, pruef2 = lern8[~np.isin(D_.inst[lern8], pruef_inst)], lern8[np.isin(D_.inst[lern8], pruef_inst)]
-    saat = 1000 * falte + 1
+    saat = 1000 * falte + 1 if falte >= 0 else 9001
+    endung = f"_F{falte}" if falte >= 0 else "_alle"   # falte < 0: Endmodell auf allen 12 Instanzen (Prüfung 3 von 12)
     nm6 = D_.normierung(lern6)
     _, e_stern, verlauf = _lernen(D_, netz, nf, nm6, lern6, pruef2, EPOCHEN, saat)
     nm = D_.normierung(lern8)
@@ -256,7 +257,7 @@ def trainieren(lauf: Path, netz: str, falte: int, mit_e3: bool, threads: int) ->
     W.update({k: np.asarray(v, np.float64) for k, v in nm.items()})
     W["meta_spalten"] = spalten(mit_e3, 31)
     W["meta_umax"] = np.float64(np.max(np.abs(D_.U[lern8]) * D_.fm[lern8]))
-    np.savez(aus / f"{kenn}_F{falte}.npz", **W)
+    np.savez(aus / f"{kenn}{endung}.npz", **W)
     P = np.zeros_like(D_.U)
     with torch.no_grad():
         E = einheiten(D_, alle, netz)
@@ -269,12 +270,12 @@ def trainieren(lauf: Path, netz: str, falte: int, mit_e3: bool, threads: int) ->
             else:
                 P[np.asarray(teil)] = p.numpy()
     (lauf / "vorhersagen").mkdir(exist_ok=True)
-    np.savez(lauf / "vorhersagen" / f"{kenn}_F{falte}.npz", P=P)
+    np.savez(lauf / "vorhersagen" / f"{kenn}{endung}.npz", P=P)
     info = dict(netz=netz, falte=falte, mit_e3=mit_e3, epochen=e_stern, pruef_verlauf=verlauf,
                 lern=[D_.namen[i] for i in lern_inst], pruef=[D_.namen[i] for i in pruef_inst],
                 parameter=int(sum(p.numel() for p in net.parameters())), sekunden=round(time.time() - t0, 1))
-    (aus / f"{kenn}_F{falte}.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
-    print(f"{kenn} F{falte}: {e_stern} Epochen, Prüfmaß {min(verlauf):.4f}, {info['parameter']} Parameter, "
+    (aus / f"{kenn}{endung}.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+    print(f"{kenn}{endung}: {e_stern} Epochen, Prüfmaß {min(verlauf):.4f}, {info['parameter']} Parameter, "
           f"{info['sekunden']:.0f} s", flush=True)
 
 

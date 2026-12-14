@@ -792,3 +792,70 @@ P1–P4 bestanden, Auswertung in `netz_sslp/NETZ13_LUECKEN.md`):**
   - Ein Vorschlag kostet etwa 17-mal so viel wie bei K37.
 - Der Freigabelauf hat damit 5 Arme: Netz 1, Netz 2, K37 mit Faltungen, Orakel σ 0,1 und Lbb. Die Freigaberegel gilt
   unverändert je Netz.
+
+### Ergebnis Freigabelauf (WS08, `gesamtzeit/laeufe/20261213-184607_freigabe_netz13`, 2,5 h, 60/60 Rückgabe 0)
+
+Gesamtzeit bei KP 0,5 % (SGM): Szenario-Attention 360 s, NLrb-Orakel σ 0,1 373 s, K37 406 s, GNN 410 s, Lbb 430 s.
+Die Prüfungen sind bestanden: Optimalwerte über alle Arme und Stände bis 1,4e-8 gleich, Lastfaktoren 1,03–1,17.
+
+**Freigaberegel:**
+- **Netz 2 (Szenario-Attention ohne E3): freigegeben**, 0,889 gegen K37, 9 von 12 schneller.
+- **Netz 1 (GNN mit E3): nicht freigegeben**, 1,009, 5 von 12 schneller.
+
+**Zerlegung (beschreibend, `gesamtzeit/zerlegung_netz13.py`, Ausgabe `ZERLEGUNG.txt` im Laufordner):**
+- **Der Vorsprung von Netz 2 ist ein Kosteneffekt.** Der Vorschlag kostet bei Netz 2 im Median 3 s bis zum Stand, bei
+  K37 und beim GNN 52 s. Das ist E3; E7 ist billig, und Netz 2 nutzt es ebenfalls.
+  - Ohne die Vorschlagszeit braucht Netz 2 im Median 6 % mehr Wirtszeit als K37 (7 von 12 Instanzen langsamer) und
+    einen längeren B&C (SGM 53 s gegen 39 s).
+  - Rechnet man K37 ohne Vorschlagszeit, stünde Netz 2 bei 1,025 (5 von 12 schneller).
+  - Je Separation ist Netz 2 also nicht besser als K37, eher etwas schlechter. Das passt zum Offline-σ (0,383 gegen
+    0,378).
+- **GNN:** Ohne Vorschlagszeit ist es gleichauf mit K37 (350 s gegen 351 s). Gleiche Güte, gleiche Kosten.
+- **Die Freigabe ist knapp.**
+  - Ohne gen103 steht das Verhältnis bei 0,964: Dort braucht der B&C nach K37 1.306 s, nach Netz 2 308 s.
+  - Bootstrap über Instanzen: 90-%-Bereich 0,73–1,07, in 45 % der Ziehungen über 0,90.
+  - Die übrigen Leave-one-out-Werte liegen bei 0,82–0,91.
+- **Orakel σ 0,1:** Es hat die teuersten MILPs (1,15 s gegen 0,85–0,97 s), aber den kürzesten B&C (SGM 11 s). Bei
+  KP 1 % ist es klar am schnellsten (309 s), bei KP 0,5 % nicht.
+
+## Lauf |S| = 200: Netz 2 bindend (vorab festgelegt 14.12.2026)
+
+**Anlass:** Netz 2 (Szenario-Attention ohne E3) ist im Freigabelauf freigegeben (0,889 gegen K37). Die Zerlegung zeigt
+aber, dass der Vorsprung aus den gesparten E3-Kosten kommt. Nach dem Nutzerentscheid vom 13.12. ist der Lauf auf
+den 12 C&L-Instanzen mit |S| = 200 bindend. Der Nutzer hat am 14.12. zugestimmt, ihn mit einer Kostenkontrolle
+vorzubereiten.
+
+**Modelle** (`netz_sslp.netz13 endmodelle`, im Trainingslauf `netz_sslp/netz13/20261213-150129_netz13`), alle auf den
+12 gen-Instanzen mit |S| = 50, ohne Faltungen:
+- **Netz 2:** Szenario-Attention ohne E3, Ziel λ*. Verfahren wie im Training; die Epochenzahl kommt aus 9 Lern- und 3
+  Prüfinstanzen, danach Neutraining auf allen 12.
+- **Kern-Ridge (Kostenkontrolle):** quadratischer Ridge auf denselben Eingaben wie Netz 2 (Kern A–D + E7, ohne E3;
+  Nutzerentscheid 14.12.: nur E3 fällt weg, weil unklar ist, ob E7 etwas bringt), Ziel λ*, α per
+  Kreuzvalidierung über die Faltungen. Gleich billig wie Netz 2, aber linear in den quadratischen Merkmalen.
+- **K37:** wie bisher (Kern + E3 + E7, Ziel λ_c), auf allen 12 angepasst.
+
+Die Modelle werden nicht auf die |S|-200-Instanzen abgestimmt. Die Übertragung von |S| = 50 auf |S| = 200 ist Teil des
+Tests.
+
+**Arme** (instanzweise verschränkt): NLrb-Netz 2, NLrb-Ridge Kern, NLrb-Ridge K37 und Lbb.
+- Für alle Arme gilt: Wirt bis 3.600 s Wirtsuhr, die Zeit gelernter Vorschläge zählt mit.
+- Stände an KP 0,25 / 0,5 / 1 %, B&C mit Limit 3.600 s.
+- Bindend ist KP 0,5 %.
+- Kein Orakel-Arm: Auf |S| = 200 ist er zu teuer und für die Fragen unten nicht nötig.
+
+**Bindend (KP 0,5 %):**
+- **G1:** NLrb-Netz 2 / Lbb hat SGM-Verhältnis ≤ 0,75, ist auf mindestens 9 von 12 Instanzen schneller und hat kein
+  Einzelverhältnis über 1,25.
+- **Schaden:** NLrb-Netz 2 / Lbb hat SGM-Verhältnis > 1,00.
+- **Zuschreibung:** NLrb-Netz 2 / NLrb-Ridge Kern hat SGM-Verhältnis ≤ 0,90 und ist auf mindestens 7 von 12 Instanzen
+  schneller (Form der Freigaberegel). Dann trägt die Architektur bei. Sonst ist ein Beitrag der Architektur nicht
+  nachgewiesen, und ein Vorsprung gegen K37 ist dem Verzicht auf E3 zuzuschreiben. Die Schwellen sind dieselben wie im
+  Freigabelauf (0,90 und mindestens 7/12, vom Nutzer am 14.12. bestätigt).
+
+**Beschreibend:**
+- Netz 2 / K37, Kern / Lbb, K37 / Lbb und Kern / K37;
+- KP 0,25 % und 1 %;
+- Anteil der Vorschlagszeit an der Wirtszeit.
+
+**Mac-Rauchtest (14.12., sslp1_20_100_200, 90 s Wirt, Probemodelle):** 4/4 Rückgabe 0. Die Vorschlagszeit liegt bei
+Netz 2 und Kern-Ridge bei 0,06 der Wirtszeit, bei K37 bei 0,25.

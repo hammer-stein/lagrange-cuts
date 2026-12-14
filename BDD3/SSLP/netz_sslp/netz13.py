@@ -28,6 +28,7 @@ Aufruf (aus BDD3/SSLP, .venv-g10; torch in der Umgebung von --torch-python):
   python -m netz_sslp.netz13 alle --fortsetzen netz_sslp/netz13/<ordner>
   python -m netz_sslp.netz13 bericht netz_sslp/netz13/<ordner>
   python -m netz_sslp.netz13 pruefen netz_sslp/netz13/<ordner>      (Empfehlung und Prüfung aller Modelle neu)
+  python -m netz_sslp.netz13 endmodelle netz_sslp/netz13/<ordner> --torch-python PFAD   (Endmodelle für |S| = 200)
   python -m netz_sslp.netz13 waehlen netz_sslp/netz13/<ordner> --gnn mit|ohne --szen mit|ohne [--netze gnn,szen,unroll]
          --grund "…"
 """
@@ -377,6 +378,103 @@ def bericht(lauf: Path) -> str:
     return txt
 
 
+# ---------------------------------------------------------------- Endmodelle für |S| = 200 (14.12.2026)
+def _ridge(lauf: Path, kn: str, sp: np.ndarray, ziel: str, faltenmodelle: bool) -> dict:
+    """Ridge (quadratisch) auf den Merkmalsspalten `sp` (Kern A–D 0–25, E3 26–27, E7 28–30), Ziel U (λ*) oder Uc (λ_c). α per Kreuzvalidierung über die
+    Faltungen; Endmodell `<kn>_alle.npz` auf allen 12 Instanzen, auf Wunsch auch Faltungsmodelle `<kn>_F<f>.npz` (für σ
+    außerhalb der Stichprobe), Format von `RidgeVorschlag`."""
+    from netz_sslp.ridge import ALPHAS, Ridge, Summen, form
+    from netz_sslp.ridge_merkmale import NAMEN
+    from netz_sslp.ridge_online import E3N, E7N
+    Z = np.load(lauf / "daten.npz")
+    F, U, m, inst, fal = Z["F"], Z[ziel], Z["m"], Z["inst"], Z["faltung"]
+    S, umax = {}, {}
+    for ii in np.unique(inst):
+        S[ii], umax[ii] = Summen(form(F[0, :1][:, sp].astype(float), "quad").shape[1]), 0.0
+        for k in np.flatnonzero(inst == ii):
+            X, u = F[k, :m[k]][:, sp].astype(float), U[k, :m[k]]
+            S[ii].dazu(form(X, "quad"), u)
+            umax[ii] = max(umax[ii], float(np.abs(u).max()))
+    summe = lambda ns: sum((S[n] for n in ns[1:]), S[ns[0]])
+    alle_namen = list(NAMEN) + E3N + E7N
+    assert len(alle_namen) == F.shape[2]
+    namen = np.array([alle_namen[k] for k in sp])
+
+    def anpassen(lern: list, endung: str) -> dict:
+        gs = sorted({int(fal[ii]) for ii in lern})
+        se = [sum(Ridge(summe([n for n in lern if fal[n] != g]), a).sse(summe([n for n in lern if fal[n] == g]))
+                  for g in gs) for a in ALPHAS]
+        alpha = ALPHAS[int(np.argmin(se))]
+        r, u_max = Ridge(summe(lern), alpha), max(umax[n] for n in lern)
+        np.savez(lauf / "modelle" / f"{kn}{endung}.npz", a=r.a, b=r.b, alpha=alpha, u_max=u_max, namen=namen)
+        P = np.zeros_like(U)
+        for k in range(len(U)):
+            P[k, :m[k]] = np.clip(form(F[k, :m[k]][:, sp].astype(float), "quad") @ r.a + r.b, -u_max, u_max)
+        np.savez(lauf / "vorhersagen" / f"{kn}{endung}.npz", P=P)
+        return dict(alpha=alpha, u_max=u_max)
+
+    info = {}
+    if faltenmodelle:
+        for f in FALTEN:
+            info[f"F{f}"] = anpassen([ii for ii in S if fal[ii] != f], f"_F{f}")
+    info["alle"] = anpassen(list(S), "_alle")
+    (lauf / "modelle" / f"{kn}_alle_info.json").write_text(json.dumps(dict(ziel=ziel, spalten=[int(k) for k in sp], **info), indent=1),
+                                                           encoding="utf-8")
+    return info
+
+
+def endmodelle(lauf: Path, threads: int, torch_py: str, epochen: int | None) -> dict:
+    """Endmodelle für den Lauf auf |S| = 200 (Protokoll „Lauf |S| = 200“, 14.12.2026), alle auf den 12 gen-Instanzen:
+    Netz 2 (Szenario-Attention ohne E3, also Kern A–D + E7, Ziel λ*), Kern-Ridge (dieselben Eingaben, Ziel λ*; Kostenkontrolle,
+    dazu Faltungsmodelle für σ außerhalb der Stichprobe) und K37 (wie bisher, Ziel λ_c). Prüfung numpy gegen torch,
+    `modelle_s200.json`, `ERGEBNIS_S200.md`."""
+    t0 = time.time()
+    (lauf / "modelle").mkdir(exist_ok=True)
+    (lauf / "vorhersagen").mkdir(exist_ok=True)
+    info = dict(kern=_ridge(lauf, "kern", N.spalten(False, 31), "U", True),      # Kern + E7 = Eingaben von Netz 2
+                k37=_ridge(lauf, "k37", N.spalten(True, 31), "Uc", False))
+    print(f"Ridge fertig: Kern α {info['kern']['alle']['alpha']:g}, K37 α {info['k37']['alle']['alpha']:g}", flush=True)
+    if not (lauf / "modelle" / "szen_ohne_e3_alle.npz").exists():
+        b = [torch_py, "-m", "netz_sslp.netz13_torch", str(lauf), "szen", "-1", "--ohne-e3", "--threads", str(threads)]
+        b += ["--epochen", str(epochen)] if epochen else []
+        if _pool(lauf, [("training_szen_ohne_e3_alle", b)], 1):
+            sys.exit("Training szen_ohne_e3_alle fehlgeschlagen")
+    # Prüfung numpy gegen torch über alle Gruppen (Aufrufe)
+    Z = np.load(lauf / "daten.npz")
+    W = N.laden(lauf / "modelle" / "szen_ohne_e3_alle.npz")
+    sp = np.asarray(W["meta_spalten"], int)
+    P = np.load(lauf / "vorhersagen" / "szen_ohne_e3_alle.npz")["P"]
+    d = 0.0
+    for g in np.unique(Z["grp"])[::7]:
+        ks = np.flatnonzero(Z["grp"] == g)
+        mm = int(Z["m"][ks[0]])
+        u = N.szen(W, Z["F"][ks][:, :mm][:, :, sp].astype(float), attention=True)
+        d = max(d, float(np.abs(u - P[ks, :mm]).max()))
+    rel = lauf.relative_to(SSLP).as_posix()
+    mj = dict(szen=dict(modell=f"{rel}/modelle/szen_ohne_e3_alle.npz"), kern=dict(modell=f"{rel}/modelle/kern_alle.npz"),
+              k37=dict(modell=f"{rel}/modelle/k37_alle.npz"))
+    (lauf / "modelle_s200.json").write_text(json.dumps(mj, indent=1), encoding="utf-8")
+    sk, ss = sigmas(lauf, "kern"), sigmas(lauf, "szen_ohne_e3")
+    tz = json.loads((lauf / "modelle" / "szen_ohne_e3_alle.json").read_text(encoding="utf-8"))
+    zl = ["# Endmodelle für den Lauf auf |S| = 200", "",
+          f"Lauf `{lauf.name}`, {dt.datetime.now():%Y-%m-%d %H:%M}, {time.time() - t0:.0f} s. Alle Modelle auf den 12 "
+          "gen-Instanzen; Regeln `reihung/PROTOKOLL.md`, „Lauf |S| = 200“.", "",
+          "| Modell | Eingaben | Ziel | α / Epochen |", "|---|---|---|--:|",
+          f"| Netz 2 Szenario-Attention | Kern A–D + E7 | λ* | {tz['epochen']} Epochen |",
+          f"| Kern-Ridge (Kostenkontrolle) | Kern A–D + E7 | λ* | α {info['kern']['alle']['alpha']:g} |",
+          f"| K37 | Kern + E3 + E7 | λ_c | α {info['k37']['alle']['alpha']:g} |", "",
+          "σ zu λ* außerhalb der Stichprobe (Faltungsmodelle, Runde alle / 1 / 2–3 / ≥ 4):", "",
+          "- Netz 2 ohne E3: " + " / ".join(f"{ss[r]:.3f}" for r, _, _ in RUNDEN),
+          "- Kern-Ridge: " + " / ".join(f"{sk[r]:.3f}" for r, _, _ in RUNDEN), "",
+          f"Prüfung numpy (Wirt) gegen torch für Netz 2: größte Abweichung {d:.1e}"
+          + (" (unter 1e-4)." if d <= PRUEF_TOL else " — **über 1e-4!**")]
+    (lauf / "ERGEBNIS_S200.md").write_text("\n".join(zl) + "\n", encoding="utf-8")
+    print("\n".join(zl), flush=True)
+    if d > PRUEF_TOL:
+        sys.exit("numpy weicht von torch ab")
+    return mj
+
+
 # ---------------------------------------------------------------- Ablauf
 def alle(label: str | None, parallel: int, threads: int, torch_py: str, je: int | None, epochen: int | None,
          fortsetzen: Path | None) -> Path:
@@ -437,7 +535,7 @@ def alle(label: str | None, parallel: int, threads: int, torch_py: str, je: int 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("modus", choices=["alle", "job_zwischen", "bericht", "pruefen", "waehlen"])
+    ap.add_argument("modus", choices=["alle", "job_zwischen", "bericht", "pruefen", "waehlen", "endmodelle"])
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--label", default=None)
     ap.add_argument("--parallel", type=int, default=12)
@@ -452,8 +550,11 @@ def main():
     ap.add_argument("--grund", default="", help="waehlen: Begründung des Entscheids")
     a = ap.parse_args()
     if a.modus == "alle":
-        tp = str(Path(a.torch_python).resolve()) if os.sep in a.torch_python or "/" in a.torch_python else a.torch_python
+        tp = os.path.abspath(a.torch_python) if os.sep in a.torch_python or "/" in a.torch_python else a.torch_python
         alle(a.label, a.parallel, a.threads, tp, a.je, a.epochen, a.fortsetzen)
+    elif a.modus == "endmodelle":
+        tp = os.path.abspath(a.torch_python) if os.sep in a.torch_python or "/" in a.torch_python else a.torch_python
+        endmodelle(Path(a.rest[0]).resolve(), a.threads, tp, a.epochen)
     elif a.modus == "pruefen":                   # Empfehlung und Prüfung aller Modelle neu (Läufe der ersten Fassung)
         lauf = Path(a.rest[0]).resolve()
         empfehlung(lauf)

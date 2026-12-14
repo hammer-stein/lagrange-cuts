@@ -306,3 +306,31 @@ Was daraus folgt:
 
 **Entscheid (Nutzer, 13.12.):** Die Empfehlung ist übernommen: GNN mit E3, Szenario-Attention ohne E3, Netz 3 nicht
 online. Teil 2 steht in `netz_sslp/AUFTRAG_NETZ13_TEIL2.md`.
+
+## Ergebnis Freigabelauf (WS08, 13.12.) und Zwischenentscheide (14.12.)
+
+Netz 2 (Szenario-Attention ohne E3) ist freigegeben (0,889 gegen K37, 9/12), das GNN nicht (1,009, 5/12). Details
+stehen im PROTOKOLL unter „Ergebnis Freigabelauf“.
+
+Kern des Befunds: **Der Vorsprung kommt aus den Kosten, nicht aus der Güte.**
+- Netz 2 spart die E3-Merkmale (E7 nutzt es auch): Vorschlagszeit bis zum Stand 3 s statt 52 s.
+- Je Separation ist es gleich gut oder etwas schlechter als K37: Wirtszeit ohne Vorschlag +6 %, B&C länger.
+- Die Freigabe ist knapp: ohne gen103 0,964, im Bootstrap in 45 % der Ziehungen über 0,90.
+
+Was daraus folgt (Vorschlag):
+1. **Netz 2 geht wie vorab festgelegt in den bindenden Lauf auf |S| = 200.** Die Regel ist erfüllt; nachträglich
+   wird nichts verschärft.
+2. **Dazu eine Kostenkontrolle:** Ridge auf denselben Eingaben wie Netz 2 (Kern A–D + E7, ohne E3, gleich billig).
+   - Nur so lässt sich sagen, ob die Architektur etwas bringt oder nur der Verzicht auf E3.
+   - Ältere Läufe sprechen eher für E3 (K7 / K37 1,23 bei KP 1 %), deshalb ist der Ausgang offen.
+3. **Regel für |S| = 200 vorab festlegen**, auf die Frage gerichtet, was das Verfahren leisten soll:
+   - bindend Netz 2 / Lbb (Form G1);
+   - Netz 2 / Kern-Ridge als Zuschreibung;
+   - K37 beschreibend.
+4. **GNN und Unrolling sind abgeschlossen.** Beide erreichen die Güte von K37, nicht mehr.
+5. **Richtung:** Kein Lerner kommt über die Güte von K37 hinaus, das stützt die Label-Hypothese. Der Kostenhebel ist mit
+   dem Verzicht auf E3 weitgehend ausgeschöpft. Mehr Güte verspricht eher ein anderes Label (pfadunabhängig) oder
+   ein anderes Trainingsziel (λ_NN ohne Label, `today/concept.md`) als eine weitere Architektur.
+
+**Entscheid (Nutzer, 14.12.):** Der Lauf auf |S| = 200 ist vorbereitet. Arme: Netz 2, Kern-Ridge als Kostenkontrolle, K37
+und Lbb. Regeln stehen im PROTOKOLL unter „Lauf |S| = 200“, der Auftrag in `netz_sslp/AUFTRAG_NETZ13_S200.md`.
