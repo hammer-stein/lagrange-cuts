@@ -98,6 +98,12 @@ Alternativ führt `alle` die gleichen Modi mit einem Worker-Pool nach dem andere
 
 Fortschritt je Modus in `fortschritt.jsonl` und bei Parallelphasen zusätzlich in `stdout.log` und `stderr.log` nachsehen. Fehlgeschlagene Modi mit denselben Parametern einzeln neu starten. Fertige Zustandsdateien werden übersprungen. Höchstens drei lokale Korrekturen bei Ablaufabbrüchen, jede mit Fehler, Änderung und erneutem Prüfresultat protokollieren. Bei mathematischen Prüfungsfehlern, unzertifizierten Boxendpunkten oder nötigen Änderungen an Eingaben, Daten, Prüfgrenzen oder Methoden anhalten und berichten. Keine laufenden Teilprozesse doppelt starten.
 
+### Wiederanlauf nach dem L1-Abbruch bei gen108/1476
+
+Nach `git pull --ff-only` Phase 2 mit derselben Konfiguration und demselben `--aus` fortsetzen. Der Wiederanlauf verwendet die vorhandenen L1-Dateien weiter und berechnet die offenen Zustände.
+
+Bei widersprüchlichen Höhenschranken prüft der Code verdächtige Rekurswerte nach und löst den Höhen-LP einmal neu. Die Ebenen werden an einer binären Ecke formuliert. Eine lineare Korrektur in der Zielfunktion verlegt die Höhenmessung zurück an den ursprünglichen Anker. Die Zertifikatstoleranz bleibt gleich. Ein erneuter Widerspruch stoppt den Lauf. Der gemeldete Widerspruch wurde am Mac für denselben Zustand nachgestellt. Der Ersatz-LP lieferte eine Höhenspanne unter 1e-6 und L2 berechnete daraus die Boxen.
+
 ## Phase 3 · Übergabe
 
 - Melden, wie viele Zustände je Phase vollständig sind und welche numerischen Fälle offen sind.

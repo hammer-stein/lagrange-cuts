@@ -18,6 +18,13 @@ def niveau(h: float, eps: float) -> float:
     return h - eps * max(abs(h), 1.0)
 
 
+class WiderspruechlicheHoehenschranken(RuntimeError):
+    def __init__(self, unten, oben, punkt):
+        super().__init__(f"Widersprüchliche Höhenschranken {unten} und {oben}")
+        self.unten = unten
+        self.punkt = punkt
+
+
 class Schnitte:
     """Q-Werte zulässiger Kopien z geben obere Ebenen t ≤ Q(z) − θ + (x−z)ᵀλ.
 
@@ -46,10 +53,11 @@ class Schnitte:
     def zeilen(self) -> np.ndarray:
         return np.asarray([(*z, q) for z, q in self.werte.items()]).reshape(-1, len(self.x) + 1)
 
-    def ebene(self, z, q, lam):
-        return q - self.theta + gp.LinExpr((self.x - z).tolist(), lam)
+    def ebene(self, z, q, lam, anker=None):
+        anker = self.x if anker is None else anker
+        return q - self.theta + gp.LinExpr((anker - z).tolist(), lam)
 
-    def lp(self, env):
+    def lp(self, env, anker=None):
         md = gp.Model(env=env)
         md.Params.FeasibilityTol = 1e-9
         md.Params.OptimalityTol = 1e-9
@@ -60,7 +68,7 @@ class Schnitte:
         lam = list(lam)
         t = md.addVar(lb=-GRB.INFINITY)
         for z, q in self.werte.items():
-            md.addConstr(t <= self.ebene(z, q, lam))
+            md.addConstr(t <= self.ebene(z, q, lam, anker))
         return md, lam, t
 
     def pruefe(self, sz, lam: np.ndarray, zeitlimit: float):
@@ -68,15 +76,15 @@ class Schnitte:
         shift = float(lam @ self.x) - self.theta
         return float(e.schranke + shift), float(e.wert + shift), e
 
-    def trenne(self, md, lam, t, e) -> bool:
+    def trenne(self, md, lam, t, e, anker=None) -> bool:
         neu = False
         for z, q in [(e.x, e.yobj), *e.pool]:
             if self.dazu(z, q):
-                md.addConstr(t <= self.ebene(np.rint(z), q, lam))
+                md.addConstr(t <= self.ebene(np.rint(z), q, lam, anker))
                 neu = True
         return neu
 
-    def strahl_schnitt(self, md, lam, t, sz) -> bool:
+    def strahl_schnitt(self, md, lam, t, sz, anker=None) -> bool:
         """Die Kopie, die den Rezessionsstrahl am stärksten verletzt, ist komponentenweise bekannt."""
         d = np.asarray(md.getAttr("UnbdRay", lam), float)
         z = (d > 0).astype(float)
@@ -85,37 +93,61 @@ class Schnitte:
         q = sz.rekurs_exakt(z)
         if not self.dazu(z, q):
             return False
-        md.addConstr(t <= self.ebene(z, q, lam))
+        md.addConstr(t <= self.ebene(z, q, lam, anker))
         return True
 
     def optimum(self, env, sz, start, zeitlimit: float):
         """Beidseitiges Zertifikat für h*; λ erreicht die untere Schranke."""
+        try:
+            return self._optimum(env, sz, start, zeitlimit)
+        except WiderspruechlicheHoehenschranken as fehler:
+            print(f"{fehler}. Höhen-LP mit ganzzahligen Ebenenkoeffizienten neu lösen.", flush=True)
+            # Historische Rekurswerte stammen aus Solves mit den damaligen
+            # Toleranzen. Prüfe jede Ebene, die den MILP-Zeugen unterschreitet.
+            grenze = fehler.unten - toleranz(fehler.unten)
+            for z, q in self.werte.items():
+                if q - self.theta + (self.x - z) @ fehler.punkt < grenze:
+                    self.werte[z] = sz.rekurs_exakt(np.asarray(z, float), zeitlimit)
+            return self._optimum(env, sz, fehler.punkt, zeitlimit, stabil=True)
+
+    def _optimum(self, env, sz, start, zeitlimit, *, stabil=False):
         best, _, e = self.pruefe(sz, start, zeitlimit)
         punkt = np.asarray(start, float).copy()
-        md, lam, t = self.lp(env)
+        # t bezeichnet die Höhe an der gerundeten Ecke. Der Korrekturterm
+        # in der Zielfunktion verlegt die Auswertung zurück an den echten Anker.
+        anker = np.rint(self.x) if stabil else self.x
+        md, lam, t = self.lp(env, anker)
         try:
-            self.trenne(md, lam, t, e)
-            md.setObjective(t, GRB.MAXIMIZE)
+            if stabil:
+                md.Params.Method = 0
+                md.Params.NumericFocus = 3
+                md.Params.Quad = 1
+                md.Params.Presolve = 0
+            self.trenne(md, lam, t, e, anker)
+            md.setObjective(t + gp.LinExpr((self.x - anker).tolist(), lam), GRB.MAXIMIZE)
             for _ in range(MAX_SCHRITTE):
                 md.optimize()
                 if md.Status == GRB.UNBOUNDED:
-                    if not self.strahl_schnitt(md, lam, t, sz):
+                    if not self.strahl_schnitt(md, lam, t, sz, anker):
                         raise RuntimeError("Unbeschränkter Höhen-LP ohne neuen Schnitt")
                     continue
                 if md.Status != GRB.OPTIMAL:
                     raise RuntimeError(f"Höhen-LP: Gurobi-Status {md.Status}")
                 oben = float(md.ObjVal)
-                if oben < best - toleranz(oben):
-                    raise RuntimeError(f"Widersprüchliche Höhenschranken {best} und {oben}")
-                if oben - best <= toleranz(oben):
+                tol = toleranz(oben)
+                if oben < best - tol:
+                    raise WiderspruechlicheHoehenschranken(best, oben, punkt)
+                if oben - best <= tol:
                     return best, max(best, oben), punkt
                 p = np.asarray(md.getAttr("X", lam))
                 lo, _, e = self.pruefe(sz, p, zeitlimit)
                 if lo > best:
                     best, punkt = lo, p
-                if oben - best <= toleranz(oben):
+                if oben < best - tol:
+                    raise WiderspruechlicheHoehenschranken(best, oben, punkt)
+                if oben - best <= tol:
                     return best, max(best, oben), punkt
-                if not self.trenne(md, lam, t, e):
+                if not self.trenne(md, lam, t, e, anker):
                     raise RuntimeError(f"Höhenzertifikat stagniert bei [{best}, {oben}]")
             raise RuntimeError("Höhenzertifikat: Schrittlimit erreicht")
         finally:
