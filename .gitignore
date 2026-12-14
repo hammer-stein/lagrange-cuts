@@ -121,6 +121,29 @@
 /BDD3/SSLP/netz_sslp/netz13/*/zwischen/
 /BDD3/SSLP/netz_sslp/netz13/*/vorhersagen/
 
+# Funktionsanalyse: nur Auswertungen und verdichtete Ergebnisse übernehmen
+!/BDD3/SSLP/netz_sslp/AUFTRAG_ANALYSE_FUNKTION.md
+!/BDD3/SSLP/netz_sslp/analyse_funktion.py
+!/BDD3/SSLP/netz_sslp/analyse_funktion_dual.py
+!/BDD3/SSLP/netz_sslp/analyse_funktion_bilder.py
+!/BDD3/SSLP/netz_sslp/analyse_funktion/
+/BDD3/SSLP/netz_sslp/analyse_funktion/*
+!/BDD3/SSLP/netz_sslp/analyse_funktion/BERICHT.md
+!/BDD3/SSLP/netz_sslp/analyse_funktion/*.png
+!/BDD3/SSLP/netz_sslp/analyse_funktion/boxen_oben/
+!/BDD3/SSLP/netz_sslp/analyse_funktion/boxen_exakt/
+!/BDD3/SSLP/netz_sslp/analyse_funktion/ystern/
+!/BDD3/SSLP/netz_sslp/analyse_funktion/rauschen/
+!/BDD3/SSLP/netz_sslp/analyse_funktion/_rauch_mac/
+/BDD3/SSLP/netz_sslp/analyse_funktion/*/*
+!/BDD3/SSLP/netz_sslp/analyse_funktion/boxen_oben/gen*.npz
+!/BDD3/SSLP/netz_sslp/analyse_funktion/boxen_exakt/gen*.npz
+!/BDD3/SSLP/netz_sslp/analyse_funktion/ystern/gen*.npz
+!/BDD3/SSLP/netz_sslp/analyse_funktion/rauschen/gen*.npz
+!/BDD3/SSLP/netz_sslp/analyse_funktion/_rauch_mac/BERICHT.md
+!/BDD3/SSLP/netz_sslp/analyse_funktion/_rauch_mac/*.png
+/BDD3/SSLP/netz_sslp/analyse_funktion/**/*.tmp.*
+
 !/BDD3/SSLP/mittel_cuts/
 /BDD3/SSLP/mittel_cuts/laeufe/*_rauch*/
 
