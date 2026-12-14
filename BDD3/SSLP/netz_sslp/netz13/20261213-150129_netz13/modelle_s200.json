@@ -1,0 +1,11 @@
+{
+ "szen": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/szen_ohne_e3_alle.npz"
+ },
+ "kern": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/kern_alle.npz"
+ },
+ "k37": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/k37_alle.npz"
+ }
+}

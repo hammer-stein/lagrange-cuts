@@ -1,0 +1,6 @@
+Ridge-Vorschlag: 3850 Vorschläge in 195 Aufrufen, 609.4 s (auf der Wirtsuhr), gekappt 0
+fertig: LB -288.45751265764216, Iterationen 190, Abbruch zeit, Zeit 3600 s, Wandzeit 3606 s
+Master-Zeilen gesichert: 5342
+Stand [0.25] (Lücke 0.86 %, 5161 Zeilen, Wirt 2618 s): optimal nach 85 s, 245 Knoten
+Stand [0.5] (Lücke 0.98 %, 5057 Zeilen, Wirt 2197 s): optimal nach 94 s, 345 Knoten
+Stand [1.0] (Lücke 1.34 %, 4909 Zeilen, Wirt 1703 s): optimal nach 742 s, 1598 Knoten
