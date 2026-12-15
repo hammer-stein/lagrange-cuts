@@ -61,6 +61,9 @@
 /BDD3/SSLP/netz_sslp/ridge_daten/*_rauch*/
 !/BDD3/SSLP/netz_sslp/NACHTLAUF_PLAN.md
 !/BDD3/SSLP/netz_sslp/AUFTRAG_NACHT.md
+!/BDD3/SSLP/netz_sslp/hoehe.py
+!/BDD3/SSLP/netz_sslp/hoehe_torch.py
+!/BDD3/SSLP/netz_sslp/nacht_t.py
 !/BDD3/SSLP/netz_sslp/nacht/
 /BDD3/SSLP/netz_sslp/nacht/**/*_rauch*/
 !/BDD3/SSLP/netz_sslp/nlrb_daten.py

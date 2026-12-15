@@ -452,7 +452,8 @@ def auftrag(arm: str, name: str, zeit: float, bnc_limit: float, orakel_pool: int
         kenn = arm[len(RIDGE):] if ridge_arm(arm) else arm[len(NETZ):]
         a.update(konfig=k, modell=_modellpfad(modelle[kenn], name))
         if netz_arm(arm):
-            a.update(netz_art=kenn, start_modell=_modellpfad(modelle[kenn], name, "start_modell"))
+            # Nachtlauf Block O (15.12.): weitere Modelle derselben Art als Arm NETZ + "<art>_<kennung>"
+            a.update(netz_art=kenn.split("_")[0], start_modell=_modellpfad(modelle[kenn], name, "start_modell"))
     elif arm.startswith(("reih", "zykl")):          # NLrb ohne Ende bei 1 % (kein z*), sonst wie im Lauf |S| = 200
         k = konfig(arm, zeit)
         k.update(wand_max=WAND_MAX, orakel_pool=orakel_pool)
