@@ -219,8 +219,24 @@ def boxen_oben(aus, name, i, a):
     v = vorher(aus, "orakel", name, i)
     h = float(v["h_lo"])
     schnitte = Schnitte(x, th, v["zeilen"])
-    box = schnitte.boxen(umgebung(), h, EPS)
     lam = v["lam_opt"]
+    # WS08-Korrektur 2: Historische Rekurswerte stammen aus Solves mit den damaligen
+    # Toleranzen (z. B. −634,0000016 statt −634). Jede Ebene, die bei der zertifizierten
+    # Lösung unter h − tol liegt, wird wie in L1 (Fix 7513321) exakt nachgerechnet.
+    grenze = h - toleranz(h)
+    verdaechtig = [z for z, q in schnitte.werte.items()
+                   if q - schnitte.theta + (schnitte.x - np.asarray(z, float)) @ lam < grenze]
+    if verdaechtig:
+        from netz_sslp.analyse_funktion_dual import genau
+        sz = szenario(instanz(name), s, exakt=False)
+        try:
+            genau(sz)
+            for z in verdaechtig:
+                schnitte.werte[z] = sz.rekurs_exakt(np.asarray(z, float), a.milp_limit)
+        finally:
+            szenario_schliessen(sz)
+        print(f"boxen_oben {name}/{i}: {len(verdaechtig)} Rekurswerte exakt nachgerechnet", flush=True)
+    box = schnitte.boxen(umgebung(), h, EPS)
     # Zertifizierte Lösung des unnormierten Problems muss in der äußeren Box liegen.
     if np.any(lam < box[0, :, 0] - toleranz(h)) or np.any(lam > box[0, :, 1] + toleranz(h)):
         raise RuntimeError("Zertifizierte Lösung liegt außerhalb der äußeren Box")
