@@ -1,0 +1,71 @@
+{
+ "instanz": "sslp2_30_70_200",
+ "arm": "reih_zent_b0.05_netz_szen",
+ "zs": -565.6199877987835,
+ "t_ref": 7200.0,
+ "quelle": "gesamtzeit\\laeufe\\20261214-133813_s200_netz2\\reih_zent_b0.05_netz_szen\\sslp2_30_70_200",
+ "staende": [
+  {
+   "n": 4192,
+   "zeit": 2504.1085679531097,
+   "lb": -572.6731182619014,
+   "i": 151,
+   "ziele": [
+    "L1.25"
+   ],
+   "phase": null,
+   "luecke": 1.2469733416894402,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 4129,
+   "zeit": 2273.9397444725037,
+   "lb": -573.2793098674066,
+   "i": 139,
+   "ziele": [
+    0.25,
+    0.35
+   ],
+   "phase": 7,
+   "luecke": 1.3541462879398491,
+   "quelle": true,
+   "optimal": false,
+   "zeit_bnc": 3600.112987279892,
+   "limit": null,
+   "bnc_knoten": 4686
+  },
+  {
+   "n": 4035,
+   "zeit": 1998.1323595046997,
+   "lb": -574.0995312552842,
+   "i": 124,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.4991590890379247,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 3992,
+   "zeit": 1869.0408470630646,
+   "lb": -574.6966753127114,
+   "i": 119,
+   "ziele": [
+    0.5,
+    0.75
+   ],
+   "phase": 6,
+   "luecke": 1.6047324546028612,
+   "quelle": true,
+   "optimal": false,
+   "zeit_bnc": null,
+   "limit": null,
+   "bnc_knoten": null
+  }
+ ]
+}
