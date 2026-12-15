@@ -268,8 +268,17 @@ class Schnitte:
                          np.where(offen, np.inf, differenz)), axis=-1)
 
     def endpunkt(self, md, lam, t, sz, j, richtung, zeitlimit):
+        ohne_warmstart = False
         for _ in range(MAX_SCHRITTE):
             md.optimize()
+            if md.Status in (GRB.INFEASIBLE, GRB.INF_OR_UNBD) and not ohne_warmstart:
+                # WS08-Korrektur 1: Der Warmstart aus der vorigen Richtung kann bei
+                # einem dünnen Zulässigkeitsband (Niveau knapp unter h*) fälschlich
+                # Unzulässigkeit melden. Einmal ohne Basis neu lösen; bleibt das LP
+                # unzulässig, bricht der Lauf wie bisher ab.
+                md.reset()
+                ohne_warmstart = True
+                continue
             if md.Status == GRB.UNBOUNDED:
                 if sz is None:
                     return richtung * np.inf
