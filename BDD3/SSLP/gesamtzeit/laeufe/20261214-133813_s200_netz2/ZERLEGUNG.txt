@@ -1,0 +1,37 @@
+Lauf 20261214-133813_s200_netz2, Stufe 6, KP 0,5 %
+
+Median je Arm:
+netz_szen    gelöst 10/12  T   2285  wirt  1190  vorschl  11.5  MILPs-Zeit  1147  B&C   465  Phasen   6  MILPs  1105  ms/MILP  1101
+ridge_kern   gelöst  9/12  T   1933  wirt  1185  vorschl  11.8  MILPs-Zeit  1140  B&C   451  Phasen   6  MILPs  1100  ms/MILP  1140
+ridge_k37    gelöst  9/12  T   2446  wirt  1376  vorschl 194.6  MILPs-Zeit  1155  B&C   516  Phasen   5  MILPs  1000  ms/MILP  1155
+lg           gelöst  8/12  T   3039  wirt  1518  vorschl   0.0  MILPs-Zeit  1470  B&C   608  Phasen   7  MILPs  1397  ms/MILP  1051
+
+SGM nur Wirt bis Stand: {'netz_szen': 1172, 'ridge_kern': 1149, 'ridge_k37': 1326, 'lg': 1362}
+SGM Wirt ohne Vorschlag: {'netz_szen': 1160, 'ridge_kern': 1137, 'ridge_k37': 1130, 'lg': 1362}
+
+je Instanz T (s; * = nicht gelöst):
+                     netz_szen  ridge_kern   ridge_k37          lg
+sslp1_50_40_200          2576        1964        2601        2624 
+sslp2_50_40_200          2013        1902        2291        2648 
+sslp3_50_40_200          1072        1179        1075        1012 
+sslp1_40_50_200          3537        3423        3686        7200*
+sslp2_40_50_200          7200*       7200*       7200*       7200*
+sslp3_40_50_200          1317        1239        1578        1850 
+sslp1_30_70_200          2556        7200*       3599        4991 
+sslp2_30_70_200          7200*       7200*       7200*       7200*
+sslp3_30_70_200          1706        1852        1804        3430 
+sslp1_20_100_200          801         889         992         903 
+sslp2_20_100_200         1278        1272        1476        1488 
+sslp3_20_100_200         3391        3748        7200*       7200*
+
+netz_szen / lg: 0.736; ohne Vorschlagszeit beider 0.732; nur beide gelöst (8) 0.758
+  Leave-one-out: sslp1_50 0.717, sslp2_50 0.734, sslp3_50 0.712, sslp1_40 0.764, sslp2_40 0.716, sslp3_40 0.738, sslp1_30 0.761, sslp2_30 0.716, sslp3_30 0.763, sslp1_20 0.724, sslp2_20 0.726, sslp3_20 0.767
+  Bootstrap 5/50/95 %: [0.636 0.738 0.85 ]; P(≤ 0,75) 0.57, P(≤ 0,90) 0.99, P(> 1) 0.00
+
+netz_szen / ridge_kern: 0.921; ohne Vorschlagszeit beider 0.920; nur beide gelöst (9) 1.005
+  Leave-one-out: sslp1_50 0.892, sslp2_50 0.909, sslp3_50 0.922, sslp1_40 0.911, sslp2_40 0.914, sslp3_40 0.909, sslp1_30 1.004, sslp2_30 0.914, sslp3_30 0.921, sslp1_20 0.922, sslp2_20 0.913, sslp3_20 0.922
+  Bootstrap 5/50/95 %: [0.78  0.928 1.038]; P(≤ 0,75) 0.02, P(≤ 0,90) 0.34, P(> 1) 0.19
+
+ridge_kern / lg: 0.799; ohne Vorschlagszeit beider 0.795; nur beide gelöst (7) 0.789
+  Leave-one-out: sslp1_50 0.804, sslp2_50 0.807, sslp3_50 0.773, sslp1_40 0.838, sslp2_40 0.783, sslp3_40 0.812, sslp1_30 0.758, sslp2_30 0.783, sslp3_30 0.829, sslp1_20 0.784, sslp2_20 0.795, sslp3_20 0.831
+  Bootstrap 5/50/95 %: [0.684 0.799 0.932]; P(≤ 0,75) 0.25, P(≤ 0,90) 0.89, P(> 1) 0.01

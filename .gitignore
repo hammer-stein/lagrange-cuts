@@ -59,6 +59,10 @@
 !/BDD3/SSLP/netz_sslp/ridge_daten/
 /BDD3/SSLP/netz_sslp/ridge_daten/*_probe*/
 /BDD3/SSLP/netz_sslp/ridge_daten/*_rauch*/
+!/BDD3/SSLP/netz_sslp/NACHTLAUF_PLAN.md
+!/BDD3/SSLP/netz_sslp/AUFTRAG_NACHT.md
+!/BDD3/SSLP/netz_sslp/nacht/
+/BDD3/SSLP/netz_sslp/nacht/**/*_rauch*/
 !/BDD3/SSLP/netz_sslp/nlrb_daten.py
 !/BDD3/SSLP/netz_sslp/AUFTRAG_NLRB_DATEN.md
 !/BDD3/SSLP/netz_sslp/nlrb_daten/

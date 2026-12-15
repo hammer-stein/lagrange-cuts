@@ -334,3 +334,44 @@ Was daraus folgt (Vorschlag):
 
 **Entscheid (Nutzer, 14.12.):** Der Lauf auf |S| = 200 ist vorbereitet. Arme: Netz 2, Kern-Ridge als Kostenkontrolle, K37
 und Lbb. Regeln stehen im PROTOKOLL unter „Lauf |S| = 200“, der Auftrag in `netz_sslp/AUFTRAG_NETZ13_S200.md`.
+
+## Ergebnis |S| = 200 (WS08, 14.12.) und Folgerungen
+
+**G1 ist erfüllt:** NLrb-Netz 2 / Lbb 0,737, 9 / 1. Damit schlägt NLrb mit einem gelernten Vorschlag ohne Orakel Lbb
+nach der vorab festgelegten Hauptregel. In der Richtung ist das fest (Bootstrap nie über 1), an der Schwelle 0,75 knapp.
+
+Die **Zuschreibung ist nicht erfüllt** (Netz 2 / Kern-Ridge 0,921, 5 / 5). Ohne eine einzige Instanz liegen beide
+gleichauf (1,004). Der Kern-Ridge, gleich billig, steht gegen Lbb bei 0,80. E3 bringt auch hier nichts.
+
+Folgerungen (Vorschlag):
+1. **Vorschlag des Verfahrens = Kern-Ridge (Kern + E7, Ziel λ*)**, nach dem Leitprinzip Einfachheit. Netz 2 ist nicht
+   nachweisbar besser und braucht torch, Training und mehr Parameter. Netz 2 bleibt als Alternative im Conceptpool.
+2. **E3 entfällt endgültig** (vgl. Funktionsanalyse).
+3. **Bestätigung auf frischen Daten** vor jeder Aussage im Paper (Regel: Ablation und frische Daten), vorab festgelegt:
+   - neue |S|-200-Instanzen, z. B. 12 gen-Instanzen mit neuen Saaten;
+   - Arme NLrb-Kern-Ridge und Lbb, bindend G1;
+   - Netz 2 nur beschreibend.
+4. **Die Abbruchregel bei |S| = 200 ist ein offener Hebel.** Am 0,5-%-Stand bleiben Lücken von 1,1–3,9 %; zwei
+   Instanzen löst kein Verfahren. Ein Thema für später, nicht für die Bestätigung.
+
+**Entscheid (Nutzer, 14.12.):** Wir bleiben bei **Netz 2**, nicht beim Kern-Ridge (Folgerung 1 oben ist damit hinfällig).
+Bevor es weitergeht, wird die Funktionsanalyse abgewartet, die gerade auf der WS08 läuft
+(`netz_sslp/AUFTRAG_ANALYSE_FUNKTION.md`). Danach werden die möglichen Erweiterungen auf Netz 2 angewandt und getestet.
+
+**RLS zum Vergleich (beschreibend):** Im Lauf vom 07.12. (`gesamtzeit/laeufe/20261207-205547_gesamtzeit`) lief RLS auf
+denselben 12 Instanzen, mit gleichem Rechner und gleichen Limits, aber einer älteren Fassung des Treibers und unter
+anderer Last.
+
+| RLS | SGM (s) | gelöst | Netz 2 / RLS direkt | über Lbb-Brücke |
+|---|--:|--:|--:|--:|
+| mit KP 0,5 % | 2.924 | 10/12 | 0,78 (9/12 schneller) | 0,68 |
+| mit KP 0,25 % (KP*) | 2.771 | 12/12 | 0,83 | 0,72 |
+| wie veröffentlicht (C&L-Frühabbruch) | 3.668 | 11/12 | 0,62 | 0,54 |
+
+Die Lbb-Brücke rechnet mit der Drift von Lbb zwischen den Läufen: Lbb war am 14.12. 1,15-mal so langsam wie am 07.12.
+(je Instanz 1,00–1,53). Für einen belastbaren Vergleich müsste RLS im selben Lauf mitlaufen.
+
+**Vorgemerkt (Nutzer, 14.12.):** Der zweite Kopf „Switch“ (`today/concept.md` §4, Wechsel von der Wurzel zu B&C statt
+KP 0,5 %) ist heißer Kandidat mit großem Potential. Begründung: Auf |S| = 200 entscheidet der B&C die Einzelfälle,
+die Güte des Vorschlags dagegen hängt bei allen Lernern auf dem Niveau von K37 fest. Alles Weitere wird zuerst über
+die laufenden Läufe zu §0 geklärt (Funktionsanalyse auf der WS08).

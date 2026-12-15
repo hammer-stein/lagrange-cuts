@@ -859,3 +859,32 @@ Tests.
 
 **Mac-Rauchtest (14.12., sslp1_20_100_200, 90 s Wirt, Probemodelle):** 4/4 Rückgabe 0. Die Vorschlagszeit liegt bei
 Netz 2 und Kern-Ridge bei 0,06 der Wirtszeit, bei K37 bei 0,25.
+
+### Ergebnis Lauf |S| = 200 (WS08, `gesamtzeit/laeufe/20261214-133813_s200_netz2`, 3,5 h, 48/48 Rückgabe 0)
+
+Gesamtzeit bei KP 0,5 % (SGM; gelöst): Netz 2 2.288 s (10/12), Kern-Ridge 2.485 s (9/12), K37 2.674 s (9/12),
+Lbb 3.108 s (8/12). Die Prüfungen sind bestanden: Optimalwerte bis 4,9e-9 gleich, Lastfaktoren 0,99–1,05.
+Endmodelle: Netz 2 mit 3 Epochen; σ außerhalb der Stichprobe in Runde ≥ 4 bei Netz 2 0,383, beim Kern-Ridge 0,375.
+
+**Bindend:**
+- **G1 erfüllt:** NLrb-Netz 2 / Lbb 0,737, 9 schneller, 1 langsamer, 2 gleich (beide nicht gelöst), größtes
+  Einzelverhältnis 1,06.
+- **Kein Schaden.**
+- **Zuschreibung nicht erfüllt:** Netz 2 / Kern-Ridge 0,921, 5 / 5. Ein Beitrag der Architektur ist nicht nachgewiesen.
+
+**Zerlegung (beschreibend, `gesamtzeit/zerlegung_netz13.py`, Ausgabe `ZERLEGUNG.txt` im Laufordner):**
+- **G1 ist in der Richtung fest, an der Schwelle knapp.**
+  - Leave-one-out 0,71–0,77; bei 5 von 12 ausgelassenen Instanzen läge das Verhältnis über 0,75.
+  - Bootstrap 90 %: 0,64–0,85, P(≤ 0,75) = 0,57, P(> 1) = 0.
+  - Lbb ist viermal nicht gelöst und wird dort mit 7.200 s gekappt. Die Kappung begünstigt also eher Lbb.
+- **Woher der Vorsprung gegen Lbb kommt:** Bis zum Stand braucht NLrb weniger Phasen (6 gegen 7) und weniger MILPs
+  (Median 1.105 gegen 1.397), bei gleichem Preis je MILP. Der B&C ist kürzer (465 s gegen 608 s).
+- **Zuschreibung hängt an einer Instanz.**
+  - Ohne sslp1_30_70_200 steht Netz 2 / Kern-Ridge bei 1,004, auf den 9 von beiden gelösten Instanzen bei 1,005.
+  - Dort hält der Kern-Ridge schon am 1-%-Stand an (Lücke 1,71 %) und verfehlt im B&C das Limit. Netz 2 löst bei
+    1,64 % in 1.652 s.
+  - In Wirtszeit sind beide gleich (SGM 1.172 s gegen 1.149 s).
+- **E3 bringt auch auf |S| = 200 nichts.** K37 zahlt bis zum Stand im Median 195 s für den Vorschlag. Ohne diese Zeit
+  ist seine Wirtszeit gleich der der billigen Arme (SGM 1.130 s gegen 1.137–1.160 s).
+- **Zwei Instanzen löst kein Arm:** sslp2_40_50_200 und sslp2_30_70_200. Am 0,5-%-Stand liegen die Lücken dort bei
+  1,1–3,9 %, und der B&C stößt ans Limit.
