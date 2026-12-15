@@ -25,6 +25,13 @@ class WiderspruechlicheHoehenschranken(RuntimeError):
         self.punkt = punkt
 
 
+class Hoehenschrittlimit(RuntimeError):
+    def __init__(self, unten, oben, punkt, stabil):
+        super().__init__(f"Höhenzertifikat: Schrittlimit erreicht bei [{unten}, {oben}]")
+        self.punkt = punkt
+        self.stabil = stabil
+
+
 class Schnitte:
     """Q-Werte zulässiger Kopien z geben obere Ebenen t ≤ Q(z) − θ + (x−z)ᵀλ.
 
@@ -84,10 +91,12 @@ class Schnitte:
                 neu = True
         return neu
 
-    def strahl_schnitt(self, md, lam, t, sz, anker=None) -> bool:
+    def strahl_schnitt(self, md, lam, t, sz, anker=None, feste=None) -> bool:
         """Die Kopie, die den Rezessionsstrahl am stärksten verletzt, ist komponentenweise bekannt."""
         d = np.asarray(md.getAttr("UnbdRay", lam), float)
         z = (d > 0).astype(float)
+        if feste is not None:
+            z[feste] = self.x[feste]
         # Jede binäre Kopie ist dank Überlauf zulässig. Eine genaue Rekurslösung
         # liefert eine engere Ebene als eine beliebige zulässige Zuordnung.
         q = sz.rekurs_exakt(z)
@@ -98,6 +107,20 @@ class Schnitte:
 
     def optimum(self, env, sz, start, zeitlimit: float):
         """Beidseitiges Zertifikat für h*; λ erreicht die untere Schranke."""
+        try:
+            return self._optimum_mit_ersatz_lp(env, sz, start, zeitlimit)
+        except Hoehenschrittlimit as fehler:
+            feste = (self.x == 0) | (self.x == 1)
+            if feste.any():
+                print(f"{fehler}. Höhenproblem auf der Ankerfläche neu lösen "
+                      f"({np.count_nonzero(~feste)} freie Koordinaten).", flush=True)
+                return self._optimum_auf_flaeche(env, sz, fehler.punkt, zeitlimit, feste)
+            if fehler.stabil:
+                raise
+            print(f"{fehler}. Höhen-LP mit ganzzahligen Ebenenkoeffizienten neu lösen.", flush=True)
+            return self._optimum(env, sz, fehler.punkt, zeitlimit, stabil=True)
+
+    def _optimum_mit_ersatz_lp(self, env, sz, start, zeitlimit):
         try:
             return self._optimum(env, sz, start, zeitlimit)
         except WiderspruechlicheHoehenschranken as fehler:
@@ -110,7 +133,49 @@ class Schnitte:
                     self.werte[z] = sz.rekurs_exakt(np.asarray(z, float), zeitlimit)
             return self._optimum(env, sz, fehler.punkt, zeitlimit, stabil=True)
 
-    def _optimum(self, env, sz, start, zeitlimit, *, stabil=False):
+    def _optimum_auf_flaeche(self, env, sz, start, zeitlimit, feste):
+        # Jede konvexe Darstellung von x verwendet an Randkoordinaten nur
+        # Kopien mit z_j = x_j. Die optimale Höhe auf dieser Fläche bleibt h*.
+        zeilen = self.zeilen()
+        kopien = zeilen[:, :-1]
+        auf_flaeche = np.all(kopien[:, feste] == self.x[feste], axis=1)
+        schnitte = Schnitte(self.x, self.theta, zeilen[auf_flaeche])
+        punkt = start.copy()
+        punkt[feste] = 0.0
+        variablen = [sz.lx[j] for j in np.flatnonzero(feste)]
+        lb = sz.lagr.getAttr("LB", variablen)
+        ub = sz.lagr.getAttr("UB", variablen)
+        werte = self.x[feste].tolist()
+        try:
+            sz.lagr.setAttr("LB", variablen, werte)
+            sz.lagr.setAttr("UB", variablen, werte)
+            unten, oben, punkt = schnitte._optimum(env, sz, punkt, zeitlimit, stabil=True, feste=feste)
+        finally:
+            sz.lagr.setAttr("LB", variablen, lb)
+            sz.lagr.setAttr("UB", variablen, ub)
+
+        # Für Kopien außerhalb der Fläche zahlt jede abweichende Koordinate
+        # mindestens den Aufschlag. Q_s und der freie lineare Term sind nach unten
+        # beschränkt. So gilt die gefundene Höhe auch am vollen Szenario.
+        frei = punkt[~feste]
+        x_frei = self.x[~feste]
+        linear_min = np.minimum(frei * x_frei, frei * (x_frei - 1)).sum()
+        q_min = sz.inst.szenario_untergrenze(sz.s)
+        aufschlag = max(0.0, unten + self.theta - q_min - linear_min) + 1.0
+        punkt[feste] = aufschlag * (2 * self.x[feste] - 1)
+        unten, _, e = self.pruefe(sz, punkt, zeitlimit)
+        tol = toleranz(oben)
+        if oben < unten - tol:
+            raise WiderspruechlicheHoehenschranken(unten, oben, punkt)
+        if oben - unten > tol:
+            raise RuntimeError(f"Höhenzertifikat nach Prüfung im vollen Modell offen bei [{unten}, {oben}]")
+        for z, q in schnitte.werte.items():
+            self.dazu(z, q)
+        for z, q in [(e.x, e.yobj), *e.pool]:
+            self.dazu(z, q)
+        return unten, max(unten, oben), punkt
+
+    def _optimum(self, env, sz, start, zeitlimit, *, stabil=False, feste=None):
         best, _, e = self.pruefe(sz, start, zeitlimit)
         punkt = np.asarray(start, float).copy()
         # t bezeichnet die Höhe an der gerundeten Ecke. Der Korrekturterm
@@ -118,6 +183,9 @@ class Schnitte:
         anker = np.rint(self.x) if stabil else self.x
         md, lam, t = self.lp(env, anker)
         try:
+            if feste is not None:
+                for j in np.flatnonzero(feste):
+                    lam[j].LB = lam[j].UB = 0.0
             if stabil:
                 md.Params.Method = 0
                 md.Params.NumericFocus = 3
@@ -125,10 +193,11 @@ class Schnitte:
                 md.Params.Presolve = 0
             self.trenne(md, lam, t, e, anker)
             md.setObjective(t + gp.LinExpr((self.x - anker).tolist(), lam), GRB.MAXIMIZE)
+            oben = float("inf")
             for _ in range(MAX_SCHRITTE):
                 md.optimize()
                 if md.Status == GRB.UNBOUNDED:
-                    if not self.strahl_schnitt(md, lam, t, sz, anker):
+                    if not self.strahl_schnitt(md, lam, t, sz, anker, feste):
                         raise RuntimeError("Unbeschränkter Höhen-LP ohne neuen Schnitt")
                     continue
                 if md.Status != GRB.OPTIMAL:
@@ -149,7 +218,7 @@ class Schnitte:
                     return best, max(best, oben), punkt
                 if not self.trenne(md, lam, t, e, anker):
                     raise RuntimeError(f"Höhenzertifikat stagniert bei [{best}, {oben}]")
-            raise RuntimeError("Höhenzertifikat: Schrittlimit erreicht")
+            raise Hoehenschrittlimit(best, oben, punkt, stabil)
         finally:
             md.dispose()
 

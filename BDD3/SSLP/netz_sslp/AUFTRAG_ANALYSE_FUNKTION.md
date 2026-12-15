@@ -98,11 +98,13 @@ Alternativ führt `alle` die gleichen Modi mit einem Worker-Pool nach dem andere
 
 Fortschritt je Modus in `fortschritt.jsonl` und bei Parallelphasen zusätzlich in `stdout.log` und `stderr.log` nachsehen. Fehlgeschlagene Modi mit denselben Parametern einzeln neu starten. Fertige Zustandsdateien werden übersprungen. Höchstens drei lokale Korrekturen bei Ablaufabbrüchen, jede mit Fehler, Änderung und erneutem Prüfresultat protokollieren. Bei mathematischen Prüfungsfehlern, unzertifizierten Boxendpunkten oder nötigen Änderungen an Eingaben, Daten, Prüfgrenzen oder Methoden anhalten und berichten. Keine laufenden Teilprozesse doppelt starten.
 
-### Wiederanlauf nach dem L1-Abbruch bei gen108/1476
+### Wiederanlauf nach einem L1-Abbruch
 
 Nach `git pull --ff-only` Phase 2 mit derselben Konfiguration und demselben `--aus` fortsetzen. Der Wiederanlauf verwendet die vorhandenen L1-Dateien weiter und berechnet die offenen Zustände.
 
 Bei widersprüchlichen Höhenschranken prüft der Code verdächtige Rekurswerte nach und löst den Höhen-LP einmal neu. Die Ebenen werden an einer binären Ecke formuliert. Eine lineare Korrektur in der Zielfunktion verlegt die Höhenmessung zurück an den ursprünglichen Anker. Die Zertifikatstoleranz bleibt gleich. Ein erneuter Widerspruch stoppt den Lauf. Der gemeldete Widerspruch wurde am Mac für denselben Zustand nachgestellt. Der Ersatz-LP lieferte eine Höhenspanne unter 1e-6 und L2 berechnete daraus die Boxen.
+
+Beim Schrittlimit nutzt der Wiederholungsversuch die Würfelfläche des Ankers. Koordinaten, die auf 0 oder 1 liegen, werden auf diesen Wert fixiert. Jede konvexe Darstellung des Ankers verwendet dort ausschließlich übereinstimmende Kopien. Die so berechnete obere Höhenschranke gilt deshalb für das vollständige Problem. Die gefundene Steigung wird auf das vollständige Szenario übertragen, und ein MILP prüft ihre untere Höhenschranke mit der bisherigen Toleranz. Am Zustand `gen111_50_40_50/990` ergab dieser Weg nach einem erzwungenen Schrittlimit auf dem Mac ein geschlossenes Intervall bei rund 0,0010568691. L2 berechnete die vier Boxen für alle 50 Anlagen.
 
 ## Phase 3 · Übergabe
 
