@@ -27,6 +27,8 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import time
@@ -46,10 +48,23 @@ from netz_sslp import hoehe as H  # noqa: E402
 NACHT = SSLP / "netz_sslp" / "nacht"
 NETZ13 = SSLP / "netz_sslp/netz13/20261213-150129_netz13"
 FREIGABE = SSLP / "gesamtzeit/laeufe/20261213-184607_freigabe_netz13"
-ZELLEN = ["SU-A", "SU-B", "SU-C", "U-A", "U-B", "U-C"]
+# Zellen: <Ebene>-<Ziel><Parameter>; B: τ = Zahl/100 (innere Wahl zwischen 0,05 und 0,2), C: κ = Zahl/10
+ZELLEN = ["SU-A", "SU-B05", "SU-B20", "SU-C03", "SU-C10", "U-A", "U-B05", "U-B20", "U-C03", "U-C10",
+          "SPU-B05", "SPU-B20"]
+EBENEN = ("SU", "U", "SPU")
+ZIELE_T = ("A", "B", "C03", "C10")              # Reihenfolge = Einfachheit (Gleichstand → früheres)
 FALTEN = (0, 1, 2)
 TAU, KAPPA = 0.1, 0.5
-EPOCHEN = {"SU": 2, "U": 5}
+EPOCHEN = {"SU": 2, "U": 5, "SPU": 2}
+ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)$")
+
+
+def _teile(zelle: str) -> tuple[str, str, str, str]:
+    """(Ebene, Ziel, Zahl, Zusätze) wie `hoehe_torch.zelle_teile` (ohne torch)."""
+    g = ZELLE.match(zelle)
+    if not g:
+        raise ValueError(f"Zellname {zelle}")
+    return g.group(1), g.group(2), g.group(3) or "", g.group(4)
 BEZUG = ["szen_ohne_e3", "k37", "gnn", "kern", "lam_stern", "sigma0.1", "sigma0.3"]
 ONLINE = {"szen_ohne_e3": "reih_zent_b0.05_netz_szen", "k37": "reih_zent_b0.05_ridge_k37",
           "gnn": "reih_zent_b0.05_netz_gnn", "sigma0.1": "reih_zent_b0.05_s0.1"}
@@ -139,25 +154,26 @@ def zeitprobe(lauf: Path, prozesse: int, je: int = 30) -> dict:
     return aus
 
 
-def n_scharf(lauf: Path, prozesse: int, budget_s: float, runden: int) -> int:
-    """Regel (Auftrag): Nachschärfen je Training und Runde so, dass alle Runden zusammen ≤ budget_s Wandzeit MILP
-    brauchen, mit dem Mittel der Zeitprobe; zwischen 200 und 1.500."""
-    zp = json.loads((lauf / "zeitprobe.json").read_text(encoding="utf-8"))
-    jobs = len(ZELLEN) * len(FALTEN) * runden
-    n = int(budget_s * prozesse / max(zp["mittel"], 1e-3) / jobs)
-    return int(np.clip(n, 200, 1500))
-
-
 # ---------------------------------------------------------------- 3. Runden
+def _start(lauf: Path, zelle: str, f: int, netz: str) -> Path:
+    ebene = _teile(zelle)[0]
+    if ebene == "SPU":
+        return lauf / "sstrich" / "modelle" / f"szen_ohne_e3_F{f}.npz"
+    return NETZ13 / "modelle" / (f"szen_ohne_e3_F{f}.npz" if netz == "szen" else f"gnn_ohne_e3_F{f}.npz")
+
+
+def _kenn(zelle: str, netz: str, f: int, saat: int = 0) -> str:
+    return f"{zelle}_{netz}_F{f}" + (f"_s{saat}" if saat else "")
+
+
 def _torch(py: str, lauf: Path, zelle: str, f: int, runde: int, threads: int, nsch: int, netz: str = "szen",
            saat: int = 0, epochen: int | None = None) -> int:
-    ebene = zelle.split("-")[0]
-    start = NETZ13 / "modelle" / f"szen_ohne_e3_F{f}.npz" if netz == "szen" else NETZ13 / "modelle" / f"gnn_ohne_e3_F{f}.npz"
+    ebene = _teile(zelle)[0]
     cmd = [py, "-m", "netz_sslp.hoehe_torch", str(lauf), zelle, str(f), "--runde", str(runde), "--epochen",
-           str(epochen or EPOCHEN[ebene]), "--netz", netz, "--threads", str(threads), "--tau", str(TAU), "--kappa",
-           str(KAPPA), "--scharf", str(nsch), "--saat", str(saat), "--start", str(start)]
-    kenn = f"{zelle}_{netz}_F{f}" + (f"_s{saat}" if saat else "")
-    with open(lauf / "modelle" / f"{kenn}.log", "a", encoding="utf-8") as log:
+           str(EPOCHEN[ebene] if epochen is None else epochen), "--netz", netz, "--threads", str(threads), "--tau",
+           str(TAU), "--kappa", str(KAPPA), "--scharf", str(nsch), "--saat", str(saat), "--start",
+           str(_start(lauf, zelle, f, netz))]
+    with open(lauf / "modelle" / f"{_kenn(zelle, netz, f, saat)}.log", "a", encoding="utf-8") as log:
         return subprocess.call(cmd, cwd=SSLP, stdout=log, stderr=subprocess.STDOUT,
                                env=dict(os.environ, PYTHONUNBUFFERED="1"))
 
@@ -170,7 +186,7 @@ def _scharf_auswerten(lauf: Path, dateien: list[Path], prozesse: int) -> dict:
     for f in dateien:
         z = np.load(f)
         kenn = f.name.rsplit("_r", 1)[0]
-        c_ziel = kenn.split("_")[0].endswith("-C")
+        c_ziel = _teile(kenn.split("_")[0])[1] == "C"
         for k, u in zip(z["k"], z["u"]):
             m = int(d["m"][k])
             jobs.append((namen[d["inst"][k]], int(d["idx"][k]), _lam(u, d["sk"][k], m)[None], c_ziel, True,
@@ -222,31 +238,40 @@ def _scharf_auswerten(lauf: Path, dateien: list[Path], prozesse: int) -> dict:
                 median_s=float(np.median(sek)) if sek else 0.0)
 
 
-def runden(lauf: Path, py: str, zellen: list[str], runden_n: int, prozesse: int, threads: int, budget_s: float,
-           netz: str = "szen") -> None:
-    nsch = n_scharf(lauf, prozesse, budget_s, runden_n)
-    stand = lauf / "runden.jsonl"
+def runden(lauf: Path, py: str, aufgaben: list[tuple], plan: list[tuple], prozesse: int, threads: int,
+           stand_name: str = "runden.jsonl") -> None:
+    """aufgaben = [(zelle, falte, netz, saat)]; plan = [(epochen oder None, nachschärfen)] je Runde.
+    Je Runde alle Trainings parallel (torch), dann die exakten MILPs an ihren Vorschlägen (Cache, Masterpunkte)."""
+    stand = lauf / stand_name
     fertig = {json.loads(z)["runde"] for z in stand.read_text(encoding="utf-8").splitlines() if z.strip()} \
         if stand.exists() else set()
     parallel = max(1, prozesse // threads)
-    for r in range(1, runden_n + 1):
+    marke = stand_name.split(".")[0]
+    for r, (ep, nsch) in enumerate(plan, start=1):
         if r in fertig:
             continue
         t0 = time.time()
-        aufgaben = [(z, f) for z in zellen for f in FALTEN]
+        rr = r if marke == "runden" else 100 * (1 + sum(map(ord, marke)) % 90) + r      # eigene Rundennummer je Folge
         with ThreadPoolExecutor(parallel) as ex:
-            rc = list(ex.map(lambda zf: _torch(py, lauf, zf[0], zf[1], r, threads, nsch if r < runden_n else 0, netz),
-                             aufgaben))
+            rc = list(ex.map(lambda a: _torch(py, lauf, a[0], a[1], rr, threads, nsch, a[2], a[3], ep), aufgaben))
         if any(rc):
-            raise RuntimeError(f"Runde {r}: torch-Rückgaben {rc}")
+            raise RuntimeError(f"{stand_name} Runde {r}: torch-Rückgaben {rc}")
         t1 = time.time()
-        dateien = [p for p in (lauf / "scharf").glob(f"*_r{r}.npz") if np.load(p)["k"].size]
+        kenne = {_kenn(z, n, f, s) for z, f, n, s in aufgaben}
+        dateien = [p for p in (lauf / "scharf").glob(f"*_r{rr}.npz")
+                   if p.name.rsplit("_r", 1)[0] in kenne and np.load(p)["k"].size]
         info = _scharf_auswerten(lauf, dateien, prozesse) if dateien else dict(milps=0)
-        info.update(runde=r, nachschaerfen_je_training=nsch, torch_s=round(t1 - t0, 1),
-                    ende=dt.datetime.now().astimezone().isoformat(timespec="seconds"))
+        info.update(runde=r, epochen=ep, nachschaerfen_je_training=nsch, trainings=len(aufgaben),
+                    torch_s=round(t1 - t0, 1), ende=dt.datetime.now().astimezone().isoformat(timespec="seconds"))
         with open(stand, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(info) + "\n")
-        print(f"Runde {r}: {json.dumps(info)}", flush=True)
+        print(f"{stand_name} Runde {r}: {json.dumps(info)}", flush=True)
+
+
+def plan_haupt(lauf: Path, prozesse: int, budget_s: float, runden_n: int, n_trainings: int) -> list[tuple]:
+    zp = json.loads((lauf / "zeitprobe.json").read_text(encoding="utf-8"))
+    n = int(np.clip(budget_s * prozesse / max(zp["mittel"], 1e-3) / (n_trainings * max(runden_n - 1, 1)), 200, 1500))
+    return [(None, n)] * (runden_n - 1) + [(None, 0)]
 
 
 # ---------------------------------------------------------------- 4. Bewertung
@@ -270,7 +295,9 @@ def bezug_vorhersagen(lauf: Path, k: np.ndarray) -> dict:
         F, E, C, nk, grp = z["F"], z["E"], z["C"], z["n_kunden"], z["grp"]
     d = _daten(lauf)
     M = d["U"].shape[1]
-    out = {a: np.full((len(k), M), np.nan) for a in BEZUG}
+    sstr = lauf / "sstrich" / "modelle"
+    bezug = BEZUG + (["sstrich"] if (sstr / "szen_ohne_e3_F2.npz").exists() else [])
+    out = {a: np.full((len(k), M), np.nan) for a in bezug}
     pos = {int(kk): a for a, kk in enumerate(k)}
     fa = d["faltung"][d["inst"][k]]
     for f in FALTEN:
@@ -289,13 +316,16 @@ def bezug_vorhersagen(lauf: Path, k: np.ndarray) -> dict:
             Wg = W["gnn"]
             out["gnn"][a, :m] = N.gnn(Wg, Fk[:, Wg["meta_spalten"].astype(int)], E[ii, :nk[ii], :m].astype(float),
                                       C[ii, s, :nk[ii]].astype(float))
-        Ws = W["szen_ohne_e3"]
-        for g in np.unique(grp[sel]):
-            ks = np.flatnonzero(grp == g)
-            m = int(d["m"][ks[0]])
-            for kk, u in zip(ks, N.szen(Ws, F[ks, :m][:, :, Ws["meta_spalten"].astype(int)].astype(float), True)):
-                if int(kk) in pos:
-                    out["szen_ohne_e3"][pos[int(kk)], :m] = u
+        szen_arme = {"szen_ohne_e3": W["szen_ohne_e3"]}
+        if "sstrich" in out:
+            szen_arme["sstrich"] = N.laden(sstr / f"szen_ohne_e3_F{f}.npz")
+        for name, Ws in szen_arme.items():
+            for g in np.unique(grp[sel]):
+                ks = np.flatnonzero(grp == g)
+                m = int(d["m"][ks[0]])
+                for kk, u in zip(ks, N.szen(Ws, F[ks, :m][:, :, Ws["meta_spalten"].astype(int)].astype(float), True)):
+                    if int(kk) in pos:
+                        out[name][pos[int(kk)], :m] = np.clip(u, -float(Ws["meta_umax"]), float(Ws["meta_umax"]))
     for a, kk in enumerate(k):
         m, th = int(d["m"][kk]), float(d["theta"][kk])
         out["lam_stern"][a, :m] = d["U"][kk, :m]
@@ -308,59 +338,94 @@ def bezug_vorhersagen(lauf: Path, k: np.ndarray) -> dict:
     return out
 
 
-def bewerten(lauf: Path, py: str, prozesse: int, threads: int, zellen: list[str], netz: str = "szen",
-             max_zustaende: int = 0) -> None:
+def _vorhersage_laden(lauf: Path, py: str, zelle: str, netz: str, f: int, saat: int, threads: int) -> dict:
+    """{Zustand: u} der Testinstanzen der Faltung f (Vorhersage einmal rechnen, dann aus der Datei)."""
+    kenn = _kenn(zelle, netz, f, saat)
+    ziel = lauf / "bewertung" / f"vorhersage_{kenn}.npz"
+    if not ziel.exists():
+        rc = subprocess.call([py, "-m", "netz_sslp.hoehe_torch", str(lauf), zelle, str(f), "--netz", netz, "--threads",
+                              str(threads), "--saat", str(saat), "--vorhersage", str(ziel)], cwd=SSLP)
+        if rc:
+            raise RuntimeError(f"Vorhersage {kenn}: Rückgabe {rc}")
+    with np.load(ziel) as v:
+        return {int(kk): u for kk, u in zip(v["k"], v["u"])}
+
+
+def modelle_vorhanden(lauf: Path) -> dict:
+    """{(zelle, netz, saat): [falten]} aller trainierten Modelle."""
+    aus: dict[tuple, list] = {}
+    for q in (lauf / "modelle").glob("*.npz"):
+        teile = q.stem.split("_")
+        if len(teile) < 3 or not ZELLE.match(teile[0]):
+            continue
+        saat = int(teile[3][1:]) if len(teile) > 3 else 0
+        aus.setdefault((teile[0], teile[1], saat), []).append(int(teile[2][1:]))
+    return aus
+
+
+def innere_wahl(lauf: Path, ebene: str, zus: str = "", netz: str = "szen") -> dict:
+    """τ je Faltung: die B-Zelle (B05 oder B20) mit dem besseren gemeinsamen Prüfmaß (soft-min τ 0,1 auf den inneren
+    Prüfinstanzen, letzte Runde). {falte: zelle}."""
+    aus = {}
+    for f in FALTEN:
+        best, bw = None, -np.inf
+        for zahl in ("05", "20"):
+            z = f"{ebene}-B{zahl}{zus}"
+            q = lauf / "modelle" / f"{_kenn(z, netz, f)}.jsonl"
+            if not q.exists():
+                continue
+            w = json.loads(q.read_text(encoding="utf-8").strip().splitlines()[-1])["pruef_gemein"]
+            if w > bw:
+                best, bw = z, w
+        if best:
+            aus[f] = best
+    return aus
+
+
+def bewerten(lauf: Path, py: str, prozesse: int, threads: int, max_zustaende: int = 0) -> None:
+    """Alle vorhandenen Modelle und die Bezugsarme exakt auf der Stichprobe. Zusammengesetzte Arme: „<Ebene>-B…“ mit
+    innerer Wahl von τ je Faltung; „ensemble“ = Mittel der Saaten des SU-Siegers. Arme mit nur einem Teil der Faltungen
+    (T4 GNN: F0) bekommen in den übrigen Zuständen NaN und werden im Bericht nur auf ihren Faltungen verglichen."""
     d, pk = _daten(lauf), _pk(lauf)
     namen = [str(n) for n in d["namen"]]
     k = stichprobe(d)
     if max_zustaende:                                # nur Rauchtest
         k = np.sort(np.random.default_rng(3).choice(k, min(max_zustaende, len(k)), replace=False))
     arme = bezug_vorhersagen(lauf, k)
-    pos = {int(kk): a for a, kk in enumerate(k)}
-    for z in zellen:
-        U = np.full((len(k), d["U"].shape[1]), np.nan)
-        for f in FALTEN:
-            kenn = f"{z}_{netz}_F{f}"
-            ziel = lauf / "bewertung" / f"vorhersage_{kenn}.npz"
-            if not ziel.exists():
-                rc = subprocess.call([py, "-m", "netz_sslp.hoehe_torch", str(lauf), z, str(f), "--netz", netz,
-                                      "--threads", str(threads), "--vorhersage", str(ziel)], cwd=SSLP)
-                if rc:
-                    raise RuntimeError(f"Vorhersage {kenn}: Rückgabe {rc}")
-            with np.load(ziel) as v:
-                for kk, u in zip(v["k"], v["u"]):
-                    if int(kk) in pos:
-                        U[pos[int(kk)]] = u
-        arme[f"{z}" if netz == "szen" else f"{z}_{netz}"] = U
-    streu = None
-    ens = sorted((lauf / "modelle").glob(f"*_{netz}_F0_s*.npz"))
-    if ens:                                          # T6: Saaten des SU-Siegers, Mittel als Arm „Ensemble“
-        z = ens[0].name.split("_")[0]
-        Us = []
-        for saat in [0] + [int(p.stem.rsplit("_s", 1)[1]) for p in ens]:
-            U = np.full((len(k), d["U"].shape[1]), np.nan)
-            for f in FALTEN:
-                kenn = f"{z}_{netz}_F{f}" + (f"_s{saat}" if saat else "")
-                ziel = lauf / "bewertung" / f"vorhersage_{kenn}.npz"
-                if not ziel.exists():
-                    rc = subprocess.call([py, "-m", "netz_sslp.hoehe_torch", str(lauf), z, str(f), "--netz", netz,
-                                          "--threads", str(threads), "--saat", str(saat), "--vorhersage", str(ziel)],
-                                         cwd=SSLP)
-                    if rc:
-                        raise RuntimeError(f"Vorhersage {kenn}: Rückgabe {rc}")
-                with np.load(ziel) as v:
-                    for kk, u in zip(v["k"], v["u"]):
-                        if int(kk) in pos:
-                            U[pos[int(kk)]] = u
-            Us.append(U)
+    M = d["U"].shape[1]
+    fa = d["faltung"][d["inst"][k]]
+    vorh = modelle_vorhanden(lauf)
+
+    def arm_aus(teile: dict) -> np.ndarray:          # teile = {falte: (zelle, netz, saat)}
+        U = np.full((len(k), M), np.nan)
+        for f, (z, n, s) in teile.items():
+            v = _vorhersage_laden(lauf, py, z, n, f, s, threads)
+            for a in np.flatnonzero(fa == f):
+                U[a] = v[int(k[a])]
+        return U
+
+    for (z, n, s), fs in sorted(vorh.items()):
+        if s == 0:
+            arme[z if n == "szen" else f"{z}_{n}"] = arm_aus({f: (z, n, 0) for f in fs})
+    for ebene in EBENEN:                             # innere Wahl von τ
+        for zus in ("", "h", "m"):
+            w = innere_wahl(lauf, ebene, zus)
+            if len(w) == len(FALTEN):
+                arme[f"{ebene}-B{zus}"] = arm_aus({f: (z, "szen", 0) for f, z in w.items()})
+    streu = np.full(len(k), np.nan)
+    ens = [(z, n, s) for (z, n, s) in vorh if s > 0]
+    if ens:                                          # T6: Saaten 1..4 je Faltung, Saat 0 = Sieger
+        je_f = json.loads((lauf / "entscheid.json").read_text(encoding="utf-8"))["sieger_falten"]["SU"]
+        saaten = sorted({s for _, _, s in ens})
+        Us = [arm_aus({int(f): (z, "szen", s) for f, z in je_f.items()}) for s in [0] + saaten]
         Us = np.stack(Us)
         arme["ensemble"] = Us.mean(0)
-        streu = np.nanmean(Us.std(0), axis=1)        # Streuung je Zustand (Mittel über die Anlagen)
+        streu = np.nanmean(Us.std(0), axis=1)
     namen_arme = list(arme)
     jobs = []
     for a, kk in enumerate(k):
         m = int(d["m"][kk])
-        L = np.stack([_lam(arme[n][a], d["sk"][kk], m) for n in namen_arme])
+        L = np.stack([_lam(np.nan_to_num(arme[n][a]), d["sk"][kk], m) for n in namen_arme])
         jobs.append((namen[d["inst"][kk]], int(d["idx"][kk]), L, True, False, dict(P=pk["P"][kk, :, :m], T=pk["T"][kk])))
     t0 = time.time()
     with _pool(prozesse) as ex:
@@ -373,16 +438,17 @@ def bewerten(lauf: Path, py: str, prozesse: int, threads: int, zellen: list[str]
         t = H.treffer(r["name"], r["i"], r["H"][:, 0])
         if t is not None:
             TR[a] = t
-    np.savez(lauf / "bewertung" / f"exakt_{netz}.npz", k=k, arme=np.array(namen_arme), H=Hm, G=G, TR=TR,
-             D=pk["D"][k], V=pk["V"][k], runde=d["runde"][k], inst=d["inst"][k],
-             streu=streu if streu is not None else np.full(len(k), np.nan))
+    fehlt = np.stack([np.isnan(arme[n][:, 0]) for n in namen_arme], 1)     # Arm ohne Modell für diese Faltung
+    Hm[fehlt], G[fehlt], TR[fehlt] = np.nan, np.nan, np.nan
+    np.savez(lauf / "bewertung" / "exakt_szen.npz", k=k, arme=np.array(namen_arme), H=Hm, G=G, TR=TR,
+             D=pk["D"][k], V=pk["V"][k], runde=d["runde"][k], inst=d["inst"][k], streu=streu)
     print(f"Bewertung: {len(k)} Zustände × {A} Arme, {time.time() - t0:.0f} s", flush=True)
 
 
 # ---------------------------------------------------------------- 5. Bericht mit Regeln M und T
-def masse(lauf: Path, netz: str = "szen") -> tuple[dict, dict]:
-    """Je Arm (Mittel über die Zustände) und je Arm und Instanz: Maße. Größer = besser."""
-    with np.load(lauf / "bewertung" / f"exakt_{netz}.npz") as z:
+def masse(lauf: Path) -> tuple[list, dict, dict]:
+    """Arme, Maße je Zustand und Arm (N, A; größer = besser) und Zusatzdaten (Runde, Instanz)."""
+    with np.load(lauf / "bewertung" / "exakt_szen.npz") as z:
         e = {k: z[k] for k in z.files}
     arme = [str(a) for a in e["arme"]]
     R = H.relativ(e["H"], e["D"][:, None, :], e["V"][:, None, :])        # (N, A, 3)
@@ -394,12 +460,18 @@ def masse(lauf: Path, netz: str = "szen") -> tuple[dict, dict]:
     M = {"h_anker": Rk[:, :, 0], "h_ystern": Rk[:, :, 1], "h_naechster": Rk[:, :, 2],
          "softmin": H.softmin(Rk, TAU), "G_rel": np.clip(Grel, -3, 3), "treffer_1": e["TR"][:, :, 1],
          "treffer_0": e["TR"][:, :, 0]}
-    spaet = e["runde"] >= 4
-    gesamt = {a: {m: {"alle": float(np.nanmean(v[:, j])), "spaet": float(np.nanmean(v[spaet, j]))}
-                  for m, v in M.items()} for j, a in enumerate(arme)}
-    je_inst = {a: {m: {int(ii): float(np.nanmean(v[e["inst"] == ii, j])) for ii in np.unique(e["inst"])}
-                   for m, v in M.items()} for j, a in enumerate(arme)}
-    return gesamt, je_inst
+    return arme, M, e
+
+
+def _mittel(v, maske) -> float:
+    with np.errstate(all="ignore"):
+        x = v[maske]
+        return float(np.nanmean(x)) if np.isfinite(x).any() else float("nan")
+
+
+def je_instanz(arme, M, e) -> dict:
+    return {a: {m: {int(ii): _mittel(v[:, j], e["inst"] == ii) for ii in np.unique(e["inst"])} for m, v in M.items()}
+            for j, a in enumerate(arme)}
 
 
 def online_je_instanz() -> dict:
@@ -438,134 +510,171 @@ def _spearman(a, b) -> float:
     return float(np.corrcoef(ra, rb)[0, 1])
 
 
-def regel_m(je_inst: dict, namen: list[str]) -> dict:
-    """Je Maß: mittlere Rangkorrelation innerhalb der Instanzen über die 4 Online-Arme zwischen Maß und Zeit
-    (erwartet negativ: besseres Maß, kürzere Zeit). Leitmaß = Maß mit dem kleinsten ρ zur Gesamtzeit ohne
-    Vorschlagszeit, wenn ρ ≤ −0,7; sonst Ersatzregel (mittlerer Rang aus h_anker und G_rel)."""
+def regel_m(ji: dict, namen: list[str]) -> dict:
+    """Je Maß: mittlere Rangkorrelation innerhalb der Instanzen über die 4 Online-Arme des Freigabelaufs zwischen Maß
+    und Zeit (negativ = besseres Maß, kürzere Zeit). Leitmaß = Maß mit dem kleinsten ρ zur Gesamtzeit ohne
+    Vorschlagszeit, wenn ρ ≤ −0,7; sonst Ersatzregel (Mittel aus h_anker und G_rel; Plan: „mittlerer Rang aus Höhe an ŷ
+    und ΣG“). Nur der Freigabelauf hat Online-Zeiten auf gen12 für Arme mit Offline-Zuständen; die Stufen 2/3 liefen auf
+    anderen Instanzen und lassen sich nicht zuordnen."""
     on = online_je_instanz()
     arme = list(ONLINE)
     erg = {}
-    for mass in next(iter(je_inst.values())):
+    for mass in next(iter(ji.values())):
         z = {}
         for groesse in ("T_ohne", "wirt_ohne", "bnc"):
             rs = []
             for ii, n in enumerate(namen):
-                x = [je_inst[a][mass].get(ii, np.nan) for a in arme]
+                x = [ji[a][mass].get(ii, np.nan) for a in arme]
                 y = [on[a][n][groesse] for a in arme]
                 if np.all(np.isfinite(x)) and len(set(np.round(x, 9))) > 1:
                     rs.append(_spearman(x, y))
             z[groesse] = float(np.nanmean(rs)) if rs else float("nan")
         erg[mass] = z
-    kand = {m: v["T_ohne"] for m, v in erg.items() if m not in ("treffer_0",)}
+    kand = {m: v["T_ohne"] for m, v in erg.items() if m != "treffer_0"}
     best = min(kand, key=lambda m: kand[m] if np.isfinite(kand[m]) else 9)
     leit = best if kand[best] <= -0.7 else "ersatz"
     return dict(korrelationen=erg, leitmass=leit, bestes=best, rho=kand[best])
 
 
-def leitwert(gesamt: dict, arm: str, leit: str, teil: str = "spaet") -> float:
-    if leit == "ersatz":
-        return 0.5 * (gesamt[arm]["h_anker"][teil] + gesamt[arm]["G_rel"][teil])
-    return gesamt[arm][leit][teil]
+def leit_je_zustand(M: dict, leit: str) -> np.ndarray:
+    return 0.5 * (M["h_anker"] + M["G_rel"]) if leit == "ersatz" else M[leit]
 
 
-def bericht(lauf: Path, netz: str = "szen") -> str:
-    gesamt, je_inst = masse(lauf, netz)
+def vergleich(L: np.ndarray, arme: list, e: dict, d: dict, a: str, b: str, spaet: bool = True) -> dict:
+    """Leitmaß von Arm a gegen b auf den Zuständen, die beide haben (spät: Runde ≥ 4); relativ und je Faltung."""
+    ja, jb = arme.index(a), arme.index(b)
+    ok = np.isfinite(L[:, ja]) & np.isfinite(L[:, jb]) & ((e["runde"] >= 4) if spaet else True)
+    wa, wb = _mittel(L[:, ja], ok), _mittel(L[:, jb], ok)
+    fa = d["faltung"][e["inst"]]
+    besser = [(_mittel(L[:, ja], ok & (fa == f)) > _mittel(L[:, jb], ok & (fa == f))) for f in FALTEN
+              if (ok & (fa == f)).any()]
+    rel = (wa - wb) / max(abs(wb), 1e-9)
+    return dict(a=a, b=b, wert=wa, bezug=wb, relativ=rel, faltungen_besser=int(sum(besser)), faltungen=len(besser),
+                n=int(ok.sum()))
+
+
+def sieger_bestimmen(L, arme, e, d) -> tuple[dict, dict]:
+    """Regel T: je Ebene unter A, B (innere Wahl τ), C03, C10 das beste Leitmaß; innerhalb 2 % das einfachere."""
+    sieger, je_falte = {}, {}
+    spaet = e["runde"] >= 4
+    for ebene in EBENEN:
+        kand = [f"{ebene}-{z}" for z in ZIELE_T if f"{ebene}-{z}" in arme]
+        if not kand:
+            continue
+        w = {c: _mittel(L[:, arme.index(c)], spaet) for c in kand}
+        bw = max(w.values())
+        sieger[ebene] = next(c for c in kand if w[c] >= bw - 0.02 * abs(bw))
+    return sieger, je_falte
+
+
+def sieger_falten(lauf: Path, zelle: str) -> dict:
+    """{falte: echte Zelle}: bei „<Ebene>-B…“ die innere Wahl von τ, sonst die Zelle selbst."""
+    ebene, ziel, zahl, zus = _teile(zelle)
+    if ziel == "B" and not zahl:
+        return {f: z for f, z in innere_wahl(lauf, ebene, zus).items()}
+    return {f: zelle for f in FALTEN}
+
+
+def bericht(lauf: Path) -> str:
+    arme, M, e = masse(lauf)
     d = _daten(lauf)
     namen = [str(n) for n in d["namen"]]
-    rm = regel_m(je_inst, namen)
+    ji = je_instanz(arme, M, e)
+    rm = regel_m(ji, namen)
     leit = rm["leitmass"]
-    zellen = [a for a in gesamt if a.split("_")[0] in ZELLEN or a in ZELLEN]
+    L = leit_je_zustand(M, leit)
     bez = "szen_ohne_e3"
-    w_bez = leitwert(gesamt, bez, leit)
-    # Regel T: je Ebene beste Zelle; Gleichstand (2 %) → einfacheres Ziel (A vor B vor C)
-    sieger = {}
-    for ebene in ("SU", "U"):
-        z = sorted([c for c in zellen if c.startswith(ebene + "-")], key=lambda c: c.split("-")[1])
-        if not z:
-            continue
-        best = max(z, key=lambda c: leitwert(gesamt, c, leit))
-        bw = leitwert(gesamt, best, leit)
-        for c in z:                                      # einfachstes innerhalb von 2 %
-            if leitwert(gesamt, c, leit) >= bw - 0.02 * abs(bw):
-                best = c
-                break
-        sieger[ebene] = best
-    # trägt offline: ≥ 10 % besser als Netz 2 überwacht, in allen drei Faltungen gleiche Richtung
-    with np.load(lauf / "bewertung" / f"exakt_{netz}.npz") as z:
-        fa = d["faltung"][z["inst"]]
+    sieger, _ = sieger_bestimmen(L, arme, e, d)
     traegt = {}
     for ebene, c in sieger.items():
-        gw = leitwert(gesamt, c, leit)
-        rel = (gw - w_bez) / max(abs(w_bez), 1e-9)
-        richt = []
-        for f in FALTEN:
-            ii = [i for i in range(len(namen)) if d["faltung"][i] == f]
-            def fw(a):
-                if leit == "ersatz":
-                    return np.nanmean([0.5 * (je_inst[a]["h_anker"][i] + je_inst[a]["G_rel"][i]) for i in ii if i in je_inst[a]["h_anker"]])
-                return np.nanmean([je_inst[a][leit][i] for i in ii if i in je_inst[a][leit]])
-            richt.append(fw(c) > fw(bez))
-        traegt[ebene] = dict(zelle=c, wert=gw, bezug=w_bez, relativ=rel, faltungen_besser=int(sum(richt)),
-                             traegt=bool(rel >= 0.10 and all(richt)))
-    zl = [f"# Nachtlauf Block T und M: `{lauf.name}`", "",
-          "Exakte Bewertung außerhalb der Stichprobe auf den zertifizierten Zuständen der Funktionsanalyse mit Runde ≥ 2 "
-          "(Spalten „spät“: Runde ≥ 4). Maße größer = besser: relative Höhe (auf [−3, 1] geklemmt) an Anker, y*, ŷ_next, "
-          f"soft-min (τ {TAU}), Mastergewinn relativ zu λ*, Treffer der 1-%-Nahoptimalmenge. Verfahren: `netz_sslp/hoehe.py`, "
-          "`hoehe_torch.py`, `nacht_t.py`.", "", "## Maße je Arm (alle / spät)", "",
-          "| Arm | h Anker | h y* | h ŷ_next | soft-min | G/G(λ*) | Treffer 1 % | Treffer 0 |", "|---|" + "--:|" * 7]
-    for a, v in gesamt.items():
-        zl.append(f"| {a} | " + " | ".join(f"{v[m]['alle']:.3f} / {v[m]['spaet']:.3f}" for m in
-                                           ("h_anker", "h_ystern", "h_naechster", "softmin", "G_rel", "treffer_1",
-                                            "treffer_0")) + " |")
+        v = vergleich(L, arme, e, d, c, bez)
+        v["traegt"] = bool(v["relativ"] >= 0.10 and v["faltungen_besser"] == v["faltungen"] == 3)
+        traegt[ebene] = v
+    beste_ebene = max(traegt, key=lambda x: traegt[x]["wert"]) if traegt else None
+    ent = dict(regel_m=rm, sieger=sieger, traegt=traegt, beste_ebene=beste_ebene,
+               sieger_falten={eb: sieger_falten(lauf, c) for eb, c in sieger.items()},
+               tau_wahl={eb: innere_wahl(lauf, eb) for eb in EBENEN})
+    spaet = e["runde"] >= 4
+    zl = [f"# Nachtlauf Blöcke M und T: `{lauf.name}`", "",
+          "Exakte Bewertung außerhalb der Stichprobe (Faltungsmodell der Testinstanz) auf den zertifizierten Zuständen der "
+          "Funktionsanalyse mit Runde ≥ 2 (Wert „spät“: Runde ≥ 4). Maße größer = besser: relative Höhe (auf [−3, 1] "
+          f"geklemmt) an Anker, y*, ŷ_next, soft-min (τ {TAU}), Mastergewinn relativ zu λ*, Treffer der 1-%-Nahoptimalmenge. "
+          "Verfahren in den Köpfen von `netz_sslp/hoehe.py`, `hoehe_torch.py`, `nacht_t.py`.", "",
+          "## Maße je Arm (alle / spät)", "",
+          "| Arm | Zustände | h Anker | h y* | h ŷ_next | soft-min | G/G(λ*) | Treffer 1 % | Treffer 0 |",
+          "|---|--:|" + "--:|" * 7]
+    for j, a in enumerate(arme):
+        n = int(np.isfinite(M["h_anker"][:, j]).sum() + np.isnan(M["h_anker"][:, j]).sum() * 0)
+        n = int(np.isfinite(e["H"][:, j, 0]).sum())
+        zl.append(f"| {a} | {n} | " + " | ".join(
+            f"{_mittel(M[m][:, j], np.ones(len(spaet), bool)):.3f} / {_mittel(M[m][:, j], spaet):.3f}"
+            for m in ("h_anker", "h_ystern", "h_naechster", "softmin", "G_rel", "treffer_1", "treffer_0")) + " |")
     zl += ["", "## Block M: welches Maß sagt online voraus?", "",
            "Mittlere Rangkorrelation innerhalb der 12 Instanzen über die Online-Arme des Freigabelaufs (Netz 2, K37, "
-           "GNN + E3, Orakel σ 0,1) zwischen Maß und Zeit; negativ = besseres Maß, kürzere Zeit.", "",
+           "GNN + E3, Orakel σ 0,1) zwischen Maß und Zeit; negativ = besseres Maß, kürzere Zeit. q nach Z3 entfällt "
+           "(in Schritt 0 als Freigabemaß widerlegt).", "",
            "| Maß | Gesamtzeit ohne Vorschlag | Wirt ohne Vorschlag | B&C |", "|---|--:|--:|--:|"]
     for m, v in rm["korrelationen"].items():
         zl.append(f"| {m} | {v['T_ohne']:.2f} | {v['wirt_ohne']:.2f} | {v['bnc']:.2f} |")
     zl += ["", f"**Regel M:** bestes Maß {rm['bestes']} (ρ {rm['rho']:.2f}); Leitmaß: **{leit}**"
-               + (" (Ersatzregel: mittlerer Wert aus h Anker und G/G(λ*), kein Maß mit ρ ≤ −0,7)" if leit == "ersatz" else ""),
-           "", "## Regel T", "", "| Ebene | Siegerzelle | Leitmaß spät | Netz 2 überwacht | relativ | Faltungen besser | trägt offline |",
+               + (" (Ersatzregel: Mittel aus h Anker und G/G(λ*); kein Maß sagt voraus, ρ > −0,7)" if leit == "ersatz" else ""),
+           "", "## Regel T (je Ebene beste Zelle; trägt offline: ≥ 10 % besser als Netz 2 überwacht, alle 3 Faltungen)", "",
+           f"Innere Wahl von τ je Faltung: {json.dumps(ent['tau_wahl'], ensure_ascii=False)}", "",
+           "| Ebene | Siegerzelle | Leitmaß spät | Netz 2 überwacht | relativ | Faltungen besser | trägt offline |",
            "|---|---|--:|--:|--:|--:|---|"]
-    for e, t in traegt.items():
-        zl.append(f"| {e} | {t['zelle']} | {t['wert']:.3f} | {t['bezug']:.3f} | {t['relativ']:+.1%} | "
-                  f"{t['faltungen_besser']}/3 | {'ja' if t['traegt'] else 'nein'} |")
-    _json(lauf / "entscheid.json", dict(regel_m=rm, sieger=sieger, traegt=traegt))
-    kal = kalibrierung(lauf, netz) if "ensemble" in gesamt else None
+    for eb, v in traegt.items():
+        zl.append(f"| {eb} | {v['a']} | {v['wert']:.3f} | {v['bezug']:.3f} | {v['relativ']:+.1%} | "
+                  f"{v['faltungen_besser']}/{v['faltungen']} | {'ja' if v['traegt'] else 'nein'} |")
+    # Zusätze, soweit vorhanden
+    zus = []
+    if "sstrich" in arme:
+        v = vergleich(L, arme, e, d, "sstrich", bez)
+        zus.append(("Entrauschtes Label S′ (überwacht)", "S′ allein gegen Netz 2 überwacht", v, 0.10))
+    for eb, c in sieger.items():
+        cm = c + "m"
+        if cm in arme:
+            v = vergleich(L, arme, e, d, cm, c)
+            zus.append((f"T3 Ersatzmodell gegen MILP ({eb})", f"{cm} gegen {c}", v, 0.05))
+    if beste_ebene:
+        c = sieger[beste_ebene]
+        if c + "h" in arme:
+            v = vergleich(L, arme, e, d, c + "h", c)
+            v["t5_ausgeloest"] = bool(v["relativ"] >= 0.03)
+            ent["t5_ausgeloest"] = v["t5_ausgeloest"]
+            zus.append(("Typ 4a Verlauf als Eingabe", f"{c}h gegen {c} (T5/GRU ausgelöst ab +3 %)", v, 0.03))
+    gnn_arme = [a for a in arme if a.endswith("_gnn") and "SU" in sieger and a.startswith(sieger["SU"].split("_")[0])]
+    for ga in gnn_arme:
+        v = vergleich(L, arme, e, d, ga, sieger["SU"])
+        zus.append(("T4 GNN unter dem Siegerziel (nur F0)", f"{ga} gegen {sieger['SU']}", v, 0.10))
+    if zus:
+        zl += ["", "## Zusätze", "", "| Frage | Vergleich | Leitmaß spät | Bezug | relativ | Faltungen besser | Schwelle | Ergebnis |",
+               "|---|---|--:|--:|--:|--:|--:|---|"]
+        for frage, text, v, schw in zus:
+            erg = "trägt" if v["relativ"] >= schw and v["faltungen_besser"] == v["faltungen"] else (
+                "trägt nicht" if v["relativ"] < 0 or v["faltungen_besser"] == 0 else "offen")
+            zl.append(f"| {frage} | {text} | {v['wert']:.3f} | {v['bezug']:.3f} | {v['relativ']:+.1%} | "
+                      f"{v['faltungen_besser']}/{v['faltungen']} | {schw:.0%} | {erg} |")
+        ent["zusaetze"] = [dict(frage=f, vergleich=t, **v) for f, t, v, _ in zus]
+    _json(lauf / "entscheid.json", ent)
+    kal = kalibrierung(lauf) if "ensemble" in arme else None
     if kal:
         zl += ["", "## T6: Ensemble und Kalibrierung (5 Saaten des SU-Siegers)", "",
                f"- Rangkorrelation Streuung ↔ Höhenverlust am Anker: ρ = {kal['rho']:.2f} ({kal['n']} Zustände), "
                f"{'kalibriert' if kal['kalibriert'] else 'nicht kalibriert'} (Schwelle ρ ≥ 0,3).",
                f"- Gating (nur Streuung ≤ Median): h Anker {kal['h_anker_alle']:.3f} → {kal['h_anker_unter_median']:.3f}, "
                f"Treffer 1 % {kal['treffer1_alle']:.3f} → {kal['treffer1_unter_median']:.3f}.",
-               f"- Ensemble-Mittel h Anker {kal['ensemble_h_anker']:.3f} (Zeile „ensemble“ oben)."]
-        e2 = json.loads((lauf / "entscheid.json").read_text(encoding="utf-8"))
-        e2["kalibrierung"] = kal
-        _json(lauf / "entscheid.json", e2)
+               f"- Ensemble-Mittel h Anker {kal['ensemble_h_anker']:.3f} (Zeile „ensemble“ oben).",
+               "- MC-Dropout entfällt: Netz 2 hat kein Dropout."]
+        ent["kalibrierung"] = kal
+        _json(lauf / "entscheid.json", ent)
     text = "\n".join(zl) + "\n"
     (lauf / "ERGEBNIS.md").write_text(text, encoding="utf-8")
     return text
 
 
-# ---------------------------------------------------------------- T6 Ensemble
-def ensemble(lauf: Path, py: str, prozesse: int, threads: int, saaten: int = 5, netz: str = "szen") -> None:
-    """4 weitere Saaten des SU-Siegers (Saat 0 = Sieger selbst), ohne Nachschärfen auf dem fertigen Cache, gleiche
-    Epochenzahl wie der Sieger insgesamt."""
-    ent = json.loads((lauf / "entscheid.json").read_text(encoding="utf-8"))
-    z = ent["sieger"]["SU"]
-    r = sum(1 for _ in open(lauf / "runden.jsonl", encoding="utf-8"))
-    ep = r * EPOCHEN[z.split("-")[0]]
-    aufg = [(s, f) for s in range(1, saaten) for f in FALTEN]
-    with ThreadPoolExecutor(max(1, prozesse // threads)) as ex:
-        rc = list(ex.map(lambda sf: _torch(py, lauf, z, sf[1], 1, threads, 0, netz, saat=sf[0], epochen=ep), aufg))
-    if any(rc):
-        raise RuntimeError(f"Ensemble: Rückgaben {rc}")
-    print(f"Ensemble {z}: {saaten - 1} Saaten × 3 Faltungen, je {ep} Epochen", flush=True)
-
-
-def kalibrierung(lauf: Path, netz: str = "szen") -> dict | None:
-    """Rangkorrelation Streuung ↔ Höhenverlust (1 − h̃ am Anker) des Siegers; Gating: Maße bei Streuung unter dem Median."""
-    with np.load(lauf / "bewertung" / f"exakt_{netz}.npz") as z:
+def kalibrierung(lauf: Path) -> dict | None:
+    """Rangkorrelation Streuung ↔ Höhenverlust (1 − h̃ am Anker) des SU-Siegers; Gating bei Streuung unter dem Median."""
+    with np.load(lauf / "bewertung" / "exakt_szen.npz") as z:
         e = {k: z[k] for k in z.files}
     if not np.isfinite(e["streu"]).any():
         return None
@@ -583,18 +692,168 @@ def kalibrierung(lauf: Path, netz: str = "szen") -> dict | None:
                 ensemble_h_anker=float(np.nanmean(R[ok, je, 0])))
 
 
+# ---------------------------------------------------------------- S′ und Verlaufsdaten (vor den Runden)
+def _sstrich_job(job: tuple) -> tuple[np.ndarray, np.ndarray, int]:
+    """Je Zustand der Instanz: λ kleinster Norm (‖λ·sk‖²) mit Ersatzhöhe ≥ 0,99 · h* (QP über den Cache des
+    Szenarios). Nur Zustände mit gültigem Anker; sonst bleibt λ*."""
+    import gurobipy as gp
+    from gurobipy import GRB
+    name, ks, idx, x, theta, sk, U, gueltig = job
+    b = H.zustaende(name)
+    c = H.cache_start(name)
+    env = H.umgebung()
+    out, geaendert = U.copy(), 0
+    for a, (i, xx, th, s_k, ok) in enumerate(zip(idx, x, theta, sk, gueltig)):
+        if not ok:
+            continue
+        s, hs = int(b["s"][i]), float(b["h_stern"][i])
+        m = len(xx)
+        z = c["s"] == s
+        Z, Q = c["z"][z].astype(float), c["q"][z]
+        md = gp.Model(env=env)                         # ohne Matrix-API (.venv-g10 hat kein scipy)
+        md.Params.OutputFlag = 0
+        lam = [md.addVar(lb=-GRB.INFINITY) for _ in range(m)]
+        tt = md.addVar(lb=-GRB.INFINITY)
+        for zr, qr in zip(Z, Q):
+            md.addLConstr(gp.LinExpr([1.0] + list(zr[:m]), [tt] + lam), GRB.LESS_EQUAL, float(qr))
+        md.addLConstr(gp.LinExpr([1.0] + list(xx), [tt] + lam), GRB.GREATER_EQUAL, th + 0.99 * hs)
+        qe = gp.QuadExpr()
+        for v_ in lam:
+            qe.add(v_ * v_, s_k * s_k)
+        md.setObjective(qe, GRB.MINIMIZE)
+        md.optimize()
+        if md.Status == GRB.OPTIMAL:
+            v = np.asarray([v_.X for v_ in lam]) * s_k
+            out[a, :m] = np.sign(v) * np.log1p(np.abs(v))
+            geaendert += 1
+    return ks, out, geaendert
+
+
+def sstrich(lauf: Path, py: str, prozesse: int, threads: int, epochen: int | None = None) -> None:
+    """S′: entrauschtes Label je Zustand, dann Netz 2 überwacht darauf (`netz13_torch`, je Faltung)."""
+    o = lauf / "sstrich"
+    o.mkdir(exist_ok=True)
+    quelle = Path(_meta(lauf)["daten"]) / "daten.npz"
+    if not (o / "daten.npz").exists():
+        with np.load(quelle) as z:
+            Z = {k: z[k] for k in z.files}
+        pk = _pk(lauf)
+        namen = [str(n) for n in Z["namen"]]
+        jobs = []
+        for ii, n in enumerate(namen):
+            ks = np.flatnonzero(Z["inst"] == ii)
+            jobs.append((n, ks, Z["idx"][ks], [Z["x"][k, :int(Z["m"][k])].astype(float) for k in ks], Z["theta"][ks],
+                         Z["sk"][ks], Z["U"][ks].copy(), pk["V"][ks, 0]))
+        U2 = Z["U"].copy()
+        n_neu = 0
+        with _pool(min(prozesse, len(jobs))) as ex:
+            for ks, U, g in ex.map(_sstrich_job, jobs):
+                U2[ks] = U
+                n_neu += g
+        Z["U"] = U2.astype(Z["U"].dtype)
+        np.savez(o / "daten.tmp.npz", **Z)
+        (o / "daten.tmp.npz").replace(o / "daten.npz")
+        _json(o / "sstrich.json", dict(zustaende=len(U2), neu=n_neu,
+                                       abstand_u=float(np.mean(np.abs(U2 - np.load(quelle)["U"])[
+                                           np.arange(U2.shape[1])[None] < Z["m"][:, None]]))))
+        print(f"S′: {n_neu} von {len(U2)} Labels ersetzt", flush=True)
+    aufg = [f for f in FALTEN if not (o / "modelle" / f"szen_ohne_e3_F{f}.npz").exists()]
+    cmd = lambda f: [py, "-m", "netz_sslp.netz13_torch", str(o), "szen", str(f), "--ohne-e3", "--threads",
+                     str(max(1, prozesse // 3))] + (["--epochen", str(epochen)] if epochen else [])
+    with ThreadPoolExecutor(3) as ex:
+        rc = list(ex.map(lambda f: subprocess.call(cmd(f), cwd=SSLP, stdout=open(o / f"training_F{f}.log", "a"),
+                                                   stderr=subprocess.STDOUT), aufg))
+    if any(rc):
+        raise RuntimeError(f"S′-Training: Rückgaben {rc}")
+
+
+def daten_h(lauf: Path) -> None:
+    """Typ 4a: daten.npz mit 4 zusätzlichen Spalten hinten (F 31 → 35): λ des vorletzten Lagrange-Cuts desselben
+    Szenarios (je Anlage, slog(λ·sk); 0 wenn keiner), Anzeiger „vorhanden“, LB-Anstieg der vorletzten und
+    drittletzten Runde (relativ, slog; wie E7)."""
+    from netz_sslp.ridge_merkmale import slog
+    o = lauf / "daten_h"
+    if (o / "daten.npz").exists():
+        return
+    o.mkdir(exist_ok=True)
+    with np.load(Path(_meta(lauf)["daten"]) / "daten.npz") as z:
+        Z = {k: z[k] for k in z.files}
+    N, Mx, _ = Z["F"].shape
+    neu = np.zeros((N, Mx, 4), Z["F"].dtype)
+    for ii, n in enumerate(str(x) for x in Z["namen"]):
+        b = H.zustaende(n)
+        lb = {}
+        for r, w in zip(b["runde"], b["master_wert"]):
+            lb.setdefault(int(r), float(w))
+        for k in np.flatnonzero(Z["inst"] == ii):
+            i, m = int(Z["idx"][k]), int(Z["m"][k])
+            s, nm, sk = int(b["s"][i]), int(b["n_master"][i]), float(Z["sk"][k])
+            j = [c for c in range(nm) if b["cut_s"][c] == s and b["cut_art"][c] == 1]
+            if len(j) >= 2:
+                lam = -b["cut_b"][j[-2]][:m] / b["cut_a"][j[-2]]
+                neu[k, :m, 0] = slog(lam * sk)
+                neu[k, :m, 1] = 1.0
+            r = int(b["runde"][i])
+            for spalte, (r1, r0) in ((2, (r - 1, r - 2)), (3, (r - 2, r - 3))):
+                if r1 in lb and r0 in lb:
+                    neu[k, :m, spalte] = slog((lb[r1] - lb[r0]) / max(abs(lb[r1]), 1.0))
+    Z["F"] = np.concatenate([Z["F"], neu], 2)
+    np.savez(o / "daten.tmp.npz", **Z)
+    (o / "daten.tmp.npz").replace(o / "daten.npz")
+    print(f"daten_h: F {Z['F'].shape}", flush=True)
+
+
+# ---------------------------------------------------------------- Zusätze nach Regel T
+def zusatz(lauf: Path, py: str, prozesse: int, threads: int, budget_s: float, runden_n: int, saaten: int = 5,
+           teile: str = "T6,4a,T4,T3") -> None:
+    """Nach `bericht` (entscheid.json): T6 (Saaten 1..4 des SU-Siegers), Typ 4a (beste Zelle mit Verlauf, frisch wie
+    der Sieger), T4 (SU-Sieger als GNN, nur F0) gemeinsam im Hauptplan; danach T3 (Sieger SU und U, Kopie des Modells,
+    dann 2 Epochen mit exaktem MILP an allen Lernzuständen vor jeder Epoche)."""
+    ent = json.loads((lauf / "entscheid.json").read_text(encoding="utf-8"))
+    sf = {eb: {int(f): z for f, z in v.items()} for eb, v in ent["sieger_falten"].items()}
+    teile = teile.split(",")
+    aufg = []
+    if "T6" in teile and "SU" in sf:
+        aufg += [(z, f, "szen", s) for s in range(1, saaten) for f, z in sf["SU"].items()]
+    if "4a" in teile and ent.get("beste_ebene"):
+        daten_h(lauf)
+        aufg += [(z + "h", f, "szen", 0) for f, z in sf[ent["beste_ebene"]].items()]
+    if "T4" in teile and "SU" in sf:
+        aufg += [(sf["SU"][0], 0, "gnn", 0)]
+    if aufg:
+        runden(lauf, py, aufg, plan_haupt(lauf, prozesse, budget_s, runden_n, len(aufg)), prozesse, threads,
+               "zusatz.jsonl")
+    if "T3" in teile:
+        aufg3 = []
+        for eb in ("SU", "U"):
+            for f, z in sf.get(eb, {}).items():
+                q = lauf / "modelle" / f"{_kenn(z + 'm', 'szen', f)}.npz"
+                if not q.exists():
+                    shutil.copyfile(lauf / "modelle" / f"{_kenn(z, 'szen', f)}.npz", q)
+                    g = lauf / "gpunkte" / f"{_kenn(z, 'szen', f)}.npz"
+                    if g.exists():
+                        shutil.copyfile(g, lauf / "gpunkte" / f"{_kenn(z + 'm', 'szen', f)}.npz")
+                aufg3.append((z + "m", f, "szen", 0))
+        alle = 10 ** 6                                # alle gültigen Lernzustände
+        runden(lauf, py, aufg3, [(0, alle), (1, alle), (1, 0)], prozesse, threads, "t3.jsonl")
+
+
 # ---------------------------------------------------------------- Block O
 def o_vorbereiten(lauf: Path) -> Path:
-    """Modelldatei für `gesamtzeit.lauf --stufe 5`: Netz 2 überwacht, Sieger SU und U (Faltungsmodelle), dazu Lbb."""
+    """Modelldatei für `gesamtzeit.lauf --stufe 5`: Netz 2 überwacht, Sieger je Ebene (SU, U, SPU; Faltungsmodelle,
+    nach Regel T, auch wenn sie offline nicht tragen), dazu Lbb."""
     ent = json.loads((lauf / "entscheid.json").read_text(encoding="utf-8"))
     rel = lauf.relative_to(SSLP).as_posix()
     modelle = {"szen": {"modell": (NETZ13 / "modelle").relative_to(SSLP).as_posix() + "/szen_ohne_e3_F{f}.npz"}}
-    for ebene in ("SU", "U"):
-        z = ent["sieger"].get(ebene)
-        if z:
-            modelle[f"szen_{z}"] = {"modell": f"{rel}/modelle/{z}_szen_F{{f}}.npz"}
     o = lauf / "online"
     o.mkdir(exist_ok=True)
+    for ebene in EBENEN:                              # Sieger je Ebene; bei B mit innerer Wahl je Faltung kopiert
+        z = ent["sieger"].get(ebene)
+        if not z:
+            continue
+        for f, zf in ent["sieger_falten"][ebene].items():
+            shutil.copyfile(lauf / "modelle" / f"{_kenn(zf, 'szen', int(f))}.npz", o / f"{z}_F{f}.npz")
+        modelle[f"szen_{z}"] = {"modell": f"{rel}/online/{z}_F{{f}}.npz"}
     _json(o / "modelle.json", modelle)
     _json(o / "wahl.json", dict(entschieden=True, quelle="Nachtlauf Regel T (entscheid.json)"))
     arme = ",".join(["reih_zent_b0.05_netz_" + k for k in modelle] + ["lg"])
@@ -636,7 +895,7 @@ def o_bericht(glauf: Path) -> str:
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("was", choices=["vorbereiten", "zeitprobe", "runden", "bewerten", "bericht", "ensemble",
+    ap.add_argument("was", choices=["vorbereiten", "zeitprobe", "sstrich", "runden", "bewerten", "bericht", "zusatz",
                                     "o_vorbereiten", "o_bericht"])
     ap.add_argument("lauf", nargs="?", type=Path)
     ap.add_argument("--daten", type=Path, default=NETZ13)
@@ -645,30 +904,35 @@ def main():
     ap.add_argument("--threads", type=int, default=3)
     ap.add_argument("--torch-python", default=None)
     ap.add_argument("--zellen", default=",".join(ZELLEN))
-    ap.add_argument("--runden", type=int, default=4)
-    ap.add_argument("--budget", type=float, default=3600.0, help="Wandzeit für alle Nachschärf-MILPs (s)")
-    ap.add_argument("--netz", default="szen")
+    ap.add_argument("--runden", type=int, default=6)
+    ap.add_argument("--budget", type=float, default=3600.0, help="Wandzeit für alle Nachschärf-MILPs eines Plans (s)")
     ap.add_argument("--max-zustaende", type=int, default=0, help="nur Rauchtest: Stichprobe verkleinern")
     ap.add_argument("--saaten", type=int, default=5, help="T6: Saaten einschließlich des Siegers")
+    ap.add_argument("--teile", default="T6,4a,T4,T3", help="zusatz: welche Teile")
+    ap.add_argument("--epochen", type=int, default=None, help="nur Rauchtest: Epochen des S′-Trainings begrenzen")
     a = ap.parse_args()
-    zellen = a.zellen.split(",")
     if a.was == "vorbereiten":
         return vorbereiten(a.daten, a.label, a.prozesse)
     lauf = a.lauf.resolve()
     py = os.path.abspath(a.torch_python) if a.torch_python else None
     if a.was == "zeitprobe":
         return zeitprobe(lauf, a.prozesse)
+    if a.was == "sstrich":
+        return sstrich(lauf, py, a.prozesse, a.threads, a.epochen)
     if a.was == "runden":
-        return runden(lauf, py, zellen, a.runden, a.prozesse, a.threads, a.budget, a.netz)
+        zellen = a.zellen.split(",")
+        aufg = [(z, f, "szen", 0) for z in zellen for f in FALTEN]
+        return runden(lauf, py, aufg, plan_haupt(lauf, a.prozesse, a.budget, a.runden, len(aufg)), a.prozesse,
+                      a.threads)
     if a.was == "bewerten":
-        return bewerten(lauf, py, a.prozesse, a.threads, zellen, a.netz, a.max_zustaende)
-    if a.was == "ensemble":
-        return ensemble(lauf, py, a.prozesse, a.threads, a.saaten, a.netz)
+        return bewerten(lauf, py, a.prozesse, a.threads, a.max_zustaende)
+    if a.was == "zusatz":
+        return zusatz(lauf, py, a.prozesse, a.threads, a.budget, a.runden, a.saaten, a.teile)
     if a.was == "o_vorbereiten":
         return o_vorbereiten(lauf)
     if a.was == "o_bericht":
         return print(o_bericht(lauf))
-    print(bericht(lauf, a.netz))
+    print(bericht(lauf))
 
 
 if __name__ == "__main__":

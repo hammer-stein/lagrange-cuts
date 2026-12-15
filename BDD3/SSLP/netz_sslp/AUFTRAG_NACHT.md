@@ -9,8 +9,7 @@ Stand 15.12.2026, geschrieben von Claude auf dem Mac des Nutzers.
 
 ## Gestaffelte Lieferung
 
-**Stand 15.12. abends: M, T, Q, O und S2 werden auf dem Mac noch ergänzt. Bis sie wieder auf bereit stehen, nach S1
-warten (alle 10 min `git pull`, höchstens 3 h).**
+**Stand 15.12. etwa 23 Uhr: alles bereit. Zuerst den Abschnitt „Wiedereinstieg“ lesen.**
 
 
 Die Blöcke kommen nacheinander per `git pull`. Jeder Block hat unten eine Überschrift mit dem Status **bereit** oder
@@ -18,7 +17,7 @@ Die Blöcke kommen nacheinander per `git pull`. Jeder Block hat unten eine Über
 - Nach jedem Block: `git pull`, dann den nächsten Block mit Status **bereit** ausführen.
 - Steht der nächste Block noch auf **folgt**: alle 10 min `git pull`, höchstens 3 h lang. Während des Wartens nichts
   rechnen. Danach anhalten und melden.
-- Reihenfolge: 0 → S1 → (M, T) → O → S2 → Zusatz (Q entfällt, siehe unten). Ein Block mit Zeitmessung (S1, O) läuft **allein**. Offline-Blöcke
+- Reihenfolge: 0 → S1 → (M, T, Q) → O → S2 → Bericht. Ein Block mit Zeitmessung (S1, O) läuft **allein**. Offline-Blöcke
   (M, T, Q) dürfen gemeinsam laufen.
 
 ## Nichts löschen
@@ -94,89 +93,126 @@ Das Fenster nicht schließen; abmelden beendet den Lauf. Bei Rückgabe ≠ 0 ein
 In `STAND.md` je Lauf festhalten: Zahl der Stände, Dauer, „Gewinn des besten Standes“ (Verhältnis) und die beste feste
 Regel aus der Tabelle.
 
-## Blöcke M und T: Maß-Eichung und Trainingsmatrix (folgt, wird um T3, τ/κ, Typ 4a und T4 ergänzt)
+## Wiedereinstieg nach der Ergänzung (Stand 15.12., etwa 23 Uhr)
 
-M und T teilen sich Werkzeug und Bewertung: `netz_sslp/nacht_t.py` (Treiber, `.venv-g10`), `netz_sslp/hoehe.py`
-(exakte Höhen, Gurobi) und `netz_sslp/hoehe_torch.py` (Training, `.venv-torch`). Verfahren, Ziele und Regeln stehen in
-den Dateiköpfen. Selbstkorrektur nur in diesen drei Dateien.
+Das Paket für M, T, Q, O und S2 wurde auf dem Mac vervollständigt (Plan `NACHTLAUF_PLAN.md`, jetzt mit τ/κ-Varianten,
+S′, T3, Typ 4a, T4, Q1/Q2 und S2 je Aufruf). Zuerst `git pull`.
 
-**Abweichungen vom Plan (Entscheid Mac, 15.12., mit Grund):**
-- Eine Zelle je Ebene und Ziel: τ = 0,1 und κ = 0,5 fest statt innerer Wahl (halbiert die Trainings; die Wahl von τ
-  ändert die Rangfolge der Ziele kaum, die Frage ist „trägt es überhaupt“).
-- B+p entfällt: der Kernpunkt braucht je Zustand ein eigenes Orakel (nicht billig).
-- S′ entfällt: die Frage „Label verrauscht?“ beantwortet die Ebene U (ganz ohne Label) direkter.
-- Typ 4a und T5 (GRU) entfallen: λ der letzten Cuts und ΔLB stecken schon in den Merkmalsfamilien D und E7.
-- MC-Dropout entfällt: Netz 2 hat kein Dropout; T6 nur mit 5 Saaten.
-- Die Anker sind fast immer fraktional (LP-Master). Nenner der relativen Höhe am Anker ist deshalb die Orakelhöhe h*,
-  an ŷ_next die Orakelhöhe des nächsten Zustands; gültig ist ein Punkt nur mit Nenner > 1e-4 · |Q|.
+**Stand der WS08 laut `STAND.md` (21:31):** S1 fertig (beide Läufe), M und T mit der alten Fassung (76fe32a) fertig in
+`netz_sslp\nacht\20261215-205058_T`, angehalten vor O wegen der Prüfung „λ* am Anker = 1,000“ (0,999). Die Prüfung war
+zu streng: an Zuständen mit kleinem Nenner h* reicht die MILP-Toleranz für Abweichungen um 0,1–0,25; die Ursache ist
+richtig erkannt. **Neue Schwelle: λ* am Anker ≥ 0,995 (alle Zustände).**
 
-Alle Befehle aus `BDD3\SSLP`, vorher `$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"`.
-`$T` = der von Schritt 1 ausgegebene Ordner `netz_sslp\nacht\<zeit>_T`.
+Weiter geht es so:
+- **S1 nicht wiederholen**, gilt so.
+- Der alte Ordner `20261215-205058_T` bleibt stehen (nicht löschen), in `STAND.md` als „Vorlauf alte Fassung“ mit
+  seinen Zahlen. **M + T neu** in einem neuen Ordner (Zellnamen, Ziele und Prüfmaß haben sich geändert; die alten
+  Modelle sind nicht weiterverwendbar).
+- Danach Q, O (mit den neuen Siegern), S2, Bericht wie unten.
 
-1. **Datenbau (wenige Minuten):**
-   ```powershell
-   .venv-g10\Scripts\python.exe -m netz_sslp.nacht_t vorbereiten --prozesse 56
-   ```
-   Erwartet: „22797 Zustände, gültig je Punkt [≈0,9, ≈0,5, ≈0,88]“.
-2. **Zeitprobe (etwa 1 min):** `.venv-g10\Scripts\python.exe -m netz_sslp.nacht_t zeitprobe $T --prozesse 56`
-3. **Runden (etwa 1–1,5 h):** 6 Zellen (SU-A, SU-B, SU-C, U-A, U-B, U-C) × 3 Faltungen = 18 Trainings je Runde,
-   dazwischen Nachschärfen mit exakten MILPs. Die Zahl je Training setzt das Werkzeug aus der Zeitprobe (Budget
-   3.600 s Wandzeit insgesamt, 200–1.500). Im eigenen Fenster:
-   ```powershell
-   Start-Process powershell -ArgumentList '-NoExit', '-Command', '.venv-g10\Scripts\python.exe -m netz_sslp.nacht_t runden <T> --torch-python .venv-torch\Scripts\python.exe --runden 6 --prozesse 56 --threads 3 *> <T>\runden.log' -WorkingDirectory <Pfad zu BDD3\SSLP>
-   ```
-   Fortsetzen nach Absturz: derselbe Befehl (fertige Runden stehen in `runden.jsonl`).
-4. **Bewertung M + T (etwa 20–40 min):**
-   `.venv-g10\Scripts\python.exe -m netz_sslp.nacht_t bewerten $T --torch-python .venv-torch\Scripts\python.exe --prozesse 56`,
-   dann `… nacht_t bericht $T`. Ergebnis in `$T\ERGEBNIS.md` und `$T\entscheid.json`: Leitmaß nach Regel M, Sieger je
-   Ebene und „trägt offline“ nach Regel T.
-5. **T6 Ensemble (etwa 15 min):** `… nacht_t ensemble $T --torch-python .venv-torch\Scripts\python.exe --prozesse 56`,
-   dann Schritt 4 noch einmal (bewerten, bericht). Der Bericht bekommt den Abschnitt „T6“.
+Falls eine WS08 diesen Auftrag in einem anderen Zustand vorfindet:
 
-**Bestanden**, wenn `ERGEBNIS.md` alle Arme enthält (Bezug: szen_ohne_e3, k37, gnn, kern, lam_stern, sigma0.1, sigma0.3;
-6 Zellen; ensemble), λ* am Anker h = 1,000 hat und keine Spalte durchgehend `nan` ist. In `STAND.md`: Leitmaß mit ρ,
-Sieger SU und U mit Wert, relativ zu Netz 2 und „trägt offline“, Kalibrierung ρ.
+| Was die WS08 schon hat | Was sie jetzt tut |
+|---|---|
+| S1 läuft noch | S1 zu Ende rechnen, dann M + T + Q |
+| M/T mit der alten Fassung läuft noch | Prozesse von `nacht_t` / `hoehe_torch` beenden, Ordner stehen lassen und vermerken, M + T neu |
+| O mit der alten Fassung begonnen oder fertig | stehen lassen und vermerken; **O neu** nach M + T (Sieger der neuen Regel T), S2 danach |
 
-## Block Q: Δ_j und Q̂ (folgt, wird doch gebaut)
+Neu zu rechnen ist also immer: M + T (neuer Ordner), Q, O, S2. Weiter gerechnet wird ab S1. Wird die Zeit knapp, gilt
+diese Reihenfolge des Weglassens: erst T4, dann T3, dann Q2. M, T-Hauptmatrix, O und S2 nie weglassen.
 
-Entscheid Mac 15.12.: Die Anker sind in 96–100 % der Zustände fraktional (LP-Master, heute gemessen). Das exakte Δ_j
-(Anlage j am Anker umkippen) ist dort nicht definiert, die Torregel Q (Q2 nur nach Q1) kann also nicht greifen. Δ_j aus
-Q̂ an fraktionalen Punkten ist eine Bauentscheidung für morgen. Nach M und T direkt weiter mit O.
+**Zeitplan ab Wiedereinstieg (WS08, grob):** M + T etwa 3,5–4 h (parallel Q etwa 1 h) → O etwa 2,5 h allein → S2 etwa
+1 h → Bericht. Endet etwa 7,5 h nach dem Start von T.
 
-## Block O: Online gen12 (folgt)
+## Blöcke M und T: Maß-Eichung und Trainingsmatrix (bereit, offline)
 
-Erst nach M und T (braucht `$T\entscheid.json`). Selbstkorrektur nur in `netz_sslp/nacht_t.py` und im Abschnitt
+Werkzeuge: `netz_sslp/nacht_t.py` (Treiber, `.venv-g10`), `netz_sslp/hoehe.py` (exakte Höhen), `netz_sslp/hoehe_torch.py`
+(Training, `.venv-torch`). Verfahren, Ziele und Regeln in den Dateiköpfen. Selbstkorrektur nur in diesen drei Dateien.
+
+**Umfang gegenüber dem Plan:**
+- Zellen: SU und U je A, B05, B20, C03, C10; dazu SPU-B05, SPU-B20 (S′U-B). B: τ 0,05 / 0,2 mit innerer Wahl je Faltung
+  auf den inneren Prüfinstanzen (gemeinsames Prüfmaß soft-min τ 0,1). C: κ 0,3 / 1 als eigene Zellen, τ 0,1.
+- S′: je Zustand das λ kleinster Norm mit Ersatzhöhe ≥ 0,99 · h* (QP über den Cache), darauf Netz 2 überwacht
+  („S′ allein“, Arm `sstrich`), dann die SPU-Zellen.
+- T3: Sieger SU und U, Kopie des Modells, dann 2 Epochen, vor jeder Epoche exaktes MILP an allen Lernzuständen.
+- Typ 4a: beste Zelle mit λ des vorletzten Cuts und dem ΔLB der vorletzten/drittletzten Runde als Eingabe (Zellen
+  `…h`). Der Bericht sagt, ob T5 (GRU) ausgelöst wäre (+3 %); T5 selbst wird nicht gebaut.
+- T4: SU-Sieger als GNN, nur F0. T6: 5 Saaten des SU-Siegers mit Kalibrierung. MC-Dropout entfällt (Netz 2 ohne Dropout).
+- M: Online-Zeiten nur aus dem Freigabelauf (Stufen 2/3 liefen auf anderen Instanzen); q nach Z3 entfällt (Schritt 0).
+
+Alle Befehle aus `BDD3\SSLP`, vorher `$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Documents\gurobi.lic"`; `$G` steht für
+`.venv-g10\Scripts\python.exe -m netz_sslp.nacht_t`, `$PY` für `.venv-torch\Scripts\python.exe`. Lange Schritte im eigenen
+Fenster (Start-Process wie in S1, Ausgabe nach `<T>\<schritt>.log`).
+
+1. `$G vorbereiten --prozesse 56` (Minuten) → gibt `<T>` aus. Erwartet „22797 Zustände, gültig je Punkt [≈0,91, ≈0,50, ≈0,88]“.
+2. `$G zeitprobe <T> --prozesse 56` (etwa 1 min).
+3. `$G sstrich <T> --torch-python $PY --prozesse 56` (etwa 20 min): S′-Labels, dann 3 Trainings.
+4. **Q1 parallel starten** (siehe Block Q, `--prozesse 16`), danach T mit `--prozesse 44`.
+5. `$G runden <T> --torch-python $PY --runden 6 --prozesse 44 --threads 3` (etwa 1,5 h). Fortsetzen nach Absturz:
+   derselbe Befehl (fertige Runden in `runden.jsonl`).
+6. `$G bewerten <T> --torch-python $PY --prozesse 56`, dann `$G bericht <T>` → `ERGEBNIS.md`, `entscheid.json`
+   (Leitmaß nach Regel M, Sieger je Ebene, trägt offline).
+7. `$G zusatz <T> --torch-python $PY --runden 6 --prozesse 56 --threads 3` (etwa 1,5–2 h): T6, Typ 4a, T4 gemeinsam,
+   danach T3. Fortsetzen: derselbe Befehl (`zusatz.jsonl`, `t3.jsonl`). Bei Zeitnot `--teile T6,4a,T3` (ohne T4) oder
+   `--teile T6,4a`.
+8. Noch einmal `$G bewerten …` und `$G bericht <T>` (jetzt mit Zusätzen und T6).
+
+**Bestanden**, wenn `ERGEBNIS.md` die Bezugsarme (szen_ohne_e3, k37, gnn, kern, lam_stern, sigma0.1, sigma0.3, sstrich),
+die Zellen und die zusammengesetzten Arme `SU-B`, `U-B`, `SPU-B` enthält, λ* am Anker h ≥ 0,995 hat und keine Spalte
+durchgehend `nan` ist. In `STAND.md`: Leitmaß mit ρ, τ-Wahl je Faltung, Sieger je Ebene mit Wert, relativ zu Netz 2 und
+„trägt offline“, die Zeilen der Tabelle „Zusätze“, Kalibrierung ρ.
+
+## Block Q: Δ_j und Q̂ (bereit, offline, parallel zu T)
+
+Werkzeug `netz_sslp/nacht_q.py` (`.venv-g10`) und `netz_sslp/nacht_q_torch.py` (`.venv-torch`), Verfahren im Kopf. Läuft
+im T-Ordner. Selbstkorrektur nur in diesen beiden Dateien.
+1. Nach Schritt 3 von T: `.venv-g10\Scripts\python.exe -m netz_sslp.nacht_q q1 <T> --prozesse 16` (etwa 1 h; exakte Δ_j
+   am gerundeten Anker, dann Ridge mit/ohne Δ_j, exakt bewertet).
+2. Nach Schritt 6 von T (Leitmaß steht): `… nacht_q bericht <T>` → `ERGEBNIS_Q.md`, `regel_q.json`.
+3. **Regel Q:** Steht in `regel_q.json` `"q2": true`, dann `… nacht_q q2 <T> --torch-python $PY --prozesse 16`, danach
+   `… nacht_q bericht <T>`. Sonst Q2 nicht rechnen (der Bericht nennt den Grund).
+
+In `STAND.md`: Δ_j exakt relativ zu Kern-Ridge, Regel Q, falls Q2: Q̂-Fehler (Q_s, Δ_j) und die Arme kern_qhat_delta,
+kern_qhat_grad, grad gegen kern_alle.
+
+## Block O: Online gen12 (bereit, Zeitmessung, läuft allein, etwa 2,5 h)
+
+Erst nach T Schritt 8 und wenn Q nicht mehr rechnet. Selbstkorrektur nur in `netz_sslp/nacht_t.py` und im Abschnitt
 „Nachtlauf Block O“ von `gesamtzeit/lauf.py`.
-
-1. `.venv-g10\Scripts\python.exe -m netz_sslp.nacht_t o_vorbereiten $T` schreibt `$T\online\modelle.json` und gibt
-   den Befehl aus (auch in `$T\online\befehl.txt`). Arme: Netz 2 überwacht, Sieger SU, Sieger U, Lbb, je mit den
-   Faltungsmodellen wie im Freigabelauf. Die Sieger stehen auch dann im Lauf, wenn sie offline nicht tragen.
-2. Den ausgegebenen Befehl mit `.venv-g10\Scripts\python.exe` im eigenen Fenster starten (Start-Process wie in S1).
-3. Danach `… nacht_t o_bericht gesamtzeit\laeufe\<zeit>_nacht_O` → `REGEL_O.md`.
+1. `$G o_vorbereiten <T>` kopiert die Sieger je Ebene (SU, U, SPU; bei B mit der inneren τ-Wahl je Faltung) nach
+   `<T>\online\` und gibt den Befehl aus (auch `<T>\online\befehl.txt`). Arme: Netz 2 überwacht, die Sieger, Lbb. Sieger
+   laufen auch dann, wenn sie offline nicht tragen.
+2. Den Befehl mit `.venv-g10\Scripts\python.exe` statt `python` im eigenen Fenster starten.
+3. Danach `$G o_bericht gesamtzeit\laeufe\<zeit>_nacht_O` → `REGEL_O.md`.
 
 **Regel O (Nutzer 15.12.):** Ein Arm trägt online, wenn Arm / Netz 2 überwacht ≤ 0,90 (SGM, Gesamtzeit KP 0,5 %) und
 ≥ 7/12 schneller. `cuts.npz` bleiben stehen (für S2).
 
-## Block S2: Switch-Eingaben (folgt)
+## Block S2: Switch-Eingaben (bereit, nach O)
 
 Selbstkorrektur nur in `gesamtzeit/switch_lernen.py` und `gesamtzeit/switch_staende.py`.
-1. **Dichte Stände der Online-Sieger aus O** (Zeitmessung, läuft allein, etwa 30 min): je Arm aus O, der nicht Lbb ist,
+1. **Dichte Stände der Online-Arme aus O** (Zeitmessung, allein, etwa 30 min): alle Netz-Arme aus O,
    ```powershell
    .venv-g10\Scripts\python.exe -m gesamtzeit.switch_staende alle gesamtzeit\laeufe\<zeit>_nacht_O --arme <netz-arme aus O, kommagetrennt> --pool 48 --label s1_O
    ```
-2. **Gelernte Regel** (offline, wenige Minuten) über alle S1-Läufe:
+2. **Gelernte Regel** (Minuten), über alle S1-Läufe:
    ```powershell
    .venv-g10\Scripts\python.exe -m gesamtzeit.switch_lernen gesamtzeit\laeufe\<zeit>_s1_gen gesamtzeit\laeufe\<zeit>_s1_s200 gesamtzeit\laeufe\<zeit>_s1_O
    ```
-   Ergebnis `netz_sslp\nacht\S2_<zeit>\ERGEBNIS.md`: logistische Regression und Baum (leave-one-instance-out) gegen
-   KP 0,5 %, die beste feste Regel und den besten Stand. Beschreibend, keine Regel.
+   Ergebnis `netz_sslp\nacht\S2_<zeit>\ERGEBNIS.md`: Labels je Aufruf (log-lineare Interpolation zwischen den Ständen),
+   logistische Regression und Baum (leave-one-instance-out) gegen KP 0,5 %, die beste feste Regel und den besten Stand.
+   Außerdem zeigt `s1_O` je Netz-Arm den besten Stand: verschiebt sich der Wechselpunkt mit dem λ-Kopf?
 
-In `STAND.md`: je Quelle das Verhältnis gelernt / KP 0,5 % und gelernt / bester Stand.
+**Nicht im Paket** (in `STAND.md` so vermerken): Ensemble-Streuung als Switch-Eingabe (Zustände der Online-Aufrufe
+nicht gespeichert), Lücke über Q̂ als Switch-Eingabe (Q̂ nur offline je Instanz), „Höhe auf |S| = 200“ (keine
+Zustandsdaten für |S| = 200; bräuchte einen eigenen Datenlauf).
 
-## Zusatz (nach S2, nur bei Zeit, in dieser Reihenfolge)
+## Bericht (am Ende)
 
-- T4 GNN: entfällt als eigener Block (braucht eine GNN-Fassung des Höhentrainings, morgen).
-- Bericht: `netz_sslp\nacht\BERICHT.md` mit je Block 3–5 Sätzen und den Kernzahlen aus `STAND.md`.
+`netz_sslp\nacht\BERICHT.md` nach Plan: Tabelle je Frage aus „Was geklärt werden soll“ (`NACHTLAUF_PLAN.md`) mit
+„trägt / trägt nicht / offen“ und den Kernzahlen (aus `ERGEBNIS.md`, `ERGEBNIS_Q.md`, `REGEL_O.md`, S1/S2), dann ein
+Bauvorschlag für das Netz (Ebenen, Ziel, Punkte, Eingaben, Switch-Eingaben), streng aus den Regeln abgeleitet. Nur
+berichten, nicht neu rechnen.
 
 ## Push
 

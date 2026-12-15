@@ -64,6 +64,8 @@
 !/BDD3/SSLP/netz_sslp/hoehe.py
 !/BDD3/SSLP/netz_sslp/hoehe_torch.py
 !/BDD3/SSLP/netz_sslp/nacht_t.py
+!/BDD3/SSLP/netz_sslp/nacht_q.py
+!/BDD3/SSLP/netz_sslp/nacht_q_torch.py
 !/BDD3/SSLP/netz_sslp/nacht/
 /BDD3/SSLP/netz_sslp/nacht/**/*_rauch*/
 !/BDD3/SSLP/netz_sslp/nlrb_daten.py

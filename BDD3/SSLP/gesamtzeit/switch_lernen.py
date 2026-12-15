@@ -10,14 +10,18 @@ der Verlauf des Quelllaufs (`ergebnis.json`).
 - zeit: log10 der Wirtszeit; m, S: Instanzgröße (log).
 Keine Lücke: z* ist online unbekannt.
 
-**Label:** Ein Stand ist „wechseln“ (1), wenn seine Gesamtzeit höchstens 5 % über der besten des Laufs liegt (zensierte
-Stände: 0).
+**Label je Aufruf** (Plan): Zwischen zwei Ständen wird die Gesamtzeit log-linear in der Wirtszeit interpoliert
+(log(T + 10 s)); zensierte Stände zählen mit der Kappe. Aufrufe vor dem ersten und nach dem letzten Stand fallen weg, je
+Lauf höchstens 300 Aufrufe, gleichmäßig verteilt. Ein Aufruf ist „wechseln“ (1), wenn seine Gesamtzeit höchstens 5 %
+über der besten des Laufs liegt.
 
-**Regel und Simulation:** Die Stände eines Laufs in Zeitfolge; gewechselt wird am ersten Stand mit p ≥ 0,5. Feuert die
-Regel nie, gilt der Bezug KP 0,5 %. Gesamtzeit = Label-Zeit des Standes (zensiert: Kappe). Bewertet nach Instanzen
-geteilt (leave-one-instance-out, je Quelle und über beide Quellen zusammen). Modelle: logistische Regression (L2, Stärke
-in der inneren Schleife fest 1) und ein Baum der Tiefe 2 (Gini). Vergleich: KP 0,5 %, beste feste Regel aus S1 und der
-beste Stand (Orakel).
+**Regel und Simulation:** Die Aufrufe eines Laufs in Zeitfolge; gewechselt wird am ersten Aufruf mit p ≥ 0,5. Feuert die
+Regel nie, gilt der Bezug KP 0,5 %. Gesamtzeit = interpolierte Zeit des Aufrufs. Bewertet nach Instanzen geteilt
+(leave-one-instance-out, je Quelle und über alle Quellen zusammen). Modelle: logistische Regression (L2, Stärke 1) und
+ein Baum der Tiefe 2 (Gini). Vergleich: KP 0,5 %, beste feste Regel aus S1 (im Nachhinein gewählt) und der beste Stand.
+
+**Nicht enthalten:** Streuung eines Netz-Ensembles (die Zustände der Online-Aufrufe sind nicht gespeichert) und eine
+geschätzte Lücke über Q̂ (Q̂ ist je Instanz und nur offline gelernt).
 
 Aufruf (aus BDD3/SSLP, .venv-g10): python -m gesamtzeit.switch_lernen <s1-lauf> [<s1-lauf> …]
 Ausgabe: `netz_sslp/nacht/S2_<zeit>/ERGEBNIS.md` und `daten.npz`.
@@ -82,16 +86,20 @@ def daten(s1: list[Path]) -> dict:
                 g = f"{lauf.name}/{n}"
                 ref_fest = {str(z): _ziel_T(e, z, kappe) for z in ZIELE}
                 aus_inst[g] = dict(t_ref=e["t_ref"], best=Tb, kappe=kappe, fest=ref_fest, quelle=lauf.name)
-                idx = {r["n_cuts"]: k for k, r in reversed(list(enumerate(erg["verlauf"])))}
-                for s in st:
-                    i = idx[s["n"]]
+                v = erg["verlauf"]
+                zs_ = np.array([s["zeit"] for s in st])
+                lt = np.log(np.array([(s["T"] if s["T"] is not None else kappe) for s in st]) + SHIFT)
+                ii = [i for i, r in enumerate(v) if zs_[0] - 1e-9 <= r["zeit"] <= zs_[-1] + 1e-9]
+                if len(ii) > 300:
+                    ii = [ii[int(round(q))] for q in np.linspace(0, len(ii) - 1, 300)]
+                for i in ii:
+                    tt = float(np.exp(np.interp(v[i]["zeit"], zs_, lt)) - SHIFT)
                     X.append(merkmale(erg, arm, i, inst.m, inst.S))
-                    t = s["T"] if s["T"] is not None else kappe
-                    T.append(t)
-                    y.append(int(s["T"] is not None and t <= TOL * Tb))
+                    T.append(tt)
+                    y.append(int(tt <= TOL * Tb))
                     gruppe.append(g)
                     quelle.append(lauf.name)
-                    zeit.append(s["zeit"])
+                    zeit.append(v[i]["zeit"])
     return dict(X=np.asarray(X), y=np.asarray(y), T=np.asarray(T), g=np.asarray(gruppe), q=np.asarray(quelle),
                 zeit=np.asarray(zeit), inst=aus_inst)
 
@@ -197,7 +205,7 @@ def main():
     aus.mkdir(parents=True, exist_ok=True)
     np.savez(aus / "daten.npz", X=D["X"], y=D["y"], T=D["T"], g=D["g"], q=D["q"], zeit=D["zeit"])
     zl = [f"# Block S2: Switch-Eingaben, `{aus.name}`", "",
-          f"Quellen: {', '.join(p.name for p in s1)}. {len(D['y'])} Stände, davon {D['y'].sum()} „wechseln“ "
+          f"Quellen: {', '.join(p.name for p in s1)}. {len(D['y'])} Aufrufe, davon {D['y'].sum()} „wechseln“ "
           f"(≤ {TOL:g} × bester). Verfahren im Kopf von `gesamtzeit/switch_lernen.py`. SGM mit Shift {SHIFT:g} s.", ""]
     teile = {q: D["q"] == q for q in np.unique(D["q"])}
     if len(teile) > 1:

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -35,15 +36,35 @@ import torch
 from netz_sslp.netz13_np import spalten
 from netz_sslp.netz13_torch import BATCH, Daten, _modell, _vorhersage, einheiten
 
-LR = {"SU": 3e-4, "U": 1e-3}
+LR = {"SU": 3e-4, "U": 1e-3, "SPU": 3e-4}
 WD = 1e-5
 KLEMME = (-3.0, 1.0)
 U_MAX = 8.0
 
 
-def zelle_teile(zelle: str) -> tuple[str, str]:
-    ebene, ziel = zelle.split("-")
-    return ebene, ziel
+ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)$")
+
+
+def zelle_teile(zelle: str, tau: float = 0.1, kappa: float = 0.5) -> dict:
+    """Zellname <Ebene>-<Ziel><Parameter><Zusätze>, z. B. SU-B05, U-C10, SU-B20h, SPU-B05m.
+    Ebene: SU (Start Netz 2 überwacht), U (ohne Label), SPU (Start Netz 2 auf entrauschtem Label S′).
+    Parameter: bei B τ = Zahl/100 (05 → 0,05), bei C κ = Zahl/10 (03 → 0,3); ohne Zahl die Vorgaben.
+    Zusätze: h = Verlaufseingaben (Typ 4a, Daten `daten_h`), m = T3 (Nachschärfen aller Zustände je Epoche, Treiber)."""
+    g = ZELLE.match(zelle)
+    if not g:
+        raise ValueError(f"Zellname {zelle}")
+    ebene, art, zahl, zus = g.groups()
+    if zahl and art == "B":
+        tau = int(zahl) / 100
+    if zahl and art == "C":
+        kappa = int(zahl) / 10
+    return dict(ebene=ebene, art=art, tau=tau, kappa=kappa, h="h" in zus, m="m" in zus)
+
+
+def daten_ordner(lauf: Path, zelle: str) -> Path:
+    if zelle_teile(zelle)["h"]:
+        return lauf / "daten_h"
+    return Path(json.loads((lauf / "meta.json").read_text(encoding="utf-8"))["daten"])
 
 
 class Hoehe:
@@ -114,19 +135,31 @@ class Hoehe:
         return (g * torch.nan_to_num(z)).sum() / g.sum().clamp_min(1e-9), g.sum()
 
 
-def _laden(netz: str, nf: int, pfad: Path):
+def _laden(netz: str, nf: int, pfad: Path, F_neu: np.ndarray | None = None):
+    """Modell laden. Hat das Modell weniger Eingaben als nf (Typ 4a: neue Spalten hinten), bekommen die neuen Spalten
+    Gewicht 0 in der ersten Schicht (Start = altes Netz) und ihre Normierung aus F_neu (Lernzustände, (n, f))."""
     W = np.load(pfad)
     net = _modell(netz, nf)
     sd = net.state_dict()
-    net.load_state_dict({k: torch.from_numpy(W[k].astype(np.float32)) for k in sd})
     nm = {k: W[k].astype(np.float32) for k in ("norm_fm", "norm_fs", "norm_ym", "norm_ys")}
+    neu = {}
+    for k in sd:
+        w = W[k].astype(np.float32)
+        if k == "enc.0.weight" and w.shape[1] < nf:
+            w = np.concatenate([w, np.zeros((w.shape[0], nf - w.shape[1]), np.float32)], 1)
+        neu[k] = torch.from_numpy(w)
+    net.load_state_dict(neu)
+    alt = len(nm["norm_fm"])
+    if alt < nf:
+        nm["norm_fm"] = np.r_[nm["norm_fm"], F_neu[:, alt:].mean(0)].astype(np.float32)
+        nm["norm_fs"] = np.r_[nm["norm_fs"], F_neu[:, alt:].std(0) + 1e-6].astype(np.float32)
     return net, nm
 
 
 def _speichern(net, nm, pfad: Path, umax: float) -> None:
     W = {k: v.detach().numpy().astype(np.float64) for k, v in net.state_dict().items()}
     W.update({k: np.asarray(v, np.float64) for k, v in nm.items()})
-    W["meta_spalten"] = spalten(False, 31)
+    W["meta_spalten"] = spalten(False, 31 + len(nm["norm_fm"]) - 29)
     W["meta_umax"] = np.float64(umax)
     tmp = pfad.with_suffix(".tmp.npz")
     np.savez(tmp, **W)
@@ -170,8 +203,9 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
                kappa: float, n_scharf: int, saat: int, start: Path | None) -> dict:
     torch.set_num_threads(threads)
     t0 = time.time()
-    ebene, art = zelle_teile(zelle)
-    daten = Path(json.loads((lauf / "meta.json").read_text(encoding="utf-8"))["daten"])
+    zt = zelle_teile(zelle, tau, kappa)
+    ebene, art, tau, kappa = zt["ebene"], zt["art"], zt["tau"], zt["kappa"]
+    daten = daten_ordner(lauf, zelle)
     D_ = Daten(daten, netz, falte, False)
     Hh = Hoehe(lauf, D_, f"{zelle}_{netz}_F{falte}" if art == "C" else None)
     # u-Kappe wie online: die des überwachten Startmodells der Faltung, höchstens U_MAX (Training = online)
@@ -187,15 +221,14 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
     ck.parent.mkdir(exist_ok=True)
     torch.manual_seed(1000 * falte + 17 * runde + saat)
     rng = np.random.default_rng(1000 * falte + 17 * runde + saat)
+    F_lern = D_.F[lern][D_.fm[lern].astype(bool)]
     if ck.exists():
         net, nm = _laden(netz, nf, ck)
-    elif ebene == "SU":
-        net, nm = _laden(netz, nf, start)
+    elif ebene in ("SU", "SPU"):
+        net, nm = _laden(netz, nf, start, F_lern)
     else:
         net = _modell(netz, nf)
-        w = D_.fm[lern].astype(bool)
-        Fz = D_.F[lern][w]
-        nm = dict(norm_fm=Fz.mean(0), norm_fs=Fz.std(0) + 1e-6, norm_ym=np.float32(0.0), norm_ys=np.float32(1.0))
+        nm = dict(norm_fm=F_lern.mean(0), norm_fs=F_lern.std(0) + 1e-6, norm_ym=np.float32(0.0), norm_ys=np.float32(1.0))
     opt = torch.optim.Adam(net.parameters(), lr=LR[ebene], weight_decay=WD)
     E = einheiten(D_, lern, netz)
     verlauf = [pruef_mass(net, D_, nm, Hh, pruef, netz, art, tau, kappa)]
@@ -217,6 +250,8 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
             opt.step()
         verlauf.append(pruef_mass(net, D_, nm, Hh, pruef, netz, art, tau, kappa))
     _speichern(net, nm, ck, Hh.umax)
+    # gemeinsamer Maßstab für die innere Wahl von τ (Treiber): soft-min τ 0,1 ohne G auf den inneren Prüfinstanzen
+    gemein = pruef_mass(net, D_, nm, Hh, pruef, netz, "B", 0.1, 0.0)
     # Nachschärfen: Vorschläge auf einer Teilmenge der Lernzustände (späte Runden doppelt gewichtet)
     kand = lern[Hh.V[lern, 0].numpy()]
     runde_k = np.load(daten / "daten.npz")["runde"][kand]
@@ -225,7 +260,7 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
     U = vorhersagen(net, D_, nm, np.sort(wahl), netz, Hh.umax) if len(wahl) else np.zeros((0, D_.U.shape[1]))
     np.savez(lauf / "scharf" / f"{kenn}_r{runde}.npz", k=np.sort(wahl), u=U)
     info = dict(zelle=zelle, falte=falte, runde=runde, epochen=epochen, netz=netz, tau=tau, kappa=kappa, saat=saat,
-                pruef_verlauf=verlauf, lern=len(lern), pruef=len(pruef), scharf=len(wahl),
+                pruef_verlauf=verlauf, pruef_gemein=gemein, lern=len(lern), pruef=len(pruef), scharf=len(wahl),
                 sekunden=round(time.time() - t0, 1))
     with open(lauf / "modelle" / f"{kenn}.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(info) + "\n")
@@ -234,8 +269,7 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
 
 
 def vorhersage_main(lauf: Path, kenn: str, netz: str, falte: int, ausgabe: Path) -> None:
-    daten = Path(json.loads((lauf / "meta.json").read_text(encoding="utf-8"))["daten"])
-    D_ = Daten(daten, netz, falte, False)
+    D_ = Daten(daten_ordner(lauf, kenn.split("_")[0]), netz, falte, False)
     net, nm = _laden(netz, D_.F.shape[2], lauf / "modelle" / f"{kenn}.npz")
     zust = np.flatnonzero(D_.faltung[D_.inst] == falte)            # Testinstanzen der Faltung
     np.savez(ausgabe, k=zust, u=vorhersagen(net, D_, nm, zust, netz, float(np.load(lauf / "modelle" / f"{kenn}.npz")["meta_umax"])))
