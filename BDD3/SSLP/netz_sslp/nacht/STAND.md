@@ -60,3 +60,30 @@ Auftrag `netz_sslp/AUFTRAG_NACHT.md`, Plan `netz_sslp/NACHTLAUF_PLAN.md`, Paket 
   0,08, absolute Abweichung ≤ 0,05) mit 0,75 / 0,82 / 0,92; Maximum 1,029 (auf 1 geklemmt). Sieht nach MILP-Toleranz
   an kleinen Nennern aus, nicht nach falscher Zuordnung.
 - Korrekturen: keine. **Angehalten vor Block O** (Regel „Prüfung scheitert → anhalten und melden“), 21:31.
+- **Nutzerentscheid 15.12., 22:08:** „Ja, O starten“ (Abweichung λ* 0,999 hingenommen).
+
+## Block O: Online gen12 (`gesamtzeit/laeufe/20261215-220906_nacht_O`)
+
+- `o_vorbereiten`: Arme Netz 2 überwacht (`szen_ohne_e3_F{f}`), SU-A, U-C (`nacht/20261215-205058_T/modelle/*_szen_F{f}`),
+  Lbb. Modellformat der Sieger gegen Netz 2 geprüft (gleiche Schlüssel und Formen).
+- Beginn 22:09:06, allein, eigenes Fenster, 4 Arme × 12 Instanzen, `--pool-wirt 48`.
+
+## Wiedereinstieg (Paket 67261af, 22:53)
+
+- Auftrag ergänzt: S1 gilt; Prüfung neu „λ* am Anker ≥ 0,995“; M + T neu in neuem Ordner, dann Q, O neu, S2, Bericht.
+- `20261215-205058_T` = **Vorlauf alte Fassung** (Zahlen oben), bleibt stehen. Altes O
+  `20261215-220906_nacht_O` (SU-A, U-C der alten Fassung) = **Vorlauf alte Fassung**, bleibt stehen.
+- Um 22:53 lief das alte O noch (14/48 Wirtsläufe fertig). **Nutzerentscheid 22:55:** altes O zu Ende rechnen lassen,
+  dann M + T neu (O muss allein laufen). Bei Zeitnot gilt die Reihenfolge des Weglassens: T4, dann T3, dann Q2.
+- **Nutzerentscheid 22:58:** keine harte Zeitgrenze, Ende gegen 8:30 oder 9 Uhr ist in Ordnung. T4, T3 und Q2 werden
+  deshalb nicht wegen der Verschiebung durch das alte O weggelassen.
+- Neue Werkzeuge (`nacht_t`, `nacht_q`, `hoehe`, `switch_lernen`, `hoehe_torch`, `nacht_q_torch`) kompilieren.
+
+### Altes O, Ergebnis (Vorlauf alte Fassung, nur beschreibend)
+
+- Ende 00:57:43, 48/48 Rückgaben 0. `o_bericht` → `REGEL_O.md`, `regel_o.json`.
+- SGM (KP 0,5 %, Shift 10 s, Kappe 7200 s): Netz 2 überwacht 489 s; **SU-A 798 s (1,618, 7/12 schneller, trägt online:
+  nein)**; **U-C 1134 s (2,291, 5/12, nein)**; Lbb 567 s (1,155, 4/12).
+- SU-A an der Kappe 7200 s auf gen103, gen105, gen106; U-C auf gen103, gen104, gen105, gen106. Auf den übrigen
+  Instanzen sind beide oft schneller als Netz 2 (z. B. gen112 344 / 430 gegen 607 s).
+- Zählt nicht für Regel O (alte Fassung); O neu folgt nach M + T neu.

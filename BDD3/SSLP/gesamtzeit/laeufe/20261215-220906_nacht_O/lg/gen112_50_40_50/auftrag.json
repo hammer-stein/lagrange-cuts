@@ -1,0 +1,17 @@
+{
+ "instanz": "gen112_50_40_50",
+ "arm": "lg",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  0.25,
+  0.5,
+  1.0
+ ],
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "beta": 0.05,
+  "eps": 0.0,
+  "mittel": false,
+  "laufend": true
+ }
+}

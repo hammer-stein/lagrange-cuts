@@ -1,0 +1,22 @@
+{
+ "instanz": "gen107_40_50_50",
+ "arm": "reih_zent_b0.05_netz_szen_SU-A",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  0.25,
+  0.5,
+  1.0
+ ],
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "reihung": true,
+  "suche": "zentriert",
+  "beta": 0.05,
+  "orakel_sigma": 0.0,
+  "wand_max": 43200.0,
+  "vorschlag_uhr": true
+ },
+ "modell": "netz_sslp/nacht/20261215-205058_T/modelle/SU-A_szen_F0.npz",
+ "netz_art": "szen",
+ "start_modell": null
+}
