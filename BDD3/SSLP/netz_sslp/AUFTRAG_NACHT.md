@@ -9,6 +9,10 @@ Stand 15.12.2026, geschrieben von Claude auf dem Mac des Nutzers.
 
 ## Gestaffelte Lieferung
 
+**Stand 15.12. abends: M, T, Q, O und S2 werden auf dem Mac noch ergänzt. Bis sie wieder auf bereit stehen, nach S1
+warten (alle 10 min `git pull`, höchstens 3 h).**
+
+
 Die Blöcke kommen nacheinander per `git pull`. Jeder Block hat unten eine Überschrift mit dem Status **bereit** oder
 **folgt**.
 - Nach jedem Block: `git pull`, dann den nächsten Block mit Status **bereit** ausführen.
@@ -90,7 +94,7 @@ Das Fenster nicht schließen; abmelden beendet den Lauf. Bei Rückgabe ≠ 0 ein
 In `STAND.md` je Lauf festhalten: Zahl der Stände, Dauer, „Gewinn des besten Standes“ (Verhältnis) und die beste feste
 Regel aus der Tabelle.
 
-## Blöcke M und T: Maß-Eichung und Trainingsmatrix (bereit, offline, etwa 2–3 h)
+## Blöcke M und T: Maß-Eichung und Trainingsmatrix (folgt, wird um T3, τ/κ, Typ 4a und T4 ergänzt)
 
 M und T teilen sich Werkzeug und Bewertung: `netz_sslp/nacht_t.py` (Treiber, `.venv-g10`), `netz_sslp/hoehe.py`
 (exakte Höhen, Gurobi) und `netz_sslp/hoehe_torch.py` (Training, `.venv-torch`). Verfahren, Ziele und Regeln stehen in
@@ -133,13 +137,13 @@ Alle Befehle aus `BDD3\SSLP`, vorher `$env:GRB_LICENSE_FILE="C:\Users\ufvsr\Docu
 6 Zellen; ensemble), λ* am Anker h = 1,000 hat und keine Spalte durchgehend `nan` ist. In `STAND.md`: Leitmaß mit ρ,
 Sieger SU und U mit Wert, relativ zu Netz 2 und „trägt offline“, Kalibrierung ρ.
 
-## Block Q: Δ_j und Q̂ (entfällt heute Nacht)
+## Block Q: Δ_j und Q̂ (folgt, wird doch gebaut)
 
 Entscheid Mac 15.12.: Die Anker sind in 96–100 % der Zustände fraktional (LP-Master, heute gemessen). Das exakte Δ_j
 (Anlage j am Anker umkippen) ist dort nicht definiert, die Torregel Q (Q2 nur nach Q1) kann also nicht greifen. Δ_j aus
 Q̂ an fraktionalen Punkten ist eine Bauentscheidung für morgen. Nach M und T direkt weiter mit O.
 
-## Block O: Online gen12 (bereit, Zeitmessung, läuft allein, etwa 2,5 h)
+## Block O: Online gen12 (folgt)
 
 Erst nach M und T (braucht `$T\entscheid.json`). Selbstkorrektur nur in `netz_sslp/nacht_t.py` und im Abschnitt
 „Nachtlauf Block O“ von `gesamtzeit/lauf.py`.
@@ -153,7 +157,7 @@ Erst nach M und T (braucht `$T\entscheid.json`). Selbstkorrektur nur in `netz_ss
 **Regel O (Nutzer 15.12.):** Ein Arm trägt online, wenn Arm / Netz 2 überwacht ≤ 0,90 (SGM, Gesamtzeit KP 0,5 %) und
 ≥ 7/12 schneller. `cuts.npz` bleiben stehen (für S2).
 
-## Block S2: Switch-Eingaben (bereit, offline, etwa 30–60 min, nach S1 und O)
+## Block S2: Switch-Eingaben (folgt)
 
 Selbstkorrektur nur in `gesamtzeit/switch_lernen.py` und `gesamtzeit/switch_staende.py`.
 1. **Dichte Stände der Online-Sieger aus O** (Zeitmessung, läuft allein, etwa 30 min): je Arm aus O, der nicht Lbb ist,
