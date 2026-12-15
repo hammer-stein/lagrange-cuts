@@ -273,8 +273,17 @@ def boxen_exakt(aus, name, i, a):
     try:
         box = schnitte.boxen(umgebung(), h_lo, EPS_EXAKT, sz=sz, zeitlimit=a.milp_limit)
         tol = toleranz(h_hi)
-        if np.any(box[..., 0] < outer[..., 0] - tol) or np.any(box[..., 1] > outer[..., 1] + tol):
+        # WS08-Korrektur 3: Die Höhentoleranz tol wird je Koordinate in λ umgerechnet.
+        # Eine Verschiebung δ von λ_j ändert eine Ebene um δ·|x_j − z_j| ≥ δ·min(x_j, 1 − x_j).
+        # Bei fast binärem Anker (z. B. x_j = 6,7e-9) ist λ_j darum nur auf tol/min(x_j, 1 − x_j)
+        # bestimmt; kleinere Abweichungen sind LP-Rauschen ohne Höhenwirkung über tol.
+        rand = np.minimum(schnitte.x, 1 - schnitte.x)
+        tol_lam = np.where(rand > 0, tol / np.where(rand > 0, rand, 1.0), tol)
+        if np.any(box[..., 0] < outer[..., 0] - tol_lam) or np.any(box[..., 1] > outer[..., 1] + tol_lam):
             raise RuntimeError("Separierte Box liegt außerhalb der oberen Box")
+        if np.any(box[..., 0] < outer[..., 0] - tol) or np.any(box[..., 1] > outer[..., 1] + tol):
+            print(f"boxen_exakt {name}/{i}: Abweichung zur oberen Box nur innerhalb der in λ umgerechneten "
+                  f"Höhentoleranz", flush=True)
         modelle, u = vorhersagen(aus, name, i)
         hoehen = np.asarray([schnitte.pruefe(sz, islog(p) / skala(len(x), th), a.milp_limit)[:2] for p in u])
         lo, hi = hoehen.T
