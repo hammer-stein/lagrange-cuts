@@ -35,3 +35,28 @@ Auftrag `netz_sslp/AUFTRAG_NACHT.md`, Plan `netz_sslp/NACHTLAUF_PLAN.md`, Paket 
 - **Beste feste Regel:** KP 0,5 % selbst (1,000, 10/12), gleichauf Lücke ≤ 0,25 % (1,000); KP 0,35 % 1,001,
   KP 0,25 % 1,020. Alle anderen Regeln 1,04–1,55.
 - Prüfungen bestanden. Ende Block S1 20:51, Korrekturen: keine.
+
+## Blöcke M und T (`netz_sslp/nacht/20261215-205058_T`)
+
+- Beginn 20:50:58. Block Q entfällt laut Auftrag.
+- Datenbau: „22797 Zustände, gültig je Punkt [0.907, 0.496, 0.883]“ (wie erwartet), 3 s.
+- Zeitprobe: 132 MILPs am Label, Median je m 20: 0,68 s, 30: 1,04 s, 40: 0,85 s, 50: 1,08 s; Mittel 0,97 s.
+- Runden: 20:51–21:19 im eigenen Fenster, 6 Runden × 18 Trainings, Rückgaben 0. Nachschärfen 1.500 je Training
+  und Runde (Obergrenze der Regel), je Runde 27.000 MILPs in 206–222 s (Median 0,35–0,38 s); neue Cache-Zeilen
+  52.461 / 53.761 / 42.056 / 38.752 / 33.491 (Runde 6 ohne Nachschärfen); torch 89–101 s je Runde.
+- Bewertung: 21:19–21:22 (666 Zustände × 13 Arme, 94 s), Bericht; T6 Ensemble 21:23–21:27 (SU-A, 4 weitere Saaten
+  × 3 Faltungen, je 12 Epochen), zweite Bewertung (14 Arme, 99 s) und Bericht bis 21:29. Rückgaben alle 0.
+- **Regel M:** kein Maß mit ρ ≤ −0,7. Bestes Maß G_rel mit ρ = −0,20 zur Gesamtzeit ohne Vorschlag (h_ŷnext −0,18,
+  Treffer 1 % −0,19, h Anker −0,02). Leitmaß = Ersatz (mittlerer Wert aus h Anker und G/G(λ*)): **kein Maß sagt
+  voraus**. Zur Wirtszeit ohne Vorschlag deutlicher: h_ŷnext −0,53, G_rel −0,47, soft-min −0,45.
+- **Regel T:** Sieger SU = **SU-A** (Leitmaß spät −0,374 gegen Netz 2 überwacht −0,814, +54,0 %, 3/3 Faltungen,
+  trägt offline: ja); Sieger U = **U-C** (−0,315, +61,3 %, 3/3, trägt offline: ja).
+- **T6:** Streuung ↔ Höhenverlust ρ = −0,30 (618 Zustände), nicht kalibriert (Schwelle ρ ≥ 0,3; Vorzeichen
+  umgekehrt: größere Streuung, kleinerer Verlust). Gating verschlechtert h Anker −0,057 → −0,276. Ensemble-Mittel
+  h Anker −0,035 (SU-A −0,057).
+- **Prüfungen:** alle Arme in `ERGEBNIS.md` (7 Bezug, 6 Zellen, ensemble), keine Spalte durchgehend `nan`: ja.
+  **λ* am Anker h = 1,000: formal nicht erfüllt**, Tabelle 0,999 (alle) / 0,998 (spät). Nachgerechnet: 618 gültige
+  Zustände, Median 1; 601 innerhalb 1e-4, 611 innerhalb 1e-3; darunter 3 Zustände mit kleinem Nenner h* (0,04 / 0,25 /
+  0,08, absolute Abweichung ≤ 0,05) mit 0,75 / 0,82 / 0,92; Maximum 1,029 (auf 1 geklemmt). Sieht nach MILP-Toleranz
+  an kleinen Nennern aus, nicht nach falscher Zuordnung.
+- Korrekturen: keine. **Angehalten vor Block O** (Regel „Prüfung scheitert → anhalten und melden“), 21:31.
