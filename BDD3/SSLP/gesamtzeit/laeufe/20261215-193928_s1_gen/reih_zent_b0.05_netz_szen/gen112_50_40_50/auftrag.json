@@ -1,0 +1,37 @@
+{
+ "instanz": "gen112_50_40_50",
+ "arm": "reih_zent_b0.05_netz_szen",
+ "zs": -283.79999156316023,
+ "t_ref": 425.69810795783997,
+ "quelle": "gesamtzeit\\laeufe\\20261213-184607_freigabe_netz13\\reih_zent_b0.05_netz_szen\\gen112_50_40_50",
+ "staende": [
+  {
+   "n": 1440,
+   "zeit": 1285.3155913352966,
+   "lb": -287.3456172597404,
+   "i": 429,
+   "ziele": [
+    "L1.25"
+   ],
+   "phase": null,
+   "luecke": 1.2493396060552948,
+   "quelle": false,
+   "limit": -799.6174833774567,
+   "rechnen": false
+  },
+  {
+   "n": 1387,
+   "zeit": 972.0689752101898,
+   "lb": -288.0476054817714,
+   "i": 377,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.496692757182792,
+   "quelle": false,
+   "limit": -486.37086725234985,
+   "rechnen": false
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "start": "2026-12-15T19:50:15+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\gesamtzeit\\switch_staende.py alle gesamtzeit\\laeufe\\20261214-133813_s200_netz2 --arme reih_zent_b0.05_netz_szen --pool 48 --label s1_s200",
+ "art": "switch_staende",
+ "quelle": "gesamtzeit\\laeufe\\20261214-133813_s200_netz2",
+ "arme": [
+  "reih_zent_b0.05_netz_szen"
+ ],
+ "instanzen": [
+  "sslp1_50_40_200",
+  "sslp2_50_40_200",
+  "sslp3_50_40_200",
+  "sslp1_40_50_200",
+  "sslp2_40_50_200",
+  "sslp3_40_50_200",
+  "sslp1_30_70_200",
+  "sslp2_30_70_200",
+  "sslp3_30_70_200",
+  "sslp1_20_100_200",
+  "sslp2_20_100_200",
+  "sslp3_20_100_200"
+ ],
+ "kappe": 7200.0,
+ "ziele": [
+  0.25,
+  0.35,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  "L1.5",
+  "L1.25",
+  "L1",
+  "L0.75",
+  "L0.5",
+  "L0.35",
+  "L0.25"
+ ],
+ "max_luecke": 2.0,
+ "bnc_max": 3600.0,
+ "zugabe": 60.0,
+ "pool": 48,
+ "rechner": "Windows-10-10.0.26300-SP0",
+ "gurobi": "10.0.3",
+ "rueckgaben": {
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3543": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3471": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3380": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3351": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/4091": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_40_50_200/3895": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_40_50_200/3912": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_30_70_200/4056": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_40_50_200/3823": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_50_40_200/5057": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3922": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3430": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_30_70_200/3915": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_50_40_200/4931": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3819": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_30_70_200/4525": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3221": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3740": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3680": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3717": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3640": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_30_70_200/3813": 0,
+  "reih_zent_b0.05_netz_szen/sslp1_30_70_200/4285": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3132": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3052": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3455": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_30_70_200/4192": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3297": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3277": 0,
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3168": 0,
+  "reih_zent_b0.05_netz_szen/sslp2_30_70_200/4035": 0
+ },
+ "jobs": 31,
+ "jobzeiten": {
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3543": [
+   1797360615.6326787,
+   1797360630.4580731
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3471": [
+   1797360615.6326787,
+   1797360631.9844463
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3380": [
+   1797360615.6326787,
+   1797360634.6561468
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_50_40_200/3351": [
+   1797360615.6326787,
+   1797360641.5248532
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/4091": [
+   1797360615.6326787,
+   1797360680.5125334
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_40_50_200/3895": [
+   1797360615.6326787,
+   1797360735.8424075
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_40_50_200/3912": [
+   1797360615.6326787,
+   1797360745.220364
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_30_70_200/4056": [
+   1797360615.6326787,
+   1797360778.6216404
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_40_50_200/3823": [
+   1797360615.6244128,
+   1797360796.8142145
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_50_40_200/5057": [
+   1797360615.6326787,
+   1797360841.7024696
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3922": [
+   1797360615.6326787,
+   1797360869.4162254
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3430": [
+   1797360615.6326787,
+   1797360872.3160374
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_30_70_200/3915": [
+   1797360615.6326787,
+   1797360925.1457014
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_50_40_200/4931": [
+   1797360615.6244128,
+   1797360967.8476534
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3819": [
+   1797360615.6326787,
+   1797361061.3255036
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_30_70_200/4525": [
+   1797360615.6244128,
+   1797361079.0649943
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3221": [
+   1797360615.6244128,
+   1797361118.617599
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3740": [
+   1797360615.6326787,
+   1797361127.941668
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3680": [
+   1797360615.6326787,
+   1797361171.7273326
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3717": [
+   1797360615.6244128,
+   1797361184.9060607
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_20_100_200/3640": [
+   1797360615.6244128,
+   1797361198.4167864
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_30_70_200/3813": [
+   1797360615.6244128,
+   1797361210.5652516
+  ],
+  "reih_zent_b0.05_netz_szen/sslp1_30_70_200/4285": [
+   1797360615.6244128,
+   1797361405.9590418
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3132": [
+   1797360615.6244128,
+   1797361427.9995186
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_20_100_200/3052": [
+   1797360615.6244128,
+   1797361513.5457144
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3455": [
+   1797360615.6244128,
+   1797362155.945407
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_30_70_200/4192": [
+   1797360615.6167157,
+   1797362626.1296973
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3297": [
+   1797360615.6244128,
+   1797362832.468363
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3277": [
+   1797360615.6244128,
+   1797363111.4875083
+  ],
+  "reih_zent_b0.05_netz_szen/sslp3_20_100_200/3168": [
+   1797360615.6244128,
+   1797363411.7470295
+  ],
+  "reih_zent_b0.05_netz_szen/sslp2_30_70_200/4035": [
+   1797360615.6167157,
+   1797364221.996778
+  ]
+ },
+ "ende": "2026-12-15T20:50:22+01:00"
+}

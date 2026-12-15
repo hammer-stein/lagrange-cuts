@@ -1,0 +1,19 @@
+{
+ "start": "2026-12-15T20:50:58+01:00",
+ "daten": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\netz_sslp\\netz13\\20261213-150129_netz13",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\netz_sslp\\nacht_t.py vorbereiten --prozesse 56",
+ "zellen": [
+  "SU-A",
+  "SU-B",
+  "SU-C",
+  "U-A",
+  "U-B",
+  "U-C"
+ ],
+ "tau": 0.1,
+ "kappa": 0.5,
+ "epochen": {
+  "SU": 2,
+  "U": 5
+ }
+}
