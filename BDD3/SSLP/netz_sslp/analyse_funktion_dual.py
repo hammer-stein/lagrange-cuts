@@ -268,16 +268,20 @@ class Schnitte:
                          np.where(offen, np.inf, differenz)), axis=-1)
 
     def endpunkt(self, md, lam, t, sz, j, richtung, zeitlimit):
-        ohne_warmstart = False
+        neuversuche = 0
         for _ in range(MAX_SCHRITTE):
             md.optimize()
-            if md.Status in (GRB.INFEASIBLE, GRB.INF_OR_UNBD) and not ohne_warmstart:
-                # WS08-Korrektur 1: Der Warmstart aus der vorigen Richtung kann bei
-                # einem dünnen Zulässigkeitsband (Niveau knapp unter h*) fälschlich
-                # Unzulässigkeit melden. Einmal ohne Basis neu lösen; bleibt das LP
-                # unzulässig, bricht der Lauf wie bisher ab.
+            if md.Status in (GRB.INFEASIBLE, GRB.INF_OR_UNBD) and neuversuche < 2:
+                # WS08-Korrektur 1: Bei einem dünnen Zulässigkeitsband (Niveau knapp
+                # unter h*) kann der Dual-Simplex fälschlich Unzulässigkeit melden.
+                # Stufe 1: Warmstart verwerfen. Stufe 2: zusätzlich Primal-Simplex
+                # mit NumericFocus 3 (gilt dann für den Rest dieses Box-Modells).
+                # Bleibt das LP unzulässig, bricht der Lauf wie bisher ab.
+                if neuversuche == 1:
+                    md.Params.Method = 0
+                    md.Params.NumericFocus = 3
                 md.reset()
-                ohne_warmstart = True
+                neuversuche += 1
                 continue
             if md.Status == GRB.UNBOUNDED:
                 if sz is None:
