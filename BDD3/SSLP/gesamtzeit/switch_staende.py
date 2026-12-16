@@ -25,6 +25,10 @@ Optionen des Pakets BNC (16.12.2026, `netz_sslp/PLAN_BNC_PUNKTE.md`), Vorgabe wi
   gebunden), nur für die genannten Arme; fällt ein Diagnose-Stand mit einem Regelstand zusammen, gilt das größere Limit.
 - RLS veröffentlicht (Arm `cl`): T_ref ist sein Ende (C&L-Frühabbruch), nicht KP 0,5 %.
 
+Nachtlauf 2 (16.12.2026, `netz_sslp/PLAN_NACHT2.md`): `--t-ref-ziel paper` (T_ref = Gesamtzeit am Paper-Stand der
+Quelle, RLS am Ende); Ziele „u<g>k<k>“ für die Mischformen (KP g erst ab k Netz-2-Phasen nach der Übergabe, Phase der
+Übergabe aus `vorschlag.json` der Quelle; Arme ohne Übergabe: wie KP g).
+
 Aufruf (aus BDD3/SSLP, .venv-g10):
   python -m gesamtzeit.switch_staende alle gesamtzeit/laeufe/<quelle> --arme a[,b] [--pool 48] [--label s1_s200]
   python -m gesamtzeit.switch_staende alle --fortsetzen gesamtzeit/laeufe/<lauf>
@@ -51,8 +55,8 @@ HIER = Path(__file__).resolve().parent
 SSLP = HIER.parent
 sys.path.insert(0, str(SSLP))
 
-from gesamtzeit.lauf import (AUS, SHIFT, _jsonl, bnc_rechnen, cuts_ok, gesamtzeit, staende, z_stern,  # noqa: E402
-                             zeilenende)
+from gesamtzeit.lauf import (AUS, SHIFT, _jsonl, bnc_rechnen, cuts_ok, gesamtzeit, staende,  # noqa: E402
+                             uebergabe_phase, z_stern, zeilenende)
 
 KP = [0.25, 0.35, 0.5, 0.75, 1.0, 1.5]
 LUECKEN_S = [1.5, 1.25, 1.0, 0.75, 0.5, 0.35, 0.25]
@@ -60,6 +64,7 @@ ZIELE = KP + [f"L{g:g}" for g in LUECKEN_S]
 MAX_LUECKE = float(os.environ.get("SWITCH_MAX_LUECKE", "2.0"))   # Umgebungsvariable nur für Rauchtests
 BNC_MAX = 3600.0
 ZUGABE = 60.0
+T_REF_ZIEL: float | str = 0.5           # Bezugsstand von T_ref (Nachtlauf 2: „paper“)
 
 
 def _sgm(w) -> float:
@@ -90,9 +95,10 @@ def zstern_quelle(quelle: Path, arme: list[str], n: str) -> float:
 
 
 def t_ref_quelle(quelle: Path, arm: str, n: str, kappe: float) -> float:
-    """Gesamtzeit der Quelle bei KP 0,5 % (RLS veröffentlicht: an seinem Ende)."""
+    """Gesamtzeit der Quelle bei T_REF_ZIEL (Vorgabe KP 0,5 %; RLS veröffentlicht: an seinem Ende)."""
     o = quelle / arm / n
-    t_ref, status = gesamtzeit(dict(staende=_quelle_staende(o)), "ende" if arm == "cl" else 0.5, kappe)
+    ziel = "ende" if arm == "cl" and T_REF_ZIEL != "paper" else T_REF_ZIEL
+    t_ref, status = gesamtzeit(dict(staende=_quelle_staende(o)), ziel, kappe)
     if status == "fehlt":
         raise RuntimeError(f"{arm}/{n}: Quelle ohne Bezugsstand")
     return t_ref
@@ -108,7 +114,7 @@ def plan(quelle: Path, arm: str, n: str, zs: float, kappe: float, ziele: list | 
     erg = json.loads((o / "ergebnis.json").read_text(encoding="utf-8"))
     inst = laden(n)
     diagnose = diagnose or []
-    st = staende(erg, arm, inst.S, zs, list(ziele or ZIELE) + diagnose)
+    st = staende(erg, arm, inst.S, zs, list(ziele or ZIELE) + diagnose, uebergabe_phase(o))
     # übernommen werden nur Stände, die die Quelle gerechnet hat (nicht die nach der Leiterregel übersprungenen)
     alt = {s["n"]: s for s in _quelle_staende(o) if not s.get("uebersprungen")}
     t_ref = t_ref_quelle(quelle, arm, n, kappe)
@@ -145,10 +151,10 @@ def job(ordner: Path, n_zeilen: int) -> None:
 
 
 def ziele_lesen(text: str | None) -> list | None:
-    """„0.05,0.1,paper,L1“ → [0.05, 0.1, "paper", "L1"]."""
+    """„0.05,0.1,paper,L1,u0.25k2“ → [0.05, 0.1, "paper", "L1", "u0.25k2"]."""
     if not text:
         return None
-    return [z if z == "paper" or z.startswith("L") else float(z) for z in text.split(",")]
+    return [z if z == "paper" or z.startswith(("L", "u")) else float(z) for z in text.split(",")]
 
 
 def alle(quelle: Path | None, arme: list[str] | None, instanzen: list[str] | None, pool: int, label: str,
@@ -177,6 +183,7 @@ def alle(quelle: Path | None, arme: list[str] | None, instanzen: list[str] | Non
         t_cap = {n: max(t_ref_quelle(quelle, a, n, kappe) for a in t_ref_arme) for n in instanzen} if t_ref_arme else {}
         lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
         meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv), art="switch_staende",
+                    t_ref_ziel=T_REF_ZIEL,
                     quelle=str(quelle.relative_to(SSLP)), arme=arme, instanzen=instanzen, kappe=kappe, ziele=ziele,
                     t_ref_arme=t_ref_arme, t_cap=t_cap, diagnose=diagnose, diagnose_arme=diagnose_arme,
                     diagnose_limit=diag_limit,
@@ -355,7 +362,10 @@ def main():
     ap.add_argument("--diagnose", default=None, help="Diagnose-Stände mit festem Limit, z. B. L0.75,L1")
     ap.add_argument("--diagnose-arme", default=None)
     ap.add_argument("--diagnose-limit", type=float, default=1800.0)
+    ap.add_argument("--t-ref-ziel", default="0.5", help="Bezugsstand von T_ref: KP in % oder „paper“")
     a = ap.parse_args()
+    global T_REF_ZIEL
+    T_REF_ZIEL = a.t_ref_ziel if a.t_ref_ziel == "paper" else float(a.t_ref_ziel)
     if a.was == "job":
         return job(a.lauf, a.n)
     if a.was == "bericht":

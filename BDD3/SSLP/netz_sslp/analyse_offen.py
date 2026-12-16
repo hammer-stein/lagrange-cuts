@@ -34,15 +34,16 @@ STAENDE = ("L0.75", "L1")
 
 
 def staende_n(s_lauf: Path, arm: str, inst: str) -> tuple[dict[str, int], float | None, list | None]:
-    """Stände (Ziel → n) und z*, x* aus den optimal gelösten B&C-Zeilen des S-Laufs (gen-Instanzen haben keine Tabelle)."""
+    """Stände (Ziel → n) und z*, x* aus den optimal gelösten B&C-Zeilen des S-Laufs (gen-Instanzen haben keine Tabelle).
+    Liest bnc_<n>.jsonl (S-Lauf) und bnc.jsonl (O-Lauf, Nachtlauf 2: S-Lauf = O-Lauf, Stände paper, 0.25, u0.25k2)."""
     out, zs, xs = {}, None, None
-    for f in sorted((s_lauf / arm / inst).glob("bnc_*.jsonl")):
+    for f in sorted((s_lauf / arm / inst).glob("bnc*.jsonl")):
         for z in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
             if z.get("optimal") and z.get("bnc_x") is not None:
                 zs, xs = float(z["bnc_wert"]), z["bnc_x"]
             for zi in z.get("ziele", []):
-                if zi in STAENDE:
-                    out[zi] = int(z["n"])
+                if str(zi) in STAENDE:
+                    out[str(zi)] = int(z["n"])
     return out, zs, xs
 
 
@@ -90,6 +91,11 @@ def offen_pool(inst, cuts: dict, n: int, zs: float) -> dict:
                 punkte=np.array(pts, np.int8).reshape(-1, inst.m))
 
 
+def _staende_setzen(st: tuple) -> None:                 # Windows: Kindprozesse erben globale Werte nicht
+    global STAENDE
+    STAENDE = st
+
+
 def job(args) -> dict:
     o_lauf, s_lauf, arm, name = args
     sys.path.insert(0, str(SSLP))
@@ -130,6 +136,7 @@ def job(args) -> dict:
 
 
 def main():
+    global STAENDE
     ap = argparse.ArgumentParser()
     ap.add_argument("o_lauf", type=Path)
     ap.add_argument("s_lauf", type=Path)
@@ -137,13 +144,15 @@ def main():
     ap.add_argument("--instanzen", default=None)
     ap.add_argument("--prozesse", type=int, default=8)
     ap.add_argument("--aus", type=Path, default=None)
+    ap.add_argument("--staende", default=",".join(STAENDE), help="Ziele der Stände, z. B. paper,0.25,u0.25k2")
     a = ap.parse_args()
+    STAENDE = tuple(a.staende.split(","))
     o, s = a.o_lauf.resolve(), a.s_lauf.resolve()
     arme = a.arme.split(",")
     namen = a.instanzen.split(",") if a.instanzen else sorted(p.name for p in (o / arme[0]).iterdir() if p.is_dir())
     jobs = [(o, s, arm, n) for n in namen for arm in arme if (o / arm / n / "cuts.npz").exists()]
     print(f"{len(jobs)} Jobs", flush=True)
-    with ProcessPoolExecutor(a.prozesse) as ex:
+    with ProcessPoolExecutor(a.prozesse, initializer=_staende_setzen, initargs=(STAENDE,)) as ex:
         erg = list(ex.map(job, jobs))
     aus = a.aus or (o / "analyse_offen.json")
     aus.write_text(json.dumps(erg, indent=1), encoding="utf-8")

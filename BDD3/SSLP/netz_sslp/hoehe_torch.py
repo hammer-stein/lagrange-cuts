@@ -44,6 +44,9 @@ U_MAX = 8.0
 
 ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)(?:\+([RKM]+)(p?))?$")
 KAPPA_P = 1.0          # Gewicht des Positivteils (Zusatz „p“, `PLAN_BNC_POSITIV.md`), fest
+# Nachtlauf 2 (`PLAN_NACHT2.md`): Faltung −1 = Durchgang 1 (Lernen auf 8, Prüfen auf PRUEF4, je Größe eine Instanz),
+# Faltung −2 = Durchgang 2 (Lernen auf allen 12; Prüfziel auf PRUEF4 nur mitgeschrieben, in der Stichprobe).
+PRUEF4 = ("gen101", "gen105", "gen109", "gen110")
 
 
 def zelle_teile(zelle: str, tau: float = 0.1, kappa: float = 0.5) -> dict:
@@ -234,16 +237,22 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
     # u-Kappe wie online: die des überwachten Startmodells der Faltung, höchstens U_MAX (Training = online)
     Hh.umax = min(U_MAX, float(np.load(start)["meta_umax"])) if start is not None else U_MAX
     nf = D_.F.shape[2]
-    lern_inst = sorted(i for i, f in enumerate(D_.faltung) if f != falte)
-    pruef_inst = [i for k, i in enumerate(sorted(lern_inst, key=lambda i: D_.namen[i])) if k % 4 == 0]
     alle = np.arange(len(D_.U))
-    lern = alle[np.isin(D_.inst, lern_inst) & ~np.isin(D_.inst, pruef_inst)]
+    if falte in (-1, -2):
+        pruef_inst = [i for i, n in enumerate(D_.namen) if str(n).split("_")[0] in PRUEF4]
+        assert len(pruef_inst) == len(PRUEF4), D_.namen
+        lern_inst = [i for i in range(len(D_.namen)) if falte == -2 or i not in pruef_inst]
+        lern = alle[np.isin(D_.inst, lern_inst)]
+    else:
+        lern_inst = sorted(i for i, f in enumerate(D_.faltung) if f != falte)
+        pruef_inst = [i for k, i in enumerate(sorted(lern_inst, key=lambda i: D_.namen[i])) if k % 4 == 0]
+        lern = alle[np.isin(D_.inst, lern_inst) & ~np.isin(D_.inst, pruef_inst)]
     pruef = alle[np.isin(D_.inst, pruef_inst)]
     kenn = f"{zelle}_{netz}_F{falte}" + (f"_s{saat}" if saat else "")
     ck = lauf / "modelle" / f"{kenn}.npz"
     ck.parent.mkdir(exist_ok=True)
-    torch.manual_seed(1000 * falte + 17 * runde + saat)
-    rng = np.random.default_rng(1000 * falte + 17 * runde + saat)
+    torch.manual_seed(1000 * abs(falte) + 17 * runde + saat)
+    rng = np.random.default_rng(1000 * abs(falte) + 17 * runde + saat)
     F_lern = D_.F[lern][D_.fm[lern].astype(bool)]
     if ck.exists():
         net, nm = _laden(netz, nf, ck)

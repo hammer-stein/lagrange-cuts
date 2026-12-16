@@ -108,6 +108,28 @@ ARME6 = [NETZ + "szen", RIDGE + "kern", RIDGE + "k37", "lg"]
 NAMEN[RIDGE + "kern"] = "NLrb-Ridge Kern (Kostenkontrolle)"
 
 
+# Stufe 7 (Nachtlauf 2, 16.12.2026, `netz_sslp/PLAN_NACHT2.md`): 12 frische Instanzen gen201–212 (gleiche Größen wie
+# gen101–112), Endmodelle auf allen 12 gen-Instanzen (`netz_sslp.nacht2`, modelle.json mit Feld „ziele“ je Arm).
+# Hauptvergleich: Paper-Regel (C&L-Frühabbruch als Wechselregel, Phase = |S| bearbeitete Szenarien) für alle Arme;
+# Nebenvergleich KP 0,25 % (Mischformen: „u0.25k2“ = KP 0,25 % erst ab k = 2 Netz-2-Phasen nach der Übergabe);
+# Lbb zusätzlich am Ende (wie veröffentlicht). Ohne Leiterregel: jeder Stand wird gerechnet.
+FRISCH12 = [f"gen{200 + k}_{g}_50" for k, g in zip(range(1, 13), ["20_100"] * 3 + ["30_70"] * 3 + ["40_50"] * 3
+                                                      + ["50_40"] * 3)]
+STUFE7_ZIELE = {"normal": ["paper", 0.25], "misch": ["paper", "u0.25k2"], "lg": ["paper", "ende"], "cl": ["paper"]}
+
+
+def ziele7(arme: list[str], modelle: dict | None) -> dict:
+    aus = {}
+    for a in arme:
+        if a in ("lg", "cl"):
+            aus[a] = list(STUFE7_ZIELE[a])
+            continue
+        kenn = a[len(NETZ):] if netz_arm(a) else a[len(RIDGE):]
+        e = (modelle or {}).get(kenn)
+        aus[a] = list(STUFE7_ZIELE["misch" if isinstance(e, dict) and e.get("modell2") else "normal"])
+    return aus
+
+
 def netz_arm(arm: str) -> bool:
     return arm.startswith(NETZ)
 
@@ -129,9 +151,9 @@ def ziele5(arme: list[str]) -> dict:
     return {a: ["ende"] if a == "cl" else list(STUFE5_ZIELE) for a in arme}
 
 
-def ziele_stufe(stufe: int, arme: list[str]) -> dict | None:
+def ziele_stufe(stufe: int, arme: list[str], modelle: dict | None = None) -> dict | None:
     f = {2: lambda: STUFE2, 3: lambda: ziele3(arme), 4: lambda: ziele4(arme), 5: lambda: ziele5(arme),
-         6: lambda: ziele5(arme)}.get(stufe)
+         6: lambda: ziele5(arme), 7: lambda: ziele7(arme, modelle)}.get(stufe)
     return f() if f else None
 
 
@@ -307,9 +329,28 @@ def paper_index(erg: dict, arm: str, S: int) -> int | None:
     return None
 
 
-def staende(erg: dict, arm: str, S: int, z_stern: float, ziele: list | None = None) -> list[dict]:
+def uebergabe_phase(ordner: Path) -> int | None:
+    """Phase (1-basiert, wie `phasen`), an deren Ende die Mischform auf modell2 umschaltete; sonst None."""
+    f = ordner / "vorschlag.json"
+    if not f.exists():
+        return None
+    u = json.loads(f.read_text(encoding="utf-8")).get("umgeschaltet")
+    return int(u["phase"]) if u else None
+
+
+def ziel_u(g) -> tuple[float, int] | None:
+    """„u0.25k2“ → (0.25, 2): KP g, aber erst ab Phase Übergabe + k (k volle Netz-2-Phasen nach der Übergabe)."""
+    if isinstance(g, str) and g.startswith("u") and "k" in g:
+        a, b = g[1:].split("k")
+        return float(a), int(b)
+    return None
+
+
+def staende(erg: dict, arm: str, S: int, z_stern: float, ziele: list | None = None,
+            uebergabe: int | None = None) -> list[dict]:
     """Je Schwelle g der Stand am Ende der ersten Phase mit ΔLB < g (sonst Ende); gleiche Stände zusammengefasst,
-    sortiert nach Lücke. `ziele` = None: Gitter und Ende (Stufe 1); sonst feste Schwellen, „ende“, „frueh“."""
+    sortiert nach Lücke. `ziele` = None: Gitter und Ende (Stufe 1); sonst feste Schwellen, „ende“, „frueh“, „paper“,
+    „L<g>“ und „u<g>k<k>“ (Mischform: erste Phase p ≥ uebergabe + k mit ΔLB < g; ohne Übergabe wie KP g)."""
     v, ph = erg["verlauf"], phasen(erg, arm, S)
     aus: dict[int, dict] = {}
 
@@ -329,7 +370,16 @@ def staende(erg: dict, arm: str, S: int, z_stern: float, ziele: list | None = No
             eintragen(len(v) - 1 if i is None else i, g, None)
         elif g == "paper":
             i = paper_index(erg, arm, S)
-            eintragen(len(v) - 1 if i is None else i, g, None)
+            i = len(v) - 1 if i is None else i
+            eintragen(i, g, next((k + 1 for k, q in enumerate(ph) if q["i"] == i), None))
+        elif ziel_u(g) is not None:
+            gu, kk = ziel_u(g)
+            ab = 0 if uebergabe is None else uebergabe + kk      # p (1-basiert) ≥ ab
+            p = next((k for k, q in enumerate(ph) if k + 1 >= ab and q["dlb"] < gu), None)
+            if p is None:
+                eintragen(len(v) - 1, g, None)
+            else:
+                eintragen(ph[p]["i"], g, p + 1)
         elif isinstance(g, str) and g.startswith("L"):        # Diagnose: erster Stand mit Lücke ≤ g (braucht z*)
             i = next((k for k, e in enumerate(v) if luecke(z_stern, e["lb"]) <= float(g[1:])), None)
             if i is not None:                                  # Lücke nie erreicht: kein Stand
@@ -395,7 +445,7 @@ def stuetze(inst, cuts: dict, n: int, x_stern, zs: float) -> dict:
 
 
 def bnc_rechnen(datei: Path, inst, cuts: dict, st_liste: list[dict], limit: float, zs: float,
-                x_stern: list | None = None) -> None:
+                x_stern: list | None = None, leiter: bool = True) -> None:
     """B&C je Stand von der kleinsten zur größten Lücke (Leiterregel: nach dem ersten Stand ohne Optimum werden alle
     weiteren übersprungen); fertige Stände aus `datei` bleiben (Wiederanlauf). Mit `x_stern` je Stand auch die Diagnose
     `stuetze` (auch an übersprungenen Ständen) und ob die B&C-Lösung x* ist."""
@@ -433,7 +483,7 @@ def bnc_rechnen(datei: Path, inst, cuts: dict, st_liste: list[dict], limit: floa
                   f"{'optimal' if r['optimal'] else 'Limit'} nach {zeile['zeit_bnc']:.0f} s, {r['knoten']} Knoten"
                   + (f", Lücke bei x* {zeile['stuetze_x']:.2f} %, Nachbarn offen {zeile['nachbarn_offen']:.2f}"
                      if x_stern is not None else ""), flush=True)
-            abbruch = not r["optimal"]
+            abbruch = leiter and not r["optimal"]
         with open(datei, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(zeile, default=float) + "\n")
             fh.flush()
@@ -446,13 +496,15 @@ def bnc(ordner: Path) -> None:
     inst = laden(a["instanz"])
     zs, limit = z_stern(inst.name), float(a["bnc_limit"])
     erg = json.loads((ordner / "ergebnis.json").read_text(encoding="utf-8"))
-    st_liste = staende(erg, a["arm"], inst.S, zs, a.get("ziele"))
-    (ordner / "staende.json").write_text(json.dumps(dict(phasen=phasen(erg, a["arm"], inst.S), staende=st_liste),
-                                                    indent=1, default=float), encoding="utf-8")
+    ueb = uebergabe_phase(ordner)
+    st_liste = staende(erg, a["arm"], inst.S, zs, a.get("ziele"), ueb)
+    (ordner / "staende.json").write_text(json.dumps(dict(phasen=phasen(erg, a["arm"], inst.S), staende=st_liste,
+                                                         uebergabe=ueb), indent=1, default=float), encoding="utf-8")
     x_stern = None
     if a.get("stuetze"):
         x_stern = json.loads(X_STERN.read_text(encoding="utf-8"))["x"][inst.name]
-    bnc_rechnen(ordner / "bnc.jsonl", inst, dict(np.load(ordner / "cuts.npz")), st_liste, limit, zs, x_stern)
+    bnc_rechnen(ordner / "bnc.jsonl", inst, dict(np.load(ordner / "cuts.npz")), st_liste, limit, zs, x_stern,
+                a.get("leiter", True))
     (ordner / "bnc_fertig").write_text("1", encoding="utf-8")
 
 
@@ -471,7 +523,9 @@ def auftrag(arm: str, name: str, zeit: float, bnc_limit: float, orakel_pool: int
         a.update(konfig=k, modell=_modellpfad(modelle[kenn], name))
         if netz_arm(arm):
             # Nachtlauf Block O (15.12.): weitere Modelle derselben Art als Arm NETZ + "<art>_<kennung>"
-            a.update(netz_art=kenn.split("_")[0], start_modell=_modellpfad(modelle[kenn], name, "start_modell"))
+            e = modelle[kenn]
+            art = e.get("netz_art") if isinstance(e, dict) and e.get("netz_art") else kenn.split("_")[0]
+            a.update(netz_art=art, start_modell=_modellpfad(modelle[kenn], name, "start_modell"))
             e = modelle[kenn]
             if isinstance(e, dict) and e.get("modell2"):   # Paket BNC: Mischform Kopf → Netz 2
                 a.update(modell2=_modellpfad(e, name, "modell2"), umschalt=float(e["umschalt"]))
@@ -532,7 +586,7 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
     else:
         lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
         meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv), stufe=stufe,
-                    ziele=ziele_stufe(stufe, arme), instanzen=instanzen,
+                    ziele=ziele_stufe(stufe, arme, modelle), instanzen=instanzen,
                     ridge_modelle=modelle,
                     hinweis=hinweis,
                     arme=arme, zeitlimit=zeit, bnc_limit=bnc_limit, gitter=GITTER, pool_orakel=pool_orakel,
@@ -543,10 +597,12 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
             for name in instanzen:
                 o = lauf / arm / name
                 o.mkdir(parents=True)
-                zz = ziele_stufe(stufe, arme)
+                zz = ziele_stufe(stufe, arme, modelle)
                 a = auftrag(arm, name, zeit, bnc_limit, orakel_pool, zz[arm] if zz else None, modelle)
                 if stufe == 4:
                     a["stuetze"] = True
+                if stufe == 7:
+                    a["leiter"] = False
                 if rauch_abbruch and orakel_arm(arm):
                     a["orakel_abbruch"] = rauch_abbruch
                 (o / "auftrag.json").write_text(json.dumps(a, indent=1), encoding="utf-8")
@@ -1152,7 +1208,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("was", choices=["alle", "bericht", "wurzel", "bnc", "probe"])
     ap.add_argument("lauf", nargs="?", type=Path)
-    ap.add_argument("--stufe", type=int, choices=[1, 2, 3, 4, 5, 6], default=1,
+    ap.add_argument("--stufe", type=int, choices=[1, 2, 3, 4, 5, 6, 7], default=1,
                     help="2: |S| = 50, Arme NLrb σ 0,1 / Lbb / RLS mit Regel, feste Schwellen, alle Jobs zugleich; "
                          "3: wie 2, aber NLrb-Ridge statt NLrb-Orakel; 4: Stufe 3b (NLrb-Modelle, K37 bindend, "
                          "B&C an allen Ständen, Diagnose Stütze am Optimum)")
@@ -1205,6 +1261,20 @@ def main() -> None:
         arme5 = [NETZ + k for k in NETZ_ARTEN if k in modelle] + [RIDGE + "k37", NLRB, "lg"]   # Netze laut Entscheid
         std = dict(instanzen="gen12", arme=",".join(arme5), label="freigabe_netz13", pool_orakel=6, pool_wirt=48,
                    orakel_pool=1, quelle=None)          # 48 + 6 × 2 ≤ 64 physische Kerne der WS08
+    elif stufe == 7:
+        if a.fortsetzen is not None:
+            modelle = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8"))["ridge_modelle"]
+        else:
+            if a.netz13 is None or not (a.netz13 / "online" / "modelle.json").exists():
+                sys.exit("Stufe 7 braucht --netz13 <Lauf von netz_sslp.nacht2> mit online/modelle.json")
+            modelle = json.loads((a.netz13 / "online" / "modelle.json").read_text(encoding="utf-8"))
+        for k, e in modelle.items():
+            for sl in ("modell", "modell2"):
+                if e.get(sl) and not (SSLP / e[sl]).exists():
+                    sys.exit(f"Modell {k} fehlt: {e[sl]}")
+        arme7 = [(RIDGE if e.get("ridge") else NETZ) + k for k, e in modelle.items()] + ["cl", "lg"]
+        std = dict(instanzen="frisch12", arme=",".join(arme7), label="nacht2_O", pool_orakel=1, pool_wirt=60,
+                   orakel_pool=1, quelle=None)
     elif stufe == 6:
         if a.fortsetzen is not None:
             modelle = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8"))["ridge_modelle"]
@@ -1237,11 +1307,11 @@ def main() -> None:
         std = dict(instanzen="s200", arme=",".join(ARME), label="gesamtzeit", pool_orakel=6, pool_wirt=12,
                    orakel_pool=8, quelle=QUELLE)
     w = {k: (getattr(a, k) if getattr(a, k) is not None else v) for k, v in std.items()}
-    inst = {"s200": S200, "s50": S50, "gen12": GEN12}.get(w["instanzen"]) or w["instanzen"].split(",")
+    inst = {"s200": S200, "s50": S50, "gen12": GEN12, "frisch12": FRISCH12}.get(w["instanzen"]) or w["instanzen"].split(",")
     quelle = w["quelle"] if w["quelle"] and Path(w["quelle"]).exists() else None
     lauf = alle(inst, w["arme"].split(","), a.zeit, w["label"], w["pool_orakel"], w["pool_wirt"], w["orakel_pool"],
                 a.bnc_limit, quelle, a.fortsetzen, a.rauch_abbruch, stufe, modelle, a.hinweis)
-    if stufe in (5, 6) and a.fortsetzen is None and a.netz13 is not None:
+    if stufe in (5, 6, 7) and a.fortsetzen is None and a.netz13 is not None:
         m = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
         m["netz13"] = str(a.netz13.resolve().relative_to(SSLP))
         (lauf / "meta.json").write_text(json.dumps(m, indent=1), encoding="utf-8")

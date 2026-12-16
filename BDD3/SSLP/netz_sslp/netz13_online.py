@@ -54,7 +54,7 @@ class NetzVorschlag(RidgeVorschlag):
     def __init__(self, inst, art: str, modell: Path, start: Path | None = None, modell2: Path | None = None,
                  umschalt: float | None = None):
         from sslp_wirte.modell import umgebung
-        assert art in ("gnn", "szen", "unroll")
+        assert art in ("gnn", "szen", "szen0", "unroll")      # szen0: Kontrolle ohne Attention (Nachtlauf 2)
         self.art = art
         self.W = N.laden(modell)
         self.W2, self.umschalt, self.umgeschaltet = None, umschalt, None
@@ -98,8 +98,8 @@ class NetzVorschlag(RidgeVorschlag):
             xs.append(x)
             sks.append(skala(self.inst.m, float(th)))
             Fs.append((self.merkmale(s, x, float(th), lag), float(th)))
-        if self.art == "szen":
-            U = N.szen(self.W, np.stack([F for F, _ in Fs]), attention=True)
+        if self.art in ("szen", "szen0"):
+            U = N.szen(self.W, np.stack([F for F, _ in Fs]), attention=self.art == "szen")
         else:
             U = []
             for s, x, sk, (F, th) in zip(ss, xs, sks, Fs):

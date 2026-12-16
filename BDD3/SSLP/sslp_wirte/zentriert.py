@@ -90,7 +90,14 @@ def zentrierte_separation(z, s: int, basis, vorschlag: np.ndarray, historie: lis
             grund = "ub_klein"
             break
         tu = time.time()
-        e = sz.lagrange(np.asarray(pi_hat), pi0_hat, zeit_rest())
+        try:
+            e = sz.lagrange(np.asarray(pi_hat), pi0_hat, zeit_rest())
+        except RuntimeError:                      # Wirtsuhr fast abgelaufen, MILP ohne Lösung (Nachtlauf 2, 16.12.):
+            if zeit_rest() > 1.0:                 # wie Zeitende behandeln statt abstürzen; sonst Fehler wie bisher
+                raise
+            zeiten["unter"] += time.time() - tu
+            grund = "zeit"
+            break
         zeiten["unter"] += time.time() - tu
         milp_zeit += time.time() - tu
         z.n_unter += 1

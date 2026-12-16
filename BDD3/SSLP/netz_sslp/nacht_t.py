@@ -156,6 +156,9 @@ def zeitprobe(lauf: Path, prozesse: int, je: int = 30) -> dict:
 
 # ---------------------------------------------------------------- 3. Runden
 def _start(lauf: Path, zelle: str, f: int, netz: str) -> Path:
+    st = _meta(lauf).get("start")                 # Nachtlauf 2: Startmodelle je Durchgang (Faltung −1 / −2) aus meta
+    if st:
+        return SSLP / st[str(f)]
     ebene = _teile(zelle)[0]
     if ebene == "SPU":
         return lauf / "sstrich" / "modelle" / f"szen_ohne_e3_F{f}.npz"
