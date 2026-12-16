@@ -56,7 +56,7 @@ ZIELE_T = ("A", "B", "C03", "C10")              # Reihenfolge = Einfachheit (Gle
 FALTEN = (0, 1, 2)
 TAU, KAPPA = 0.1, 0.5
 EPOCHEN = {"SU": 2, "U": 5, "SPU": 2}
-ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)(?:\+([RKM]+))?$")   # „+RKM“: Paket BNC (nacht_bnc.py)
+ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)(?:\+([RKM]+)(p?))?$")   # „+RKM“: Paket BNC (nacht_bnc.py)
 
 
 def _teile(zelle: str) -> tuple[str, str, str, str]:

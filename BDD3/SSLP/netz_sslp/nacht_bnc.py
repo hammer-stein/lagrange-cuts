@@ -30,6 +30,11 @@ oberen und Netz 2 am unteren Ende hält; hält sie nur umgekehrt, „offen“; s
 wird daneben je Arm ausgewiesen. **Diagnose:** B&C-Zeit bei gleicher Lücke (L0,75, L1; festes Limit 1.800 s) gegen U-B
 und Netz 2.
 
+Folgepaket „Positivteil“ (`PLAN_BNC_POSITIV.md`, Nutzer 16.12.): `vorbereiten --variante RKMp --punkte-von <BNC-Lauf>`
+übernimmt Punkte und Cache des BNC-Laufs; Zelle U-B…+RKMp = soft-min über den Kern + 1 · Mittel des Positivteils
+min(max(h̃, 0), 1) über die gültigen B&C-Punkte (`hoehe_torch.KAPPA_P`). Vorfilter gleich; O nur nach Vorfilter, mit
+Netz 2, U-B und U-B+RKMp (ohne Mischform und RLS).
+
 Aufruf (aus BDD3/SSLP):
   python -m netz_sslp.nacht_bnc vorbereiten [--t-lauf <T>] [--daten <ordner mit daten.npz>]
   python -m netz_sslp.nacht_bnc punkte <lauf> [--prozesse 56]
@@ -64,14 +69,15 @@ from netz_sslp import hoehe as H  # noqa: E402
 from netz_sslp import nacht_t as NT  # noqa: E402
 
 T_LAUF = NT.NACHT / "20261216-005905_T"
-PUNKTE = "RKM"
-ARM_NEU, ARM_UB = "U-B+RKM", "U-B"
+PUNKTE = "RKM"                      # Vorgabe; Folgepaket: "RKMp" (meta.json „punkte“)
+ARM_UB = "U-B"
 VORFILTER = -0.10
 UMSCHALT = 1.0
 KP_MENGE = [0.05, 0.1, 0.15, 0.25, 0.35, 0.5]
 REGEL_V, REGEL_N = 0.90, 7
 NETZ2 = "reih_zent_b0.05_netz_szen"
-ONLINE_ARME = {"szen": "Netz 2", "szen_U-B": "U-B", "szen_U-B+RKM": "U-B+RKM", "szen_U-B-N2": "Mischform U-B → Netz 2",
+ONLINE_ARME = {"szen": "Netz 2", "szen_U-B": "U-B", "szen_U-B+RKM": "U-B+RKM", "szen_U-B+RKMp": "U-B+RKMp",
+               "szen_U-B-N2": "Mischform U-B → Netz 2",
                "cl": "RLS (veröffentlicht)", "lg": "Lbb (alter O-Lauf)"}
 
 
@@ -84,12 +90,21 @@ def _ub(lauf: Path) -> dict[int, str]:
     return {int(f): z for f, z in _meta(lauf)["ub_falten"].items()}
 
 
+def _zus(lauf: Path) -> str:
+    return _meta(lauf).get("punkte", PUNKTE)
+
+
+def _arm_neu(lauf: Path) -> str:
+    return f"{ARM_UB}+{_zus(lauf)}"
+
+
 def _neu(lauf: Path) -> dict[int, str]:
-    return {f: f"{z}+{PUNKTE}" for f, z in _ub(lauf).items()}
+    return {f: f"{z}+{_zus(lauf)}" for f, z in _ub(lauf).items()}
 
 
 # ---------------------------------------------------------------- 1. vorbereiten
-def vorbereiten(t_lauf: Path, daten: Path | None, label: str) -> Path:
+def vorbereiten(t_lauf: Path, daten: Path | None, label: str, variante: str = PUNKTE,
+                punkte_von: Path | None = None) -> Path:
     t_lauf = t_lauf.resolve()
     tm = json.loads((t_lauf / "meta.json").read_text(encoding="utf-8"))
     if daten is None:
@@ -104,14 +119,19 @@ def vorbereiten(t_lauf: Path, daten: Path | None, label: str) -> Path:
         (lauf / o).mkdir(parents=True, exist_ok=True)
     for f in ("punkte.npz", "sk.npy", "q1.npz", "zeitprobe.json"):
         shutil.copyfile(t_lauf / f, lauf / f)
-    for f in (t_lauf / "cache").glob("*.npz"):
+    quelle_cache = (punkte_von.resolve() if punkte_von else t_lauf) / "cache"
+    for f in quelle_cache.glob("*.npz"):                 # mit --punkte-von: Cache samt R/K/M-Zeilen des BNC-Laufs
         shutil.copyfile(f, lauf / "cache" / f.name)
+    if punkte_von:
+        for f in ("punkte_bnc.npz", "punkte_bnc.json"):
+            shutil.copyfile(punkte_von / f, lauf / f)
     for f, z in ub.items():
         shutil.copyfile(t_lauf / "modelle" / f"{NT._kenn(z, 'szen', f)}.npz", lauf / "modelle" / f"{NT._kenn(z, 'szen', f)}.npz")
         shutil.copyfile(t_lauf / "online" / f"U-B_F{f}.npz", lauf / "online" / f"U-B_F{f}.npz")
     NT._json(lauf / "meta.json", dict(
         start=jetzt.isoformat(timespec="seconds"), daten=str(daten.resolve()), befehl=" ".join(sys.argv),
-        t_lauf=t_lauf.relative_to(SSLP).as_posix(), ub_falten=ub, punkte=PUNKTE, tau=NT.TAU, kappa=NT.KAPPA,
+        t_lauf=t_lauf.relative_to(SSLP).as_posix(), ub_falten=ub, punkte=variante, tau=NT.TAU, kappa=NT.KAPPA,
+        punkte_von=punkte_von.resolve().relative_to(SSLP).as_posix() if punkte_von else None,
         epochen=NT.EPOCHEN, nachschaerfen=int(erste["nachschaerfen_je_training"]),
         leitmass=ent["regel_m"]["leitmass"]))
     print(f"{lauf}: aus {t_lauf.name}, U-B je Faltung {ub}, Nachschärfen {erste['nachschaerfen_je_training']}", flush=True)
@@ -200,7 +220,7 @@ def bewerten(lauf: Path, py: str, prozesse: int, threads: int, max_zustaende: in
     arme = {"szen_ohne_e3": bez["szen_ohne_e3"], "lam_stern": bez["lam_stern"]}
     M = d["U"].shape[1]
     fa = d["faltung"][d["inst"][k]]
-    for arm, zellen in ((ARM_UB, _ub(lauf)), (ARM_NEU, _neu(lauf))):
+    for arm, zellen in ((ARM_UB, _ub(lauf)), (_arm_neu(lauf), _neu(lauf))):
         U = np.full((len(k), M), np.nan)
         for f, z in zellen.items():
             v = NT._vorhersage_laden(lauf, py, z, "szen", f, 0, threads)
@@ -243,7 +263,8 @@ def masse(lauf: Path) -> tuple[list, dict, dict]:
         warnings.simplefilter("ignore", RuntimeWarning)          # Mittel über leere Punktmengen → NaN
         Mm = {"h_anker": R[:, :, 0], "softmin_kern": H.softmin(R[:, :, :3], NT.TAU), "h_R": R[:, :, 3],
               "h_K": np.nanmean(R[:, :, 4:9], 2), "h_M": np.nanmean(R[:, :, 9:14], 2),
-              "softmin_alle": H.softmin(R, NT.TAU), "G_rel": Grel}
+              "softmin_alle": H.softmin(R, NT.TAU), "G_rel": Grel,
+              "positiv": np.nanmean(np.clip(R[:, :, 3:], 0, 1), 2)}       # Positivteil (Folgepaket), ohne Gewicht
     return arme, Mm, e
 
 
@@ -259,13 +280,15 @@ def bericht(lauf: Path) -> str:
     L = leitmass(Mm, leit)
     spaet = e["runde"] >= 4
     alle = np.ones(len(spaet), bool)
-    v = NT.vergleich(L, arme, e, d, ARM_NEU, ARM_UB)
-    v2 = NT.vergleich(L, arme, e, d, ARM_NEU, "szen_ohne_e3")
+    neu = _arm_neu(lauf)
+    v = NT.vergleich(L, arme, e, d, neu, ARM_UB)
+    v2 = NT.vergleich(L, arme, e, d, neu, "szen_ohne_e3")
     online = bool(v["relativ"] >= VORFILTER)
     pj = json.loads((lauf / "punkte_bnc.json").read_text(encoding="utf-8"))["zusammenfassung"] \
         if (lauf / "punkte_bnc.json").exists() else {}
-    zl = [f"# Paket BNC: λ-Köpfe mit B&C-Punkten, offline: `{lauf.name}`", "",
-          f"Plan `netz_sslp/PLAN_BNC_PUNKTE.md`; Verfahren im Kopf von `netz_sslp/nacht_bnc.py`. Bezug T-Lauf "
+    plan = "PLAN_BNC_POSITIV.md" if neu.endswith("p") else "PLAN_BNC_PUNKTE.md"
+    zl = [f"# Paket BNC: λ-Köpfe mit B&C-Punkten ({neu}), offline: `{lauf.name}`", "",
+          f"Plan `netz_sslp/{plan}`; Verfahren im Kopf von `netz_sslp/nacht_bnc.py`. Bezug T-Lauf "
           f"`{meta['t_lauf']}` (U-B je Faltung {meta['ub_falten']}). Exakt auf der Stichprobe des Nachtlaufs "
           "(zertifizierte Zustände, Runde ≥ 2; spät = Runde ≥ 4), Faltungsmodell der Testinstanz.", "",
           "## B&C-Punkte", "",
@@ -279,18 +302,21 @@ def bericht(lauf: Path) -> str:
           "## Maße je Arm (alle / spät)", "",
           "Relative Höhe auf [−3, 1] geklemmt; R gerundeter Anker, K Mittel der 5 Kippungen, M Mittel der Pool-Lösungen; "
           f"soft-min τ {NT.TAU}; Leitmaß {leit}" + (" = Mittel aus h Anker und G/G(λ*)" if leit == "ersatz" else "") + ".", "",
-          "| Arm | h Anker | soft-min Kern | h R | h K | h M | soft-min alle | G/G(λ*) | Leitmaß |", "|---|" + "--:|" * 8]
+          "Positivteil = Mittel über die gültigen B&C-Punkte von min(max(h̃, 0), 1).", "",
+          "| Arm | h Anker | soft-min Kern | h R | h K | h M | soft-min alle | Positivteil | G/G(λ*) | Leitmaß |",
+          "|---|" + "--:|" * 9]
     for j, a in enumerate(arme):
         zl.append(f"| {a} | " + " | ".join(
             f"{NT._mittel(x[:, j], alle):.3f} / {NT._mittel(x[:, j], spaet):.3f}"
-            for x in [Mm[m] for m in ("h_anker", "softmin_kern", "h_R", "h_K", "h_M", "softmin_alle", "G_rel")] + [L])
+            for x in [Mm[m] for m in ("h_anker", "softmin_kern", "h_R", "h_K", "h_M", "softmin_alle", "positiv", "G_rel")]
+            + [L])
                   + " |")
     zl += ["", "## Vorfilter", "",
-           f"- U-B+RKM gegen U-B, Leitmaß spät: {v['wert']:.3f} gegen {v['bezug']:.3f}, relativ {v['relativ']:+.1%}, "
+           f"- {neu} gegen U-B, Leitmaß spät: {v['wert']:.3f} gegen {v['bezug']:.3f}, relativ {v['relativ']:+.1%}, "
            f"Faltungen besser {v['faltungen_besser']}/{v['faltungen']} ({v['n']} Zustände).",
-           f"- U-B+RKM gegen Netz 2 überwacht: relativ {v2['relativ']:+.1%}, Faltungen besser "
+           f"- {neu} gegen Netz 2 überwacht: relativ {v2['relativ']:+.1%}, Faltungen besser "
            f"{v2['faltungen_besser']}/{v2['faltungen']}.",
-           f"- **Vorfilter (relativ ≥ {VORFILTER:+.0%} gegen U-B): {'erfüllt, U-B+RKM geht online' if online else 'nicht erfüllt, U-B+RKM geht nicht online'}.**"]
+           f"- **Vorfilter (relativ ≥ {VORFILTER:+.0%} gegen U-B): {f'erfüllt, {neu} geht online' if online else f'nicht erfüllt, {neu} geht nicht online'}.**"]
     NT._json(lauf / "vorfilter.json", dict(online=online, gegen_ub=v, gegen_netz2=v2, leitmass=leit))
     o = online_dateien(lauf, online)
     zl += ["", f"Block O: `{(o / 'befehl.txt').read_text(encoding='utf-8').strip()}`"]
@@ -300,22 +326,29 @@ def bericht(lauf: Path) -> str:
 
 
 def online_dateien(lauf: Path, mit_neu: bool) -> Path:
-    """Modelldatei für `gesamtzeit.lauf --stufe 5` (Block O) und der Befehl."""
+    """Modelldatei für `gesamtzeit.lauf --stufe 5` (Block O) und der Befehl. Folgepaket (…p): nur nach Vorfilter, Arme
+    Netz 2, U-B, neuer Arm; sonst `befehl.txt` = „kein O“."""
     rel = lauf.relative_to(SSLP).as_posix()
+    neu = _arm_neu(lauf)
+    folge = neu.endswith("p")
     o = lauf / "online"
     netz2 = (NT.NETZ13 / "modelle").relative_to(SSLP).as_posix() + "/szen_ohne_e3_F{f}.npz"
     ub = f"{rel}/online/U-B_F{{f}}.npz"
     modelle = {"szen": {"modell": netz2}, "szen_U-B": {"modell": ub}}
+    if folge and not mit_neu:
+        (o / "befehl.txt").write_text("kein O: Vorfilter nicht erfüllt (PLAN_BNC_POSITIV.md)\n", encoding="utf-8")
+        return o
     if mit_neu:
         for f, z in _neu(lauf).items():
-            shutil.copyfile(lauf / "modelle" / f"{NT._kenn(z, 'szen', f)}.npz", o / f"U-B+RKM_F{f}.npz")
-        modelle["szen_U-B+RKM"] = {"modell": f"{rel}/online/U-B+RKM_F{{f}}.npz"}
-    modelle["szen_U-B-N2"] = {"modell": ub, "modell2": netz2, "umschalt": UMSCHALT}
+            shutil.copyfile(lauf / "modelle" / f"{NT._kenn(z, 'szen', f)}.npz", o / f"{neu}_F{f}.npz")
+        modelle[f"szen_{neu}"] = {"modell": f"{rel}/online/{neu}_F{{f}}.npz"}
+    if not folge:
+        modelle["szen_U-B-N2"] = {"modell": ub, "modell2": netz2, "umschalt": UMSCHALT}
     NT._json(o / "modelle.json", modelle)
-    NT._json(o / "wahl.json", dict(entschieden=True, quelle="Paket BNC (PLAN_BNC_PUNKTE.md Abschnitt 6, Vorfilter)"))
-    arme = ",".join(["reih_zent_b0.05_netz_" + k for k in modelle] + ["cl"])
+    NT._json(o / "wahl.json", dict(entschieden=True, quelle="Paket BNC (Plan und Vorfilter)"))
+    arme = ",".join(["reih_zent_b0.05_netz_" + k for k in modelle] + ([] if folge else ["cl"]))
     befehl = (f"python -m gesamtzeit.lauf alle --stufe 5 --netz13 {o.relative_to(SSLP).as_posix()} --arme {arme} "
-              f"--label bnc_O --pool-wirt 60")
+              f"--label {'bncp_O' if folge else 'bnc_O'} --pool-wirt {36 if folge else 60}")
     (o / "befehl.txt").write_text(befehl + "\n", encoding="utf-8")
     return o
 
@@ -461,7 +494,9 @@ def main():
     ap.add_argument("weitere", nargs="*", type=Path)
     ap.add_argument("--t-lauf", type=Path, default=T_LAUF)
     ap.add_argument("--daten", type=Path, default=None)
-    ap.add_argument("--label", default="BNC")
+    ap.add_argument("--label", default=None, help="Vorgabe BNC bzw. BNCP")
+    ap.add_argument("--variante", default=PUNKTE, choices=["RKM", "RKMp"])
+    ap.add_argument("--punkte-von", type=Path, default=None, help="BNC-Lauf: Punkte und Cache übernehmen")
     ap.add_argument("--prozesse", type=int, default=56)
     ap.add_argument("--threads", type=int, default=16)
     ap.add_argument("--torch-python", default=None)
@@ -472,7 +507,10 @@ def main():
     ap.add_argument("--max-zustaende", type=int, default=0, help="nur Rauchtest")
     a = ap.parse_args()
     if a.was == "vorbereiten":
-        return vorbereiten(a.t_lauf, a.daten, a.label)
+        if a.variante.endswith("p") and a.punkte_von is None:
+            sys.exit("--variante RKMp braucht --punkte-von <BNC-Lauf>")
+        return vorbereiten(a.t_lauf, a.daten, a.label or ("BNCP" if a.variante.endswith("p") else "BNC"), a.variante,
+                           a.punkte_von)
     lauf = a.lauf.resolve()
     py = os.path.abspath(a.torch_python) if a.torch_python else None
     if a.was == "punkte":

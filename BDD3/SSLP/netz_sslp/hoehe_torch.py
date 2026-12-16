@@ -42,7 +42,8 @@ KLEMME = (-3.0, 1.0)
 U_MAX = 8.0
 
 
-ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)(?:\+([RKM]+))?$")
+ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)(?:\+([RKM]+)(p?))?$")
+KAPPA_P = 1.0          # Gewicht des Positivteils (Zusatz „p“, `PLAN_BNC_POSITIV.md`), fest
 
 
 def zelle_teile(zelle: str, tau: float = 0.1, kappa: float = 0.5) -> dict:
@@ -51,16 +52,19 @@ def zelle_teile(zelle: str, tau: float = 0.1, kappa: float = 0.5) -> dict:
     Parameter: bei B τ = Zahl/100 (05 → 0,05), bei C κ = Zahl/10 (03 → 0,3); ohne Zahl die Vorgaben.
     Zusätze: h = Verlaufseingaben (Typ 4a, Daten `daten_h`), m = T3 (Nachschärfen aller Zustände je Epoche, Treiber).
     Punkte (Paket BNC, `PLAN_BNC_PUNKTE.md`): „+“ und Buchstaben aus R, K, M, z. B. U-B05+RKM: zusätzliche B&C-Punkte
-    aus `punkte_bnc.npz` im soft-min (R gerundeter Anker, K Kippungen, M Pool-Lösungen des Master-MIPs)."""
+    aus `punkte_bnc.npz` im soft-min (R gerundeter Anker, K Kippungen, M Pool-Lösungen des Master-MIPs). Mit „p“ dahinter
+    (z. B. U-B05+RKMp) nicht im soft-min, sondern als Positivteil: Ziel = soft-min über den Kern + KAPPA_P · Mittel über
+    die gültigen Zusatzpunkte von min(max(h̃, 0), 1) (`PLAN_BNC_POSITIV.md`)."""
     g = ZELLE.match(zelle)
     if not g:
         raise ValueError(f"Zellname {zelle}")
-    ebene, art, zahl, zus, pkt = g.groups()
+    ebene, art, zahl, zus, pkt, pos = g.groups()
     if zahl and art == "B":
         tau = int(zahl) / 100
     if zahl and art == "C":
         kappa = int(zahl) / 10
-    return dict(ebene=ebene, art=art, tau=tau, kappa=kappa, h="h" in zus, m="m" in zus, punkte=pkt or "")
+    return dict(ebene=ebene, art=art, tau=tau, kappa=kappa, h="h" in zus, m="m" in zus, punkte=pkt or "",
+                positiv=bool(pos))
 
 
 def daten_ordner(lauf: Path, zelle: str) -> Path:
@@ -73,7 +77,7 @@ class Hoehe:
     """Punkte, Nenner, Gewichte und Cache als Tensoren. `punkte` (Buchstaben aus R, K, M): B&C-Punkte aus
     `punkte_bnc.npz` hinter den 3 Kernpunkten (Spalte 0 bleibt der Anker)."""
 
-    def __init__(self, lauf: Path, D_: Daten, gkenn: str | None = None, punkte: str = ""):
+    def __init__(self, lauf: Path, D_: Daten, gkenn: str | None = None, punkte: str = "", positiv: bool = False):
         pk = np.load(lauf / "punkte.npz")
         P, Tp, Dn, V = pk["P"].astype(np.float32), pk["T"].astype(np.float32), pk["D"].astype(np.float32), pk["V"]
         if punkte:
@@ -84,6 +88,7 @@ class Hoehe:
             P, Tp = np.concatenate([P, Pb], 1), np.concatenate([Tp, pb["T"][:, sp].astype(np.float32)], 1)
             Dn = np.concatenate([Dn, (pb["Q"][:, sp] - pb["T"][:, sp]).astype(np.float32)], 1)
             V = np.concatenate([V, pb["V"][:, sp]], 1)
+        self.positiv = positiv and bool(punkte)                          # Zusatzpunkte als Positivteil
         self.P = torch.from_numpy(P)                                     # (N, 3 [+ Zusatzpunkte], M)
         self.T = torch.from_numpy(Tp)
         V = V.astype(bool) & np.isfinite(Dn)
@@ -133,6 +138,11 @@ class Hoehe:
         H = L[:, None] + torch.einsum("bm,bpm->bp", lam, self.P[k]) - self.T[k]
         R = (H / self.Dn[k]).clamp(*KLEMME)
         V = self.V[k]
+        if self.positiv:                                  # Kern im Ziel, Zusatzpunkte nur als Positivteil
+            Vz = V[:, 3:]
+            pz = torch.where(Vz, R[:, 3:].clamp(0.0, 1.0), torch.zeros_like(R[:, 3:])).sum(1) \
+                / Vz.float().sum(1).clamp_min(1.0)
+            R, V = R[:, :3], V[:, :3]
         if art == "A":
             z = R[:, 0]
         else:
@@ -142,6 +152,8 @@ class Hoehe:
                 wn = self.wneu[k]
                 hn = L + (lam * self.yneu[k]).sum(1) - self.thneu[k]
                 z = z + kappa * wn * (hn / self.Dn[k, 0]).clamp(*KLEMME)
+        if self.positiv:
+            z = z + KAPPA_P * pz
         g = self.w[k] * V[:, 0].float()
         return (g * torch.nan_to_num(z)).sum() / g.sum().clamp_min(1e-9), g.sum()
 
@@ -218,7 +230,7 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
     ebene, art, tau, kappa = zt["ebene"], zt["art"], zt["tau"], zt["kappa"]
     daten = daten_ordner(lauf, zelle)
     D_ = Daten(daten, netz, falte, False)
-    Hh = Hoehe(lauf, D_, f"{zelle}_{netz}_F{falte}" if art == "C" else None, zt["punkte"])
+    Hh = Hoehe(lauf, D_, f"{zelle}_{netz}_F{falte}" if art == "C" else None, zt["punkte"], zt["positiv"])
     # u-Kappe wie online: die des überwachten Startmodells der Faltung, höchstens U_MAX (Training = online)
     Hh.umax = min(U_MAX, float(np.load(start)["meta_umax"])) if start is not None else U_MAX
     nf = D_.F.shape[2]
