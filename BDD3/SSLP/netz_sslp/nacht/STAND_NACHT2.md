@@ -10,3 +10,27 @@ Auftrag `netz_sslp/AUFTRAG_NACHT2.md` (Paket f274573, gepullt 16.12.), Plan `net
 - `netz13/20261213-150129_netz13`: `daten.npz`, `modelle/szen_ohne_e3_alle.npz`, `modelle/kern_alle.npz`.
 - torch 2.8.0+cpu.
 - **Bestanden.**
+
+## Block 1: Training (`netz_sslp/nacht/20261216-225824_N2`)
+
+- `vorbereiten` 22:58. `ueberwacht` 22:58–23:12 (14 Prozesse, `--threads 4`), `koepfe` 23:30–23:57 (`--prozesse 56
+  --threads 4`), `modelle` 23:57. Block 1 deutlich unter 3 h: **keine Kürzung**, alle 12 Arme.
+- **Überwacht** (Prüfmaß PRUEF4, kleiner besser): alle Saaten endeten durch Geduld (33–39 Epochen, Höchstzahl 100,
+  kein Neustart mit 200). Gewählt je Netz Saat 3.
+
+| Netz | gewählte Saat | E* | geglättet bei E* | alte Regel (E* 18) | T6 | T5 Spanne | T7 |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Netz 2 neu | 3 | 14 | 0,1095 | 0,1156 | 0,944 | 7,3 % | 5,4e-7 |
+| Netz 2 ohne Attention | 3 | 12 | 0,1104 | 0,1129 | 0,975 | 4,5 % | 5,3e-7 |
+
+  - **T1 verfehlt in allen 6 Saaten** (E* 8, 9, 14 bzw. 8, 9, 12 < 15; nur berichtet). T2–T4, T7 erfüllt, T5 und T6
+    erfüllt.
+- **λ-Köpfe** (Prüfziel PRUEF4, größer besser): SU-A R* 8 (Plateau), vor Training −0,292 → Runde 1 0,152 → R* 0,265;
+  U-B (U-B05) R* 10 (Plateau), vor Training −2,371 → Runde 1 −0,290 → R* −0,235 (bestes Rundenmittel −0,188 in Runde 8).
+  T1–T3, T7 erfüllt (T7 6,0e-7 bzw. 9,9e-7).
+- **Rückfälle: keine.** Alle Arme mit den neu trainierten Modellen (`online/modelle.json`).
+- **Rauchtest O** (`gesamtzeit/laeufe/20261216-235715_nacht2_O_rauch`, gen201, 120 s, B&C-Limit 120 s, Pool 12),
+  23:57–00:01: 12/12 Rückgaben 0; `staende.json` überall mit `paper`, NLrb-Arme zusätzlich `0.25`, Mischformen
+  `u0.25k2`, Lbb `ende`. Rauchordner nicht im Repo (bleibt stehen).
+- Prüfungen bestanden: `TRAINING.md` vorhanden, jedes Netz hat eine gewählte Saat, alle Saaten ≥ 30 Epochen.
+- Korrekturen Block 1: keine. Ende Block 1 00:02.

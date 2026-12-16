@@ -1,0 +1,26 @@
+C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\laeufe\20261216-235715_nacht2_O_rauch
+Start Wurzel reih_zent_b0.05_netz_szen gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen_alt gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen0 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_ridge_kern gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen_SU-A gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen_U-B gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen_U-B-N2 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen_U-B-N2u2 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen_U-B-N2u05 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_szen_SU-A-N2 gen201_20_100_50
+Start Wurzel cl gen201_20_100_50
+Start Wurzel lg gen201_20_100_50
+fertig reih_zent_b0.05_netz_szen_U-B-N2u2 gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen_alt gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen_U-B-N2 gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen0 gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen gen201_20_100_50: Rückgabe 0
+fertig cl gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen_SU-A gen201_20_100_50: Rückgabe 0
+fertig lg gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_ridge_kern gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen_SU-A-N2 gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen_U-B gen201_20_100_50: Rückgabe 0
+fertig reih_zent_b0.05_netz_szen_U-B-N2u05 gen201_20_100_50: Rückgabe 0
+Lauf fertig: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\laeufe\20261216-235715_nacht2_O_rauch

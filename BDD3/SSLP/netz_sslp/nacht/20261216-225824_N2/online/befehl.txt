@@ -1,0 +1,1 @@
+python -m gesamtzeit.lauf alle --stufe 7 --netz13 netz_sslp/nacht/20261216-225824_N2 --pool-wirt 60

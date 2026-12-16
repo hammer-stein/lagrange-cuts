@@ -1,0 +1,20 @@
+runden_n2.jsonl Runde 1: {"milps": 3652, "neue_zeilen": 4637, "wand": 27.0, "median_s": 0.31579635001253337, "runde": 1, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 136.3, "ende": "2026-12-16T23:32:57+01:00"}
+Köpfe Runde 1: SU-A 0.1519, U-B -0.2904
+runden_n2.jsonl Runde 2: {"milps": 3652, "neue_zeilen": 4677, "wand": 28.4, "median_s": 0.3354202499904204, "runde": 2, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 136.9, "ende": "2026-12-16T23:35:42+01:00"}
+Köpfe Runde 2: SU-A 0.2111, U-B -0.2929
+runden_n2.jsonl Runde 3: {"milps": 3652, "neue_zeilen": 4348, "wand": 30.3, "median_s": 0.362342649983475, "runde": 3, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 137.8, "ende": "2026-12-16T23:38:31+01:00"}
+Köpfe Runde 3: SU-A 0.2403, U-B -0.2577
+runden_n2.jsonl Runde 4: {"milps": 3652, "neue_zeilen": 4195, "wand": 30.4, "median_s": 0.3567005999793764, "runde": 4, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 138.7, "ende": "2026-12-16T23:41:20+01:00"}
+Köpfe Runde 4: SU-A 0.2452, U-B -0.2911
+runden_n2.jsonl Runde 5: {"milps": 3652, "neue_zeilen": 3996, "wand": 30.4, "median_s": 0.36373700000694953, "runde": 5, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 132.2, "ende": "2026-12-16T23:44:02+01:00"}
+Köpfe Runde 5: SU-A 0.2497, U-B -0.2412
+runden_n2.jsonl Runde 6: {"milps": 3652, "neue_zeilen": 3842, "wand": 30.0, "median_s": 0.3556158000137657, "runde": 6, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 137.4, "ende": "2026-12-16T23:46:50+01:00"}
+Köpfe Runde 6: SU-A 0.2646, U-B -0.2088
+runden_n2.jsonl Runde 7: {"milps": 3652, "neue_zeilen": 3654, "wand": 29.6, "median_s": 0.3551931499678176, "runde": 7, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 137.3, "ende": "2026-12-16T23:49:37+01:00"}
+Köpfe Runde 7: SU-A 0.2645, U-B -0.2348
+runden_n2.jsonl Runde 8: {"milps": 3652, "neue_zeilen": 4057, "wand": 31.3, "median_s": 0.35691130001214333, "runde": 8, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 4, "torch_s": 136.7, "ende": "2026-12-16T23:52:25+01:00"}
+Köpfe Runde 8: SU-A 0.2651 fertig, U-B -0.1879
+runden_n2.jsonl Runde 9: {"milps": 1826, "neue_zeilen": 2065, "wand": 17.6, "median_s": 0.37426919999415986, "runde": 9, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 2, "torch_s": 118.9, "ende": "2026-12-16T23:54:42+01:00"}
+Köpfe Runde 9: SU-A 0.2651 fertig, U-B -0.2178
+runden_n2.jsonl Runde 10: {"milps": 1826, "neue_zeilen": 1962, "wand": 17.5, "median_s": 0.3764608500059694, "runde": 10, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 2, "torch_s": 119.5, "ende": "2026-12-16T23:56:59+01:00"}
+Köpfe Runde 10: SU-A 0.2651 fertig, U-B -0.2346 fertig
