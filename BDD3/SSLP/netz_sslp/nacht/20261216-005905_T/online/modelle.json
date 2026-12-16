@@ -1,0 +1,14 @@
+{
+ "szen": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/szen_ohne_e3_F{f}.npz"
+ },
+ "szen_SU-A": {
+  "modell": "netz_sslp/nacht/20261216-005905_T/online/SU-A_F{f}.npz"
+ },
+ "szen_U-B": {
+  "modell": "netz_sslp/nacht/20261216-005905_T/online/U-B_F{f}.npz"
+ },
+ "szen_SPU-B": {
+  "modell": "netz_sslp/nacht/20261216-005905_T/online/SPU-B_F{f}.npz"
+ }
+}

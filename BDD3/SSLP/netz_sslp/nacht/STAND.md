@@ -135,3 +135,24 @@ Auftrag `netz_sslp/AUFTRAG_NACHT.md`, Plan `netz_sslp/NACHTLAUF_PLAN.md`, Paket 
 - Typ 4a über +3 %: T5/GRU wäre ausgelöst, ist aber nicht in diesem Paket (nichts gestartet).
 - Korrekturen M+T und Q: keine.
 - Nicht committet (über 100 MB, GitHub-Grenze; bleiben auf der WS08, nichts gelöscht): `daten_h/daten.npz` (181 MB), `sstrich/daten.npz` (164 MB). Beide werden von `zusatz` bzw. `sstrich` neu erzeugt.
+
+## Block O neu (`gesamtzeit/laeufe/20261216-030156_nacht_O`)
+
+- `o_vorbereiten`: Sieger aus `entscheid.json` nach `20261216-005905_T/online` kopiert (SU-A, U-B, SPU-B je F0–F2).
+  Arme: Netz 2 überwacht, SU-A, U-B, SPU-B, Lbb; 5 × 12 Wirtsläufe, `--pool-wirt 48`.
+- Beginn 03:01:56, allein, eigenes Fenster.
+- Ende 06:00:29, 60/60 Rückgaben 0. `o_bericht` → `REGEL_O.md`, `regel_o.json`.
+
+| Arm | SGM (s) | / Netz 2 überwacht | schneller als Netz 2 | trägt online |
+|---|--:|--:|--:|---|
+| Netz 2 überwacht | 405 | 1,000 | – | – |
+| SU-A | 724 | 1,767 | 8/12 | nein |
+| U-B | 874 | 2,128 | 4/12 | nein |
+| SPU-B | 672 | 1,641 | 5/12 | nein |
+| Lbb | 468 | 1,150 | 3/12 | – |
+
+- **Regel O: kein Sieger trägt online** (Schwelle ≤ 0,90 und ≥ 7/12). SU-A ist zwar auf 8/12 schneller, fällt aber auf
+  gen103–gen106 an die Kappe 7200 s (Netz 2 dort 794 / 319 / 3201 / 502 s). U-B an der Kappe auf gen104, gen105, gen107;
+  SPU-B auf gen103, gen105. Auf den leichten Instanzen (gen108, gen110–gen112) sind alle drei schneller als Netz 2.
+- Wie im alten O: Offline-Gewinn (+47 bis +60 % im Leitmaß) überträgt sich nicht auf die Gesamtzeit; Regel M fand kein
+  Maß mit ρ ≤ −0,7. `cuts.npz` bleiben stehen (für S2).
