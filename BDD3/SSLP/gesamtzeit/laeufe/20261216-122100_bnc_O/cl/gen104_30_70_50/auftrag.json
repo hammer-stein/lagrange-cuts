@@ -1,0 +1,12 @@
+{
+ "instanz": "gen104_30_70_50",
+ "arm": "cl",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  "ende"
+ ],
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0
+ }
+}

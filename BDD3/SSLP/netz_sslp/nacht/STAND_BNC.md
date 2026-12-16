@@ -42,3 +42,26 @@ Auftrag `netz_sslp/AUFTRAG_BNC.md` (Paket bd2bc8a, gepullt 16.12. 12:10). Korrek
 
 - Befehl aus `online/befehl.txt` (Arme Netz 2, U-B, U-B-N2 mit Umschaltung bei LB-Anstieg je Phase < 1 %, `cl`),
   4 × 12 = 48 Jobs, `--pool-wirt 60`. Beginn 12:21:00, allein, eigenes Fenster.
+- Ende 14:53:05 (2 h 32 min). Prüfungen: Rückgaben 48/48 = 0; `cuts.npz` und `bnc_fertig` in allen 48 Arm-/Instanzordnern;
+  Mischform: `umgeschaltet` je Instanz vorhanden, keine `null`. **Bestanden.** Korrekturen Block 2: keine.
+- Umschaltung U-B → Netz 2: 10× Phase 3, 2× Phase 4 (gen110, gen112); Wirtsuhr 75–138 s (Median 93 s); ΔLB der Phase
+  0,43–0,88 %.
+- Beschreibend (B&C je Stand, Limit 3.600 s; SGM Shift 10 s; „≥“ = Limit als Zeit eingesetzt; keine Regelauswertung):
+
+| Arm | Stand | gelöst | SGM Wirt (s) | SGM Wirt + B&C (s) |
+|---|--:|--:|--:|--:|
+| RLS (`cl`) | Ende | 12/12 | 732 | 744 |
+| Netz 2 | 0,25 | 12/12 | 319 | 347 |
+| Netz 2 | 0,5 | 12/12 | 246 | 352 |
+| Netz 2 | 1,0 | 10/12 | 160 | ≥ 473 |
+| U-B | 0,25 | 11/12 | 255 | ≥ 364 |
+| U-B | 0,5 | 9/12 | 149 | ≥ 634 |
+| U-B | 1,0 | 7/12 | 98 | ≥ 915 |
+| Mischform | 0,25 | 12/12 | 294 | 327 |
+| Mischform | 0,5 | 10/12 | 149 | ≥ 476 |
+| Mischform | 1,0 | 6/12 | 98 | ≥ 915 |
+
+- Stände 0,5/1,0 der Mischform fallen meist mit dem Umschaltpunkt zusammen (Wirtszeit dort gleich U-B); Stand 0,25 erreicht
+  die Mischform auf 10/12 Instanzen später als U-B.
+- `cuts.npz` bleiben (Block 3). **Block 3 auf Anweisung des Nutzers vorerst nicht gestartet** (Nutzer wertet Block 2 aus
+  und entscheidet, ob Block 3 nötig ist).

@@ -1,0 +1,16 @@
+{
+ "aufrufe": 376,
+ "vorschlaege": 1424,
+ "gekappt": 0,
+ "zeit_vorschlag": 5.597749948501587,
+ "durchlaeufe": 14,
+ "umschalt": 1.0,
+ "umgeschaltet": {
+  "phase": 3,
+  "zeit": 98.55675053596497,
+  "lb": -305.57266865762404,
+  "dlb": 0.7258682913963285,
+  "n_cuts": 1017
+ },
+ "modell2": "netz_sslp/netz13/20261213-150129_netz13/modelle/szen_ohne_e3_F1.npz"
+}

@@ -1,0 +1,6 @@
+Netz-Vorschlag (szen): 8688 Vorschläge in 2184 Aufrufen, 27.6 s (auf der Wirtsuhr), gekappt 0
+fertig: LB -382.4648518697656, Iterationen 750, Abbruch kein_cut, Zeit 3127 s, Wandzeit 3128 s
+Master-Zeilen gesichert: 1868
+Stand [0.25] (Lücke nan %, 1198 Zeilen, Wirt 368 s): optimal nach 38 s, 1382 Knoten
+Stand [0.5] (Lücke nan %, 1049 Zeilen, Wirt 183 s): optimal nach 1145 s, 7702 Knoten
+Stand [1.0] (Lücke nan %, 949 Zeilen, Wirt 86 s): Limit nach 3600 s, 15568 Knoten
