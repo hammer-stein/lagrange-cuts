@@ -216,7 +216,7 @@ def bewerte_job(job: tuple) -> dict:
     sz = szenario(name, s)
     P, T = pk["P"], pk["T"]
     t0 = time.perf_counter()
-    H = np.full((len(L), N_PKT), np.nan)
+    H = np.full((len(L), len(P)), np.nan)            # 3 Punkte, mit B&C-Punkten (Paket BNC) 14
     H_obl = np.full(len(L), np.nan)
     Zs, Qs, PoolZ, PoolQ = [], [], [], []
     opt = np.zeros(len(L), bool)
@@ -250,6 +250,84 @@ def bewerte_job(job: tuple) -> dict:
         aus.update(G=G, mu=mu, y_neu=yneu, theta_neu=thneu, lb0=lb0, p_s=float(inst.p[s]))
     aus["sekunden_gesamt"] = time.perf_counter() - t0
     return aus
+
+
+# ---------------------------------------------------------------- B&C-Punkte (Paket BNC, `PLAN_BNC_PUNKTE.md`)
+N_KIPP, N_POOL = 5, 5
+POOL_ZEIT, POOL_GAP = 10.0, 0.01
+BNC_ARTEN = ("R",) + tuple(f"K{j}" for j in range(1, N_KIPP + 1)) + tuple(f"M{j}" for j in range(1, N_POOL + 1))
+
+
+def master_pool(name: str, n_master: int) -> tuple[list[np.ndarray], dict]:
+    """Bis zu N_POOL beste ganzzahlige Lösungen des Master-MIPs aus den ersten n_master Zeilen (Lösungspool,
+    PoolSearchMode 2, Zeitlimit POOL_ZEIT, MIPGap POOL_GAP, 1 Thread), beste zuerst, ohne Doppelte."""
+    from gurobipy import GRB
+    t0 = time.perf_counter()
+    ma, _ = _master(name, n_master)
+    md = ma.md
+    for v in ma.x:
+        v.VType = GRB.BINARY
+    md.Params.PoolSolutions, md.Params.PoolSearchMode = N_POOL, 2
+    md.Params.TimeLimit, md.Params.MIPGap = POOL_ZEIT, POOL_GAP
+    md.optimize()
+    Y: list[tuple] = []
+    for k in range(md.SolCount):
+        md.Params.SolutionNumber = k
+        y = tuple(int(round(v)) for v in md.getAttr("Xn", ma.x))
+        if y not in Y:
+            Y.append(y)
+    info = dict(status=int(md.Status), loesungen=len(Y), sekunden=time.perf_counter() - t0,
+                luecke=float(md.MIPGap) if md.SolCount else float("nan"))
+    md.dispose()
+    return [np.asarray(y, float) for y in Y[:N_POOL]], info
+
+
+def bnc_punkte_job(job: tuple) -> dict:
+    """B&C-Punkte der Zustände einer (Instanz, Runde): R = ȳ = round(ŷ), K = ȳ mit Anlage j gekippt für die N_KIPP
+    Anlagen mit ŷ_j am nächsten an 0,5 (Q_s exakt aus Block Q1: Q0 und Δ_j), M = Pool-Lösungen des Master-MIPs zu
+    Rundenbeginn (kleinste Zeilenzahl der Runde; Q_s je Punkt und Szenario per Rekurs-MILP). θ̂_s(q) wie bei den
+    Kernpunkten aus den Zeilen des Zustands; Nenner Q_s(q) − θ̂_s(q), gültig wie bisher. Rückgabe auch die Cache-Zeilen
+    (s, q, Q_s(q)) aller Punkte (exakt, für das Ersatzmodell)."""
+    name, runde, ks, idx, m, Q0, Dq = job
+    inst, b = instanz(name), zustaende(name)
+    Y, info = master_pool(name, int(min(int(b["n_master"][i]) for i in idx)))
+    rek: dict[tuple, float] = {}
+    t0 = time.perf_counter()
+
+    def q_s(s, y):
+        key = (s, tuple(np.rint(y).astype(int)))
+        if key not in rek:
+            rek[key] = szenario(name, s).rekurs_exakt(np.rint(y), MILP_LIMIT)
+        return rek[key]
+
+    n, K = len(idx), len(BNC_ARTEN)
+    P = np.zeros((n, K, m), np.int8)
+    T, Q, V = np.zeros((n, K)), np.full((n, K), np.nan), np.zeros((n, K), bool)
+    cs, cz, cq = [], [], []
+    for a, i in enumerate(idx):
+        s, nm = int(b["s"][i]), int(b["n_master"][i])
+        x = np.asarray(b["x"][i], float)[:m]
+        ug = inst.szenario_untergrenze(s)
+        yb = np.rint(x)
+        pkte: list = [(yb, Q0[a])]
+        for j in np.argsort(np.abs(x - 0.5), kind="stable")[:N_KIPP]:
+            y2 = yb.copy()
+            y2[j] = 1 - y2[j]
+            pkte.append((y2, Q0[a] + Dq[a, j]))
+        pkte += [None] * (1 + N_KIPP - len(pkte))
+        pkte += [(y, q_s(s, y)) for y in Y] + [None] * (N_POOL - len(Y))
+        for c, pq in enumerate(pkte):
+            if pq is None or not np.isfinite(pq[1]):
+                continue
+            y, q = pq
+            P[a, c], T[a, c], Q[a, c] = y, theta_dach(b, s, nm, y, ug), q
+            V[a, c] = q - T[a, c] > NENNER_MIN * max(1.0, abs(q))
+            cs.append(s)
+            cz.append(y)
+            cq.append(q)
+    info.update(rekurs=len(rek), rekurs_s=time.perf_counter() - t0)
+    return dict(name=name, runde=runde, ks=np.asarray(ks), P=P, T=T, Q=Q, V=V, info=info, cache_s=np.asarray(cs, int),
+                cache_z=np.asarray(cz).reshape(-1, m), cache_q=np.asarray(cq, float))
 
 
 def relativ(H: np.ndarray, D: np.ndarray, V: np.ndarray) -> np.ndarray:

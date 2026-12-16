@@ -6,6 +6,11 @@ Schnittstelle, gleiche Merkmale, Zeit auf der Wirtsuhr), aber mit den Netzen aus
   selben Anker).
 - unroll: Start u₀ = K37-Vorhersage (Ridge der Faltung), Zwischenrelaxation bei λ₀ (`Zwischen`), ein gelernter Schritt.
 Ausgabe wie Ridge auf ±u_max gekappt (u_max = größter |u| der Lernmenge).
+
+Mischform (Paket BNC, `PLAN_BNC_PUNKTE.md`): mit `modell2` schlägt zuerst `modell` vor; sobald der LB-Anstieg einer
+Phase unter `umschalt` % fällt, schlägt `modell2` vor, bis der Wirt endet. Phasen genau wie `gesamtzeit.lauf.phasen`
+(Phase = |S| bearbeitete Szenarien, Anstieg relativ zum LB vor der Phase, erste Phase ab der LP-Schranke); der Wirt
+meldet jede Iteration über den Haken `iteration` (`reihung/wirt.py`).
 """
 from __future__ import annotations
 
@@ -46,11 +51,19 @@ class Zwischen:
 
 
 class NetzVorschlag(RidgeVorschlag):
-    def __init__(self, inst, art: str, modell: Path, start: Path | None = None):
+    def __init__(self, inst, art: str, modell: Path, start: Path | None = None, modell2: Path | None = None,
+                 umschalt: float | None = None):
         from sslp_wirte.modell import umgebung
         assert art in ("gnn", "szen", "unroll")
         self.art = art
         self.W = N.laden(modell)
+        self.W2, self.umschalt, self.umgeschaltet = None, umschalt, None
+        if modell2 is not None:                              # Mischform: gleiche Eingaben, nur szen
+            assert art == "szen" and umschalt is not None
+            self.W2 = N.laden(modell2)
+            if list(self.W2["meta_spalten"]) != list(self.W["meta_spalten"]):
+                raise ValueError("Mischform: Modelle mit verschiedenen Eingaben")
+        self.ph_summe, self.ph_naechste, self.ph_lb, self.ph_n = 0, inst.S, None, 0
         sp = list(self.W["meta_spalten"])
         self.mit_e3, self.mit_e7 = 26 in sp, True
         self.u_max = float(self.W["meta_umax"])
@@ -110,6 +123,26 @@ class NetzVorschlag(RidgeVorschlag):
         self.zeit += time.time() - t0
         return aus
 
+    def iteration(self, eintrag: dict, lp_schranke: float) -> None:
+        """Wirt-Haken je Iteration; nur die Mischform schaltet (einmal) auf modell2 um."""
+        if self.W2 is None or self.umgeschaltet is not None:
+            return
+        if self.ph_lb is None:
+            self.ph_lb = lp_schranke
+        self.ph_summe += eintrag["szenarien"]
+        if self.ph_summe < self.ph_naechste:
+            return
+        self.ph_naechste = (self.ph_summe // self.inst.S + 1) * self.inst.S
+        self.ph_n += 1
+        dlb = 100 * (eintrag["lb"] - self.ph_lb) / abs(self.ph_lb)
+        self.ph_lb = eintrag["lb"]
+        if dlb < self.umschalt:
+            self.W, self.u_max = self.W2, float(self.W2["meta_umax"])
+            self.umgeschaltet = dict(phase=self.ph_n, zeit=eintrag["zeit"], lb=eintrag["lb"], dlb=dlb,
+                                     n_cuts=eintrag["n_cuts"])
+            print(f"Mischform: Phase {self.ph_n} mit ΔLB {dlb:.3f} % < {self.umschalt:g} %, ab jetzt modell2 "
+                  f"(Wirtsuhr {eintrag['zeit']:.0f} s, LB {eintrag['lb']:.4f})", flush=True)
+
 
 def lauf_nlrb(ordner: Path, a: dict) -> dict:
     """Ein NLrb-Lauf mit Netz-Vorschlag (für `gesamtzeit.lauf`, Arm `reih_zent_b0.05_netz_<art>`)."""
@@ -118,12 +151,15 @@ def lauf_nlrb(ordner: Path, a: dict) -> dict:
     inst = laden(a["instanz"])
     k = KonfigR(**a["konfig"])
     assert k.vorschlag_uhr and k.orakel_sigma == 0.0
-    v = NetzVorschlag(inst, a["netz_art"], SSLP / a["modell"], SSLP / a["start_modell"] if a.get("start_modell") else None)
+    v = NetzVorschlag(inst, a["netz_art"], SSLP / a["modell"], SSLP / a["start_modell"] if a.get("start_modell") else None,
+                      SSLP / a["modell2"] if a.get("modell2") else None, a.get("umschalt"))
     v.einhaengen()
     t0 = time.time()
     erg = reihung_lag(inst, k, v, ausgabe=ordner / "ergebnis")
     info = dict(aufrufe=v.aufrufe, vorschlaege=v.vorschlaege, gekappt=v.gekappt, zeit_vorschlag=v.zeit,
                 durchlaeufe=v.runde)
+    if v.W2 is not None:
+        info.update(umschalt=v.umschalt, umgeschaltet=v.umgeschaltet, modell2=a["modell2"])
     (ordner / "vorschlag.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
     print(f"Netz-Vorschlag ({a['netz_art']}): {v.vorschlaege} Vorschläge in {v.aufrufe} Aufrufen, {v.zeit:.1f} s "
           f"(auf der Wirtsuhr), gekappt {v.gekappt}", flush=True)

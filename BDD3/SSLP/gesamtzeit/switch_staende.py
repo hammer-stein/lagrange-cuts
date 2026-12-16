@@ -17,6 +17,14 @@ je Job ein Stand, B&C wie im Lauf (`lauf.bnc_rechnen`: 1 Thread, LP-Prüfung ≤
 Ergebnis (`ERGEBNIS.md`, `labels.json`): je Instanz Gesamtzeit je Stand, bester Stand, Gewinn bester Stand / KP 0,5 %
 (SGM, Shift 10 s), beste feste Regel (KP oder Lücke) über alle Instanzen. Alles beschreibend.
 
+Optionen des Pakets BNC (16.12.2026, `netz_sslp/PLAN_BNC_PUNKTE.md`), Vorgabe wie bisher:
+- `--ziele`: eigene Standmenge (Zahlen = KP in %, „paper“ = Abbruchregel des C&L-Papers, `lauf.paper_index`, „L<g>“).
+- `--t-ref-arme a,b,…`: gemeinsamer Bezug je Instanz T_cap = größtes T_ref dieser Arme (statt des eigenen T_ref); ein
+  zensierter Stand ist dann langsamer als KP 0,5 % jedes dieser Arme. Arme außerhalb der Liste behalten ihr T_ref.
+- `--diagnose L0.75,L1 --diagnose-arme … --diagnose-limit 1800`: Diagnose-Stände mit festem B&C-Limit (nicht an T_ref
+  gebunden), nur für die genannten Arme; fällt ein Diagnose-Stand mit einem Regelstand zusammen, gilt das größere Limit.
+- RLS veröffentlicht (Arm `cl`): T_ref ist sein Ende (C&L-Frühabbruch), nicht KP 0,5 %.
+
 Aufruf (aus BDD3/SSLP, .venv-g10):
   python -m gesamtzeit.switch_staende alle gesamtzeit/laeufe/<quelle> --arme a[,b] [--pool 48] [--label s1_s200]
   python -m gesamtzeit.switch_staende alle --fortsetzen gesamtzeit/laeufe/<lauf>
@@ -81,28 +89,44 @@ def zstern_quelle(quelle: Path, arme: list[str], n: str) -> float:
     return float(np.median(w))
 
 
-def plan(quelle: Path, arm: str, n: str, zs: float, kappe: float) -> tuple[list[dict], float]:
-    """Stände eines Wirtslaufs mit Limit oder übernommenem Ergebnis; T_ref = Gesamtzeit der Quelle bei KP 0,5 %."""
+def t_ref_quelle(quelle: Path, arm: str, n: str, kappe: float) -> float:
+    """Gesamtzeit der Quelle bei KP 0,5 % (RLS veröffentlicht: an seinem Ende)."""
+    o = quelle / arm / n
+    t_ref, status = gesamtzeit(dict(staende=_quelle_staende(o)), "ende" if arm == "cl" else 0.5, kappe)
+    if status == "fehlt":
+        raise RuntimeError(f"{arm}/{n}: Quelle ohne Bezugsstand")
+    return t_ref
+
+
+def plan(quelle: Path, arm: str, n: str, zs: float, kappe: float, ziele: list | None = None, t_bez: float | None = None,
+         diagnose: list | None = None, diag_limit: float = 0.0) -> tuple[list[dict], float]:
+    """Stände eines Wirtslaufs mit Limit oder übernommenem Ergebnis; T_ref = Gesamtzeit der Quelle bei KP 0,5 %.
+    Limit min(BNC_MAX, t_bez − Wirtszeit + ZUGABE) mit t_bez = T_ref (Vorgabe) oder gemeinsamem T_cap; Diagnose-Stände
+    mindestens diag_limit."""
     from sslp_wirte.daten import laden
     o = quelle / arm / n
     erg = json.loads((o / "ergebnis.json").read_text(encoding="utf-8"))
     inst = laden(n)
-    st = staende(erg, arm, inst.S, zs, ZIELE)
-    alt = {s["n"]: s for s in _quelle_staende(o)}
-    t_ref, status = gesamtzeit(dict(staende=list(alt.values())), 0.5, kappe)
-    if status == "fehlt":
-        raise RuntimeError(f"{arm}/{n}: Quelle ohne Stand KP 0,5 %")
+    diagnose = diagnose or []
+    st = staende(erg, arm, inst.S, zs, list(ziele or ZIELE) + diagnose)
+    # übernommen werden nur Stände, die die Quelle gerechnet hat (nicht die nach der Leiterregel übersprungenen)
+    alt = {s["n"]: s for s in _quelle_staende(o) if not s.get("uebersprungen")}
+    t_ref = t_ref_quelle(quelle, arm, n, kappe)
+    t_bez = t_ref if t_bez is None else t_bez
     aus = []
     for s in st:
-        if s["luecke"] > MAX_LUECKE + 1e-9:
+        diag = any(z in diagnose for z in s["ziele"])
+        if s["luecke"] > MAX_LUECKE + 1e-9 and not diag:
             continue
-        d = dict(s)
+        d = dict(s, t_bez=t_bez)
         if s["n"] in alt:
             q = alt[s["n"]]
             d.update(quelle=True, optimal=bool(q.get("optimal")), zeit_bnc=q.get("zeit_bnc"),
                      limit=q.get("bnc_limit", None), bnc_knoten=q.get("bnc_knoten"))
         else:
-            lim = min(BNC_MAX, t_ref - s["zeit"] + ZUGABE)
+            lim = min(BNC_MAX, t_bez - s["zeit"] + ZUGABE)
+            if diag:
+                lim = max(lim, diag_limit)
             d.update(quelle=False, limit=lim, rechnen=lim >= 5.0)
         aus.append(d)
     return aus, t_ref
@@ -120,8 +144,16 @@ def job(ordner: Path, n_zeilen: int) -> None:
     bnc_rechnen(ordner / f"bnc_{n_zeilen}.jsonl", inst, cuts, [st], float(st["limit"]), a["zs"], None)
 
 
+def ziele_lesen(text: str | None) -> list | None:
+    """„0.05,0.1,paper,L1“ → [0.05, 0.1, "paper", "L1"]."""
+    if not text:
+        return None
+    return [z if z == "paper" or z.startswith("L") else float(z) for z in text.split(",")]
+
+
 def alle(quelle: Path | None, arme: list[str] | None, instanzen: list[str] | None, pool: int, label: str,
-         fortsetzen: Path | None) -> Path:
+         fortsetzen: Path | None, ziele: list | None = None, t_ref_arme: list[str] | None = None,
+         diagnose: list | None = None, diagnose_arme: list[str] | None = None, diag_limit: float = 1800.0) -> Path:
     import gurobipy
     jetzt = dt.datetime.now().astimezone()
     if fortsetzen is not None:
@@ -139,20 +171,29 @@ def alle(quelle: Path | None, arme: list[str] | None, instanzen: list[str] | Non
         if fehlt:
             sys.exit(f"cuts.npz fehlt für {len(fehlt)} Wirtsläufe, z. B. {fehlt[:3]}")
         kappe = qm["zeitlimit"] + qm["bnc_limit"]
+        ziele = ziele or ZIELE
+        diagnose, diagnose_arme = diagnose or [], diagnose_arme or arme
+        t_ref_arme = [a for a in (t_ref_arme or []) if a in arme]
+        t_cap = {n: max(t_ref_quelle(quelle, a, n, kappe) for a in t_ref_arme) for n in instanzen} if t_ref_arme else {}
         lauf = AUS / f"{jetzt:%Y%m%d-%H%M%S}_{label}"
         meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv), art="switch_staende",
-                    quelle=str(quelle.relative_to(SSLP)), arme=arme, instanzen=instanzen, kappe=kappe, ziele=ZIELE,
+                    quelle=str(quelle.relative_to(SSLP)), arme=arme, instanzen=instanzen, kappe=kappe, ziele=ziele,
+                    t_ref_arme=t_ref_arme, t_cap=t_cap, diagnose=diagnose, diagnose_arme=diagnose_arme,
+                    diagnose_limit=diag_limit,
                     max_luecke=MAX_LUECKE, bnc_max=BNC_MAX, zugabe=ZUGABE, pool=pool, rechner=platform.platform(),
                     gurobi=".".join(map(str, gurobipy.gurobi.version())), rueckgaben={})
         for arm in arme:
             for n in instanzen:
                 zs = zstern_quelle(quelle, arme, n)
-                st, t_ref = plan(quelle, arm, n, zs, kappe)
+                dg = diagnose if arm in diagnose_arme else []
+                st, t_ref = plan(quelle, arm, n, zs, kappe, ziele, t_cap.get(n) if arm in t_ref_arme else None, dg,
+                                 diag_limit)
                 o = lauf / arm / n
                 o.mkdir(parents=True)
                 (o / "auftrag.json").write_text(json.dumps(dict(
-                    instanz=n, arm=arm, zs=zs, t_ref=t_ref, quelle=str((quelle / arm / n).relative_to(SSLP)),
-                    staende=st), indent=1, default=float), encoding="utf-8")
+                    instanz=n, arm=arm, zs=zs, t_ref=t_ref, t_bez=t_cap.get(n, t_ref) if arm in t_ref_arme else t_ref,
+                    quelle=str((quelle / arm / n).relative_to(SSLP)), staende=st), indent=1, default=float),
+                    encoding="utf-8")
     print(lauf, flush=True)
     sperre, halt = threading.Lock(), threading.Event()
     env = dict(os.environ, PYTHONUNBUFFERED="1")
@@ -233,7 +274,7 @@ def ergebnisse(lauf: Path) -> tuple[dict, dict]:
                 d["T"] = s["zeit"] + d["zeit_bnc"] if d.get("optimal") else None
                 d["zensiert"] = d.get("optimal") is False
                 st.append(d)
-            D[arm, n] = dict(t_ref=a["t_ref"], zs=a["zs"], staende=st)
+            D[arm, n] = dict(t_ref=a["t_ref"], t_bez=a.get("t_bez", a["t_ref"]), zs=a["zs"], staende=st)
     return D, meta
 
 
@@ -275,12 +316,14 @@ def bericht(lauf: Path) -> str:
                    f"Verhältnis {_sgm(best) / _sgm(ref):.3f}.", "",
                "Feste Regeln über alle Instanzen (SGM; fehlender Stand = Bezug KP 0,5 %):", "",
                "| Regel | SGM (s) | / KP 0,5 % | gelöst |", "|---|--:|--:|--:|"]
-        for z in ZIELE:
+        for z in meta.get("ziele", ZIELE):
             T = []
             for n in namen:
                 t = _ziel_T(D[arm, n], z, kappe)
                 T.append(D[arm, n]["t_ref"] if math.isnan(t) else t)
-            zl.append(f"| {'KP ' + format(z, 'g') + ' %' if not isinstance(z, str) else 'Lücke ≤ ' + z[1:] + ' %'} | "
+            name = ("KP " + format(z, "g") + " %" if not isinstance(z, str) else
+                    "Paper (C&L)" if z == "paper" else "Lücke ≤ " + z[1:] + " %")
+            zl.append(f"| {name} | "
                       f"{_sgm(T):.0f} | {_sgm(T) / _sgm(ref):.3f} | {sum(t < kappe for t in T)}/{len(T)} |")
         zl.append("")
     rg = meta.get("rueckgaben", {})
@@ -307,14 +350,20 @@ def main():
     ap.add_argument("--pool", type=int, default=48)
     ap.add_argument("--label", default="s1")
     ap.add_argument("--fortsetzen", type=Path, default=None)
+    ap.add_argument("--ziele", default=None, help="Standmenge, z. B. 0.05,0.1,0.15,0.25,0.35,0.5,paper (Vorgabe: S1)")
+    ap.add_argument("--t-ref-arme", default=None, help="gemeinsamer Bezug T_cap je Instanz über diese Arme")
+    ap.add_argument("--diagnose", default=None, help="Diagnose-Stände mit festem Limit, z. B. L0.75,L1")
+    ap.add_argument("--diagnose-arme", default=None)
+    ap.add_argument("--diagnose-limit", type=float, default=1800.0)
     a = ap.parse_args()
     if a.was == "job":
         return job(a.lauf, a.n)
     if a.was == "bericht":
         print(bericht(a.lauf.resolve()))
         return
-    lauf = alle(a.lauf, a.arme.split(",") if a.arme else None, a.instanzen.split(",") if a.instanzen else None,
-                a.pool, a.label, a.fortsetzen)
+    liste = lambda x: x.split(",") if x else None
+    lauf = alle(a.lauf, liste(a.arme), liste(a.instanzen), a.pool, a.label, a.fortsetzen, ziele_lesen(a.ziele),
+                liste(a.t_ref_arme), ziele_lesen(a.diagnose), liste(a.diagnose_arme), a.diagnose_limit)
     print(f"Lauf fertig: {lauf}", flush=True)
 
 

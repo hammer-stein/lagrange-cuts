@@ -42,23 +42,25 @@ KLEMME = (-3.0, 1.0)
 U_MAX = 8.0
 
 
-ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)$")
+ZELLE = re.compile(r"^(SU|U|SPU)-([ABC])(\d\d)?([hm]*)(?:\+([RKM]+))?$")
 
 
 def zelle_teile(zelle: str, tau: float = 0.1, kappa: float = 0.5) -> dict:
     """Zellname <Ebene>-<Ziel><Parameter><Zusätze>, z. B. SU-B05, U-C10, SU-B20h, SPU-B05m.
     Ebene: SU (Start Netz 2 überwacht), U (ohne Label), SPU (Start Netz 2 auf entrauschtem Label S′).
     Parameter: bei B τ = Zahl/100 (05 → 0,05), bei C κ = Zahl/10 (03 → 0,3); ohne Zahl die Vorgaben.
-    Zusätze: h = Verlaufseingaben (Typ 4a, Daten `daten_h`), m = T3 (Nachschärfen aller Zustände je Epoche, Treiber)."""
+    Zusätze: h = Verlaufseingaben (Typ 4a, Daten `daten_h`), m = T3 (Nachschärfen aller Zustände je Epoche, Treiber).
+    Punkte (Paket BNC, `PLAN_BNC_PUNKTE.md`): „+“ und Buchstaben aus R, K, M, z. B. U-B05+RKM: zusätzliche B&C-Punkte
+    aus `punkte_bnc.npz` im soft-min (R gerundeter Anker, K Kippungen, M Pool-Lösungen des Master-MIPs)."""
     g = ZELLE.match(zelle)
     if not g:
         raise ValueError(f"Zellname {zelle}")
-    ebene, art, zahl, zus = g.groups()
+    ebene, art, zahl, zus, pkt = g.groups()
     if zahl and art == "B":
         tau = int(zahl) / 100
     if zahl and art == "C":
         kappa = int(zahl) / 10
-    return dict(ebene=ebene, art=art, tau=tau, kappa=kappa, h="h" in zus, m="m" in zus)
+    return dict(ebene=ebene, art=art, tau=tau, kappa=kappa, h="h" in zus, m="m" in zus, punkte=pkt or "")
 
 
 def daten_ordner(lauf: Path, zelle: str) -> Path:
@@ -68,14 +70,23 @@ def daten_ordner(lauf: Path, zelle: str) -> Path:
 
 
 class Hoehe:
-    """Punkte, Nenner, Gewichte und Cache als Tensoren."""
+    """Punkte, Nenner, Gewichte und Cache als Tensoren. `punkte` (Buchstaben aus R, K, M): B&C-Punkte aus
+    `punkte_bnc.npz` hinter den 3 Kernpunkten (Spalte 0 bleibt der Anker)."""
 
-    def __init__(self, lauf: Path, D_: Daten, gkenn: str | None = None):
+    def __init__(self, lauf: Path, D_: Daten, gkenn: str | None = None, punkte: str = ""):
         pk = np.load(lauf / "punkte.npz")
-        self.P = torch.from_numpy(pk["P"].astype(np.float32))           # (N, 3, M)
-        self.T = torch.from_numpy(pk["T"].astype(np.float32))
-        Dn = pk["D"].astype(np.float32)
-        V = pk["V"].astype(bool) & np.isfinite(Dn)
+        P, Tp, Dn, V = pk["P"].astype(np.float32), pk["T"].astype(np.float32), pk["D"].astype(np.float32), pk["V"]
+        if punkte:
+            pb = np.load(lauf / "punkte_bnc.npz")
+            sp = [c for c, a in enumerate(pb["arten"]) if str(a)[0] in punkte]
+            Pb = np.zeros((len(P), len(sp), P.shape[2]), np.float32)
+            Pb[:, :, :pb["P"].shape[2]] = pb["P"][:, sp]
+            P, Tp = np.concatenate([P, Pb], 1), np.concatenate([Tp, pb["T"][:, sp].astype(np.float32)], 1)
+            Dn = np.concatenate([Dn, (pb["Q"][:, sp] - pb["T"][:, sp]).astype(np.float32)], 1)
+            V = np.concatenate([V, pb["V"][:, sp]], 1)
+        self.P = torch.from_numpy(P)                                     # (N, 3 [+ Zusatzpunkte], M)
+        self.T = torch.from_numpy(Tp)
+        V = V.astype(bool) & np.isfinite(Dn)
         self.V = torch.from_numpy(V)
         self.Dn = torch.from_numpy(np.where(V, Dn, 1.0).astype(np.float32))
         w = np.zeros(len(Dn), np.float32)
@@ -207,7 +218,7 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
     ebene, art, tau, kappa = zt["ebene"], zt["art"], zt["tau"], zt["kappa"]
     daten = daten_ordner(lauf, zelle)
     D_ = Daten(daten, netz, falte, False)
-    Hh = Hoehe(lauf, D_, f"{zelle}_{netz}_F{falte}" if art == "C" else None)
+    Hh = Hoehe(lauf, D_, f"{zelle}_{netz}_F{falte}" if art == "C" else None, zt["punkte"])
     # u-Kappe wie online: die des überwachten Startmodells der Faltung, höchstens U_MAX (Training = online)
     Hh.umax = min(U_MAX, float(np.load(start)["meta_umax"])) if start is not None else U_MAX
     nf = D_.F.shape[2]

@@ -242,6 +242,9 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
         verlauf.append(dict(runde=it, zeit=uhr(), lb=lb, cuts=geloest, szenarien=len(bearbeitet), batches=n_batches,
                             basis_mittel=(sum(basisgroessen) / len(basisgroessen)) if basisgroessen else 0,
                             n_cuts=z.n_cuts, n_unter=z.n_unter, auffrischung=int(auffr), **zaehler, **dict(zeiten)))
+        haken = getattr(orakel, "iteration", None)       # Paket BNC: Mischform-Vorschlag zählt Phasen mit (sonst keiner)
+        if haken is not None:
+            haken(verlauf[-1], lp_schranke)
         if protokoll is not None:
             # laufende Dokumentation (Regel 04.12.2026): Schranke, Uhren und Zähler je Iteration sofort auf die Platte
             with open(ausgabe.parent / "verlauf.jsonl", "a", encoding="utf-8") as fh:

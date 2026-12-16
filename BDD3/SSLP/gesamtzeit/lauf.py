@@ -125,7 +125,8 @@ def _modellpfad(eintrag, name: str, schluessel: str = "modell") -> str | None:
 
 
 def ziele5(arme: list[str]) -> dict:
-    return {a: list(STUFE5_ZIELE) for a in arme}
+    # RLS veröffentlicht (Paket BNC 16.12.): B&C nur am eigenen Ende (C&L-Frühabbruch), wie Stufe 1
+    return {a: ["ende"] if a == "cl" else list(STUFE5_ZIELE) for a in arme}
 
 
 def ziele_stufe(stufe: int, arme: list[str]) -> dict | None:
@@ -292,6 +293,20 @@ def frueh_index(erg: dict) -> int | None:
     return None
 
 
+def paper_index(erg: dict, arm: str, S: int) -> int | None:
+    """Abbruchregel des C&L-Papers als Wechselregel für alle Verfahren (Paket BNC, 16.12.): Wechsel am Ende der ersten
+    Phase p ≥ 5, deren LB-Anstieg über die letzten 5 Phasen kleiner ist als 1 % des Gesamtanstiegs seit der
+    LP-Schranke. Phase wie `phasen` (|S| bearbeitete Szenarien, bei RLS eine Runde); RLS selbst: `frueh_index`."""
+    if arm in ("cl", "cl_regel"):
+        return frueh_index(erg)
+    ph = phasen(erg, arm, S)
+    t = [erg["lp_schranke"]] + [q["lb"] for q in ph]
+    for p in range(5, len(t)):
+        if t[p] - t[p - 5] < 0.01 * (t[p] - t[0]):
+            return ph[p - 1]["i"]
+    return None
+
+
 def staende(erg: dict, arm: str, S: int, z_stern: float, ziele: list | None = None) -> list[dict]:
     """Je Schwelle g der Stand am Ende der ersten Phase mit ΔLB < g (sonst Ende); gleiche Stände zusammengefasst,
     sortiert nach Lücke. `ziele` = None: Gitter und Ende (Stufe 1); sonst feste Schwellen, „ende“, „frueh“."""
@@ -311,6 +326,9 @@ def staende(erg: dict, arm: str, S: int, z_stern: float, ziele: list | None = No
             eintragen(len(v) - 1, g, None)
         elif g == "frueh":
             i = frueh_index(erg)
+            eintragen(len(v) - 1 if i is None else i, g, None)
+        elif g == "paper":
+            i = paper_index(erg, arm, S)
             eintragen(len(v) - 1 if i is None else i, g, None)
         elif isinstance(g, str) and g.startswith("L"):        # Diagnose: erster Stand mit Lücke ≤ g (braucht z*)
             i = next((k for k, e in enumerate(v) if luecke(z_stern, e["lb"]) <= float(g[1:])), None)
@@ -454,6 +472,9 @@ def auftrag(arm: str, name: str, zeit: float, bnc_limit: float, orakel_pool: int
         if netz_arm(arm):
             # Nachtlauf Block O (15.12.): weitere Modelle derselben Art als Arm NETZ + "<art>_<kennung>"
             a.update(netz_art=kenn.split("_")[0], start_modell=_modellpfad(modelle[kenn], name, "start_modell"))
+            e = modelle[kenn]
+            if isinstance(e, dict) and e.get("modell2"):   # Paket BNC: Mischform Kopf → Netz 2
+                a.update(modell2=_modellpfad(e, name, "modell2"), umschalt=float(e["umschalt"]))
     elif arm.startswith(("reih", "zykl")):          # NLrb ohne Ende bei 1 % (kein z*), sonst wie im Lauf |S| = 200
         k = konfig(arm, zeit)
         k.update(wand_max=WAND_MAX, orakel_pool=orakel_pool)
@@ -1177,7 +1198,7 @@ def main() -> None:
             modelle = json.loads((a.netz13 / "modelle.json").read_text(encoding="utf-8"))
         for k, e in modelle.items():
             for f in (0, 1, 2):
-                for sl in ("modell", "start_modell"):
+                for sl in ("modell", "start_modell", "modell2"):
                     pf = e.get(sl)
                     if pf and not (SSLP / pf.replace("{f}", str(f))).exists():
                         sys.exit(f"Modell {k} fehlt: {pf} (Faltung {f})")
