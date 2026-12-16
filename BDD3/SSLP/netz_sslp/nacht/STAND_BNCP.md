@@ -69,3 +69,10 @@ Auftrag `netz_sslp/AUFTRAG_BNCP.md` (Paket b29ab64, gepullt 16.12.). Korrekturen
 | Netz 2 | 339 (12/12) | 332 (12/12) | 357 (12/12) | 1699 (7/12) | 295 |
 | U-B | 375 (11/12) | 454 (11/12) | 757 (9/12) | 1318 (8/12) | 234 |
 | U-B+RKMp | 404 (11/12) | 816 (9/12) | 1164 (7/12) | 1702 (7/12) | 252 |
+
+## Block 4: Regel und Bericht
+
+- `regel` 18:50 → `gesamtzeit/laeufe/20261216-150826_bncp_O/REGEL_BNC.md`, `regel_bnc.json`. Netz 2 beste Regel unten
+  KP 0,35 % (413 s), oben KP 0,25 % (536 s). **U-B+RKMp trägt nicht:** streng KP 0,25 % 0,977 × Netz 2, 7/12; günstig
+  KP 0,15 % 0,666, 5/12 (U-B: 0,907, 8/12 / 0,654, 6/12). Diagnose Median B&C / Netz 2: L0,75 2,12, L1 3,52.
+- Bericht `netz_sslp/nacht/BERICHT_BNCP.md`. Korrekturen Block 4: keine. Paket BNCP abgeschlossen.

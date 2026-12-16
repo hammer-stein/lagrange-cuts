@@ -1,0 +1,36 @@
+{
+ "regel": {
+  "reih_zent_b0.05_netz_szen_U-B": {
+   "streng": {
+    "regel": 0.25,
+    "v": 0.9065191159836068,
+    "schneller": 8
+   },
+   "guenstig": {
+    "regel": 0.15,
+    "v": 0.6543411210751375,
+    "schneller": 6
+   },
+   "urteil": "Bezug (trägt nicht)"
+  },
+  "reih_zent_b0.05_netz_szen_U-B+RKMp": {
+   "streng": {
+    "regel": 0.25,
+    "v": 0.9770466062613062,
+    "schneller": 7
+   },
+   "guenstig": {
+    "regel": 0.15,
+    "v": 0.6656939658706326,
+    "schneller": 5
+   },
+   "urteil": "trägt nicht"
+  }
+ },
+ "netz2": {
+  "unten": 0.35,
+  "oben": 0.25
+ },
+ "s_lauf": "20261216-174542_bncp_S",
+ "s_lg": null
+}
