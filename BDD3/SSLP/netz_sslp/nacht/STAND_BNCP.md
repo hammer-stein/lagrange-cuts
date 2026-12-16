@@ -32,3 +32,27 @@ Auftrag `netz_sslp/AUFTRAG_BNCP.md` (Paket b29ab64, gepullt 16.12.). Korrekturen
 - **Vorfilter:** U-B+RKMp gegen U-B −0,330 gegen −0,325 = **−1,5 %** (1/3 Faltungen; Schwelle ≥ −10 %) → **erfüllt,
   U-B+RKMp geht online**. Gegen Netz 2 überwacht +59,3 % (3/3). Positivteil spät gleich U-B (0,084 gegen 0,085).
 - O mit 3 Armen: Netz 2, U-B, U-B+RKMp, `--pool-wirt 36`. Korrekturen Block 1: keine.
+
+## Block 2: O online gen12 (`gesamtzeit/laeufe/20261216-150826_bncp_O`)
+
+- Befehl aus `online/befehl.txt` (Netz 2, U-B, U-B+RKMp), 3 × 12 = 36 Jobs, `--pool-wirt 36`. Beginn 15:08:26, allein,
+  eigenes Fenster.
+- Ende 17:44:51. **Prüfungen bestanden:** 36/36 Rückgaben 0; `cuts.npz` und `bnc_fertig` in allen 36 Arm-/Instanzordnern.
+  Keine Datei > 90 MB. Korrekturen Block 2: keine.
+- Beschreibend (SGM mit Shift 10 s, Wirt + B&C, B&C-Limit 3600 s; „≥“ = nicht alle Stände in 3600 s gelöst, Regelwertung
+  erst in Block 4):
+
+| Arm | Stand | B&C gelöst | SGM Wirt (s) | SGM Wirt + B&C (s) | BNC-O (zum Vergleich) |
+|---|--:|--:|--:|--:|--:|
+| Netz 2 | 0,25 | 12/12 | 299 | 339 | 347 |
+| Netz 2 | 0,5 | 12/12 | 230 | 357 | 352 |
+| Netz 2 | 1,0 | 11/12 | 150 | ≥ 494 | ≥ 473 (10/12) |
+| U-B | 0,25 | 11/12 | 239 | ≥ 356 | ≥ 364 (11/12) |
+| U-B | 0,5 | 9/12 | 139 | ≥ 641 | ≥ 634 (9/12) |
+| U-B | 1,0 | 7/12 | 91 | ≥ 900 | ≥ 915 (7/12) |
+| U-B+RKMp | 0,25 | 11/12 | 228 | ≥ 383 | – |
+| U-B+RKMp | 0,5 | 7/12 | 120 | ≥ 885 | – |
+| U-B+RKMp | 1,0 | 7/12 | 88 | ≥ 870 | – |
+
+- U-B und Netz 2 reproduzieren das BNC-O auf wenige Prozent (Lastrauschen). U-B+RKMp ist im Wirt etwas schneller als U-B,
+  der B&C-Teil bleibt aber bei gleicher Lücke so langsam wie bei U-B (Stand 0,5 sogar 7/12 gegen 9/12).
