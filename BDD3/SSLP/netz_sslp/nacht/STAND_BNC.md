@@ -65,3 +65,8 @@ Auftrag `netz_sslp/AUFTRAG_BNC.md` (Paket bd2bc8a, gepullt 16.12. 12:10). Korrek
   die Mischform auf 10/12 Instanzen später als U-B.
 - `cuts.npz` bleiben (Block 3). **Block 3 auf Anweisung des Nutzers vorerst nicht gestartet** (Nutzer wertet Block 2 aus
   und entscheidet, ob Block 3 nötig ist).
+
+## Block 3/4 zurückgestellt, weiter mit BNCP
+
+Nutzerentscheid 16.12. nach Auswertung von Block 2 (`PLAN_BNC_POSITIV.md`, „Anlass“). Die `cuts.npz` des O-Laufs bleiben
+stehen; Block 3 wird später nachgeholt. Stand des Folgepakets in `STAND_BNCP.md`.
