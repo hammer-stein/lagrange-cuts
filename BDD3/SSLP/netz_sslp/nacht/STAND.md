@@ -87,3 +87,51 @@ Auftrag `netz_sslp/AUFTRAG_NACHT.md`, Plan `netz_sslp/NACHTLAUF_PLAN.md`, Paket 
 - SU-A an der Kappe 7200 s auf gen103, gen105, gen106; U-C auf gen103, gen104, gen105, gen106. Auf den übrigen
   Instanzen sind beide oft schneller als Netz 2 (z. B. gen112 344 / 430 gegen 607 s).
 - Zählt nicht für Regel O (alte Fassung); O neu folgt nach M + T neu.
+
+## M und T neu (`netz_sslp/nacht/20261216-005905_T`)
+
+- `vorbereiten`: 22797 Zustände, gültig je Punkt [0,907, 0,496, 0,883] (wie erwartet). `zeitprobe`: Mittel 0,96 s.
+- `sstrich` ab 01:00, eigenes Fenster.
+- `sstrich` fertig 01:04: S′ ersetzt 19016 von 22797 Labels.
+- 01:05: Q1 (`--prozesse 16`) und `runden` (6 Runden, `--prozesse 44 --threads 3`) parallel gestartet, je eigenes Fenster.
+- Q1 fertig 01:08: 22797 Zustände, 800567 MILPs in 127 s, bewertet (`q1.npz`). `nacht_q bericht` folgt nach `bewerten`.
+- `runden` fertig 01:49 (6 Runden, je 36 Trainings, Runden 1–5 je 32868 MILPs mit 913 Nachschärfen je Training, Runde 6 nur
+  Training). `bewerten` 01:55 (666 Zustände × 23 Arme), `bericht` → `ERGEBNIS.md`, `entscheid.json`.
+- **Regel M:** kein Maß mit ρ ≤ −0,7; bestes G_rel ρ −0,20 (Gesamtzeit ohne Vorschlag) → **Leitmaß Ersatz** (Mittel aus
+  h Anker und G/G(λ*)). Zur Wirtszeit: h_ŷnext −0,53, G_rel −0,47, soft-min −0,45.
+- **τ-Wahl je Faltung (F0/F1/F2):** SU B20/B20/B20, U B05/B20/B05, SPU B20/B05/B20.
+- **Regel T (Leitmaß spät, Netz 2 überwacht −0,812):** SU = **SU-A** −0,326 (+59,9 %, 3/3, trägt offline: ja);
+  U = **U-B** −0,325 (+59,9 %, 3/3, ja); SPU = **SPU-B** −0,432 (+46,7 %, 3/3, ja). Beste Ebene U.
+- Zusätze: S′ allein gegen Netz 2 überwacht −1,104 gegen −0,812 (−36,0 %, 0/3, trägt nicht). T6, 4a, T4, T3 folgen.
+- **Prüfungen:** Bezugsarme (szen_ohne_e3, k37, gnn, kern, lam_stern, sigma0.1, sigma0.3, sstrich), 12 Zellen und
+  SU-B, U-B, SPU-B vorhanden; λ* am Anker 0,999 / 0,998 (≥ 0,995: ja); keine Spalte durchgehend `nan`: ja.
+
+### Q
+
+- `nacht_q bericht` → `ERGEBNIS_Q.md`, `regel_q.json`: Leitmaß spät Kern-Ridge (kern_q1) −0,813, Δ_j exakt
+  (kern_delta_q1) −0,769 → **+5,4 %** (Schwelle +5 %) → **Regel Q: Q2 läuft**. Q2 ab 01:57, eigenes Fenster, 16 Prozesse.
+- Q2 fertig 01:59, `bericht` erneut. **Q̂-Fehler** (20 % zurückgehaltene exakte Q1-Paare je Instanz): Q_s mittlerer
+  relativer Fehler 8,58 %, Korrelation 0,819; Δ_j Korrelation 0,802, Vorzeichen richtig 99,1 %, Fehler / Streuung 2,89.
+- **Q2-Arme (Leitmaß spät):** kern_alle −0,813; kern_qhat_delta −0,810 (+0,4 %); kern_qhat_grad −0,782 (+3,8 %);
+  grad −1,461 (−79,7 %). Δ_j über Q̂ bringt fast nichts, das exakte Δ_j (Q1) +5,4 %.
+- 01:59: `zusatz` (T6, 4a, T4, T3; 6 Runden, 56 Prozesse, 3 Threads) gestartet, eigenes Fenster.
+
+### Zusätze (`zusatz`, 01:59–02:55) und erneute Bewertung
+
+- `zusatz.jsonl`: 6 Runden, 16 Trainings, Runden 1–5 je 24000 MILPs. `t3.jsonl`: 3 Runden, Runden 1–2 je 69848 MILPs.
+  `bewerten` erneut 666 Zustände × 32 Arme, `bericht` erneut. Prüfungen weiter erfüllt (λ* 0,999 / 0,998, kein `nan`).
+- Regel M, τ-Wahl und Regel T unverändert (SU-A, U-B, SPU-B).
+
+| Frage | Vergleich | Leitmaß spät | Bezug | relativ | Faltungen besser | Schwelle | Ergebnis |
+|---|---|--:|--:|--:|--:|--:|---|
+| S′ (überwacht) | sstrich gegen Netz 2 überwacht | −1,104 | −0,812 | −36,0 % | 0/3 | 10 % | trägt nicht |
+| T3 Ersatzmodell gegen MILP (SU) | SU-Am gegen SU-A | −0,330 | −0,326 | −1,3 % | 2/3 | 5 % | trägt nicht |
+| T3 Ersatzmodell gegen MILP (U) | U-Bm gegen U-B | −0,295 | −0,325 | +9,2 % | 2/3 | 5 % | offen |
+| Typ 4a Verlauf als Eingabe | U-Bh gegen U-B (T5/GRU ab +3 %) | −0,295 | −0,325 | +9,4 % | 2/3 | 3 % | offen |
+| T4 GNN unter Siegerziel (nur F0) | SU-A_gnn gegen SU-A | −0,164 | −0,111 | −47,1 % | 0/1 | 10 % | trägt nicht |
+
+- **T6** (5 Saaten SU-A): Streuung ↔ Höhenverlust ρ = −0,35 (618 Zustände), **nicht kalibriert** (Schwelle ρ ≥ 0,3).
+  Gating h Anker −0,013 → −0,261; Ensemble-Mittel h Anker −0,016. MC-Dropout entfällt (Netz 2 ohne Dropout).
+- Typ 4a über +3 %: T5/GRU wäre ausgelöst, ist aber nicht in diesem Paket (nichts gestartet).
+- Korrekturen M+T und Q: keine.
+- Nicht committet (über 100 MB, GitHub-Grenze; bleiben auf der WS08, nichts gelöscht): `daten_h/daten.npz` (181 MB), `sstrich/daten.npz` (164 MB). Beide werden von `zusatz` bzw. `sstrich` neu erzeugt.

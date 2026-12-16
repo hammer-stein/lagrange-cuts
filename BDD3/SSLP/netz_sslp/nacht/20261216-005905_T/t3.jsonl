@@ -1,0 +1,3 @@
+{"milps": 69848, "neue_zeilen": 57026, "wand": 516.7, "median_s": 0.3674418999871705, "runde": 1, "epochen": 0, "nachschaerfen_je_training": 1000000, "trainings": 6, "torch_s": 16.1, "ende": "2026-12-16T02:45:39+01:00"}
+{"milps": 69848, "neue_zeilen": 47289, "wand": 532.4, "median_s": 0.3721822999941651, "runde": 2, "epochen": 1, "nachschaerfen_je_training": 1000000, "trainings": 6, "torch_s": 27.4, "ende": "2026-12-16T02:54:59+01:00"}
+{"milps": 0, "runde": 3, "epochen": 1, "nachschaerfen_je_training": 0, "trainings": 6, "torch_s": 21.6, "ende": "2026-12-16T02:55:21+01:00"}

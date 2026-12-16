@@ -1,0 +1,193 @@
+{
+ "regel_m": {
+  "korrelationen": {
+   "h_anker": {
+    "T_ohne": -0.01666666666666667,
+    "wirt_ohne": -0.3333333333333333,
+    "bnc": 0.10000000000000002
+   },
+   "h_ystern": {
+    "T_ohne": -0.06666666666666667,
+    "wirt_ohne": -0.31666666666666665,
+    "bnc": 0.15000000000000002
+   },
+   "h_naechster": {
+    "T_ohne": -0.18333333333333332,
+    "wirt_ohne": -0.5333333333333333,
+    "bnc": 0.25
+   },
+   "softmin": {
+    "T_ohne": -0.1333333333333333,
+    "wirt_ohne": -0.44999999999999996,
+    "bnc": 0.23333333333333336
+   },
+   "G_rel": {
+    "T_ohne": -0.19999999999999998,
+    "wirt_ohne": -0.4666666666666666,
+    "bnc": 0.25
+   },
+   "treffer_1": {
+    "T_ohne": -0.19055792688164302,
+    "wirt_ohne": -0.2938374827805075,
+    "bnc": 0.11495333654379354
+   },
+   "treffer_0": {
+    "T_ohne": -0.17813088435616745,
+    "wirt_ohne": -0.28141044025503187,
+    "bnc": 0.13170778334042596
+   }
+  },
+  "leitmass": "ersatz",
+  "bestes": "G_rel",
+  "rho": -0.19999999999999998
+ },
+ "sieger": {
+  "SU": "SU-A",
+  "U": "U-B",
+  "SPU": "SPU-B"
+ },
+ "traegt": {
+  "SU": {
+   "a": "SU-A",
+   "b": "szen_ohne_e3",
+   "wert": -0.32555533290907296,
+   "bezug": -0.811692051881651,
+   "relativ": 0.598917678010551,
+   "faltungen_besser": 3,
+   "faltungen": 3,
+   "n": 285,
+   "traegt": true
+  },
+  "U": {
+   "a": "U-B",
+   "b": "szen_ohne_e3",
+   "wert": -0.32511978682343984,
+   "bezug": -0.811692051881651,
+   "relativ": 0.5994542683154868,
+   "faltungen_besser": 3,
+   "faltungen": 3,
+   "n": 285,
+   "traegt": true
+  },
+  "SPU": {
+   "a": "SPU-B",
+   "b": "szen_ohne_e3",
+   "wert": -0.43243800924335607,
+   "bezug": -0.811692051881651,
+   "relativ": 0.46723882753208507,
+   "faltungen_besser": 3,
+   "faltungen": 3,
+   "n": 285,
+   "traegt": true
+  }
+ },
+ "beste_ebene": "U",
+ "sieger_falten": {
+  "SU": {
+   "0": "SU-A",
+   "1": "SU-A",
+   "2": "SU-A"
+  },
+  "U": {
+   "0": "U-B05",
+   "1": "U-B20",
+   "2": "U-B05"
+  },
+  "SPU": {
+   "0": "SPU-B20",
+   "1": "SPU-B05",
+   "2": "SPU-B20"
+  }
+ },
+ "tau_wahl": {
+  "SU": {
+   "0": "SU-B20",
+   "1": "SU-B20",
+   "2": "SU-B20"
+  },
+  "U": {
+   "0": "U-B05",
+   "1": "U-B20",
+   "2": "U-B05"
+  },
+  "SPU": {
+   "0": "SPU-B20",
+   "1": "SPU-B05",
+   "2": "SPU-B20"
+  }
+ },
+ "t5_ausgeloest": true,
+ "zusaetze": [
+  {
+   "frage": "Entrauschtes Label S′ (überwacht)",
+   "vergleich": "S′ allein gegen Netz 2 überwacht",
+   "a": "sstrich",
+   "b": "szen_ohne_e3",
+   "wert": -1.1042348372693556,
+   "bezug": -0.811692051881651,
+   "relativ": -0.3604110508530134,
+   "faltungen_besser": 0,
+   "faltungen": 3,
+   "n": 285
+  },
+  {
+   "frage": "T3 Ersatzmodell gegen MILP (SU)",
+   "vergleich": "SU-Am gegen SU-A",
+   "a": "SU-Am",
+   "b": "SU-A",
+   "wert": -0.3296298744154795,
+   "bezug": -0.32555533290907296,
+   "relativ": -0.012515665063746713,
+   "faltungen_besser": 2,
+   "faltungen": 3,
+   "n": 285
+  },
+  {
+   "frage": "T3 Ersatzmodell gegen MILP (U)",
+   "vergleich": "U-Bm gegen U-B",
+   "a": "U-Bm",
+   "b": "U-B",
+   "wert": -0.2953236432649946,
+   "bezug": -0.32511978682343984,
+   "relativ": 0.09164666306399365,
+   "faltungen_besser": 2,
+   "faltungen": 3,
+   "n": 285
+  },
+  {
+   "frage": "Typ 4a Verlauf als Eingabe",
+   "vergleich": "U-Bh gegen U-B (T5/GRU ausgelöst ab +3 %)",
+   "a": "U-Bh",
+   "b": "U-B",
+   "wert": -0.2945412432385383,
+   "bezug": -0.32511978682343984,
+   "relativ": 0.09405316078626605,
+   "faltungen_besser": 2,
+   "faltungen": 3,
+   "n": 285,
+   "t5_ausgeloest": true
+  },
+  {
+   "frage": "T4 GNN unter dem Siegerziel (nur F0)",
+   "vergleich": "SU-A_gnn gegen SU-A",
+   "a": "SU-A_gnn",
+   "b": "SU-A",
+   "wert": -0.163507997914991,
+   "bezug": -0.11113438602548431,
+   "relativ": -0.47126378938645364,
+   "faltungen_besser": 0,
+   "faltungen": 1,
+   "n": 88
+  }
+ ],
+ "kalibrierung": {
+  "rho": -0.3542089486297265,
+  "kalibriert": false,
+  "n": 618,
+  "h_anker_alle": -0.013486742032736952,
+  "h_anker_unter_median": -0.2612610098267416,
+  "treffer1_alle": 0.003236245954692557,
+  "treffer1_unter_median": 0.003236245954692557,
+  "ensemble_h_anker": -0.01639145116374819
+ }
+}
