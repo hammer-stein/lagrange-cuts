@@ -33,3 +33,12 @@ Auftrag `netz_sslp/AUFTRAG_BNC.md` (Paket bd2bc8a, gepullt 16.12. 12:10). Korrek
   U-B+RKM geht nicht online**. Gegen Netz 2 überwacht +43,2 % (3/3). Auch an den eigenen Trainingspunkten R, K, M liegt
   U-B+RKM unter U-B.
 - O mit 4 Armen: Netz 2, U-B, Mischform U-B → Netz 2 (`U-B-N2`), RLS veröffentlicht (`cl`). Korrekturen Block 1: keine.
+- **Prüfung auf Nachfrage** (`20261216-121054_BNC/pruefung/PRUEFUNG.md`): kein Fehler in Lauf oder Bewertung (U-B
+  reproduziert T-Lauf +60,0 %, Q0 gegen Cache 20.559 Treffer ohne Unterschreitung). Ursache ist das Ziel: bei 14 Punkten
+  liegt das Minimum spät in 64 % (U-B+RKM) an der Klemme −3, der Anker verliert im soft-min sein Gewicht; Ankerhöhe
+  spät fällt in allen Faltungen.
+
+## Block 2: O online gen12 (`gesamtzeit/laeufe/20261216-122100_bnc_O`)
+
+- Befehl aus `online/befehl.txt` (Arme Netz 2, U-B, U-B-N2 mit Umschaltung bei LB-Anstieg je Phase < 1 %, `cl`),
+  4 × 12 = 48 Jobs, `--pool-wirt 60`. Beginn 12:21:00, allein, eigenes Fenster.
