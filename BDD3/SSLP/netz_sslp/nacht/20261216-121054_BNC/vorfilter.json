@@ -1,0 +1,24 @@
+{
+ "online": false,
+ "gegen_ub": {
+  "a": "U-B+RKM",
+  "b": "U-B",
+  "wert": -0.4611325394393326,
+  "bezug": -0.32511977948202864,
+  "relativ": -0.4183466172805466,
+  "faltungen_besser": 0,
+  "faltungen": 3,
+  "n": 285
+ },
+ "gegen_netz2": {
+  "a": "U-B+RKM",
+  "b": "szen_ohne_e3",
+  "wert": -0.4611325394393326,
+  "bezug": -0.8116920518816924,
+  "relativ": 0.43188732922748313,
+  "faltungen_besser": 3,
+  "faltungen": 3,
+  "n": 285
+ },
+ "leitmass": "ersatz"
+}

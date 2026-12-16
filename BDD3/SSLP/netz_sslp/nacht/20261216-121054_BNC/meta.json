@@ -1,0 +1,21 @@
+{
+ "start": "2026-12-16T12:10:54+01:00",
+ "daten": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\netz_sslp\\netz13\\20261213-150129_netz13",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\netz_sslp\\nacht_bnc.py vorbereiten",
+ "t_lauf": "netz_sslp/nacht/20261216-005905_T",
+ "ub_falten": {
+  "0": "U-B05",
+  "1": "U-B20",
+  "2": "U-B05"
+ },
+ "punkte": "RKM",
+ "tau": 0.1,
+ "kappa": 0.5,
+ "epochen": {
+  "SU": 2,
+  "U": 5,
+  "SPU": 2
+ },
+ "nachschaerfen": 913,
+ "leitmass": "ersatz"
+}

@@ -1,0 +1,13 @@
+{
+ "szen": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/szen_ohne_e3_F{f}.npz"
+ },
+ "szen_U-B": {
+  "modell": "netz_sslp/nacht/20261216-121054_BNC/online/U-B_F{f}.npz"
+ },
+ "szen_U-B-N2": {
+  "modell": "netz_sslp/nacht/20261216-121054_BNC/online/U-B_F{f}.npz",
+  "modell2": "netz_sslp/netz13/20261213-150129_netz13/modelle/szen_ohne_e3_F{f}.npz",
+  "umschalt": 1.0
+ }
+}

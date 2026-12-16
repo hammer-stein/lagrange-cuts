@@ -1,0 +1,6 @@
+{"milps": 2739, "neue_zeilen": 3492, "wand": 27.6, "median_s": 0.4003527000313625, "runde": 1, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 3, "torch_s": 50.0, "ende": "2026-12-16T12:12:43+01:00"}
+{"milps": 2739, "neue_zeilen": 3613, "wand": 32.1, "median_s": 0.4884925000369549, "runde": 2, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 3, "torch_s": 49.2, "ende": "2026-12-16T12:14:04+01:00"}
+{"milps": 2739, "neue_zeilen": 3114, "wand": 28.1, "median_s": 0.4331406999845058, "runde": 3, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 3, "torch_s": 49.1, "ende": "2026-12-16T12:15:21+01:00"}
+{"milps": 2739, "neue_zeilen": 3248, "wand": 30.1, "median_s": 0.4583621000056155, "runde": 4, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 3, "torch_s": 49.5, "ende": "2026-12-16T12:16:41+01:00"}
+{"milps": 2739, "neue_zeilen": 2824, "wand": 30.1, "median_s": 0.4576839999645017, "runde": 5, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 3, "torch_s": 50.2, "ende": "2026-12-16T12:18:01+01:00"}
+{"milps": 0, "runde": 6, "epochen": null, "nachschaerfen_je_training": 0, "trainings": 3, "torch_s": 49.9, "ende": "2026-12-16T12:18:51+01:00"}
