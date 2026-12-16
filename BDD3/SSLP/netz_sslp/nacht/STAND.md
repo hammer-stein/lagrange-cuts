@@ -189,3 +189,7 @@ Auftrag `netz_sslp/AUFTRAG_NACHT.md`, Plan `netz_sslp/NACHTLAUF_PLAN.md`, Paket 
 
 - Gelernte Regeln (logit, Baum) schlagen nirgends die beste feste Regel; der Baum über alles liegt knapp unter KP 0,5 %
   (0,962). Prüfung: s1_O-Bezug 645 s = geometrisches Mittel der Arm-SGM (405, 724, 874, 672); gen, s200 wie zuvor.
+
+## Bericht
+
+- `netz_sslp/nacht/BERICHT.md` geschrieben (nur berichtet, nicht neu gerechnet). Nachtlauf abgeschlossen.
