@@ -1,0 +1,1 @@
+python -m gesamtzeit.lauf alle --stufe 5 --netz13 netz_sslp/nacht/20261216-145900_BNCP/online --arme reih_zent_b0.05_netz_szen,reih_zent_b0.05_netz_szen_U-B,reih_zent_b0.05_netz_szen_U-B+RKMp --label bncp_O --pool-wirt 36

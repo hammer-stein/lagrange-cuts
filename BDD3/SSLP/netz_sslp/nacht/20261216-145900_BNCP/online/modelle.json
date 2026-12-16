@@ -1,0 +1,11 @@
+{
+ "szen": {
+  "modell": "netz_sslp/netz13/20261213-150129_netz13/modelle/szen_ohne_e3_F{f}.npz"
+ },
+ "szen_U-B": {
+  "modell": "netz_sslp/nacht/20261216-145900_BNCP/online/U-B_F{f}.npz"
+ },
+ "szen_U-B+RKMp": {
+  "modell": "netz_sslp/nacht/20261216-145900_BNCP/online/U-B+RKMp_F{f}.npz"
+ }
+}
