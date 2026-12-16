@@ -1,0 +1,109 @@
+{
+ "instanz": "gen105_30_70_50",
+ "arm": "reih_zent_b0.05_netz_szen_SPU-B",
+ "zs": -561.4399841874838,
+ "t_ref": 7200.0,
+ "quelle": "gesamtzeit\\laeufe\\20261216-030156_nacht_O\\reih_zent_b0.05_netz_szen_SPU-B\\gen105_30_70_50",
+ "staende": [
+  {
+   "n": 1763,
+   "zeit": 3528.814924478531,
+   "lb": -564.210310589161,
+   "i": 554,
+   "ziele": [
+    "L0.5"
+   ],
+   "phase": null,
+   "luecke": 0.4934323310952789,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1512,
+   "zeit": 1105.0943839550018,
+   "lb": -565.6396229283519,
+   "i": 325,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7480120510023501,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1376,
+   "zeit": 690.8952102661133,
+   "lb": -567.0051892642276,
+   "i": 226,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9912377517603781,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1299,
+   "zeit": 521.4268724918365,
+   "lb": -568.4405766212117,
+   "i": 184,
+   "ziele": [
+    "L1.25"
+   ],
+   "phase": null,
+   "luecke": 1.2468995139096033,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1280,
+   "zeit": 479.5299115180969,
+   "lb": -568.7932188203282,
+   "i": 174,
+   "ziele": [
+    0.25
+   ],
+   "phase": 7,
+   "luecke": 1.3097098247261503,
+   "quelle": true,
+   "optimal": false,
+   "zeit_bnc": 3600.1065475940704,
+   "limit": null,
+   "bnc_knoten": 15178
+  },
+  {
+   "n": 1238,
+   "zeit": 391.32313108444214,
+   "lb": -569.8607640449922,
+   "i": 151,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.4998539638559802,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1234,
+   "zeit": 384.8722200393677,
+   "lb": -570.0284212977424,
+   "i": 149,
+   "ziele": [
+    0.35
+   ],
+   "phase": 6,
+   "luecke": 1.5297159718126951,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  }
+ ]
+}

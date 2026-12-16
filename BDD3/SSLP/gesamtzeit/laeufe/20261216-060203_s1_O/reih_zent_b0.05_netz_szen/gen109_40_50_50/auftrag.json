@@ -1,0 +1,65 @@
+{
+ "instanz": "gen109_40_50_50",
+ "arm": "reih_zent_b0.05_netz_szen",
+ "zs": -381.2599883489311,
+ "t_ref": 600.1963737010956,
+ "quelle": "gesamtzeit\\laeufe\\20261216-030156_nacht_O\\reih_zent_b0.05_netz_szen\\gen109_40_50_50",
+ "staende": [
+  {
+   "n": 1594,
+   "zeit": 2897.8561255931854,
+   "lb": -384.1074866793032,
+   "i": 569,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7468652408828329,
+   "quelle": false,
+   "limit": -2237.65975189209,
+   "rechnen": false
+  },
+  {
+   "n": 1516,
+   "zeit": 2046.557694196701,
+   "lb": -385.0492513760443,
+   "i": 493,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9938790177072774,
+   "quelle": false,
+   "limit": -1386.3613204956055,
+   "rechnen": false
+  },
+  {
+   "n": 1459,
+   "zeit": 1551.187941789627,
+   "lb": -386.0217566813756,
+   "i": 445,
+   "ziele": [
+    "L1.25"
+   ],
+   "phase": null,
+   "luecke": 1.2489556937421276,
+   "quelle": false,
+   "limit": -890.9915680885315,
+   "rechnen": false
+  },
+  {
+   "n": 1400,
+   "zeit": 1207.1402089595795,
+   "lb": -386.9592130272815,
+   "i": 394,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.494839440936689,
+   "quelle": false,
+   "limit": -546.9438352584839,
+   "rechnen": false
+  }
+ ]
+}

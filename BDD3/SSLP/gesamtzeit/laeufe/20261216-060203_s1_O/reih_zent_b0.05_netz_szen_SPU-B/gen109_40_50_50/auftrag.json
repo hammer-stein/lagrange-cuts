@@ -1,0 +1,109 @@
+{
+ "instanz": "gen109_40_50_50",
+ "arm": "reih_zent_b0.05_netz_szen_SPU-B",
+ "zs": -381.2599883489311,
+ "t_ref": 962.9219450950623,
+ "quelle": "gesamtzeit\\laeufe\\20261216-030156_nacht_O\\reih_zent_b0.05_netz_szen_SPU-B\\gen109_40_50_50",
+ "staende": [
+  {
+   "n": 1548,
+   "zeit": 2035.0399007797241,
+   "lb": -383.0999387006699,
+   "i": 542,
+   "ziele": [
+    "L0.5"
+   ],
+   "phase": null,
+   "luecke": 0.48259728478376,
+   "quelle": false,
+   "limit": -1012.1179556846619,
+   "rechnen": false
+  },
+  {
+   "n": 1361,
+   "zeit": 784.3090078830719,
+   "lb": -384.11506118980367,
+   "i": 361,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7488519456858446,
+   "quelle": false,
+   "limit": 238.61293721199036,
+   "rechnen": true
+  },
+  {
+   "n": 1220,
+   "zeit": 470.1472280025482,
+   "lb": -385.0417001560118,
+   "i": 252,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9918984217194325,
+   "quelle": false,
+   "limit": 552.774717092514,
+   "rechnen": true
+  },
+  {
+   "n": 1141,
+   "zeit": 363.69624042510986,
+   "lb": -386.0209113911292,
+   "i": 203,
+   "ziele": [
+    "L1.25"
+   ],
+   "phase": null,
+   "luecke": 1.24873398407621,
+   "quelle": false,
+   "limit": 659.2257046699524,
+   "rechnen": true
+  },
+  {
+   "n": 1133,
+   "zeit": 350.2187430858612,
+   "lb": -386.1808946547869,
+   "i": 199,
+   "ziele": [
+    0.25
+   ],
+   "phase": 8,
+   "luecke": 1.2906957079776786,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 42.524006605148315,
+   "limit": null,
+   "bnc_knoten": 1339
+  },
+  {
+   "n": 1091,
+   "zeit": 290.70464849472046,
+   "lb": -386.95776738559874,
+   "i": 175,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.4944602661669895,
+   "quelle": false,
+   "limit": 732.2172966003418,
+   "rechnen": true
+  },
+  {
+   "n": 1089,
+   "zeit": 288.6806802749634,
+   "lb": -386.98430956778753,
+   "i": 174,
+   "ziele": [
+    0.35
+   ],
+   "phase": 7,
+   "luecke": 1.5014219676305325,
+   "quelle": false,
+   "limit": 734.2412648200989,
+   "rechnen": true
+  }
+ ]
+}

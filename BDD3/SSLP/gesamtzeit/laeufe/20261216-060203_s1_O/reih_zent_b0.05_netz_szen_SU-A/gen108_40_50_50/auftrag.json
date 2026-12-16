@@ -1,0 +1,127 @@
+{
+ "instanz": "gen108_40_50_50",
+ "arm": "reih_zent_b0.05_netz_szen_SU-A",
+ "zs": -433.1799874790013,
+ "t_ref": 103.62811541557312,
+ "quelle": "gesamtzeit\\laeufe\\20261216-030156_nacht_O\\reih_zent_b0.05_netz_szen_SU-A\\gen108_40_50_50",
+ "staende": [
+  {
+   "n": 1461,
+   "zeit": 426.8650498390198,
+   "lb": -434.2547761877672,
+   "i": 380,
+   "ziele": [
+    "L0.25"
+   ],
+   "phase": null,
+   "luecke": 0.2481159656107238,
+   "quelle": false,
+   "limit": -263.23693442344666,
+   "rechnen": false
+  },
+  {
+   "n": 1400,
+   "zeit": 360.6332759857178,
+   "lb": -434.6877568649462,
+   "i": 336,
+   "ziele": [
+    "L0.35"
+   ],
+   "phase": null,
+   "luecke": 0.3480699546439725,
+   "quelle": false,
+   "limit": -197.00516057014465,
+   "rechnen": false
+  },
+  {
+   "n": 1220,
+   "zeit": 178.57190036773682,
+   "lb": -435.3263466914125,
+   "i": 214,
+   "ziele": [
+    "L0.5"
+   ],
+   "phase": null,
+   "luecke": 0.49548900559845105,
+   "quelle": false,
+   "limit": -14.943784952163696,
+   "rechnen": false
+  },
+  {
+   "n": 1182,
+   "zeit": 150.31150102615356,
+   "lb": -436.3698526696476,
+   "i": 195,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7363833239874626,
+   "quelle": false,
+   "limit": 13.316614389419556,
+   "rechnen": true
+  },
+  {
+   "n": 1140,
+   "zeit": 123.81804180145264,
+   "lb": -437.4569721679756,
+   "i": 174,
+   "ziele": [
+    0.25,
+    0.35
+   ],
+   "phase": 7,
+   "luecke": 0.9873458637517629,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 5.918769121170044,
+   "limit": null,
+   "bnc_knoten": 247
+  },
+  {
+   "n": 1138,
+   "zeit": 122.41737937927246,
+   "lb": -437.4772543369595,
+   "i": 173,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.992028021185197,
+   "quelle": false,
+   "limit": 41.21073603630066,
+   "rechnen": true
+  },
+  {
+   "n": 1090,
+   "zeit": 91.1113166809082,
+   "lb": -438.5494225097426,
+   "i": 149,
+   "ziele": [
+    0.5,
+    "L1.25"
+   ],
+   "phase": 6,
+   "luecke": 1.2395390336451348,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 12.516798734664917,
+   "limit": null,
+   "bnc_knoten": 494
+  },
+  {
+   "n": 1058,
+   "zeit": 75.57558178901672,
+   "lb": -439.66462439963715,
+   "i": 133,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.4969844194268582,
+   "quelle": false,
+   "limit": 88.0525336265564,
+   "rechnen": true
+  }
+ ]
+}

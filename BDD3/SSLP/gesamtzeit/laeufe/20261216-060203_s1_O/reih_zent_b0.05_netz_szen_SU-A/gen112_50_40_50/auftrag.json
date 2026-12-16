@@ -1,0 +1,67 @@
+{
+ "instanz": "gen112_50_40_50",
+ "arm": "reih_zent_b0.05_netz_szen_SU-A",
+ "zs": -283.7999915331602,
+ "t_ref": 361.9862561225891,
+ "quelle": "gesamtzeit\\laeufe\\20261216-030156_nacht_O\\reih_zent_b0.05_netz_szen_SU-A\\gen112_50_40_50",
+ "staende": [
+  {
+   "n": 1944,
+   "zeit": 2499.159195661545,
+   "lb": -286.6343390463654,
+   "i": 752,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9987130365625966,
+   "quelle": false,
+   "limit": -2077.1729395389557,
+   "rechnen": false
+  },
+  {
+   "n": 1651,
+   "zeit": 914.9108769893646,
+   "lb": -287.333461010346,
+   "i": 490,
+   "ziele": [
+    "L1.25"
+   ],
+   "phase": null,
+   "luecke": 1.2450562306563497,
+   "quelle": false,
+   "limit": -492.9246208667755,
+   "rechnen": false
+  },
+  {
+   "n": 1496,
+   "zeit": 654.4435603618622,
+   "lb": -288.02735319971407,
+   "i": 374,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.4895566570374337,
+   "quelle": false,
+   "limit": -232.45730423927307,
+   "rechnen": false
+  },
+  {
+   "n": 1360,
+   "zeit": 453.43222165107727,
+   "lb": -289.32595341626666,
+   "i": 298,
+   "ziele": [
+    0.25
+   ],
+   "phase": 12,
+   "luecke": 1.9471325045690757,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 45.77471446990967,
+   "limit": null,
+   "bnc_knoten": 1022
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "instanz": "gen101_20_100_50",
+ "arm": "reih_zent_b0.05_netz_szen_SPU-B",
+ "zs": -857.4199764989316,
+ "t_ref": 220.62181091308594,
+ "quelle": "gesamtzeit\\laeufe\\20261216-030156_nacht_O\\reih_zent_b0.05_netz_szen_SPU-B\\gen101_20_100_50",
+ "staende": [
+  {
+   "n": 1036,
+   "zeit": 264.05024909973145,
+   "lb": -859.5487901651502,
+   "i": 150,
+   "ziele": [
+    "L0.25"
+   ],
+   "phase": null,
+   "luecke": 0.24828132357156488,
+   "quelle": false,
+   "limit": 16.571561813354492,
+   "rechnen": true
+  },
+  {
+   "n": 1034,
+   "zeit": 261.5699977874756,
+   "lb": -859.6643586636139,
+   "i": 149,
+   "ziele": [
+    0.25
+   ],
+   "phase": 6,
+   "luecke": 0.2617599573369736,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 6.201813220977783,
+   "limit": null,
+   "bnc_knoten": 137
+  },
+  {
+   "n": 1000,
+   "zeit": 222.50006699562073,
+   "lb": -860.3275891054375,
+   "i": 132,
+   "ziele": [
+    "L0.35"
+   ],
+   "phase": null,
+   "luecke": 0.33911183389712624,
+   "quelle": false,
+   "limit": 58.12174391746521,
+   "rechnen": true
+  },
+  {
+   "n": 976,
+   "zeit": 197.66646194458008,
+   "lb": -861.6673609791519,
+   "i": 120,
+   "ziele": [
+    "L0.5"
+   ],
+   "phase": null,
+   "luecke": 0.4953680339433466,
+   "quelle": false,
+   "limit": 82.95534896850586,
+   "rechnen": true
+  },
+  {
+   "n": 936,
+   "zeit": 149.90760445594788,
+   "lb": -863.7596489738013,
+   "i": 100,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7393894064325598,
+   "quelle": false,
+   "limit": 130.71420645713806,
+   "rechnen": true
+  },
+  {
+   "n": 934,
+   "zeit": 148.17643117904663,
+   "lb": -863.9868546287034,
+   "i": 99,
+   "ziele": [
+    0.35,
+    0.5
+   ],
+   "phase": 4,
+   "luecke": 0.7658881656322101,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 72.4453797340393,
+   "limit": null,
+   "bnc_knoten": 1818
+  },
+  {
+   "n": 892,
+   "zeit": 99.51346254348755,
+   "lb": -865.8548090185183,
+   "i": 78,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9837457431337479,
+   "quelle": false,
+   "limit": 181.1083483695984,
+   "rechnen": true
+  },
+  {
+   "n": 884,
+   "zeit": 93.95968461036682,
+   "lb": -866.4179177987711,
+   "i": 74,
+   "ziele": [
+    0.75,
+    1.0,
+    1.5
+   ],
+   "phase": 3,
+   "luecke": 1.0494205344480525,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 536.3095302581787,
+   "limit": null,
+   "bnc_knoten": 3841
+  },
+  {
+   "n": 854,
+   "zeit": 65.73450708389282,
+   "lb": -867.9735295452648,
+   "i": 59,
+   "ziele": [
+    "L1.25"
+   ],
+   "phase": null,
+   "luecke": 1.2308499143472311,
+   "quelle": false,
+   "limit": 214.88730382919312,
+   "rechnen": true
+  },
+  {
+   "n": 838,
+   "zeit": 58.45811462402344,
+   "lb": -870.067756886653,
+   "i": 51,
+   "ziele": [
+    "L1.5"
+   ],
+   "phase": null,
+   "luecke": 1.4750974708293507,
+   "quelle": false,
+   "limit": 222.1636962890625,
+   "rechnen": true
+  }
+ ]
+}

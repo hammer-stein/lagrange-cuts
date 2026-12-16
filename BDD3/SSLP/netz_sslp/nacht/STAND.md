@@ -156,3 +156,24 @@ Auftrag `netz_sslp/AUFTRAG_NACHT.md`, Plan `netz_sslp/NACHTLAUF_PLAN.md`, Paket 
   SPU-B auf gen103, gen105. Auf den leichten Instanzen (gen108, gen110–gen112) sind alle drei schneller als Netz 2.
 - Wie im alten O: Offline-Gewinn (+47 bis +60 % im Leitmaß) überträgt sich nicht auf die Gesamtzeit; Regel M fand kein
   Maß mit ρ ≤ −0,7. `cuts.npz` bleiben stehen (für S2).
+
+## Block S2: Switch-Eingaben
+
+- Dichte Stände der Netz-Arme aus O neu (Netz 2, SU-A, U-B, SPU-B), `--pool 48`, allein, ab 06:02:03 →
+  `gesamtzeit/laeufe/20261216-060203_s1_O`.
+- **Nicht im Paket:** Ensemble-Streuung als Switch-Eingabe (Zustände der Online-Aufrufe nicht gespeichert), Lücke über Q̂
+  als Switch-Eingabe (Q̂ nur offline je Instanz), „Höhe auf |S| = 200“ (keine Zustandsdaten für |S| = 200; bräuchte einen
+  eigenen Datenlauf).
+- Dichte Stände fertig 07:02:26, 245/245 Rückgaben 0, B&C gegen z* größte Abweichung 2,0e-8 (189 Stände).
+  Bester Stand / KP 0,5 % je Arm: Netz 2 0,760 (308 gegen 405 s), SU-A 0,376 (273 gegen 724 s), U-B 0,299 (261 gegen
+  874 s), SPU-B 0,427 (287 gegen 672 s). Beste feste Regel: Netz 2 KP 0,35 % (0,931), SU-A KP 0,25 % (0,511, 370 s),
+  U-B KP 0,25 % (0,488, 427 s), SPU-B KP 0,25 % (0,716, 481 s). **Der Wechselpunkt verschiebt sich mit dem λ-Kopf nach
+  vorn**: mit KP 0,25 % ist SU-A (370 s) knapp schneller als Netz 2 mit seiner besten festen Regel (377 s).
+- `switch_lernen` (07:03) → `netz_sslp/nacht/S2_20261216-070306/ERGEBNIS.md`: 13603 Aufrufe, 877 „wechseln“.
+  gen: logit 1,825, Baum 1,367, beste feste 0,951, Orakel 0,777. s200: logit 1,000, Baum 1,061, Orakel 0,772.
+  Gelernte Regeln schlagen KP 0,5 % nur in „beide“ mit dem Baum (0,930), nie die beste feste Regel.
+- **Befund, angehalten:** `switch_lernen.py` bildet die Gruppe als `<lauf>/<instanz>` ohne Arm (Zeile 86). Bei
+  `s1_O` mit 4 Armen überschreiben sich je Instanz `t_ref`, bester Stand und feste Regeln; es bleibt der letzte Arm
+  (SPU-B: Tabelle s1_O zeigt genau dessen 672 / 287 s), die Aufrufe aller 4 Arme werden aber gegen diese Bezüge gewertet.
+  Zahlen `s1_O` und „beide“ in `S2_…/ERGEBNIS.md` darum nicht belastbar (gen und s200 nicht betroffen, je 1 Arm).
+  Behebung (Gruppe mit Arm) wäre eine Logikänderung, keine erlaubte Selbstkorrektur → angehalten vor `BERICHT.md`.
