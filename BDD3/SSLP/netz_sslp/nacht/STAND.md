@@ -177,3 +177,15 @@ Auftrag `netz_sslp/AUFTRAG_NACHT.md`, Plan `netz_sslp/NACHTLAUF_PLAN.md`, Paket 
   (SPU-B: Tabelle s1_O zeigt genau dessen 672 / 287 s), die Aufrufe aller 4 Arme werden aber gegen diese Bezüge gewertet.
   Zahlen `s1_O` und „beide“ in `S2_…/ERGEBNIS.md` darum nicht belastbar (gen und s200 nicht betroffen, je 1 Arm).
   Behebung (Gruppe mit Arm) wäre eine Logikänderung, keine erlaubte Selbstkorrektur → angehalten vor `BERICHT.md`.
+- **Nutzerentscheid 16.12.:** „Beheben, neu, Bericht“. Korrektur in `KORREKTUREN.md` (S2, Korrektur 1).
+- `switch_lernen` neu (09:59) → `netz_sslp/nacht/S2_20261216-095933/ERGEBNIS.md` (ersetzt `S2_20261216-070306`):
+
+| Teil | KP 0,5 % | beste feste Regel | logit LOIO | Baum LOIO | bester Stand |
+|---|--:|--:|--:|--:|--:|
+| gen (12) | 360 s | 0,951 (KP 0,35 %) | 1,825 | 1,367 | 0,777 |
+| s200 (10) | 1952 s | 1,000 (KP 0,5 %) | 1,000 | 1,061 | 0,772 |
+| s1_O (12 × 4 Arme) | 645 s | 0,639 (KP 0,25 %) | 1,433 | 1,141 | 0,437 |
+| beide (34 Inst., 70 Inst. × Arm) | 685 s | 0,737 (KP 0,25 %) | 1,351 | 0,962 | 0,524 |
+
+- Gelernte Regeln (logit, Baum) schlagen nirgends die beste feste Regel; der Baum über alles liegt knapp unter KP 0,5 %
+  (0,962). Prüfung: s1_O-Bezug 645 s = geometrisches Mittel der Arm-SGM (405, 724, 874, 672); gen, s200 wie zuvor.

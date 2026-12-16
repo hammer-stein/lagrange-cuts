@@ -69,7 +69,7 @@ def merkmale(erg: dict, arm: str, i: int, m: int, S: int) -> list[float]:
 
 def daten(s1: list[Path]) -> dict:
     from sslp_wirte.daten import laden
-    X, y, T, gruppe, quelle, zeit, aus_inst = [], [], [], [], [], [], {}
+    X, y, T, gruppe, quelle, zeit, aus_inst, halte = [], [], [], [], [], [], {}, []
     for lauf in s1:
         meta = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
         labels = json.loads((lauf / "labels.json").read_text(encoding="utf-8"))
@@ -83,7 +83,8 @@ def daten(s1: list[Path]) -> dict:
                 if not st:
                     continue
                 Tb = min([s["T"] for s in st if s["T"] is not None] + [e["t_ref"]])
-                g = f"{lauf.name}/{n}"
+                g = f"{lauf.name}/{arm}/{n}"           # Bewertungseinheit: Instanz × Arm (Korrektur 16.12.)
+                h = f"{lauf.name}/{n}"                 # Auslassgruppe: ganze Instanz mit allen Armen
                 ref_fest = {str(z): _ziel_T(e, z, kappe) for z in ZIELE}
                 aus_inst[g] = dict(t_ref=e["t_ref"], best=Tb, kappe=kappe, fest=ref_fest, quelle=lauf.name)
                 v = erg["verlauf"]
@@ -98,10 +99,11 @@ def daten(s1: list[Path]) -> dict:
                     T.append(tt)
                     y.append(int(tt <= TOL * Tb))
                     gruppe.append(g)
+                    halte.append(h)
                     quelle.append(lauf.name)
                     zeit.append(v[i]["zeit"])
     return dict(X=np.asarray(X), y=np.asarray(y), T=np.asarray(T), g=np.asarray(gruppe), q=np.asarray(quelle),
-                zeit=np.asarray(zeit), inst=aus_inst)
+                zeit=np.asarray(zeit), inst=aus_inst, h=np.asarray(halte))
 
 
 class Logit:
@@ -185,8 +187,8 @@ def simulieren(D: dict, p: np.ndarray, maske: np.ndarray) -> dict:
 
 def loio(D: dict, maske: np.ndarray, modell: str) -> dict:
     p = np.full(len(D["y"]), np.nan)
-    for g in np.unique(D["g"][maske]):
-        test = (D["g"] == g) & maske
+    for h in np.unique(D["h"][maske]):
+        test = (D["h"] == h) & maske
         lern = maske & ~test
         if len(np.unique(D["y"][lern])) < 2:
             p[test] = D["y"][lern].mean() if lern.any() else 0.0
@@ -214,7 +216,7 @@ def main():
         gs = sorted(np.unique(D["g"][maske]))
         ref = [D["inst"][g]["t_ref"] for g in gs]
         best = [D["inst"][g]["best"] for g in gs]
-        zl += [f"## {name} ({len(gs)} Instanzen)", "", "| Regel | SGM (s) | / KP 0,5 % | / bester Stand |", "|---|--:|--:|--:|"]
+        zl += [f"## {name} ({len(np.unique(D['h'][maske]))} Instanzen, {len(gs)} Instanz × Arm)", "", "| Regel | SGM (s) | / KP 0,5 % | / bester Stand |", "|---|--:|--:|--:|"]
 
         def zeile(t, text):
             zl.append(f"| {text} | {_sgm(t):.0f} | {_sgm(t) / _sgm(ref):.3f} | {_sgm(t) / _sgm(best):.3f} |")
