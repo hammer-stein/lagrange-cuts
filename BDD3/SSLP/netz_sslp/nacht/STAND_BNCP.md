@@ -56,3 +56,16 @@ Auftrag `netz_sslp/AUFTRAG_BNCP.md` (Paket b29ab64, gepullt 16.12.). Korrekturen
 
 - U-B und Netz 2 reproduzieren das BNC-O auf wenige Prozent (Lastrauschen). U-B+RKMp ist im Wirt etwas schneller als U-B,
   der B&C-Teil bleibt aber bei gleicher Lücke so langsam wie bei U-B (Stand 0,5 sogar 7/12 gegen 9/12).
+
+## Block 3: Dichte Stände (`gesamtzeit/laeufe/20261216-174542_bncp_S`)
+
+- Beginn 17:45:42, allein, eigenes Fenster (Python-PID 37708). Arme: Netz 2, U-B, U-B+RKMp.
+- Ende 18:47:05 (61 min). **Prüfungen bestanden:** 155/155 Rückgaben 0; `ERGEBNIS.md` geschrieben; B&C-Optimum gegen z*
+  größte relative Abweichung 8,0e-9 über 152 Stände (Schwelle 1e-6). Korrekturen Block 3: keine.
+- Beschreibend (SGM, Bezug KP 0,5 % je Arm; Regelwertung in Block 4):
+
+| Arm | KP 0,25 % | KP 0,35 % | KP 0,5 % | Paper | bester Stand je Instanz |
+|---|--:|--:|--:|--:|--:|
+| Netz 2 | 339 (12/12) | 332 (12/12) | 357 (12/12) | 1699 (7/12) | 295 |
+| U-B | 375 (11/12) | 454 (11/12) | 757 (9/12) | 1318 (8/12) | 234 |
+| U-B+RKMp | 404 (11/12) | 816 (9/12) | 1164 (7/12) | 1702 (7/12) | 252 |

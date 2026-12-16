@@ -1,0 +1,26 @@
+{
+ "instanz": "gen112_50_40_50",
+ "arm": "reih_zent_b0.05_netz_szen",
+ "zs": -283.7999915331602,
+ "t_ref": 421.24938583374023,
+ "t_bez": 421.24938583374023,
+ "quelle": "gesamtzeit\\laeufe\\20261216-150826_bncp_O\\reih_zent_b0.05_netz_szen\\gen112_50_40_50",
+ "staende": [
+  {
+   "n": 1310,
+   "zeit": 638.4053037166595,
+   "lb": -289.10478232694936,
+   "i": 313,
+   "ziele": [
+    0.05,
+    "paper"
+   ],
+   "phase": 17,
+   "luecke": 1.8692004764099233,
+   "t_bez": 421.24938583374023,
+   "quelle": false,
+   "limit": -157.1559178829193,
+   "rechnen": false
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "instanz": "gen103_20_100_50",
+ "arm": "reih_zent_b0.05_netz_szen",
+ "zs": -878.0599764175713,
+ "t_ref": 626.9431393146515,
+ "t_bez": 7200.0,
+ "quelle": "gesamtzeit\\laeufe\\20261216-150826_bncp_O\\reih_zent_b0.05_netz_szen\\gen103_20_100_50",
+ "staende": [
+  {
+   "n": 1232,
+   "zeit": 497.2900507450104,
+   "lb": -883.3755130297537,
+   "i": 284,
+   "ziele": [
+    "paper"
+   ],
+   "phase": null,
+   "luecke": 0.6053728395490109,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1181,
+   "zeit": 404.7498183250427,
+   "lb": -884.1579689707928,
+   "i": 242,
+   "ziele": [
+    0.05,
+    0.1
+   ],
+   "phase": 10,
+   "luecke": 0.6944847410197333,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1147,
+   "zeit": 364.2405455112457,
+   "lb": -884.6436222325904,
+   "i": 219,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7497945461402202,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1113,
+   "zeit": 315.5772452354431,
+   "lb": -885.744400880046,
+   "i": 199,
+   "ziele": [
+    0.15,
+    0.25
+   ],
+   "phase": 8,
+   "luecke": 0.8751594046942718,
+   "t_bez": 7200.0,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 100.86015152931213,
+   "limit": null,
+   "bnc_knoten": 1940
+  },
+  {
+   "n": 1075,
+   "zeit": 263.55286478996277,
+   "lb": -886.8253571929348,
+   "i": 176,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9982667483747171,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1023,
+   "zeit": 204.61136388778687,
+   "lb": -889.2963770135875,
+   "i": 149,
+   "ziele": [
+    0.35,
+    0.5
+   ],
+   "phase": 6,
+   "luecke": 1.2796848618314216,
+   "t_bez": 7200.0,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 422.3317754268646,
+   "limit": null,
+   "bnc_knoten": 4591
+  }
+ ]
+}

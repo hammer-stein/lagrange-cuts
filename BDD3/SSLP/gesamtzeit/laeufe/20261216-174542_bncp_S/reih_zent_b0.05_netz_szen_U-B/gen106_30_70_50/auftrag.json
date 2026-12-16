@@ -1,0 +1,119 @@
+{
+ "instanz": "gen106_30_70_50",
+ "arm": "reih_zent_b0.05_netz_szen_U-B",
+ "zs": -608.6399831995368,
+ "t_ref": 453.57336354255676,
+ "t_bez": 7200.0,
+ "quelle": "gesamtzeit\\laeufe\\20261216-150826_bncp_O\\reih_zent_b0.05_netz_szen_U-B\\gen106_30_70_50",
+ "staende": [
+  {
+   "n": 1335,
+   "zeit": 489.2120621204376,
+   "lb": -612.49288940265,
+   "i": 268,
+   "ziele": [
+    "paper"
+   ],
+   "phase": null,
+   "luecke": 0.6330353426436115,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1261,
+   "zeit": 381.9344675540924,
+   "lb": -613.0884041987691,
+   "i": 222,
+   "ziele": [
+    0.05
+   ],
+   "phase": 9,
+   "luecke": 0.7308788646857519,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1224,
+   "zeit": 341.62303733825684,
+   "lb": -613.2042745097322,
+   "i": 200,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7499164425908245,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1218,
+   "zeit": 332.94687724113464,
+   "lb": -613.3599594483065,
+   "i": 197,
+   "ziele": [
+    0.1
+   ],
+   "phase": 8,
+   "luecke": 0.775495593299256,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1178,
+   "zeit": 285.1563549041748,
+   "lb": -613.6770770688632,
+   "i": 174,
+   "ziele": [
+    0.15
+   ],
+   "phase": 7,
+   "luecke": 0.8275982532148365,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1120,
+   "zeit": 223.2913646697998,
+   "lb": -614.7020484776402,
+   "i": 144,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9960018147733226,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1080,
+   "zeit": 173.60139226913452,
+   "lb": -615.9774719920257,
+   "i": 124,
+   "ziele": [
+    0.25,
+    0.35,
+    0.5
+   ],
+   "phase": 5,
+   "luecke": 1.205554842768746,
+   "t_bez": 7200.0,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 279.97197127342224,
+   "limit": null,
+   "bnc_knoten": 3516
+  }
+ ]
+}

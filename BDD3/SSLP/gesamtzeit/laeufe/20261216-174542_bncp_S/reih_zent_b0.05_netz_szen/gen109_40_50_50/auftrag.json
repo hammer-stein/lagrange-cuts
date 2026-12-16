@@ -1,0 +1,56 @@
+{
+ "instanz": "gen109_40_50_50",
+ "arm": "reih_zent_b0.05_netz_szen",
+ "zs": -381.2599883489311,
+ "t_ref": 552.9232742786407,
+ "t_bez": 7200.0,
+ "quelle": "gesamtzeit\\laeufe\\20261216-150826_bncp_O\\reih_zent_b0.05_netz_szen\\gen109_40_50_50",
+ "staende": [
+  {
+   "n": 1594,
+   "zeit": 2460.7646713256836,
+   "lb": -384.1074866793032,
+   "i": 569,
+   "ziele": [
+    "L0.75"
+   ],
+   "phase": null,
+   "luecke": 0.7468652408828329,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1516,
+   "zeit": 1641.3122279644012,
+   "lb": -385.0492513760443,
+   "i": 493,
+   "ziele": [
+    "L1"
+   ],
+   "phase": null,
+   "luecke": 0.9938790177072774,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  },
+  {
+   "n": 1287,
+   "zeit": 709.4954214096069,
+   "lb": -388.0403294572322,
+   "i": 295,
+   "ziele": [
+    0.05,
+    "paper"
+   ],
+   "phase": 15,
+   "luecke": 1.778403534465755,
+   "t_bez": 7200.0,
+   "quelle": false,
+   "limit": 3600.0,
+   "rechnen": true
+  }
+ ]
+}
