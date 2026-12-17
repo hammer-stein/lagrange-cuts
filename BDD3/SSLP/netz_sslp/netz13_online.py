@@ -24,6 +24,24 @@ from netz_sslp import netz13_np as N
 from netz_sslp.ridge_online import RidgeVorschlag
 
 SSLP = Path(__file__).resolve().parents[1]
+H_AB = 31                                                    # Verlaufsspalten (Typ 4a) in F: 31–34 hinter E7
+
+
+def h_spalten(lag: list, s: int, lb: dict, r: int, sk: float, m: int) -> np.ndarray:
+    """Typ 4a online (m × 4), wie `nacht_t.daten_h` offline: λ des vorletzten Lagrange-Cuts von Szenario s (slog(λ·sk),
+    0 wenn keiner), Anzeiger „vorhanden“, LB-Anstieg der vorletzten und drittletzten Runde (relativ, slog).
+    lag = [(Index, Cut)] der Lagrange-Cuts im Master (Cut = (s, Art, a, b)), lb = {Runde: Masterwert am ersten Zustand}."""
+    from netz_sslp.ridge_merkmale import slog
+    X = np.zeros((m, 4))
+    eigene = [c for _, c in lag if c[0] == s]
+    if len(eigene) >= 2:
+        c = eigene[-2]
+        X[:, 0] = slog(-np.asarray(c[3], float)[:m] / c[2] * sk)
+        X[:, 1] = 1.0
+    for j, (r1, r0) in enumerate(((r - 1, r - 2), (r - 2, r - 3))):
+        if r1 in lb and r0 in lb:
+            X[:, 2 + j] = slog((lb[r1] - lb[r0]) / max(abs(lb[r1]), 1.0))
+    return X
 
 
 class Zwischen:
@@ -66,6 +84,7 @@ class NetzVorschlag(RidgeVorschlag):
         self.ph_summe, self.ph_naechste, self.ph_lb, self.ph_n = 0, inst.S, None, 0
         sp = list(self.W["meta_spalten"])
         self.mit_e3, self.mit_e7 = 26 in sp, True
+        self.mit_h = max(sp) >= H_AB                         # Typ 4a (Bauform-Lauf 17.12.): Verlauf hinter E7
         self.u_max = float(self.W["meta_umax"])
         if art == "unroll":                                  # Start: Ridge K37 (braucht E3 ohnehin)
             M = np.load(start)
@@ -97,7 +116,10 @@ class NetzVorschlag(RidgeVorschlag):
             ss.append(s)
             xs.append(x)
             sks.append(skala(self.inst.m, float(th)))
-            Fs.append((self.merkmale(s, x, float(th), lag), float(th)))
+            F = self.merkmale(s, x, float(th), lag)
+            if self.mit_h:
+                F = np.column_stack([F, h_spalten(lag, s, self.lb, self.runde, sks[-1], self.inst.m)])
+            Fs.append((F, float(th)))
         if self.art in ("szen", "szen0"):
             U = N.szen(self.W, np.stack([F for F, _ in Fs]), attention=self.art == "szen")
         else:

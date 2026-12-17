@@ -15,6 +15,11 @@ Ablauf aus vorhandenen Wirtsläufen (`cuts.npz`), ohne neue Wirtsläufe:
    B&C gerechnet (Limit 3.600 s). Berichtet wird Wirtszeit + zweites B&C; der Abstand zur ersten Messung zeigt, wie
    stark das Minimum über verrauschte B&C-Zeiten ein Verfahren begünstigt (mehr Phasenenden = mehr Chancen).
 
+**Frisch** (`--frisch`, Bauform-Lauf 17.12., `netz_sslp/nacht/AUSWERTUNG_ORAKEL2.md` Abschnitt 3): Übernommene Messungen
+zählen nicht als erste Messung, jeder Kandidat wird in diesem Lauf gerechnet; die übernommenen Werte setzen nur die
+Anfangskappe T_best = FRISCH_ABSTAND × kleinster übernommener Wert (Sicherheitsabstand gegen Lastunterschiede zwischen
+den Läufen). So stammt jede erste Messung aus demselben Lauf, für alle Verfahren gleich.
+
 B&C wie im Lauf (`lauf.bnc_rechnen`: 1 Thread, LP-Prüfung ≤ 1e-6, ohne Leiterregel), je Job ein Stand.
 
 Aufruf (aus BDD3/SSLP, .venv-g10):
@@ -48,14 +53,16 @@ from gesamtzeit.switch_staende import ergebnisse as s_ergebnisse, zstern_quelle 
 
 BNC_MAX = 3600.0
 MIN_LIMIT = 1.0
+FRISCH_ABSTAND = 1.5
 
 
 def _quelle_bnc(o: Path) -> list[dict]:
     return _jsonl(o / "bnc.jsonl") if (o / "bnc.jsonl").exists() else []
 
 
-def kandidaten(quelle: Path, arm: str, n: str, zs: float, s_daten: dict | None) -> list[dict]:
-    """Phasenenden mit übernommenen ersten Messungen (`T1`, `herkunft`) oder zu rechnen."""
+def kandidaten(quelle: Path, arm: str, n: str, zs: float, s_daten: dict | None, frisch: bool = False) -> list[dict]:
+    """Phasenenden mit übernommenen ersten Messungen (`T1`, `herkunft`) oder zu rechnen; `frisch`: übernommene Werte
+    nur als `T_bekannt` (Kappe), alle Kandidaten werden gerechnet."""
     from sslp_wirte.daten import laden
     o = quelle / arm / n
     erg = json.loads((o / "ergebnis.json").read_text(encoding="utf-8"))
@@ -80,7 +87,10 @@ def kandidaten(quelle: Path, arm: str, n: str, zs: float, s_daten: dict | None) 
         d = dict(n=e["n_cuts"], zeit=e["zeit"], lb=e["lb"], i=q["i"], phase=k + 1, luecke=luecke(zs, e["lb"]),
                  ziele=[f"P{k + 1}"])
         if e["n_cuts"] in bekannt:
-            d.update(T1=bekannt[e["n_cuts"]][0], herkunft=bekannt[e["n_cuts"]][1])
+            if frisch:
+                d.update(T_bekannt=bekannt[e["n_cuts"]][0], herkunft_bekannt=bekannt[e["n_cuts"]][1])
+            else:
+                d.update(T1=bekannt[e["n_cuts"]][0], herkunft=bekannt[e["n_cuts"]][1])
         aus.append(d)
     return aus
 
@@ -113,7 +123,7 @@ def _T1(o: Path, s: dict) -> float | None:
 
 
 def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, instanzen: list[str] | None, pool: int,
-         label: str, fortsetzen: Path | None) -> Path:
+         label: str, fortsetzen: Path | None, frisch: bool = False) -> Path:
     import gurobipy
     jetzt = dt.datetime.now().astimezone()
     if fortsetzen is not None:
@@ -137,11 +147,11 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
                     quelle=quelle.relative_to(SSLP).as_posix(),
                     s_lauf=s_lauf.resolve().relative_to(SSLP).as_posix() if s_lauf else None, arme=arme,
                     instanzen=instanzen, kappe=kappe, bnc_max=BNC_MAX, pool=pool, rechner=platform.platform(),
-                    gurobi=".".join(map(str, gurobipy.gurobi.version())), rueckgaben={})
+                    gurobi=".".join(map(str, gurobipy.gurobi.version())), rueckgaben={}, frisch=frisch)
         for arm in arme:
             for n in instanzen:
                 zs = zstern_quelle(quelle, arme, n)
-                st = kandidaten(quelle, arm, n, zs, s_daten)
+                st = kandidaten(quelle, arm, n, zs, s_daten, frisch)
                 o = lauf / arm / n
                 o.mkdir(parents=True)
                 (o / "auftrag.json").write_text(json.dumps(dict(
@@ -178,6 +188,11 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
         t = [(_T1(o, s), s) for s in a["staende"]]
         ok = [(x, s) for x, s in t if x is not None]
         b = min(ok, key=lambda q: q[0]) if ok else (meta["kappe"], None)
+        kb = [(s["T_bekannt"], s) for s in a["staende"] if s.get("T_bekannt") is not None]
+        if kb:                                              # frisch: übernommene Werte nur als Kappe mit Abstand
+            x, s = min(kb, key=lambda q: q[0])
+            if FRISCH_ABSTAND * x < b[0]:
+                b = (FRISCH_ABSTAND * x, s if b[1] is None else b[1])
         best[arm, n] = b[0]
         bp = b[1]["phase"] if b[1] else 0
         offen = [s for x, s in t if "T1" not in s and not (o / f"bnc_{s['n']}.jsonl").exists()]
@@ -383,6 +398,7 @@ def main():
     p.add_argument("--pool", type=int, default=60)
     p.add_argument("--label", default="orakel")
     p.add_argument("--fortsetzen", type=Path)
+    p.add_argument("--frisch", action="store_true", help="übernommene Messungen nur als Kappe (alle neu rechnen)")
     p = sub.add_parser("job")
     p.add_argument("ordner", type=Path)
     p.add_argument("--n", type=int, required=True)
@@ -395,7 +411,7 @@ def main():
         if a.fortsetzen is None and a.quelle is None:
             sys.exit("Quelle oder --fortsetzen angeben")
         alle(a.quelle, a.s, a.arme.split(",") if a.arme else None, a.instanzen.split(",") if a.instanzen else None,
-             a.pool, a.label, a.fortsetzen)
+             a.pool, a.label, a.fortsetzen, a.frisch)
     elif a.cmd == "job":
         job(a.ordner, a.n, a.limit, a.nach)
     else:
