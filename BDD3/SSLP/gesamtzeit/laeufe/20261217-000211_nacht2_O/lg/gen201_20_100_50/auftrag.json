@@ -1,0 +1,17 @@
+{
+ "instanz": "gen201_20_100_50",
+ "arm": "lg",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  "paper",
+  "ende"
+ ],
+ "konfig": {
+  "zeitlimit": 3600.0,
+  "beta": 0.05,
+  "eps": 0.0,
+  "mittel": false,
+  "laufend": true
+ },
+ "leiter": false
+}

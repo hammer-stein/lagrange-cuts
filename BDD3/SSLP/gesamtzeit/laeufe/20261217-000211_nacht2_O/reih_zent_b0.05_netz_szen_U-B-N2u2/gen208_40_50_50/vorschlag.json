@@ -1,0 +1,16 @@
+{
+ "aufrufe": 1882,
+ "vorschlaege": 8036,
+ "gekappt": 0,
+ "zeit_vorschlag": 33.14930963516235,
+ "durchlaeufe": 89,
+ "umschalt": 2.0,
+ "umgeschaltet": {
+  "phase": 3,
+  "zeit": 107.61764025688171,
+  "lb": -405.26782455055275,
+  "dlb": 0.7267303017588517,
+  "n_cuts": 1056
+ },
+ "modell2": "netz_sslp/nacht/20261216-225824_N2/online/szen_neu.npz"
+}

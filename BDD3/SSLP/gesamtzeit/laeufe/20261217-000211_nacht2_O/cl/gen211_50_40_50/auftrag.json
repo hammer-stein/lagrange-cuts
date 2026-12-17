@@ -1,0 +1,13 @@
+{
+ "instanz": "gen211_50_40_50",
+ "arm": "cl",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  "paper"
+ ],
+ "konfig": {
+  "early": true,
+  "zeitlimit": 3600.0
+ },
+ "leiter": false
+}

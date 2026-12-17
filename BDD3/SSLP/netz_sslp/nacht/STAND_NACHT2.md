@@ -34,3 +34,11 @@ Auftrag `netz_sslp/AUFTRAG_NACHT2.md` (Paket f274573, gepullt 16.12.), Plan `net
   `u0.25k2`, Lbb `ende`. Rauchordner nicht im Repo (bleibt stehen).
 - Prüfungen bestanden: `TRAINING.md` vorhanden, jedes Netz hat eine gewählte Saat, alle Saaten ≥ 30 Epochen.
 - Korrekturen Block 1: keine. Ende Block 1 00:02.
+
+## Block 2: O online gen201–212 (`gesamtzeit/laeufe/20261217-000211_nacht2_O`)
+
+- Befehl aus `online/befehl.txt` (Stufe 7, 12 Arme × 12 Instanzen, `--pool-wirt 60`, Label `nacht2_O`) mit
+  `.venv-g10\Scripts\python.exe`, eigenes Fenster, allein. Beginn 00:02:11.
+- Ende 02:19:53 (2 h 18 min). **Prüfungen bestanden:** 144/144 Rückgaben 0 (`meta.json`); `cuts.npz` und `bnc_fertig`
+  in allen 144 Arm-/Instanzordnern; Mischformen: `vorschlag.json` mit `umgeschaltet` in allen 4 × 12 Ordnern
+  (Übergabe in Phase 3–6, 80–335 s). Keine Datei > 90 MB. Korrekturen Block 2: keine.

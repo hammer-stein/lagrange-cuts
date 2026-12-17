@@ -1,0 +1,6 @@
+Mischform: Phase 3 mit ΔLB 0.753 % < 2 %, ab jetzt modell2 (Wirtsuhr 90 s, LB -887.0424)
+Netz-Vorschlag (szen): 6184 Vorschläge in 1508 Aufrufen, 21.1 s (auf der Wirtsuhr), gekappt 0
+fertig: LB -878.6898849037555, Iterationen 510, Abbruch kein_cut, Zeit 1945 s, Wandzeit 1946 s
+Master-Zeilen gesichert: 1292
+Stand ['paper'] (Lücke nan %, 967 Zeilen, Wirt 395 s): optimal nach 3 s, 69 Knoten
+Stand ['u0.25k2'] (Lücke nan %, 866 Zeilen, Wirt 244 s): optimal nach 3 s, 100 Knoten
