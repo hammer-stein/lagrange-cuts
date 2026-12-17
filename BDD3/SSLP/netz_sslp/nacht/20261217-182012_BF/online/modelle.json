@@ -1,0 +1,38 @@
+{
+ "UB_A1": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_A1.npz",
+  "netz_art": "szen"
+ },
+ "UB_B1": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_B1.npz",
+  "netz_art": "szen"
+ },
+ "UB_C1": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C1.npz",
+  "netz_art": "szen0"
+ },
+ "UB_D1": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_D1.npz",
+  "netz_art": "szen0"
+ },
+ "UB_A2": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_A2.npz",
+  "netz_art": "szen"
+ },
+ "UB_B2": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_B2.npz",
+  "netz_art": "szen"
+ },
+ "UB_C2": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C2.npz",
+  "netz_art": "szen0"
+ },
+ "UB_D2": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_D2.npz",
+  "netz_art": "szen0"
+ },
+ "UB_Aalt": {
+  "modell": "netz_sslp/nacht/20261216-225824_N2/online/U-B.npz",
+  "netz_art": "szen"
+ }
+}
