@@ -76,6 +76,7 @@
 !/BDD3/SSLP/netz_sslp/nacht2_torch.py
 !/BDD3/SSLP/netz_sslp/PLAN_NACHT2.md
 !/BDD3/SSLP/netz_sslp/AUFTRAG_NACHT2.md
+!/BDD3/SSLP/netz_sslp/AUFTRAG_ORAKEL_NACHT2.md
 !/BDD3/SSLP/netz_sslp/nacht/
 /BDD3/SSLP/netz_sslp/nacht/**/*_rauch*/
 !/BDD3/SSLP/netz_sslp/nlrb_daten.py
