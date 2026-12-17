@@ -53,3 +53,15 @@ Auftrag `netz_sslp/AUFTRAG_NACHT2.md` (Paket f274573, gepullt 16.12.), Plan `net
 - Hinweis (nicht korrigiert, stoppt nichts): Kopf und Spaltenüberschriften von `ERGEBNIS.md` nennen T_ref „KP 0,5 %“,
   gerechnet wurde mit `--t-ref-ziel paper` (Zeile „Paper (C&L)“ = 1,000). Nur Beschriftung in `switch_staende.py`.
 - Korrekturen Block 3: keine.
+
+## Block 4: Offene Punkte und Bericht
+
+- `analyse_offen` 02:47–02:48 (10 NLrb-Arme, Stände paper, 0.25, u0.25k2, 56 Prozesse) → `<O>/analyse_offen.json`.
+- `nacht2 bericht` 02:48 → `<O>/ERGEBNIS_NACHT2.md`, `<O>/ergebnis_nacht2.json`; Bericht `nacht/BERICHT_NACHT2.md`.
+- **Hauptvergleich (Paper-Regel):** bester Arm Misch U-B → N2 (1 %), SGM 560 s; Kandidaten U-B (1,006), Misch 2 %
+  (1,012), Misch 0,5 % (1,044); alle übrigen signifikant langsamer (Holm ≤ 0,032). Gegen RLS 0,703, gegen Lbb (Paper)
+  0,871 (p 0,052).
+- **Nebenvergleich (KP 0,25 %):** bester Arm U-B, SGM 340 s; nur SU-A ausgeschlossen. Haupt- und Nebenvergleich wählen
+  verschiedene beste Arme; der Hauptvergleich gilt.
+- `cuts.npz` der Arme Netz 2 neu, U-B und der vier Mischformen mit `git add -f` (72 Dateien). Korrekturen Block 4: keine.
+- **Paket abgeschlossen.** Alle `cuts.npz` bleiben stehen.
