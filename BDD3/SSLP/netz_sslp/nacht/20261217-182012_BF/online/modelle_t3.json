@@ -1,0 +1,18 @@
+{
+ "UB_C1": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C1.npz",
+  "netz_art": "szen0"
+ },
+ "UB_C1T3": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C1T3.npz",
+  "netz_art": "szen0"
+ },
+ "UB_C2": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C2.npz",
+  "netz_art": "szen0"
+ },
+ "UB_C2T3": {
+  "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C2T3.npz",
+  "netz_art": "szen0"
+ }
+}

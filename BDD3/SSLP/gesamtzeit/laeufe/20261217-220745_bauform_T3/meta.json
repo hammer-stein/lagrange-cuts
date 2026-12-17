@@ -1,0 +1,416 @@
+{
+ "start": "2026-12-17T22:07:45+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\gesamtzeit\\lauf.py alle --stufe 8 --netz13 netz_sslp/nacht/20261217-182012_BF --modelle-datei modelle_t3.json --pool-wirt 60 --label bauform_T3",
+ "stufe": 8,
+ "ziele": {
+  "reih_zent_b0.05_netz_UB_C1": [
+   "paper"
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3": [
+   "paper"
+  ],
+  "reih_zent_b0.05_netz_UB_C2": [
+   "paper"
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3": [
+   "paper"
+  ]
+ },
+ "instanzen": [
+  "gen201_20_100_50",
+  "gen202_20_100_50",
+  "gen203_20_100_50",
+  "gen204_30_70_50",
+  "gen205_30_70_50",
+  "gen206_30_70_50",
+  "gen207_40_50_50",
+  "gen208_40_50_50",
+  "gen209_40_50_50",
+  "gen210_50_40_50",
+  "gen211_50_40_50",
+  "gen212_50_40_50"
+ ],
+ "ridge_modelle": {
+  "UB_C1": {
+   "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C1.npz",
+   "netz_art": "szen0"
+  },
+  "UB_C1T3": {
+   "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C1T3.npz",
+   "netz_art": "szen0"
+  },
+  "UB_C2": {
+   "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C2.npz",
+   "netz_art": "szen0"
+  },
+  "UB_C2T3": {
+   "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C2T3.npz",
+   "netz_art": "szen0"
+  }
+ },
+ "hinweis": null,
+ "arme": [
+  "reih_zent_b0.05_netz_UB_C1",
+  "reih_zent_b0.05_netz_UB_C1T3",
+  "reih_zent_b0.05_netz_UB_C2",
+  "reih_zent_b0.05_netz_UB_C2T3"
+ ],
+ "zeitlimit": 3600.0,
+ "bnc_limit": 3600.0,
+ "gitter": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0
+ ],
+ "pool_orakel": 1,
+ "pool_wirt": 60,
+ "orakel_pool": 1,
+ "quelle": null,
+ "rechner": "Windows-10-10.0.26300-SP0",
+ "gurobi": "10.0.3",
+ "rueckgaben": {
+  "reih_zent_b0.05_netz_UB_C2/gen211_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen211_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen206_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen202_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen205_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen208_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen206_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen205_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen205_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen206_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen209_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen210_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen210_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen202_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen203_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen208_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen204_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen211_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen202_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen210_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen206_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen203_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen204_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen202_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen209_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen207_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen204_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen205_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen204_30_70_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen207_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen201_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen210_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen201_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen212_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen207_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen201_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen208_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen207_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen201_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen209_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen208_40_50_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen211_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen203_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C2T3/gen212_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen212_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C2/gen212_50_40_50": 0,
+  "reih_zent_b0.05_netz_UB_C1T3/gen203_20_100_50": 0,
+  "reih_zent_b0.05_netz_UB_C1/gen209_40_50_50": 0
+ },
+ "jobzeiten": {
+  "reih_zent_b0.05_netz_UB_C2/gen211_50_40_50": [
+   [
+    1797541665.2613373,
+    1797541835.868036
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen211_50_40_50": [
+   [
+    1797541665.2613373,
+    1797541841.1480339
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen206_30_70_50": [
+   [
+    1797541665.245672,
+    1797542118.0922365
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen202_20_100_50": [
+   [
+    1797541665.2298505,
+    1797542185.266594
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen205_30_70_50": [
+   [
+    1797541665.245672,
+    1797542194.1662753
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen208_40_50_50": [
+   [
+    1797541665.245672,
+    1797542239.3787549
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen206_30_70_50": [
+   [
+    1797541665.245672,
+    1797542260.8261678
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen205_30_70_50": [
+   [
+    1797541665.2298505,
+    1797542280.9614236
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen205_30_70_50": [
+   [
+    1797541665.2298505,
+    1797542288.9899664
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen206_30_70_50": [
+   [
+    1797541665.245672,
+    1797542309.2462573
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen209_40_50_50": [
+   [
+    1797541665.245672,
+    1797542570.479092
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen210_50_40_50": [
+   [
+    1797541665.245672,
+    1797542600.898046
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen210_50_40_50": [
+   [
+    1797541665.245672,
+    1797542616.1898124
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen202_20_100_50": [
+   [
+    1797541665.2298505,
+    1797542877.146166
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen203_20_100_50": [
+   [
+    1797541665.2298505,
+    1797543021.9527273
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen208_40_50_50": [
+   [
+    1797541665.245672,
+    1797543183.3372228
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen204_30_70_50": [
+   [
+    1797541665.2298505,
+    1797543364.9428792
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen211_50_40_50": [
+   [
+    1797541665.2613373,
+    1797543646.8895516
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen202_20_100_50": [
+   [
+    1797541665.2298505,
+    1797543667.6112635
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen210_50_40_50": [
+   [
+    1797541665.245672,
+    1797543717.605714
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen206_30_70_50": [
+   [
+    1797541665.245672,
+    1797543748.0935667
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen203_20_100_50": [
+   [
+    1797541665.2298505,
+    1797543853.0399628
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen204_30_70_50": [
+   [
+    1797541665.2298505,
+    1797543874.5774572
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen202_20_100_50": [
+   [
+    1797541665.2298505,
+    1797543899.5177357
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen209_40_50_50": [
+   [
+    1797541665.245672,
+    1797544180.2342033
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen207_40_50_50": [
+   [
+    1797541665.245672,
+    1797544273.518976
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen204_30_70_50": [
+   [
+    1797541665.2298505,
+    1797544348.1364126
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen205_30_70_50": [
+   [
+    1797541665.2298505,
+    1797544383.9125943
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen204_30_70_50": [
+   [
+    1797541665.2298505,
+    1797544388.4904037
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen207_40_50_50": [
+   [
+    1797541665.245672,
+    1797544440.5457058
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen201_20_100_50": [
+   [
+    1797541665.2298505,
+    1797544460.4113793
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen210_50_40_50": [
+   [
+    1797541665.245672,
+    1797544471.8034675
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen201_20_100_50": [
+   [
+    1797541665.2298505,
+    1797544501.482674
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen212_50_40_50": [
+   [
+    1797541665.2613373,
+    1797544547.3527234
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen207_40_50_50": [
+   [
+    1797541665.245672,
+    1797544622.4252293
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen201_20_100_50": [
+   [
+    1797541665.2298505,
+    1797544650.625376
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen208_40_50_50": [
+   [
+    1797541665.245672,
+    1797544705.3365357
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen207_40_50_50": [
+   [
+    1797541665.245672,
+    1797544828.9313416
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen201_20_100_50": [
+   [
+    1797541665.2298505,
+    1797544833.540729
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen209_40_50_50": [
+   [
+    1797541665.245672,
+    1797545198.3753211
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen208_40_50_50": [
+   [
+    1797541665.245672,
+    1797545271.1442366
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen211_50_40_50": [
+   [
+    1797541665.2613373,
+    1797545271.2421668
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen203_20_100_50": [
+   [
+    1797541665.2298505,
+    1797545271.785344
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2T3/gen212_50_40_50": [
+   [
+    1797541665.2613373,
+    1797545273.4701445
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen212_50_40_50": [
+   [
+    1797541665.2613373,
+    1797545274.262021
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C2/gen212_50_40_50": [
+   [
+    1797541665.2613373,
+    1797545274.3414736
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1T3/gen203_20_100_50": [
+   [
+    1797541665.2298505,
+    1797545276.3676717
+   ]
+  ],
+  "reih_zent_b0.05_netz_UB_C1/gen209_40_50_50": [
+   [
+    1797541665.245672,
+    1797545295.9709187
+   ]
+  ]
+ },
+ "ende": "2026-12-17T23:08:15+01:00",
+ "netz13": "netz_sslp\\nacht\\20261217-182012_BF"
+}

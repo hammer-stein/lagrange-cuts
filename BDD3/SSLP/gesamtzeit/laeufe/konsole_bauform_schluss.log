@@ -1,0 +1,2 @@
+﻿Gewählt: C: ohne Attention, ohne Verlauf; Arme ['UB_C1', 'UB_C2', 'UB_C3'] + RLS, Lbb
+python -m gesamtzeit.lauf alle --stufe 9 --netz13 netz_sslp/nacht/20261217-182012_BF --pool-wirt 60

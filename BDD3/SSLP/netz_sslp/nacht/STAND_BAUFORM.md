@@ -51,3 +51,18 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
 - Kontrolle B / A = 1,036, schneller 5/12 (nur berichtet).
 - **Gewählte Bauform: C (ohne Attention, ohne Verlauf).**
 - Korrekturen: keine.
+
+## Block 4: Stufe 3, T3 auf dem Sieger C
+
+- Beginn 21:50, Ende 23:09. **Bestanden.**
+- `bauform t3 <O8> --prozesse 60 --threads 4` 21:50–22:07, Rückgabe 0: Runde 1 (0 Epochen + Nachschärfen aller
+  Lernzustände, 62.064 MILPs, 475 s), Runde 2 (1 Epoche + Nachschärfen, 62.064 MILPs, 469 s), Runde 3 (1 Epoche).
+  Prüfziel je Runde: C1T3 0,0957 → 0,0221 → 0,0179; C2T3 0,0592 → 0,1159 → 0,1315; C3T3 0,0547 → 0,1054 → 0,0962.
+  `<L>/online/modelle_t3.json` 4 Arme (UB_C1, UB_C1T3, UB_C2, UB_C2T3).
+- Online `gesamtzeit/laeufe/20261217-220745_bauform_T3` (`<O3>`, allein, eigenes Fenster) 22:07–23:08: 48/48 Rückgabe 0,
+  `cuts.npz` und `bnc_fertig` in allen 48 Ordnern.
+- `bericht_t3`: mit T3 / ohne T3 = **0,986**, schneller **6/12** (je Saat 0,956 / 1,018), Grenze ≤ 0,949 und ≥ 7/12
+  → **T3 fällt weg** (kürzeres Training bleibt).
+- `schluss`: Arme des Schlusslaufs **UB_C1, UB_C2, UB_C3** (C ohne T3, Saaten 1–3) + RLS (cl) + Lbb (lg);
+  `<L>/online/modelle_schluss.json`, `<L>/online/befehl_schluss.txt`.
+- Korrekturen: keine.

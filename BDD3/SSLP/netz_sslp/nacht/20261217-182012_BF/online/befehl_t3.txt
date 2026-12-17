@@ -1,0 +1,1 @@
+python -m gesamtzeit.lauf alle --stufe 8 --netz13 netz_sslp/nacht/20261217-182012_BF --modelle-datei modelle_t3.json --pool-wirt 60 --label bauform_T3

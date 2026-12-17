@@ -1,0 +1,8 @@
+﻿START 2026-12-17T21:50:21  GRB_LICENSE_FILE=C:\Users\ufvsr\Documents\gurobi.lic
+BEFEHL $G -m netz_sslp.bauform t3 gesamtzeit\laeufe\20261217-200127_bauform_O --torch-python .venv-torch\Scripts\python.exe --prozesse 60 --threads 4
+t3_bf.jsonl Runde 1: {"milps": 62064, "neue_zeilen": 44362, "wand": 475.0, "median_s": 0.40162834999500774, "runde": 1, "epochen": 0, "nachschaerfen_je_training": 1000000, "trainings": 3, "torch_s": 20.0, "ende": "2026-12-17T21:58:37+01:00"}
+t3_bf.jsonl Runde 2: {"milps": 62064, "neue_zeilen": 40685, "wand": 468.9, "median_s": 0.39589015001547523, "runde": 2, "epochen": 1, "nachschaerfen_je_training": 1000000, "trainings": 3, "torch_s": 35.3, "ende": "2026-12-17T22:07:02+01:00"}
+t3_bf.jsonl Runde 3: {"milps": 0, "runde": 3, "epochen": 1, "nachschaerfen_je_training": 0, "trainings": 3, "torch_s": 28.7, "ende": "2026-12-17T22:07:31+01:00"}
+T3 f├╝r C: ohne Attention, ohne Verlauf: C1T3 Pr├╝fziel 0.0957 ΓåÆ 0.0221 ΓåÆ 0.0179; C2T3 Pr├╝fziel 0.0592 ΓåÆ 0.1159 ΓåÆ 0.1315; C3T3 Pr├╝fziel 0.0547 ΓåÆ 0.1054 ΓåÆ 0.0962
+python -m gesamtzeit.lauf alle --stufe 8 --netz13 netz_sslp/nacht/20261217-182012_BF --modelle-datei modelle_t3.json --pool-wirt 60 --label bauform_T3
+ENDE 2026-12-17T22:07:31 rc=0
