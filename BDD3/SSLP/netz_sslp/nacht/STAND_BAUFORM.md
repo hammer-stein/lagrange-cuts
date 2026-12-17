@@ -4,7 +4,7 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
 
 ## Block 0: Stand prüfen
 
-- Beginn 17.12.2026 18:24, Ende 18:26. **Bestanden.**
+- Beginn 17.12.2026 18:19, Ende 18:20. **Bestanden.**
 - Keine python.exe lief.
 - T-Lauf `20261216-005905_T`: punkte.npz, sk.npy, zeitprobe.json, runden.jsonl vorhanden, cache 12 Dateien.
 - `netz13/20261213-150129_netz13/daten.npz` vorhanden; `nlrb_daten/20261210-120044`: zustaende.npz für gen101–112 (12).
@@ -12,3 +12,21 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
   O-Lauf `20261217-000211_nacht2_O/reih_zent_b0.05_netz_szen_U-B` 12 Instanzordner, alle mit bnc.jsonl.
 - torch 2.8.0+cpu in .venv-torch.
 - Korrekturen: keine.
+
+## Block 1: Training
+
+- Beginn 18:20, Ende 20:01. **Bestanden.** Laufordner `netz_sslp/nacht/20261217-182012_BF` (`<L>`).
+- vorbereiten: Cache und Punkte aus `20261216-005905_T`, `daten_h` F (22797, 50, 35).
+- Zwilling: 22.797 Zustände, Grenze 1e-4, größte Abweichung d_prev 4,8e-7, c_runde 8,8e-8, e7 1,5e-8, h 4,8e-7
+  → `"ok": true`.
+- koepfe (`--prozesse 60 --threads 2`) 18:21–19:56, Rückgabe 0: 8 Runden (Runde 1–6 je etwa 13–14 min, 24 Trainings;
+  Runde 7: 14, Runde 8: 4 Trainings). Alle 12 Köpfe Abbruch „plateau“, R* 6–8.
+- modelle: alle 12 Köpfe T1, T2, T3 erfüllt, T7 numpy = torch ≤ 2,0e-6 (n 913); **kein Rückfall**, alle Endmodelle
+  aus Durchgang 2. Keine verfehlten Schranken. Prüfziel Runde R* (Durchgang 1, PRUEF4):
+  A −0,173 / −0,269 / −0,216; B −0,177 / −0,100 / −0,086; C −0,161 / −0,230 / −0,216; D −0,140 / −0,106 / −0,151
+  (Saaten 1 / 2 / 3). `online/modelle.json` 9 Arme (A–D Saaten 1, 2 und A_alt).
+- Rauchtest O `gesamtzeit/laeufe/20261217-195624_bauform_O_rauch` (gen201, Wirt 120 s, B&C 120 s): 9/9 Rückgabe 0,
+  jeder Ordner hat `bnc.jsonl` mit `paper`.
+- Nicht committet: `<L>/punkte.npz`, `<L>/sk.npy`, `<L>/daten_h/`, `<L>/cache/`.
+- Korrekturen: keine. (Mein erster Start von koepfe öffnete wegen eines Quotierungsfehlers im Startskript nur eine
+  Python-Konsole; nach etwa 30 s beendet und richtig gestartet. Kein Eingriff in Paketdateien.)
