@@ -42,3 +42,14 @@ Auftrag `netz_sslp/AUFTRAG_NACHT2.md` (Paket f274573, gepullt 16.12.), Plan `net
 - Ende 02:19:53 (2 h 18 min). **Prüfungen bestanden:** 144/144 Rückgaben 0 (`meta.json`); `cuts.npz` und `bnc_fertig`
   in allen 144 Arm-/Instanzordnern; Mischformen: `vorschlag.json` mit `umgeschaltet` in allen 4 × 12 Ordnern
   (Übergabe in Phase 3–6, 80–335 s). Keine Datei > 90 MB. Korrekturen Block 2: keine.
+
+## Block 3: Dichte Stände (`gesamtzeit/laeufe/20261217-022203_nacht2_S`)
+
+- Befehl aus `nacht2 befehl_s` (10 NLrb-Arme, Ziele KP {0,1; 0,15; 0,25; 0,35; 0,5} %, paper, u{…}k{1,2,3},
+  `--t-ref-ziel paper`, Diagnose L0,75/L1 für Netz 2 neu, ohne Attention, U-B, Misch U-B → N2 1 %, Limit 1.800 s,
+  Pool 60, Label `nacht2_S`) mit `.venv-g10\Scripts\python.exe`, eigenes Fenster, allein. Beginn 02:22:03.
+- Ende 02:47:07 (25 min, deutlich unter der Schätzung). **Prüfungen bestanden:** 388/388 Rückgaben 0 (`meta.json`);
+  z* einig, größte relative Abweichung B&C-Optimum gegen z* 3,3e-8 über 348 Stände. Keine Datei > 90 MB.
+- Hinweis (nicht korrigiert, stoppt nichts): Kopf und Spaltenüberschriften von `ERGEBNIS.md` nennen T_ref „KP 0,5 %“,
+  gerechnet wurde mit `--t-ref-ziel paper` (Zeile „Paper (C&L)“ = 1,000). Nur Beschriftung in `switch_staende.py`.
+- Korrekturen Block 3: keine.

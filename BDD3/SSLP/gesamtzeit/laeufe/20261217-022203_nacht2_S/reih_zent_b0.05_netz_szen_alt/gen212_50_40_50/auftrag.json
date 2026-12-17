@@ -1,0 +1,27 @@
+{
+ "instanz": "gen212_50_40_50",
+ "arm": "reih_zent_b0.05_netz_szen_alt",
+ "zs": -291.6799913278507,
+ "t_ref": 784.5104939937592,
+ "t_bez": 963.6444609165192,
+ "quelle": "gesamtzeit\\laeufe\\20261217-000211_nacht2_O\\reih_zent_b0.05_netz_szen_alt\\gen212_50_40_50",
+ "staende": [
+  {
+   "n": 1300,
+   "zeit": 779.8961138725281,
+   "lb": -296.5887929813966,
+   "i": 295,
+   "ziele": [
+    "paper"
+   ],
+   "phase": 15,
+   "luecke": 1.6829408253884464,
+   "t_bez": 963.6444609165192,
+   "quelle": true,
+   "optimal": true,
+   "zeit_bnc": 4.614380121231079,
+   "limit": null,
+   "bnc_knoten": 140
+  }
+ ]
+}
