@@ -15,3 +15,11 @@ Auftrag `netz_sslp/AUFTRAG_ORAKEL_NACHT2.md` (Paket 1850ffc, gepullt 17.12.). Ko
   Beginn 13:34:01.
 - Ende 14:54:44 (1 h 21 min). **Prüfungen bestanden** (`ERGEBNIS_ORAKEL.md`): Rückgaben ≠ 0: 0 von 1.171;
   Nachmessung fehlt: 0; Nachmessung nicht gelöst: 0. Keine Datei > 90 MB. Korrekturen Block 1: keine.
+- Gepusht dd3fd8b.
+
+## Block 2: Bericht
+
+- `nacht/BERICHT_ORAKEL2.md` aus `ERGEBNIS_ORAKEL.md`: Orakel bester Arm Misch U-B → N2 (0,5 %), SGM 294 s (Nachmessung);
+  Kandidaten Misch 2 %, U-B, Misch 1 %, Misch SU-A → N2; Netz-2-Arme, Kern-Ridge und SU-A ausgeschlossen. 2./1.
+  NLrb 1,004–1,052, RLS 1,015, Lbb 0,991.
+- **Paket abgeschlossen.** Nichts gelöscht.
