@@ -30,3 +30,11 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
 - Nicht committet: `<L>/punkte.npz`, `<L>/sk.npy`, `<L>/daten_h/`, `<L>/cache/`.
 - Korrekturen: keine. (Mein erster Start von koepfe öffnete wegen eines Quotierungsfehlers im Startskript nur eine
   Python-Konsole; nach etwa 30 s beendet und richtig gestartet. Kein Eingriff in Paketdateien.)
+
+## Block 2: Stufe 8 online gen201–212
+
+- Beginn 20:01, Ende 21:49 (allein, eigenes Fenster). **Bestanden.** Lauf `gesamtzeit/laeufe/20261217-200127_bauform_O`
+  (`<O8>`), Befehl aus `<L>/online/befehl.txt` mit `.venv-g10`.
+- 9 Arme × 12 Instanzen = 108 Jobs, alle Rückgabe 0 (`meta.json`, „rueckgaben“); `cuts.npz` und `bnc_fertig` in allen
+  108 Arm-/Instanzordnern.
+- `cuts.npz` nicht committet (bleiben liegen). Korrekturen: keine.
