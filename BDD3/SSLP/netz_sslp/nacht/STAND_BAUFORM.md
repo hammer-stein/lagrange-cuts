@@ -38,3 +38,16 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
 - 9 Arme × 12 Instanzen = 108 Jobs, alle Rückgabe 0 (`meta.json`, „rueckgaben“); `cuts.npz` und `bnc_fertig` in allen
   108 Arm-/Instanzordnern.
 - `cuts.npz` nicht committet (bleiben liegen). Korrekturen: keine.
+
+## Block 3: Entscheid Stufe 1+2
+
+- Beginn 21:51, Ende 21:52. `bauform bericht <O8>` Rückgabe 0 → `<O8>/ERGEBNIS_BAUFORM.md`, `<O8>/ergebnis_bauform.json`.
+  Rückgaben ≠ 0: 0 von 108, zensiert 0.
+- **Eichung:** A_alt jetzt 535 s, in Nachtlauf 2 564 s → 0,949, **r = 5,1 %**, **g = max(3 %, r) = 5,1 %**.
+- SGM (Paper-Regel, Shift 10 s): A 535 s, B 554 s, C 560 s, D 573 s, A_alt 535 s.
+- **Schritt 1 Attention:** C / A = 1,047 ≤ 1,051, schneller 4/12 (je Saat 1,106 / 0,990) → **Attention fällt weg**, Sieger C.
+- **Schritt 2 Verlauf** auf C: D / C = 1,023 (Grenze ≤ 0,949 und ≥ 7/12), schneller 8/12 (je Saat 0,957 / 1,093)
+  → **Verlauf fällt weg**.
+- Kontrolle B / A = 1,036, schneller 5/12 (nur berichtet).
+- **Gewählte Bauform: C (ohne Attention, ohne Verlauf).**
+- Korrekturen: keine.
