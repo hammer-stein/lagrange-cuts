@@ -20,6 +20,14 @@ zählen nicht als erste Messung, jeder Kandidat wird in diesem Lauf gerechnet; d
 Anfangskappe T_best = FRISCH_ABSTAND × kleinster übernommener Wert (Sicherheitsabstand gegen Lastunterschiede zwischen
 den Läufen). So stammt jede erste Messung aus demselben Lauf, für alle Verfahren gleich.
 
+**Paper-Stand zuerst** (`--paper-zuerst`, |S|=200-Lauf 18.12., `netz_sslp/KONZEPT_S200_UB.md` Abschnitt 7): Lehre aus
+`netz_sslp/nacht/AUSWERTUNG_BAUFORM.md` Abschnitt 3 (dasselbe B&C lief im Orakel-Lauf etwa doppelt so lang wie im
+Online-Lauf). Darum zählt keine Messung aus dem Online-Lauf: Zuerst wird für jedes Paar der Paper-Stand in diesem Lauf
+gelöst (volles Limit 3.600 s), dann die übrigen Phasenenden. Kappe = dieser Paper-Wert (nicht gelöst: `kappe`); kein
+Kandidat bekommt mehr als Kappe − Wirtszeit, die Kappe sinkt mit jedem besseren Stand. Orakel ≤ Paper gilt damit per
+Bau; `paper` im Bericht ist der Paper-Wert dieses Laufs, `paper_online` der des Online-Laufs, `faktor` = B&C hier /
+B&C online am Paper-Stand (gleiche Knoten, nur zur Einordnung der Messbedingungen).
+
 B&C wie im Lauf (`lauf.bnc_rechnen`: 1 Thread, LP-Prüfung ≤ 1e-6, ohne Leiterregel), je Job ein Stand.
 
 Aufruf (aus BDD3/SSLP, .venv-g10):
@@ -122,8 +130,13 @@ def _T1(o: Path, s: dict) -> float | None:
     return s["zeit"] + r[0]["zeit_bnc"] if r and r[0].get("optimal") else None
 
 
+def _paper_n(quelle_o: Path) -> int | None:
+    r = next((r for r in _quelle_bnc(quelle_o) if "paper" in r["ziele"]), None)
+    return None if r is None else r["n"]
+
+
 def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, instanzen: list[str] | None, pool: int,
-         label: str, fortsetzen: Path | None, frisch: bool = False) -> Path:
+         label: str, fortsetzen: Path | None, frisch: bool = False, paper_zuerst: bool = False) -> Path:
     import gurobipy
     jetzt = dt.datetime.now().astimezone()
     if fortsetzen is not None:
@@ -147,11 +160,22 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
                     quelle=quelle.relative_to(SSLP).as_posix(),
                     s_lauf=s_lauf.resolve().relative_to(SSLP).as_posix() if s_lauf else None, arme=arme,
                     instanzen=instanzen, kappe=kappe, bnc_max=BNC_MAX, pool=pool, rechner=platform.platform(),
-                    gurobi=".".join(map(str, gurobipy.gurobi.version())), rueckgaben={}, frisch=frisch)
+                    gurobi=".".join(map(str, gurobipy.gurobi.version())), rueckgaben={}, frisch=frisch,
+                    paper_zuerst=paper_zuerst)
+        if paper_zuerst and (frisch or s_lauf):
+            sys.exit("--paper-zuerst ersetzt --frisch und --s")
         for arm in arme:
             for n in instanzen:
                 zs = zstern_quelle(quelle, arme, n)
-                st = kandidaten(quelle, arm, n, zs, s_daten, frisch)
+                st = kandidaten(quelle, arm, n, zs, s_daten, frisch or paper_zuerst)
+                if paper_zuerst:
+                    pn = _paper_n(quelle / arm / n)
+                    treffer = [s for s in st if s["n"] == pn]
+                    if len(treffer) != 1:
+                        sys.exit(f"{arm}/{n}: Paper-Stand {pn} ist kein Phasenende")
+                    treffer[0]["paper"] = True
+                    for s in st:                            # nichts aus dem Online-Lauf übernehmen
+                        s.pop("T_bekannt", None), s.pop("herkunft_bekannt", None)
                 o = lauf / arm / n
                 o.mkdir(parents=True)
                 (o / "auftrag.json").write_text(json.dumps(dict(
@@ -183,6 +207,7 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
                for arm in meta["arme"] for n in meta["instanzen"]}
     best: dict = {}
     jobs = []
+    pz = bool(meta.get("paper_zuerst"))
     for (arm, n), a in auftrag.items():
         o = lauf / arm / n
         t = [(_T1(o, s), s) for s in a["staende"]]
@@ -195,18 +220,20 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
                 b = (FRISCH_ABSTAND * x, s if b[1] is None else b[1])
         best[arm, n] = b[0]
         bp = b[1]["phase"] if b[1] else 0
+        if meta.get("paper_zuerst"):                         # Nachbarn des Paper-Stands zuerst
+            bp = next(s["phase"] for s in a["staende"] if s.get("paper"))
         offen = [s for x, s in t if "T1" not in s and not (o / f"bnc_{s['n']}.jsonl").exists()]
         offen.sort(key=lambda s: abs(s["phase"] - bp))
         jobs += [(r, arm, n, s["n"], s["zeit"]) for r, s in enumerate(offen)]
     jobs.sort(key=lambda j: (j[0], j[2], j[1]))            # Rang zuerst, dann Instanz, Arm (verschränkt)
 
-    def eins(arm: str, n: str, nz: int, w: float, nach: bool = False) -> None:
+    def eins(arm: str, n: str, nz: int, w: float, nach: bool = False, voll: bool = False) -> None:
         o = lauf / arm / n
         f = o / (f"nach_{nz}.jsonl" if nach else f"bnc_{nz}.jsonl")
         if f.exists() and _jsonl(f):
             return
         with sperre:
-            lim = BNC_MAX if nach else min(BNC_MAX, best[arm, n] - w)
+            lim = BNC_MAX if (nach or voll) else min(BNC_MAX, best[arm, n] - w)
         if lim < MIN_LIMIT:
             with sperre:
                 meta.setdefault("nicht_gerechnet", {})[f"{arm}/{n}/{nz}"] = round(lim, 2)
@@ -226,6 +253,18 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
             schreiben()
         print(f"fertig {schl}: Rückgabe {rc}, Limit {lim:.0f} s", flush=True)
 
+    if pz:
+        # 1. Paper-Stand jedes Paars in diesem Lauf, volles Limit; sein Wert ist die Kappe für alle übrigen Kandidaten
+        pj = [(n, arm, next(s for s in a["staende"] if s.get("paper"))) for (arm, n), a in auftrag.items()]
+        pj.sort(key=lambda j: (j[0], j[1]))
+        with ThreadPoolExecutor(max(pool, 1)) as ex:
+            for f in [ex.submit(eins, arm, n, s["n"], s["zeit"], False, True) for n, arm, s in pj]:
+                f.result()
+        for n, arm, s in pj:
+            x = _T1(lauf / arm / n, s)
+            best[arm, n] = meta["kappe"] if x is None else x
+        pn = {(arm, n): s["n"] for n, arm, s in pj}
+        jobs = [j for j in jobs if j[3] != pn[j[1], j[2]]]
     meta["jobs"] = len(jobs)
     schreiben()
     print(f"{len(jobs)} Phasenenden offen (vor Kappung)", flush=True)
@@ -276,6 +315,14 @@ def ergebnisse(lauf: Path) -> tuple[dict, dict]:
                     ok.append((x, s))
             tp, pp = paper_T(quelle, arm, n, kappe)
             d = dict(paper=tp, paper_phase=pp, gerechnet=gerechnet, nicht_besser=nb, kandidaten=len(a["staende"]))
+            if meta.get("paper_zuerst"):                    # Paper-Wert dieses Laufs; der des Online-Laufs nur daneben
+                sp = next(s for s in a["staende"] if s.get("paper"))
+                x = _T1(o, sp)
+                r_or, r_on = _jsonl(o / f"bnc_{sp['n']}.jsonl"), next(
+                    (r for r in _quelle_bnc(quelle / arm / n) if "paper" in r["ziele"]), None)
+                fk = (r_or[0]["zeit_bnc"] / r_on["zeit_bnc"]) if (r_or and r_or[0].get("optimal") and r_on
+                                                                 and r_on.get("optimal") and r_on["zeit_bnc"] > 0) else None
+                d.update(paper=kappe if x is None else x, paper_online=tp, faktor=fk)
             if ok:
                 x, s = min(ok, key=lambda q: q[0])
                 r2 = _jsonl(o / f"nach_{s['n']}.jsonl")
@@ -310,8 +357,14 @@ def bericht(lauf: Path) -> str:
           f"- Rückgaben ≠ 0: {sum(1 for r in meta['rueckgaben'].values() if r != 0)} von {len(meta['rueckgaben'])}",
           f"- Nachmessung fehlt: {len(fehlt2)}" + (f" ({', '.join(fehlt2[:5])})" if fehlt2 else ""),
           f"- Nachmessung nicht gelöst (Limit {BNC_MAX:.0f} s): "
-          f"{sum(E[a, n]['zensiert2'] for a in arme for n in I if not np.isnan(E[a, n]['T2']))}", "",
-          "## Orakel je Verfahren", "",
+          f"{sum(E[a, n]['zensiert2'] for a in arme for n in I if not np.isnan(E[a, n]['T2']))}"]
+    if meta.get("paper_zuerst"):
+        nz = sum(E[a, n]["paper"] >= meta["kappe"] for a in arme for n in I)
+        zl += [f"- **Paper-Stand zuerst:** Paper-Regel unten = Paper-Stand in diesem Lauf gelöst (nicht gelöst: {nz}); "
+               "Orakel ≤ Paper per Bau. B&C hier / B&C im Online-Lauf am Paper-Stand (gleiche Knoten), Median je Arm: "
+               + "; ".join(f"{_kurz(a)} {np.median(v):.2f}" for a in arme
+                           if (v := [E[a, n]['faktor'] for n in I if E[a, n].get('faktor')]))]
+    zl += ["", "## Orakel je Verfahren", "",
           "| Arm | Orakel (Nachmessung) | 1. Messung | 2./1. (SGM) | 2./1. je Instanz | Paper-Regel | Orakel / Paper "
           "| Phase Orakel / Paper (Median) | Lücke am Orakel-Stand (Median) | Kandidaten / gerechnet |",
           "|---|--:|--:|--:|---|--:|--:|---|--:|---|"]
@@ -399,6 +452,8 @@ def main():
     p.add_argument("--label", default="orakel")
     p.add_argument("--fortsetzen", type=Path)
     p.add_argument("--frisch", action="store_true", help="übernommene Messungen nur als Kappe (alle neu rechnen)")
+    p.add_argument("--paper-zuerst", action="store_true",
+                   help="Paper-Stand zuerst in diesem Lauf lösen, sein Wert ist die Kappe (|S|=200-Lauf)")
     p = sub.add_parser("job")
     p.add_argument("ordner", type=Path)
     p.add_argument("--n", type=int, required=True)
@@ -411,7 +466,7 @@ def main():
         if a.fortsetzen is None and a.quelle is None:
             sys.exit("Quelle oder --fortsetzen angeben")
         alle(a.quelle, a.s, a.arme.split(",") if a.arme else None, a.instanzen.split(",") if a.instanzen else None,
-             a.pool, a.label, a.fortsetzen, a.frisch)
+             a.pool, a.label, a.fortsetzen, a.frisch, a.paper_zuerst)
     elif a.cmd == "job":
         job(a.ordner, a.n, a.limit, a.nach)
     else:

@@ -120,6 +120,9 @@ STUFE7_ZIELE = {"normal": ["paper", 0.25], "misch": ["paper", "u0.25k2"], "lg": 
 # `<Lauf>/online/modelle.json`, hier von `netz_sslp.bauform`), aber nur die Netz-Arme und B&C nur am Paper-Stand.
 # Stufe 9 (Schlusslauf, gleicher Plan): gewählte U-B-Bauform mit 3 Saaten (`<Lauf>/online/modelle_schluss.json`) gegen
 # RLS (veröffentlicht) und Lbb auf 24 frischen Instanzen gen301–324; B&C am Paper-Stand, Orakel danach aus `cuts.npz`.
+# Stufe 10 (|S|=200-Lauf, 18.12.2026, `netz_sslp/KONZEPT_S200_UB.md`): U-B A und C mit Saaten 1–3
+# (`<Lauf>/online/modelle_s200.json`) gegen RLS und Lbb auf den 12 sslp*_200; Wirtslimit 7.200 s, aber der Wirt endet
+# am Paper-Stand (`paper_stopp`, RLS an seinem Frühabbruch); B&C am Paper-Stand.
 FRISCH24 = [f"gen{300 + k}_{g}_50" for k, g in zip(range(1, 25), ["20_100"] * 6 + ["30_70"] * 6 + ["40_50"] * 6
                                                       + ["50_40"] * 6)]
 
@@ -160,7 +163,7 @@ def ziele5(arme: list[str]) -> dict:
 def ziele_stufe(stufe: int, arme: list[str], modelle: dict | None = None) -> dict | None:
     f = {2: lambda: STUFE2, 3: lambda: ziele3(arme), 4: lambda: ziele4(arme), 5: lambda: ziele5(arme),
          6: lambda: ziele5(arme), 7: lambda: ziele7(arme, modelle), 8: lambda: {a: ["paper"] for a in arme},
-         9: lambda: {a: ["paper"] for a in arme}}.get(stufe)
+         9: lambda: {a: ["paper"] for a in arme}, 10: lambda: {a: ["paper"] for a in arme}}.get(stufe)
     return f() if f else None
 
 
@@ -608,8 +611,11 @@ def alle(instanzen: list[str], arme: list[str], zeit: float, label: str, pool_or
                 a = auftrag(arm, name, zeit, bnc_limit, orakel_pool, zz[arm] if zz else None, modelle)
                 if stufe == 4:
                     a["stuetze"] = True
-                if stufe in (7, 8, 9):
+                if stufe in (7, 8, 9, 10):
                     a["leiter"] = False
+                if stufe == 10 and arm != "cl":
+                    # |S|=200-Lauf (18.12.): Wirt endet am Paper-Stand, das Wirtslimit kann die Läufe nur kürzen
+                    a["konfig"]["paper_stopp"] = True
                 if rauch_abbruch and orakel_arm(arm):
                     a["orakel_abbruch"] = rauch_abbruch
                 (o / "auftrag.json").write_text(json.dumps(a, indent=1), encoding="utf-8")
@@ -1215,11 +1221,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("was", choices=["alle", "bericht", "wurzel", "bnc", "probe"])
     ap.add_argument("lauf", nargs="?", type=Path)
-    ap.add_argument("--stufe", type=int, choices=[1, 2, 3, 4, 5, 6, 7, 8, 9], default=1,
+    ap.add_argument("--stufe", type=int, choices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], default=1,
                     help="2: |S| = 50, Arme NLrb σ 0,1 / Lbb / RLS mit Regel, feste Schwellen, alle Jobs zugleich; "
                          "3: wie 2, aber NLrb-Ridge statt NLrb-Orakel; 4: Stufe 3b (NLrb-Modelle, K37 bindend, "
                          "B&C an allen Ständen, Diagnose Stütze am Optimum)")
-    ap.add_argument("--zeit", type=float, default=3600.0)
+    ap.add_argument("--zeit", type=float, default=None, help="Wirtslimit in s (Vorgabe 3.600, Stufe 10: 7.200)")
     ap.add_argument("--instanzen", default=None, help="s200 | s50 | a,b,…")
     ap.add_argument("--arme", default=None)
     ap.add_argument("--label", default=None)
@@ -1270,8 +1276,8 @@ def main() -> None:
         arme5 = [NETZ + k for k in NETZ_ARTEN if k in modelle] + [RIDGE + "k37", NLRB, "lg"]   # Netze laut Entscheid
         std = dict(instanzen="gen12", arme=",".join(arme5), label="freigabe_netz13", pool_orakel=6, pool_wirt=48,
                    orakel_pool=1, quelle=None)          # 48 + 6 × 2 ≤ 64 physische Kerne der WS08
-    elif stufe in (7, 8, 9):
-        datei = a.modelle_datei or ("modelle_schluss.json" if stufe == 9 else "modelle.json")
+    elif stufe in (7, 8, 9, 10):
+        datei = a.modelle_datei or {9: "modelle_schluss.json", 10: "modelle_s200.json"}.get(stufe, "modelle.json")
         if a.fortsetzen is not None:
             modelle = json.loads((a.fortsetzen / "meta.json").read_text(encoding="utf-8"))["ridge_modelle"]
         else:
@@ -1283,8 +1289,8 @@ def main() -> None:
                 if e.get(sl) and not (SSLP / e[sl]).exists():
                     sys.exit(f"Modell {k} fehlt: {e[sl]}")
         arme7 = [(RIDGE if e.get("ridge") else NETZ) + k for k, e in modelle.items()] + (["cl", "lg"] if stufe != 8 else [])
-        std = dict(instanzen="frisch24" if stufe == 9 else "frisch12", arme=",".join(arme7),
-                   label={7: "nacht2_O", 8: "bauform_O", 9: "schluss_O"}[stufe],
+        std = dict(instanzen={9: "frisch24", 10: "s200"}.get(stufe, "frisch12"), arme=",".join(arme7),
+                   label={7: "nacht2_O", 8: "bauform_O", 9: "schluss_O", 10: "s200_ub"}[stufe],
                    pool_orakel=1, pool_wirt=60, orakel_pool=1, quelle=None)
     elif stufe == 6:
         if a.fortsetzen is not None:
@@ -1320,9 +1326,11 @@ def main() -> None:
     w = {k: (getattr(a, k) if getattr(a, k) is not None else v) for k, v in std.items()}
     inst = {"s200": S200, "s50": S50, "gen12": GEN12, "frisch12": FRISCH12, "frisch24": FRISCH24}.get(w["instanzen"]) or w["instanzen"].split(",")
     quelle = w["quelle"] if w["quelle"] and Path(w["quelle"]).exists() else None
+    if a.zeit is None:
+        a.zeit = 7200.0 if stufe == 10 else 3600.0
     lauf = alle(inst, w["arme"].split(","), a.zeit, w["label"], w["pool_orakel"], w["pool_wirt"], w["orakel_pool"],
                 a.bnc_limit, quelle, a.fortsetzen, a.rauch_abbruch, stufe, modelle, a.hinweis)
-    if stufe in (5, 6, 7, 8, 9) and a.fortsetzen is None and a.netz13 is not None:
+    if stufe in (5, 6, 7, 8, 9, 10) and a.fortsetzen is None and a.netz13 is not None:
         m = json.loads((lauf / "meta.json").read_text(encoding="utf-8"))
         m["netz13"] = str(a.netz13.resolve().relative_to(SSLP))
         (lauf / "meta.json").write_text(json.dumps(m, indent=1), encoding="utf-8")

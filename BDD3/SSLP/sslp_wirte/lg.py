@@ -58,6 +58,7 @@ import numpy as np
 from .benders import Zustand
 from .cl import KonfigCL, _basis_mip, _schreiben, _separation
 from .daten import Instanz
+from .paper_stopp import PaperStopp
 
 
 @dataclass
@@ -73,6 +74,7 @@ class KonfigLG(KonfigCL):
     seed: int = 0                # Zufallsauswahl M2: Generator aus (seed, Instanzname, Iteration)
     mittel_modell: str = "gemeinsam"   # Startpunkt der λ̄-MILPs: "gemeinsam" (S0), "getrennt" (S1), "start" (S2)
     orakel: bool = False         # Schritt 4: Steigung λ* aus dem Orakel statt λ̄ (Uhr steht während der Suche)
+    paper_stopp: bool = False    # Wirt endet am Paper-Stand (`paper_stopp.PaperStopp`, |S|=200-Lauf 18.12.)
     orakel_pool: int = 8         # Prozesse für das Orakel (nur Ausführung, nicht Verfahren)
     orakel_budget: float = 120.0       # Zeitbudget je λ*-Suche in s (wie die Orakel-Labels)
     orakel_auswahl: str = "lambda_bar"  # "lambda_bar" (Schritt 4) oder "alle" (Schritt 4b: λ* für alle, Auswahl nach ĥ(λ*))
@@ -156,6 +158,7 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
     lp_schranke = ms.md.ObjVal
     schranken, schranken_zeit = [lp_schranke], [uhr()]
     verlauf = []
+    pstopp = PaperStopp(S, lp_schranke) if k.paper_stopp else None
 
     # inneres Modell mit voller Information (π = c, π0 = 1), wie C&L
     historie: list[list[list[float]]] = [[] for _ in range(S)]
@@ -333,6 +336,8 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
             with open(datei_verlauf, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(verlauf[-1]) + "\n")
             print(f"Iteration {it}: Zeit {verlauf[-1]['zeit']:.0f} s, LB {lb}", flush=True)
+        if pstopp is not None and pstopp.schritt(len(bearbeitet), lb) and abbruch is None:
+            abbruch = "paper"
         if abbruch is None and uhr() >= k.zeitlimit:
             abbruch = "zeit"
 

@@ -38,6 +38,7 @@ import numpy as np
 from sslp_wirte.benders import Zustand
 from sslp_wirte.cl import KonfigCL, _basis_mip, _schreiben, _separation
 from sslp_wirte.daten import Instanz
+from sslp_wirte.paper_stopp import PaperStopp
 from sslp_wirte.zentriert import zentrierte_separation
 
 
@@ -57,6 +58,7 @@ class KonfigR(KonfigCL):
     z_stern: float | None = None
     ziel_luecke: float | None = None
     wand_max: float | None = None
+    paper_stopp: bool = False    # Wirt endet am Paper-Stand (`sslp_wirte.paper_stopp`, |S|=200-Lauf 18.12.)
 
     def name(self) -> str:
         return (f"R_{'reih' if self.reihung else 'zykl'}_{self.suche}_b{self.beta:g}_e{self.eps:g}"
@@ -96,6 +98,7 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
     benders()
     lp_schranke = ms.md.ObjVal
     schranken, schranken_zeit = [lp_schranke], [uhr()]
+    pstopp = PaperStopp(S, lp_schranke) if k.paper_stopp else None
     verlauf = []
 
     # inneres Modell mit voller Information (π = c, π0 = 1), wie C&L und Lbb
@@ -257,6 +260,8 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
                              "verletzung", "cut"], zeilen=sep_zeilen,
                     orakel_spalten=["s", "lambda_stern", "h_stern", "milps", "zeit", "grund"],
                     orakel=orakel_zeilen)) + "\n")
+        if pstopp is not None and pstopp.schritt(len(bearbeitet), lb) and abbruch is None:
+            abbruch = "paper"
         if abbruch is None and uhr() >= k.zeitlimit:
             abbruch = "zeit"
         if abbruch is None and k.ziel_luecke is not None and k.z_stern is not None \
