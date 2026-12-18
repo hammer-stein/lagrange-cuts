@@ -101,7 +101,7 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
 
 ## Block 7: Schlussbericht
 
-- Beginn 05:29, Ende 05:40. `bauform schluss_bericht <O9> --orakel <OR>` Rückgabe 0 → `<O9>/ERGEBNIS_SCHLUSS.md`,
+- Beginn 05:29, Ende 05:34. `bauform schluss_bericht <O9> --orakel <OR>` Rückgabe 0 → `<O9>/ERGEBNIS_SCHLUSS.md`,
   `<O9>/ergebnis_schluss.json`.
 - Paper-Regel (Mittel der Saaten): U-B (C) / RLS 0,764 (22/24, p 0,000), / Lbb 0,889 (19/24, p 0,001); schlechteste
   Saat Saat 3 vorn gegen beide (0,778; 0,906), signifikant.

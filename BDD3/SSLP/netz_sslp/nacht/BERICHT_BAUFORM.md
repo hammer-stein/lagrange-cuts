@@ -151,7 +151,7 @@ Alle 12 Köpfe endeten mit „plateau“.
    - Die Prüfung „Nachmessung nicht gelöst“ meldet 9. Sie zählt diese Paare mit, obwohl bei ihnen keine Nachmessung
      gerechnet wurde.
 2. **Dauer:** Training (8 Runden à 13–14 min statt 6–7 min) und Orakel (4 h 06 min statt 1,5–2,5 h) liefen länger als
-   geschätzt. Gesamt 18:19–etwa 05:40.
+   geschätzt. Gesamt 17.12. 18:19 bis 18.12. 05:34.
 3. **Korrekturen an Paketdateien:** keine. Beim ersten Start von `koepfe` hat mein Startskript den Befehl falsch
    quotiert. Es öffnete sich nur eine Python-Konsole; nach etwa 30 s beendet und richtig gestartet.
 4. `cuts.npz` von `<O9>` sind alle 120 committet (zusammen 29 MB, unter 300 MB).
