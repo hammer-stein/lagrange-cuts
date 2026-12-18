@@ -14,7 +14,7 @@ Auftrag `netz_sslp/AUFTRAG_S200.md`, Paket f6ddd253.
 
 ## Block 1: Rauchtest
 
-- Beginn 13:51.
+- Beginn 13:51, Ende 16:39. **Bestanden.**
 - Online `gesamtzeit/laeufe/20261218-135144_s200_ub_rauch` (sslp1_20_100_200, A1, C1, RLS, Lbb, Wirt 120 s,
   B&C 120 s): 4/4 Rückgabe 0, jeder Ordner hat `bnc.jsonl` mit `paper`. Abbruch bei allen vier „zeit“ (120 s reichen
   bei |S| = 200 nicht bis zur Regel); B&C am Paper-Stand bei allen vier am Limit (Status 9).
@@ -26,3 +26,13 @@ Auftrag `netz_sslp/AUFTRAG_S200.md`, Paket f6ddd253.
   Limits, Kappe und Kandidaten unverändert; der Paper-Stand ist derselbe, den der Online-Lauf gelöst hat.
 - Orakel, zweiter Versuch `gesamtzeit/laeufe/20261218-135647_s200_orakel_rauch` ab 13:56: Die 4 Paper-Stände laufen mit
   vollem Limit 3.600 s (online bei 120 s ungelöst). Der Rauchtest dauert darum länger als die geplanten 10 min.
+- Orakel-Rauch fertig 16:38: Rückgaben ≠ 0: 0 von 8, Nachmessung fehlt: 0, Zeile „Paper-Stand zuerst“ vorhanden.
+  Paper-Stand bei A1 in 3.523 s gelöst (Orakel P2 → 2.769 s Nachmessung), bei C1, RLS, Lbb nicht in 3.600 s. „Nicht
+  gelöst: 4“ und die 240 s der übrigen Arme folgen aus der Rauch-Kappe 120 + 120 = 240 s; im Volllauf ist die Kappe
+  7.200 + 3.600 = 10.800 s ≥ jedem Paper-Wert.
+- Bericht `netz_sslp.s200_ub bericht` Rückgabe 0, `ERGEBNIS_S200.md` und `ergebnis_s200.json` im Rauchordner.
+- Rauchordner nicht committet. Korrekturen: 1 (siehe oben).
+
+## Block 2: Online-Lauf
+
+- Beginn 16:39, Lauf `gesamtzeit/laeufe/20261218-163912_s200_ub` (`<O10>`), Konsole `gesamtzeit/laeufe/konsole_s200_ub.log` (allein, eigenes Fenster, `--pool-wirt 60`, `GRB_LICENSE_FILE` vorher gesetzt).
