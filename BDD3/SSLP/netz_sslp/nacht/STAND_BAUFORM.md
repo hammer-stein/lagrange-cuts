@@ -66,3 +66,11 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
 - `schluss`: Arme des Schlusslaufs **UB_C1, UB_C2, UB_C3** (C ohne T3, Saaten 1–3) + RLS (cl) + Lbb (lg);
   `<L>/online/modelle_schluss.json`, `<L>/online/befehl_schluss.txt`.
 - Korrekturen: keine.
+
+## Block 5: Schlusslauf online gen301–324
+
+- Beginn 17.12. 23:09, Ende 18.12. 01:22 (allein, eigenes Fenster). **Bestanden.** Lauf
+  `gesamtzeit/laeufe/20261217-230904_schluss_O` (`<O9>`), Befehl aus `<L>/online/befehl_schluss.txt` mit `.venv-g10`.
+- Arme UB_C1, UB_C2, UB_C3, cl (RLS), lg (Lbb) × 24 Instanzen = 120 Jobs, alle Rückgabe 0; `cuts.npz` und `bnc_fertig`
+  in allen 120 Ordnern.
+- `cuts.npz` nicht committet (bleiben für Block 6 und 7). Korrekturen: keine.
