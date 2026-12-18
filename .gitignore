@@ -80,6 +80,8 @@
 !/BDD3/SSLP/netz_sslp/bauform.py
 !/BDD3/SSLP/netz_sslp/PLAN_BAUFORM.md
 !/BDD3/SSLP/netz_sslp/AUFTRAG_BAUFORM.md
+!/BDD3/SSLP/netz_sslp/AUFTRAG_SAAT3.md
+!/BDD3/SSLP/netz_sslp/saat3.py
 !/BDD3/SSLP/netz_sslp/nacht/
 /BDD3/SSLP/netz_sslp/nacht/**/*_rauch*/
 !/BDD3/SSLP/netz_sslp/nlrb_daten.py
