@@ -1,0 +1,149 @@
+﻿START 2026-12-18T10:29:34  GRB_LICENSE_FILE=C:\Users\ufvsr\Documents\gurobi.lic
+BEFEHL $G -m gesamtzeit.lauf alle --stufe 8 --netz13 netz_sslp/nacht/20261217-182012_BF --modelle-datei modelle_saat3.json --pool-wirt 60 --label bauform_S3
+C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\laeufe\20261218-102934_bauform_S3
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen201_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen202_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen202_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen202_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen202_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen202_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen202_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen203_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen203_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen203_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen204_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen203_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen203_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen203_20_100_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen204_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen204_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen204_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen204_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen204_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen205_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen205_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen205_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen205_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen205_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen206_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen205_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen206_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen206_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen206_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen206_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen206_30_70_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen207_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen207_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen207_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen207_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen207_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen207_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen208_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen208_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen208_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen208_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen208_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen208_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen209_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen209_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen209_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen209_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen209_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen209_40_50_50
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen210_50_40_50
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen210_50_40_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen210_50_40_50
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen210_50_40_50
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen210_50_40_50
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen210_50_40_50
+fertig reih_zent_b0.05_netz_UB_D3 gen208_40_50_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen211_50_40_50
+fertig reih_zent_b0.05_netz_UB_Aalt gen208_40_50_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen211_50_40_50
+fertig reih_zent_b0.05_netz_UB_C3T3 gen208_40_50_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen211_50_40_50
+fertig reih_zent_b0.05_netz_UB_A3 gen211_50_40_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen211_50_40_50
+fertig reih_zent_b0.05_netz_UB_Aalt gen206_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen211_50_40_50
+fertig reih_zent_b0.05_netz_UB_C3T3 gen206_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen211_50_40_50
+fertig reih_zent_b0.05_netz_UB_D3 gen205_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_A3 gen212_50_40_50
+fertig reih_zent_b0.05_netz_UB_Aalt gen205_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_B3 gen212_50_40_50
+fertig reih_zent_b0.05_netz_UB_C3 gen205_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_C3 gen212_50_40_50
+fertig reih_zent_b0.05_netz_UB_C3 gen206_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_D3 gen212_50_40_50
+fertig reih_zent_b0.05_netz_UB_A3 gen205_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_C3T3 gen212_50_40_50
+fertig reih_zent_b0.05_netz_UB_C3T3 gen205_30_70_50: R├╝ckgabe 0
+Start Wurzel reih_zent_b0.05_netz_UB_Aalt gen212_50_40_50
+fertig reih_zent_b0.05_netz_UB_C3 gen211_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen206_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen211_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen204_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen209_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen210_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen202_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen210_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen210_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen202_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen202_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen206_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen208_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen208_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen203_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen204_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen210_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen202_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen209_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen210_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen207_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen202_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen204_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen211_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen208_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen204_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen209_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen209_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen206_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen205_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen203_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen209_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen203_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen203_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen207_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen202_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen204_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen204_30_70_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen207_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen210_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen207_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen207_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen203_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen203_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen207_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen209_40_50_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen201_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen201_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen201_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen201_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen201_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen201_20_100_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen211_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen211_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_A3 gen212_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_B3 gen212_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_D3 gen212_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3 gen212_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_Aalt gen212_50_40_50: R├╝ckgabe 0
+fertig reih_zent_b0.05_netz_UB_C3T3 gen212_50_40_50: R├╝ckgabe 0
+Lauf fertig: C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\gesamtzeit\laeufe\20261218-102934_bauform_S3
+ENDE 2026-12-18T11:45:42 rc=0
