@@ -171,6 +171,13 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
                 if paper_zuerst:
                     pn = _paper_n(quelle / arm / n)
                     treffer = [s for s in st if s["n"] == pn]
+                    if not treffer and pn is not None:      # Wirt endete vor der Regel („zeit“): Endstand
+                        e = json.loads((quelle / arm / n / "ergebnis.json").read_text(encoding="utf-8"))["verlauf"]
+                        i = next((i for i, x in enumerate(e) if x["n_cuts"] == pn), None)
+                        if i is not None:
+                            treffer = [dict(n=pn, zeit=e[i]["zeit"], lb=e[i]["lb"], i=i, phase=len(st) + 1,
+                                            luecke=luecke(zs, e[i]["lb"]), ziele=["paper"])]
+                            st.append(treffer[0])
                     if len(treffer) != 1:
                         sys.exit(f"{arm}/{n}: Paper-Stand {pn} ist kein Phasenende")
                     treffer[0]["paper"] = True

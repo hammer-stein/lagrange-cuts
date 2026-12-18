@@ -11,3 +11,18 @@ Auftrag `netz_sslp/AUFTRAG_S200.md`, Paket f6ddd253.
 - S200 und z\*: 12 Paare ohne Fehler (sslp1_50_40_200 −289,57 … sslp3_20_100_200 −853,98).
 - Lizenz: `GRB_LICENSE_FILE` = `C:\Users\ufvsr\Documents\gurobi.lic`, vor jedem Start in der startenden Shell gesetzt.
 - Korrekturen: keine.
+
+## Block 1: Rauchtest
+
+- Beginn 13:51.
+- Online `gesamtzeit/laeufe/20261218-135144_s200_ub_rauch` (sslp1_20_100_200, A1, C1, RLS, Lbb, Wirt 120 s,
+  B&C 120 s): 4/4 Rückgabe 0, jeder Ordner hat `bnc.jsonl` mit `paper`. Abbruch bei allen vier „zeit“ (120 s reichen
+  bei |S| = 200 nicht bis zur Regel); B&C am Paper-Stand bei allen vier am Limit (Status 9).
+- Orakel, erster Versuch: Abbruch vor dem ersten Job mit „reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200: Paper-Stand
+  3662 ist kein Phasenende“. Endet der Wirt vor der Regel („zeit“), liegt der Paper-Stand am Endstand mitten in einer
+  Phase; `--paper-zuerst` verlangte ein Phasenende. Block 2 sieht „zeit“ ausdrücklich vor, Block 3 träfe es also auch.
+- **Korrektur 1** (`gesamtzeit/orakel_staende.py`, `alle`, Zweig `paper_zuerst`): Ist der Paper-Stand kein Phasenende,
+  wird er als zusätzlicher Kandidat aus dem Verlauf angehängt (Phase = letzte volle Phase + 1, Ziel `paper`). Regel,
+  Limits, Kappe und Kandidaten unverändert; der Paper-Stand ist derselbe, den der Online-Lauf gelöst hat.
+- Orakel, zweiter Versuch `gesamtzeit/laeufe/20261218-135647_s200_orakel_rauch` ab 13:56: Die 4 Paper-Stände laufen mit
+  vollem Limit 3.600 s (online bei 120 s ungelöst). Der Rauchtest dauert darum länger als die geplanten 10 min.
