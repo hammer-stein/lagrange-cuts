@@ -74,3 +74,27 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
 - Arme UB_C1, UB_C2, UB_C3, cl (RLS), lg (Lbb) × 24 Instanzen = 120 Jobs, alle Rückgabe 0; `cuts.npz` und `bnc_fertig`
   in allen 120 Ordnern.
 - `cuts.npz` nicht committet (bleiben für Block 6 und 7). Korrekturen: keine.
+
+## Block 6: Orakel frisch
+
+- Beginn 01:22, Ende 05:28 (allein, eigenes Fenster; länger als geschätzt). Lauf
+  `gesamtzeit/laeufe/20261218-012238_schluss_orakel` (`<OR>`), `--frisch --pool 60`. 6.618 Phasenenden offen vor Kappung.
+- **Prüfungen** (`<OR>/ERGEBNIS_ORAKEL.md`):
+  - Rückgaben ≠ 0: **0** von 2.101 ✓;
+  - Nachmessung fehlt: **0** ✓;
+  - Nachmessung nicht gelöst: **9** → laut Auftrag zu nennen (kein Halt).
+- **Die 9 Paare:** UB_C1 gen309; UB_C2 gen302, gen303, gen309; UB_C3 gen302, gen303, gen309; Lbb gen302, gen303.
+  RLS hat keins.
+  - Bei ihnen wurde **kein** Kandidat in der ersten Messung gelöst (alle B&C mit Status 9, Zeitlimit), auch der
+    Paper-Stand nicht. Darum gibt es keinen Orakel-Stand und keine Nachmessung; `ergebnisse` setzt T1 = T2 = Kappe 7.200 s
+    (zensiert).
+  - Ursache: Die Anfangskappe (1,5 × übernommener Wert aus `<O9>`) war zu knapp, weil das B&C im Orakel-Lauf auf diesen
+    schweren Instanzen deutlich langsamer lief als im Schlusslauf. Paper-Stand, B&C in `<O9>` → Limit im Orakel-Lauf
+    (nicht gelöst): UB_C1 gen309 230 → 733 s; UB_C2 gen302 207 → 585, gen303 214 → 590, gen309 321 → 813;
+    UB_C3 gen302 333 → 786, gen303 216 → 635, gen309 215 → 719; Lbb gen302 570 → 1.055, gen303 261 → 653 s.
+    Also mindestens 1,9–3,4-mal so lang.
+  - Nicht korrigiert: Kappe und `FRISCH_ABSTAND` sind Grenzen, ihre Änderung ist laut Auftrag nicht erlaubt.
+  - Folge: Die Orakel-SGM von UB_C2, UB_C3 (je 3 Instanzen) und Lbb (2) und UB_C1 (1) sind durch zensierte 7.200 s
+    nach oben verzerrt. Die Paper-Regel (Hauptmaß) ist davon nicht betroffen.
+- Orakel (Nachmessung, SGM): UB_C1 487 s, UB_C3 579, UB_C2 584, RLS 654, Lbb 708.
+- Korrekturen: keine.
