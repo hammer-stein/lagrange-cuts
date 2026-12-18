@@ -98,3 +98,15 @@ Auftrag `netz_sslp/AUFTRAG_BAUFORM.md`, Plan `netz_sslp/PLAN_BAUFORM.md`, Paket 
     nach oben verzerrt. Die Paper-Regel (Hauptmaß) ist davon nicht betroffen.
 - Orakel (Nachmessung, SGM): UB_C1 487 s, UB_C3 579, UB_C2 584, RLS 654, Lbb 708.
 - Korrekturen: keine.
+
+## Block 7: Schlussbericht
+
+- Beginn 05:29, Ende 05:40. `bauform schluss_bericht <O9> --orakel <OR>` Rückgabe 0 → `<O9>/ERGEBNIS_SCHLUSS.md`,
+  `<O9>/ergebnis_schluss.json`.
+- Paper-Regel (Mittel der Saaten): U-B (C) / RLS 0,764 (22/24, p 0,000), / Lbb 0,889 (19/24, p 0,001); schlechteste
+  Saat Saat 3 vorn gegen beide (0,778; 0,906), signifikant.
+- Orakel (Nachmessung, 9 Paare zensiert, siehe Block 6): / RLS 0,838, / Lbb 0,774; schlechteste Saat Saat 2 vorn gegen
+  beide (0,892; 0,824), signifikant.
+- `netz_sslp/nacht/BERICHT_BAUFORM.md` geschrieben.
+- Alle 120 `cuts.npz` von `<O9>` mit `git add -f` committet (29 MB).
+- Korrekturen: keine. **Paket abgeschlossen.**
