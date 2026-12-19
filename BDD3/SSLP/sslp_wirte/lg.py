@@ -158,7 +158,8 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
     lp_schranke = ms.md.ObjVal
     schranken, schranken_zeit = [lp_schranke], [uhr()]
     verlauf = []
-    pstopp = PaperStopp(S, lp_schranke) if k.paper_stopp else None
+    pstopp = PaperStopp(S, lp_schranke) if (k.paper_stopp or k.nachlauf is not None) else None
+    regel_zeit = None
 
     # inneres Modell mit voller Information (π = c, π0 = 1), wie C&L
     historie: list[list[list[float]]] = [[] for _ in range(S)]
@@ -337,7 +338,11 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                 fh.write(json.dumps(verlauf[-1]) + "\n")
             print(f"Iteration {it}: Zeit {verlauf[-1]['zeit']:.0f} s, LB {lb}", flush=True)
         if pstopp is not None and pstopp.schritt(len(bearbeitet), lb) and abbruch is None:
-            abbruch = "paper"
+            if k.paper_stopp:
+                abbruch = "paper"
+            else:                                # Nachlauf: Restbudget nach der Paper-Regel statt Stopp
+                regel_zeit = uhr()
+                k.zeitlimit = min(k.zeitlimit, regel_zeit + k.nachlauf)
         if abbruch is None and uhr() >= k.zeitlimit:
             abbruch = "zeit"
 
@@ -345,7 +350,7 @@ def lg_lag(inst: Instanz, konfig: KonfigLG, ausgabe: Path | None = None, zustand
                     lb=verlauf[-1]["lb"] if verlauf else lp_schranke, zeit=uhr(), wandzeit=time.time() - t0,
                     aufbauzeit=z.aufbauzeit,
                     runden=it, abbruch=abbruch, batches=dict(kappa=len(P[0]), tau=tau), verlauf=verlauf,
-                    schranken=schranken, schranken_zeit=schranken_zeit)
+                    schranken=schranken, schranken_zeit=schranken_zeit, regel_zeit=regel_zeit)
     if ausgabe is not None:
         _schreiben(ausgabe, ergebnis)
     return ergebnis

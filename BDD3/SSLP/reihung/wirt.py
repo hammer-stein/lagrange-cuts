@@ -98,7 +98,8 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
     benders()
     lp_schranke = ms.md.ObjVal
     schranken, schranken_zeit = [lp_schranke], [uhr()]
-    pstopp = PaperStopp(S, lp_schranke) if k.paper_stopp else None
+    pstopp = PaperStopp(S, lp_schranke) if (k.paper_stopp or k.nachlauf is not None) else None
+    regel_zeit = None
     verlauf = []
 
     # inneres Modell mit voller Information (π = c, π0 = 1), wie C&L und Lbb
@@ -261,7 +262,11 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
                     orakel_spalten=["s", "lambda_stern", "h_stern", "milps", "zeit", "grund"],
                     orakel=orakel_zeilen)) + "\n")
         if pstopp is not None and pstopp.schritt(len(bearbeitet), lb) and abbruch is None:
-            abbruch = "paper"
+            if k.paper_stopp:
+                abbruch = "paper"
+            else:                                # Nachlauf: Restbudget nach der Paper-Regel statt Stopp
+                regel_zeit = uhr()
+                k.zeitlimit = min(k.zeitlimit, regel_zeit + k.nachlauf)
         if abbruch is None and uhr() >= k.zeitlimit:
             abbruch = "zeit"
         if abbruch is None and k.ziel_luecke is not None and k.z_stern is not None \
@@ -273,7 +278,7 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
     ergebnis = dict(instanz=inst.name, wirt="Reihung", verfahren=k.name(), konfig=asdict(k), lp_schranke=lp_schranke,
                     lb=verlauf[-1]["lb"] if verlauf else lp_schranke, zeit=uhr(), wandzeit=time.time() - t0,
                     aufbauzeit=z.aufbauzeit, runden=it, abbruch=abbruch, batches=dict(kappa=kappa, tau=tau),
-                    verlauf=verlauf, schranken=schranken, schranken_zeit=schranken_zeit)
+                    verlauf=verlauf, schranken=schranken, schranken_zeit=schranken_zeit, regel_zeit=regel_zeit)
     if ausgabe is not None:
         _schreiben(ausgabe, ergebnis)
     return ergebnis

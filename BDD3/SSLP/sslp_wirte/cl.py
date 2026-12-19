@@ -65,6 +65,9 @@ class KonfigCL:
     basis_zeit: float | None = None  # Zeitlimit je Auswahl-MIP in s; None = wie Original (kein Limit), [K5]
     uhr_ohne_vorschlag: bool = False  # Uhr ohne die Zeit von `vorschlag`/`runde_start` (Orakel-Arm); nicht C&L
     vorschlag_modus: str = "start"    # "start" | "richtung" | "zentriert" (siehe Modulkopf); nicht C&L
+    # Orakel |S|=200 (19.12.): nach der Wechselregel (RLS: Frühabbruch-Kriterium, sonst Paper-Regel) noch so viele s
+    # weiter, dann Ende (Wirtslimit wird min(Wirtslimit, Uhr + nachlauf)); None = aus. Nicht C&L.
+    nachlauf: float | None = None
 
     def name(self) -> str:
         art = "RstrMIP" if self.mip else ("Rstr2" if self.newn else "Rstr1")
@@ -121,7 +124,7 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
         for xp, yp in e.pool:
             historie[s].append(list(map(float, xp)) + [yp])
 
-    neuer_cut, stopp, runde = True, False, 0
+    neuer_cut, stopp, runde, regel_zeit = True, False, 0, None
     while neuer_cut and uhr() < k.zeitlimit and not stopp:
         runde += 1
         tm = time.time()
@@ -214,13 +217,17 @@ def rstr_lag(inst: Instanz, konfig: KonfigCL, ausgabe: Path | None = None,
         schranken_zeit.append(uhr())
         if k.early and len(schranken) >= 6 and schranken[-1] - schranken[-6] < 0.01 * (schranken[-1] - schranken[0]):
             stopp = True
+        if (k.nachlauf is not None and regel_zeit is None and len(schranken) >= 6
+                and schranken[-1] - schranken[-6] < 0.01 * (schranken[-1] - schranken[0])):
+            regel_zeit = uhr()                   # Frühabbruch-Kriterium erreicht: Restbudget statt Stopp
+            k.zeitlimit = min(k.zeitlimit, regel_zeit + k.nachlauf)
         verlauf.append(dict(runde=runde, zeit=uhr(), lb=lb, cuts=cuts_runde, szenarien=geloest,
                             basis_mittel=groesse, n_cuts=z.n_cuts, n_unter=z.n_unter, **dict(zeiten)))
 
     ergebnis = dict(instanz=inst.name, wirt="C&L", verfahren=k.name(), konfig=asdict(k), lp_schranke=lp_schranke,
                     lb=verlauf[-1]["lb"] if verlauf else lp_schranke, zeit=uhr(),
                     aufbauzeit=z.aufbauzeit, runden=runde, abbruch=_abbruch(neuer_cut, stopp, uhr(), k),
-                    verlauf=verlauf, schranken=schranken, schranken_zeit=schranken_zeit)
+                    verlauf=verlauf, schranken=schranken, schranken_zeit=schranken_zeit, regel_zeit=regel_zeit)
     if ausgabe is not None:
         _schreiben(ausgabe, ergebnis)
     return ergebnis

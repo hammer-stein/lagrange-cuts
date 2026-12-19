@@ -135,8 +135,113 @@ def _paper_n(quelle_o: Path) -> int | None:
     return None if r is None else r["n"]
 
 
+def _staende_aus(erg: dict, arm: str, S: int, zs: float) -> tuple[list[dict], int]:
+    """Kandidaten (Phasenenden) eines Wirtslaufs ohne übernommene Messungen und der Paper-Stand (wie `lauf.staende`:
+    erstes Feuern der Paper-Regel, RLS Frühabbruch-Kriterium, sonst Endstand); der Paper-Stand wird markiert und, wenn
+    er kein Phasenende ist, angehängt."""
+    from gesamtzeit.lauf import paper_index
+    v, aus, gesehen = erg["verlauf"], [], set()
+    for k, q in enumerate(phasen(erg, arm, S)):
+        e = v[q["i"]]
+        if e["n_cuts"] in gesehen:
+            continue
+        gesehen.add(e["n_cuts"])
+        aus.append(dict(n=e["n_cuts"], zeit=e["zeit"], lb=e["lb"], i=q["i"], phase=k + 1, luecke=luecke(zs, e["lb"]),
+                        ziele=[f"P{k + 1}"]))
+    i = paper_index(erg, arm, S)
+    i = len(v) - 1 if i is None else i
+    pn = v[i]["n_cuts"]
+    t = [s for s in aus if s["n"] == pn]
+    if not t:
+        t = [dict(n=pn, zeit=v[i]["zeit"], lb=v[i]["lb"], i=i, phase=len(aus) + 1, luecke=luecke(zs, v[i]["lb"]),
+                  ziele=["paper"])]
+        aus.append(t[0])
+    t[0]["paper"] = True
+    return aus, pn
+
+
+def _nachlauf(lauf: Path, meta: dict, auftrag: dict, best: dict, eins, pool: int, env: dict, sperre, schreiben) -> dict:
+    """Orakel mit Wirts-Nachlauf (`--nachlauf`, Nutzerentscheid 19.12.2026, `netz_sslp/KONZEPT_S200_UB.md` Abschnitt 7):
+    1. Paper-Stand aus dem Online-Lauf zuerst lösen (volles Limit); 2. Wirt je Paar neu, ohne Stopp, aber nach der
+    Wechselregel nur noch so lange, wie das B&C am Paper-Stand dauerte (ungelöst: bis zum Wirtslimit), denn danach kann
+    kein späterer Stand die Paper-Gesamtzeit schlagen; 3. Kandidaten = alle Phasenenden des Nachlaufs (auch nach dem
+    Paper-Stand), Wirtszeiten aus dem Nachlauf. Die Messung am Paper-Stand gilt weiter, wenn der Nachlauf dort dieselben
+    Master-Zeilen hat (`gleich`); sonst wird sie beiseitegelegt (`vor_bnc_*`) und neu gerechnet."""
+    from sslp_wirte.daten import laden
+    quelle = SSLP / meta["quelle"]
+    zeitlimit = json.loads((quelle / "meta.json").read_text(encoding="utf-8"))["zeitlimit"]
+    reihe = [(arm, n) for n in meta["instanzen"] for arm in meta["arme"]]      # verschränkt je Instanz
+    offen = [(arm, n) for arm, n in reihe if not auftrag[arm, n].get("nachlauf")]
+    for k in reihe:
+        best.setdefault(k, meta["kappe"])
+    # 1. Paper-Stand aus dem Online-Lauf
+    with ThreadPoolExecutor(max(pool, 1)) as ex:
+        for f in [ex.submit(eins, arm, n, s["n"], s["zeit"], False, True) for arm, n in offen
+                  for s in auftrag[arm, n]["staende"] if s.get("paper")]:
+            f.result()
+
+    # 2. Wirts-Nachlauf
+    def wirt(arm: str, n: str) -> None:
+        o = lauf / arm / n
+        w = o / "wirt"
+        if (w / "ergebnis.json").exists() and cuts_ok(w):
+            return
+        sp = next(s for s in auftrag[arm, n]["staende"] if s.get("paper"))
+        r = _jsonl(o / f"bnc_{sp['n']}.jsonl")
+        budget = float(r[0]["zeit_bnc"]) if r and r[0].get("optimal") else float(zeitlimit)
+        qa = json.loads((quelle / arm / n / "auftrag.json").read_text(encoding="utf-8"))
+        k = dict(qa["konfig"])
+        k.pop("paper_stopp", None)
+        k["nachlauf"] = budget
+        if arm in ("cl", "cl_regel"):
+            k["early"] = False
+        qa.update(konfig=k, nachlauf_budget=budget)
+        w.mkdir(exist_ok=True)
+        (w / "auftrag.json").write_text(json.dumps(qa, indent=1), encoding="utf-8")
+        t0 = time.time()
+        with open(w / "stdout.log", "a", encoding="utf-8") as log:
+            rc = subprocess.call([sys.executable, "-m", "gesamtzeit.lauf", "wurzel", str(w)], cwd=SSLP, stdout=log,
+                                 stderr=subprocess.STDOUT, env=env)
+        with sperre:
+            meta["rueckgaben"][f"{arm}/{n}/wirt"] = rc
+            meta.setdefault("jobzeiten", {})[f"{arm}/{n}/wirt"] = [t0, time.time()]
+            schreiben()
+        print(f"fertig Nachlauf {arm}/{n}: Rückgabe {rc}, Budget {budget:.0f} s", flush=True)
+
+    with ThreadPoolExecutor(max(pool, 1)) as ex:
+        for f in [ex.submit(wirt, arm, n) for arm, n in offen]:
+            f.result()
+
+    # 3. Kandidaten aus dem Nachlauf
+    for arm, n in offen:
+        o, a = lauf / arm / n, auftrag[arm, n]
+        w = o / "wirt"
+        if not ((w / "ergebnis.json").exists() and cuts_ok(w)):
+            sys.exit(f"Nachlauf {arm}/{n} ohne Ergebnis (Rückgabe {meta['rueckgaben'].get(f'{arm}/{n}/wirt')})")
+        erg = json.loads((w / "ergebnis.json").read_text(encoding="utf-8"))
+        st, pn = _staende_aus(erg, arm, laden(n).S, a["zs"])
+        alt = next(s["n"] for s in a["staende"] if s.get("paper"))
+        gleich = alt == pn
+        if gleich:
+            with np.load(SSLP / a["quelle"] / "cuts.npz") as z1, np.load(w / "cuts.npz") as z2:
+                gleich = all(np.array_equal(z1[x][:pn], z2[x][:pn]) for x in ("s", "art", "a", "b", "rhs"))
+        if not gleich and (o / f"bnc_{alt}.jsonl").exists():
+            os.replace(o / f"bnc_{alt}.jsonl", o / f"vor_bnc_{alt}.jsonl")
+        neu = dict(a, quelle=w.relative_to(SSLP).as_posix(), staende=st, nachlauf=dict(
+            budget=json.loads((w / "auftrag.json").read_text(encoding="utf-8"))["nachlauf_budget"], paper_n_online=alt,
+            paper_n=pn, gleich=bool(gleich), regel_zeit=erg.get("regel_zeit"), wirt_ende=erg["zeit"],
+            abbruch=erg.get("abbruch"), quelle_online=a["quelle"]))
+        (o / "auftrag.json").write_text(json.dumps(neu, indent=1, default=float), encoding="utf-8")
+        auftrag[arm, n] = neu
+    with sperre:
+        meta["nachlauf_gleich"] = sum(bool(auftrag[k]["nachlauf"]["gleich"]) for k in reihe)
+        schreiben()
+    return auftrag
+
+
 def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, instanzen: list[str] | None, pool: int,
-         label: str, fortsetzen: Path | None, frisch: bool = False, paper_zuerst: bool = False) -> Path:
+         label: str, fortsetzen: Path | None, frisch: bool = False, paper_zuerst: bool = False,
+         nachlauf: bool = False) -> Path:
     import gurobipy
     jetzt = dt.datetime.now().astimezone()
     if fortsetzen is not None:
@@ -161,9 +266,11 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
                     s_lauf=s_lauf.resolve().relative_to(SSLP).as_posix() if s_lauf else None, arme=arme,
                     instanzen=instanzen, kappe=kappe, bnc_max=BNC_MAX, pool=pool, rechner=platform.platform(),
                     gurobi=".".join(map(str, gurobipy.gurobi.version())), rueckgaben={}, frisch=frisch,
-                    paper_zuerst=paper_zuerst)
+                    paper_zuerst=paper_zuerst, nachlauf=nachlauf)
         if paper_zuerst and (frisch or s_lauf):
             sys.exit("--paper-zuerst ersetzt --frisch und --s")
+        if nachlauf and not paper_zuerst:
+            sys.exit("--nachlauf braucht --paper-zuerst")
         for arm in arme:
             for n in instanzen:
                 zs = zstern_quelle(quelle, arme, n)
@@ -210,30 +317,6 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
 
     threading.Thread(target=lastprobe, daemon=True).start()
 
-    auftrag = {(arm, n): json.loads((lauf / arm / n / "auftrag.json").read_text(encoding="utf-8"))
-               for arm in meta["arme"] for n in meta["instanzen"]}
-    best: dict = {}
-    jobs = []
-    pz = bool(meta.get("paper_zuerst"))
-    for (arm, n), a in auftrag.items():
-        o = lauf / arm / n
-        t = [(_T1(o, s), s) for s in a["staende"]]
-        ok = [(x, s) for x, s in t if x is not None]
-        b = min(ok, key=lambda q: q[0]) if ok else (meta["kappe"], None)
-        kb = [(s["T_bekannt"], s) for s in a["staende"] if s.get("T_bekannt") is not None]
-        if kb:                                              # frisch: übernommene Werte nur als Kappe mit Abstand
-            x, s = min(kb, key=lambda q: q[0])
-            if FRISCH_ABSTAND * x < b[0]:
-                b = (FRISCH_ABSTAND * x, s if b[1] is None else b[1])
-        best[arm, n] = b[0]
-        bp = b[1]["phase"] if b[1] else 0
-        if meta.get("paper_zuerst"):                         # Nachbarn des Paper-Stands zuerst
-            bp = next(s["phase"] for s in a["staende"] if s.get("paper"))
-        offen = [s for x, s in t if "T1" not in s and not (o / f"bnc_{s['n']}.jsonl").exists()]
-        offen.sort(key=lambda s: abs(s["phase"] - bp))
-        jobs += [(r, arm, n, s["n"], s["zeit"]) for r, s in enumerate(offen)]
-    jobs.sort(key=lambda j: (j[0], j[2], j[1]))            # Rang zuerst, dann Instanz, Arm (verschränkt)
-
     def eins(arm: str, n: str, nz: int, w: float, nach: bool = False, voll: bool = False) -> None:
         o = lauf / arm / n
         f = o / (f"nach_{nz}.jsonl" if nach else f"bnc_{nz}.jsonl")
@@ -259,6 +342,33 @@ def alle(quelle: Path | None, s_lauf: Path | None, arme: list[str] | None, insta
                 best[arm, n] = min(best[arm, n], w + r[0]["zeit_bnc"])
             schreiben()
         print(f"fertig {schl}: Rückgabe {rc}, Limit {lim:.0f} s", flush=True)
+
+    auftrag = {(arm, n): json.loads((lauf / arm / n / "auftrag.json").read_text(encoding="utf-8"))
+               for arm in meta["arme"] for n in meta["instanzen"]}
+    best: dict = {}
+    jobs = []
+    pz = bool(meta.get("paper_zuerst"))
+    if meta.get("nachlauf"):
+        auftrag = _nachlauf(lauf, meta, auftrag, best, eins, pool, env, sperre, schreiben)
+    for (arm, n), a in auftrag.items():
+        o = lauf / arm / n
+        t = [(_T1(o, s), s) for s in a["staende"]]
+        ok = [(x, s) for x, s in t if x is not None]
+        b = min(ok, key=lambda q: q[0]) if ok else (meta["kappe"], None)
+        kb = [(s["T_bekannt"], s) for s in a["staende"] if s.get("T_bekannt") is not None]
+        if kb:                                              # frisch: übernommene Werte nur als Kappe mit Abstand
+            x, s = min(kb, key=lambda q: q[0])
+            if FRISCH_ABSTAND * x < b[0]:
+                b = (FRISCH_ABSTAND * x, s if b[1] is None else b[1])
+        best[arm, n] = b[0]
+        bp = b[1]["phase"] if b[1] else 0
+        if meta.get("paper_zuerst"):                         # Nachbarn des Paper-Stands zuerst
+            bp = next(s["phase"] for s in a["staende"] if s.get("paper"))
+        offen = [s for x, s in t if "T1" not in s and not (o / f"bnc_{s['n']}.jsonl").exists()]
+        offen.sort(key=lambda s: abs(s["phase"] - bp))
+        jobs += [(r, arm, n, s["n"], s["zeit"]) for r, s in enumerate(offen)]
+    jobs.sort(key=lambda j: (j[0], j[2], j[1]))            # Rang zuerst, dann Instanz, Arm (verschränkt)
+
 
     if pz:
         # 1. Paper-Stand jedes Paars in diesem Lauf, volles Limit; sein Wert ist die Kappe für alle übrigen Kandidaten
@@ -461,6 +571,9 @@ def main():
     p.add_argument("--frisch", action="store_true", help="übernommene Messungen nur als Kappe (alle neu rechnen)")
     p.add_argument("--paper-zuerst", action="store_true",
                    help="Paper-Stand zuerst in diesem Lauf lösen, sein Wert ist die Kappe (|S|=200-Lauf)")
+    p.add_argument("--nachlauf", action="store_true",
+                   help="mit --paper-zuerst: Wirt je Paar neu, nach der Wechselregel noch B&C-Zeit am Paper-Stand weiter; "
+                        "Kandidaten auch nach dem Paper-Stand (|S|=200-Lauf, 19.12.)")
     p = sub.add_parser("job")
     p.add_argument("ordner", type=Path)
     p.add_argument("--n", type=int, required=True)
@@ -473,7 +586,7 @@ def main():
         if a.fortsetzen is None and a.quelle is None:
             sys.exit("Quelle oder --fortsetzen angeben")
         alle(a.quelle, a.s, a.arme.split(",") if a.arme else None, a.instanzen.split(",") if a.instanzen else None,
-             a.pool, a.label, a.fortsetzen, a.frisch, a.paper_zuerst)
+             a.pool, a.label, a.fortsetzen, a.frisch, a.paper_zuerst, a.nachlauf)
     elif a.cmd == "job":
         job(a.ordner, a.n, a.limit, a.nach)
     else:

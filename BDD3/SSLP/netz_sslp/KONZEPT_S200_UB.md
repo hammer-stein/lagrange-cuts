@@ -185,10 +185,34 @@ Mit dem Wirtslimit 3.600 s statt 7.200 s wird es online etwa 1 h kürzer, mit de
      Orakel-Wechselregel.
    - Gerechnet wird nichts, was die Kappe überschreitet: Kappe = Paper-Wert im Orakel-Lauf. Ein Kandidat mit Wirtszeit
      w bekommt höchstens das Limit Kappe − w, und mit jedem besseren Stand sinkt die Kappe.
-   - Weil der Wirt online am Paper-Stand stoppt, gibt es nur Kandidaten bis zum Paper-Stand.
+   - ~~Weil der Wirt online am Paper-Stand stoppt, gibt es nur Kandidaten bis zum Paper-Stand.~~ Geändert am 19.12.,
+     siehe Entscheid 6.
    - Neu: der Schalter `--paper-zuerst` in `gesamtzeit/orakel_staende.py`. Er ersetzt für diesen Lauf `--frisch` und
      `FRISCH_ABSTAND`.
 5. **Paket:** nur bauen und prüfen, Push erst auf das Wort des Nutzers.
+6. **Orakel mit Wirts-Nachlauf (19.12., nach Block 2):**
+   - Anlass: Block 2 zeigt, dass alle 13 zensierten Zeiten auf sslp1/2_40_50 liegen. U-B und Lbb wechseln dort laut
+     Paper-Regel bei 1,5–3 % Lücke, das B&C schafft es nicht in 3.600 s. Ein späterer Stand mit kleinerer Lücke könnte
+     helfen, doch das Orakel hatte bisher nur Kandidaten bis zum Paper-Stand.
+   - Gemeint war mit „nichts über der Kappe“ nur: nichts rechnen, was grundsätzlich nicht mehr besser werden kann. Das
+     gilt für den Wirt genauso wie fürs B&C. Ein Stand mit Wirtszeit w kann die beste bekannte Gesamtzeit T_best nur
+     schlagen, wenn w < T_best. Der Wirt darf also nach der Wechselregel nur noch so lange laufen, wie das B&C am
+     Paper-Stand gedauert hat (Paper-Stand ungelöst: bis zum Wirtslimit 7.200 s).
+   - Ablauf (`orakel_staende --paper-zuerst --nachlauf`):
+     1. Paper-Stand aus den `cuts.npz` von Block 2 lösen, volles Limit 3.600 s.
+     2. Wirt je Paar neu rechnen, gleiche Konfiguration wie Block 2, aber ohne Stopp: Nach der Paper-Regel (RLS: nach
+        seinem Frühabbruch-Kriterium) bekommt er noch die B&C-Zeit aus Schritt 1 als Restbudget. Neuer Schalter
+        `nachlauf` in `KonfigCL` (gilt für RLS, Lbb und NLrb), standardmäßig aus.
+     3. Kandidaten = alle Phasenenden des Nachlaufs, auch die nach dem Paper-Stand. Limit je Kandidat T_best − w,
+        T_best sinkt mit jedem besseren Stand. Wirtszeiten aus dem Nachlauf, B&C aus dem Orakel-Lauf.
+     4. Nachmessung des gewählten Stands wie bisher.
+   - Der Verlauf des Nachlaufs bis zum Paper-Stand ist bitgleich mit Block 2 (gleiche Master-Zeilen, geprüft je Paar,
+     `nachlauf.gleich`). Sonst wird die Messung aus Schritt 1 beiseitegelegt (`vor_bnc_*`) und neu gerechnet.
+   - Fortsetzen genau ab dem Stopp in Block 2 geht nicht: gesichert sind nur die Master-Zeilen, nicht der Zustand des
+     Wirts. Deshalb wird die Wurzel wiederholt.
+   - Hauptmaß bleibt Block 2 (Paper-Regel, Stopp am Paper-Stand), unverändert.
+   - Dauer: etwa 6–9 h statt 3–6 h (Wurzel bis zum Paper-Stand im Median 2.600–2.900 s bei U-B und Lbb, 4.700 s bei
+     RLS; Restbudget im Median 20–90 s, auf den 6 ungelösten Paaren bis 7.200 s).
 
 ## 8. Rauchtest |S| = 200 auf dem Mac (18.12.)
 
@@ -213,6 +237,16 @@ und A_alt (`modelle_saat3.json`), Wirt 180 s, B&C 120 s.
   Es gab keine Kandidaten nach dem Paper-Stand.
 - Der Stopp feuert auf allen 252 vorhandenen Verläufen (Schlusslauf, Bauform-Lauf, |S| = 200 vom 14.12.) genau dort, wo
   `paper_index` hinterher wechseln würde.
+
+**Orakel mit Wirts-Nachlauf (Mac, 19.12., `gen301_20_100_50`, A1, C1, RLS, Lbb):**
+- Kette `orakel_staende --paper-zuerst --nachlauf` auf dem Rauchlauf von oben (`20261219-142251_s200_orakel_nachlauf_rauch`):
+  Rückgaben 50/50 gleich 0, `nachlauf_gleich` 4/4, Orakel ≤ Paper (0,30–0,63). Das B&C am Paper-Stand dauerte hier
+  unter 1 s, darum rechnete kein Wirt über den Paper-Stand hinaus.
+- Darum zusätzlich der Wirt allein mit festem Restbudget 60 s:
+  - Lbb: Regel bei 288 s, Ende 348 s, 3 Phasenenden nach dem Paper-Stand (309, 330, 340 s).
+  - RLS: Frühabbruch-Kriterium bei 277 s, Ende 337 s, 2 Phasenenden danach.
+  - U-B A1 endete schon vor der Regel („kein_cut“), es gab nichts zu verlängern.
+  - In allen drei Fällen sind die Master-Zeilen bis zum Paper-Stand gleich denen des Online-Laufs.
 
 ## 9. Paket (gebaut und geprüft, nicht gepusht)
 

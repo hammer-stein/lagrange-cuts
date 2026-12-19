@@ -98,18 +98,28 @@ Selbstkorrektur nur im Abschnitt „Start“ von `gesamtzeit/lauf.py`, in `netz_
      nennen (sie steht auch im Bericht).
 3. Commit und Push (ohne `cuts.npz`).
 
-## Block 3: Orakel, nur Saat 1 (allein, etwa 3–6 h)
+## Block 3: Orakel mit Wirts-Nachlauf, nur Saat 1 (allein, etwa 6–9 h)
+
+Neu seit 19.12. (`KONZEPT_S200_UB.md` Abschnitt 7, Entscheid 6): Der Wirt wird je Paar neu gerechnet und läuft nach der
+Wechselregel noch so lange, wie das B&C am Paper-Stand dauerte. Kandidaten gibt es dadurch auch nach dem Paper-Stand.
+Vorher pullen (`git -c http.version=HTTP/1.1 pull`).
 
 Selbstkorrektur nur in `gesamtzeit/orakel_staende.py`.
 
 1. Im eigenen Fenster starten:
-   `$G -m gesamtzeit.orakel_staende alle <O10> --paper-zuerst --arme reih_zent_b0.05_netz_UB_A1,reih_zent_b0.05_netz_UB_C1,cl,lg --pool 60 --label s200_orakel`
+   `$G -m gesamtzeit.orakel_staende alle <O10> --paper-zuerst --nachlauf --arme reih_zent_b0.05_netz_UB_A1,reih_zent_b0.05_netz_UB_C1,cl,lg --pool 60 --label s200_orakel`
    - Unten heißt dieser Lauf `<OR>`.
-2. **Prüfungen** (`<OR>\ERGEBNIS_ORAKEL.md`, Abschnitt „Prüfungen“):
-   - Rückgaben ≠ 0: 0;
+   - Ablauf im Log: zuerst 48 Paper-Stände („fertig …“), dann 48 Nachläufe („fertig Nachlauf …“), dann die Kandidaten
+     und die Nachmessung.
+   - Nach Abbruch fortsetzen mit `--fortsetzen <OR>`; fertige Nachläufe (`<OR>\<arm>\<inst>\wirt\cuts.npz`) werden
+     nicht neu gerechnet.
+2. **Prüfungen** (`<OR>\ERGEBNIS_ORAKEL.md`, Abschnitt „Prüfungen“, und `<OR>\meta.json`):
+   - Rückgaben ≠ 0: 0, auch für die Nachläufe (Schlüssel `…/wirt`);
+   - `nachlauf_gleich` in `meta.json`: soll 48 sein (Nachlauf bis zum Paper-Stand gleich Block 2). Weniger: Anzahl und
+     Paare nennen, kein Halt;
    - Nachmessung fehlt: 0;
    - Nachmessung nicht gelöst und Paper-Stand nicht gelöst: Anzahl nennen (kein Halt).
-3. Commit und Push.
+3. Commit und Push (ohne `cuts.npz` der Nachläufe; Größe nennen).
 
 ## Block 4: Bericht (etwa 0,5 h)
 
