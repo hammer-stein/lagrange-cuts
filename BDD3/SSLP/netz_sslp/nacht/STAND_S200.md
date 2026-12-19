@@ -54,3 +54,10 @@ Auftrag `netz_sslp/AUFTRAG_S200.md`, Paket f6ddd253.
   RLS endet an seinem Frühabbruch, auf sslp2_50_40_200 am Wirtslimit 7.200 s („zeit“).
 - `cuts.npz` zusammen 48 MB, nicht committet (bleiben liegen). Korrekturen: keine.
 - Geprüft und committet am 19.12. 13:15; Block 3 noch nicht gestartet.
+
+## Block 3: Orakel mit Wirts-Nachlauf, nur Saat 1
+
+- Überarbeiteter Block 3 gepullt (7b4afa05, `--nachlauf`); Korrektur 1 aus Block 1 ist im neuen Code erhalten.
+- Beginn 19.12. 21:19 (allein, eigenes Fenster, `--pool 60`, `GRB_LICENSE_FILE` vorher gesetzt; vorher keine
+  python.exe, 252 GB frei). Lauf `gesamtzeit/laeufe/20261219-211952_s200_orakel` (`<OR>`), Konsole
+  `gesamtzeit/laeufe/konsole_s200_orakel.log`. Erste Paper-Stände nach weniger als 1 min mit Rückgabe 0 fertig.
