@@ -1,0 +1,22 @@
+{
+ "instanz": "sslp3_40_50_200",
+ "arm": "reih_zent_b0.05_netz_UB_C3",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  "paper"
+ ],
+ "konfig": {
+  "zeitlimit": 7200.0,
+  "reihung": true,
+  "suche": "zentriert",
+  "beta": 0.05,
+  "orakel_sigma": 0.0,
+  "wand_max": 43200.0,
+  "vorschlag_uhr": true,
+  "paper_stopp": true
+ },
+ "modell": "netz_sslp/nacht/20261217-182012_BF/online/UB_C3.npz",
+ "netz_art": "szen0",
+ "start_modell": null,
+ "leiter": false
+}

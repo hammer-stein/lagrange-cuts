@@ -36,3 +36,21 @@ Auftrag `netz_sslp/AUFTRAG_S200.md`, Paket f6ddd253.
 ## Block 2: Online-Lauf
 
 - Beginn 16:39, Lauf `gesamtzeit/laeufe/20261218-163912_s200_ub` (`<O10>`), Konsole `gesamtzeit/laeufe/konsole_s200_ub.log` (allein, eigenes Fenster, `--pool-wirt 60`, `GRB_LICENSE_FILE` vorher gesetzt).
+- Ende 18.12. 19:02 (`meta.json` „ende“). **Bestanden.**
+- 96/96 Rückgaben 0 (`meta.json`, „rueckgaben“); `cuts.npz` und `bnc_fertig` in allen 96 Arm-/Instanzordnern.
+- Abbruch des Wirts (`ergebnis.json`, „abbruch“):
+
+  | Arm | paper | kein_cut | zeit | frueh |
+  |---|--:|--:|--:|--:|
+  | UB_A1 | 11 | 1 | 0 | – |
+  | UB_A2 | 12 | 0 | 0 | – |
+  | UB_A3 | 12 | 0 | 0 | – |
+  | UB_C1 | 11 | 1 | 0 | – |
+  | UB_C2 | 11 | 1 | 0 | – |
+  | UB_C3 | 12 | 0 | 0 | – |
+  | Lbb | 11 | 1 | 0 | – |
+  | RLS | – | – | 1 | 11 |
+
+  RLS endet an seinem Frühabbruch, auf sslp2_50_40_200 am Wirtslimit 7.200 s („zeit“).
+- `cuts.npz` zusammen 48 MB, nicht committet (bleiben liegen). Korrekturen: keine.
+- Geprüft und committet am 19.12. 13:15; Block 3 noch nicht gestartet.

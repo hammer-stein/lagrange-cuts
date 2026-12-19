@@ -1,0 +1,13 @@
+{
+ "instanz": "sslp3_40_50_200",
+ "arm": "cl",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  "paper"
+ ],
+ "konfig": {
+  "early": true,
+  "zeitlimit": 7200.0
+ },
+ "leiter": false
+}
