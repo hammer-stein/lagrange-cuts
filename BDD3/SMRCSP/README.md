@@ -1,0 +1,128 @@
+# SMRCSP – Vorprüfung V1–V3 (ab 18.12.2026)
+
+Gehört zu `today/smrcsp-pruefung.md` und `today/plan-nlrb-neue-probleme.md` (Teil B). Frage: Ist Lagrange auf
+SMRCSP Stand der Technik, also besser als Benders mit Integer-L-Shaped **und** als Gurobi auf der erweiterten Form?
+
+## Inhalt
+
+| Datei | Inhalt |
+|---|---|
+| `smrcsp/daten.py` | Instanz und Generator nach Deng & Xie (arXiv 2411.01229 v2, Abschnitt 5.1), Annahmen in `ANNAHMEN` |
+| `smrcsp/cl_klasse.py` | SMRCSP als Problemklasse im **Originalcode von Chen & Luedtke** (`BDD3/SSLP/daten/chen_luedtke/master.py`, unverändert), gebaut wie `sslpMaster.py` |
+| `smrcsp/ef.py` | erweiterte Form mit Gurobi |
+| `smrcsp/auftrag.py` | ein Auftrag (`lbc`, `bbc`, `ef`) im eigenen Ordner, Ergebnis in `ergebnis.json` |
+| `smrcsp/lauf.py` | Suite anlegen, verschränkt parallel ausführen, `ERGEBNIS.md` |
+| `smrcsp/dx.py` | Nachbau der Arme **L, B, SB, R von Deng & Xie** (Abschnitte 3 und 5.1): Kelley-Wurzel, Lazy-Callback, Stren-LP; offene Lesarten als Schalter (`Lesart`) |
+| `smrcsp/r1.py` | Lauf R1: Lesarten (muster, muster_m, stern, stern_m) × Arme auf den Klassen mit \|J\| = 5, K-Schätzung über die EF, Auswertung nach der vorab festgelegten Regel (`R1.md`, `r1.json`) |
+| `smrcsp/paket.py` | **WS08-Gesamtpaket Teil 1** (S0 Bestand, S1a K-Wahl, S1b Arme auf Tab. 2, S1G Größenwahl und Gate, S2 Eichung RLS): Aufträge, Regeln, Urteile, Stand und Protokoll (`PAKET_PLAN.md`, `AUFTRAG_PAKET.md`) |
+| `tests/test_paket.py` | jede Zeile der Entscheidungstabellen des Pakets auf künstlichen Ergebnissen |
+| `tests/test_dx.py` | R0: Stren-LP an Beispiel 3.5 exakt, Gültigkeit aller L-, B-, SB- und R-Cuts in 8 Lesarten auf 3 Kleininstanzen, Optimum aller Arme = EF |
+| `tests/test_klein.py` | Gültigkeit aller Masterzeilen nach RstrMIP (alle zulässigen x aufgezählt, z im ungünstigsten Fall) und gleiches Optimum von LBC, BBC und erweiterter Form |
+
+Umgebung: `../SSLP/.venv-g10` (Gurobi 10.0.3), wie alle C&L-Läufe auf SSLP.
+
+```bash
+cd BDD3/SMRCSP
+../SSLP/.venv-g10/bin/python -m pytest -q
+../SSLP/.venv-g10/bin/python -m smrcsp.lauf --klassen 7,5,10,10 7,5,10,100 7,10,10,10 7,10,10,100 \
+    --saaten 1 2 --verfahren lbc bbc ef --zeit 3600 --parallel 4 --label v2v3
+../SSLP/.venv-g10/bin/python -m smrcsp.lauf --auswerten ergebnisse/<suite>
+# R1 (Nachbau Deng & Xie): Suite anlegen, starten, auswerten
+../SSLP/.venv-g10/bin/python -m smrcsp.r1 anlegen --zeit 600
+../SSLP/.venv-g10/bin/python -m smrcsp.r1 starten ergebnisse/<suite> --parallel 4
+../SSLP/.venv-g10/bin/python -m smrcsp.r1 auswerten ergebnisse/<suite>
+# Pausieren: nur den Steuerprozess (smrcsp.r1 starten / smrcsp.lauf) beenden, laufende Aufträge laufen zu Ende;
+# fortsetzen überspringt fertige Aufträge (status ok und ergebnis.json)
+../SSLP/.venv-g10/bin/python -m smrcsp.r1 starten ergebnisse/<suite> --parallel 4 --fortsetzen
+../SSLP/.venv-g10/bin/python -m smrcsp.lauf --fortsetzen ergebnisse/<suite> --parallel 4
+```
+
+## Verfahren
+
+| Kurzname | Inhalt | Bezug |
+|---|---|---|
+| `lbc` | RLS: RstrMIP (δ = 0,5, K = 10, Frühabbruch), dann Branch-and-Cut; Parameter wie LBC in C&L Tab. 2 | Hauptbezug (fest etabliert) |
+| `bbc` | Benders (Level-Methode) + Integer-L-Shaped im Branch-and-Cut, wie BBC bei C&L | entspricht B bei Deng & Xie |
+| `ef` | erweiterte Form, Gurobi-Standard | Kontext außerhalb der Lagrange-Familie |
+
+Gemeinsam: ein Thread (`gurobi.env`), Gurobi-Standard-MIPGap 1e-4 (= 0,01 % wie bei Deng & Xie), Zeitgrenze je
+Auftrag. Die Lücke in `ERGEBNIS.md` ist wie bei Deng & Xie (UB − LB)/|LB|.
+
+## Festlegungen
+
+1. **Originalcode unverändert.** `cl_klasse.SMRCSPinst` liefert nur die problemabhängigen Teile (Unterprobleme,
+   Benders-LP, Rekurs, B&C); RstrMIP und Level-Methode kommen aus `master.py`.
+2. **Erste Stufe = (x, z).** z (Erweiterung in 1..T0) geht nicht in die zweite Stufe ein, steht aber mit den
+   Nebenbedingungen der ersten Stufe in jeder Kopie (Zuordnung je Job, Kapazität in 1..T0).
+3. **Integer-L-Shaped** nur über x, mit Q_s-Untergrenze Σ_b a_b^s·(T0 + p_b) (frühester Start, keine Erweiterung).
+4. **Daten in float64** (im SSLP-Leser von C&L float32); damit rechnet das Original auch unter NumPy 2 in float64.
+5. **Annahmen zum Generator** (Deng & Xie schweigen): K = 3 Ressourcenklassen, ρ je Klasse k gezogen,
+   T0 = ⌈0,25·T⌉, R_k ungerundet. K wird ersetzt, sobald Keller & Bayraksan (IIE Trans. 2010) vorliegt.
+
+## Prüfungen (18.12.2026)
+
+- `pytest`: 2 Tests bestanden (Instanz 3/3/6/4, K = 2): alle Masterzeilen gültig; Optimum LBC = BBC = EF = 75,5.
+- Rauchtest `ergebnisse/20261218-114913_rauchtest` (Klasse 5/5/10/10, Saat 1, 120 s, je 1 Thread, 3 parallel):
+  alle drei mit Optimum 224,5; **EF 0,2 s**, LBC 2,0 s, BBC 15,2 s (2.945 Knoten). Erstes Zeichen dafür, dass die
+  erweiterte Form auf diesen Größen sehr schnell ist (bei Deng & Xie fehlt dieser Vergleich).
+
+## Nachbau Deng & Xie: R0 (18.12.2026)
+
+Plan und Herleitung: `today/plan-smrcsp-dx-rls-nlrb.md`, Abschnitt 1. Vorzeichen im Paper zweimal verdruckt
+(π̂ = (Q − L)χ, −χρ im Stren-LP, Dominanz diag(χ)η ≤ 0); unser Stren-LP trifft Beispiel 3.5 exakt.
+
+`pytest tests/test_dx.py`: 39 Tests bestanden (Gültigkeit 4.032 Cuts je Lesart auf der größten Kleininstanz, keine
+Verletzung; Optimum aller Arme in Single- und Multi-Cut = EF).
+
+Rauchklasse 5/5/10/10, Saat 1, K = 3 (Optimum 224,5), Single-Cut, 1 Thread, Zeit in s / Knoten, 120 s Grenze:
+
+| Lesart | L | B | SB | R |
+|---|---|---|---|---|
+| wörtlich: Cuts über (x, z), L analytisch | > 120 (Lücke 133 %) | > 120 | 46,2 / 1.375 | > 120 |
+| Cuts über x | 5,9 / 2.326 | 9,4 / 2.237 | 21,5 / 553 | 15,2 / 2.238 (jedes Stren-LP mit Box) |
+| x, feste Variablen raus | | | | 11,8 / 2.194 |
+| x, feste raus, Zielschnitt | | | | 11,0 / 1.631 |
+| x, feste raus, Zielschnitt, **L = L\* für alle** | 2,2 / 548 | 3,6 / 548 | 22,4 / 558 | 4,6 / 531 |
+| x, feste raus, Zielschnitt, **L\* nur für R** („Muster D&X“) | 5,9 / 2.326 | 9,4 / 2.237 | 21,5 / 553 | 4,9 / 531 |
+| Deng & Xie Tab. 2, 5/5/10/10 (deren Instanz) | 5,7 / 1.570 | 7,0 / 1.794 | 8,4 / 422 | 3,7 / 428 |
+
+Befunde:
+1. **Cuts über (x, z) sind nicht lebensfähig.** Q_s hängt nicht von z ab, der Master weicht über z aus (tausende
+   MIPSOL mit gleichem x). Deng & Xie haben ihr L in 5,7 s gelöst, also über x geschnitten.
+2. **Feste Variablen:** Ein Job mit p_j = T hat nur einen Start, X ist dann nicht volldimensional und das Stren-LP
+   immer unbeschränkt (Strahl auf genau dieser Variablen). Nach Abschnitt 3.4 hilft dann die Box; die Fußnote zu
+   Strategie 1 (η im Nullraum der affinen Hülle) entspricht `feste=True`.
+3. **Big-M macht das Rekurs-LP schwach:** Q_LP(x̂) ≈ 55 gegen Q(x̂) ≈ 250, analytisches L ≈ 36, L\* = min_x Q_s ≈
+   211–224. Mit L = L\* bringt das Stren-LP **nichts** über den L-Shaped-Cut hinaus (0 von 1.008 Cuts strikt
+   stärker); der Gewinn von R kommt dann ganz aus L\* (Zielschnitt und Masterschranke θ_s ≥ L_s\*).
+4. Das **Muster von Tab. 2** (R mit etwa den Knoten von SB, L und B 3–4 mal so viele) entsteht nur, wenn R mit L\*
+   arbeitet und L, B, SB mit einer schwachen Schranke. Mit L\* für alle ist L der schnellste Arm.
+
+## WS08-Paket Teil 1 (19.12.2026)
+
+Plan und Regeln: `PAKET_PLAN.md`; Auftrag für Claude auf der WS08: `AUFTRAG_PAKET.md`. Der Mac-Lauf R1 ist durch S1
+ersetzt (`PAKET_PLAN.md` Abschnitt 0).
+
+```bash
+../SSLP/.venv-g10/bin/python -m smrcsp.paket alle                 # S0 → S2, hält an jedem Halt und nach S2
+../SSLP/.venv-g10/bin/python -m smrcsp.paket s1b                  # eine Stufe (fortsetzbar)
+../SSLP/.venv-g10/bin/python -m smrcsp.paket auswerten s1b        # nur auswerten
+../SSLP/.venv-g10/bin/python -m smrcsp.paket alle --rauch --ohne-gate   # Kleinform aller Stufen (Mac-Rauchtest)
+```
+
+Änderungen am Bestand dafür (Verhalten der bisherigen Läufe unverändert):
+- `lauf.py`: Python der Aufträge = Python des Steuerprozesses (auch unter Windows), `PYTHONUTF8=1` für die
+  Unterprozesse, `frist` (Budget einer Stufe: danach startet kein Auftrag mehr).
+- `auftrag.py`: RLS-Kandidaten `lbc-K<k>-d<δ>`; `status.json` mit Spitzenspeicher und SHA-256 der Instanz.
+
+Probe zur Größenwahl (Mac, 19.12., Saat 1, 300 s, `ergebnisse/*_probe_s1g`): 10/10/10/100 – RLS und EF am Limit
+(Lücke 22 % bzw. 25 %); 10/20/20/100 – RLS 150 s an der Wurzel gelöst, EF am Limit (5,3 %). Spitzenspeicher je Auftrag
+100–270 MB. Die Schwierigkeit wächst also nicht gleichmäßig mit der Größe; die Regel in S1G wählt nach der
+gemessenen RLS-Zeit.
+
+Rauchtest auf dem Mac (19.12., 21:25–21:55, `paket alle --rauch --ohne-gate`, P = 4, Ordner `ergebnisse/paket_rauch`,
+nicht im Repo): alle Stufen mit Rückgabe 0, kein Auftrag mit Fehler, Urteile S0 ok, S1A K = 3, S1B ok (Muster nicht
+getroffen, 2 Saaten), S1G, S2 ok (Zusatzrunde ausgelöst und gerechnet). Befund: Die Rückfallregel der Größenwahl wählte
+eine Klasse, in der RLS nicht löst (zensierter Median nahe am Band). Behoben vor jedem echten Lauf: Es zählen nur
+Klassen, in denen RLS mindestens die Hälfte löst (Test `test_s1g_zensierte_klasse_nicht_gewaehlt`); nachgerechnet wählt
+S1G im Rauchtest 10/20/10/100 (RLS 23 s, BBC und EF am Limit von 120 s).

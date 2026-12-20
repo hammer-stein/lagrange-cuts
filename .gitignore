@@ -220,6 +220,27 @@
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_50_40_200.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_50_40_200.txt
 
+# SMRCSP-Paket Teil 1 (19.12.2026, BDD3/SMRCSP/AUFTRAG_PAKET.md): Code, Tests, Plan und Auftrag; von den Ergebnissen
+# nur die kleinen Dateien des Pakets (Stand, Protokoll, Urteile, je Auftrag ergebnis.json und status.json). Braucht
+# den C&L-Originalcode (oben, Freigabe offen).
+!/BDD3/SMRCSP/
+/BDD3/SMRCSP/*
+!/BDD3/SMRCSP/smrcsp/
+!/BDD3/SMRCSP/tests/
+!/BDD3/SMRCSP/pytest.ini
+!/BDD3/SMRCSP/README.md
+!/BDD3/SMRCSP/PAKET_PLAN.md
+!/BDD3/SMRCSP/AUFTRAG_PAKET.md
+!/BDD3/SMRCSP/ergebnisse/
+/BDD3/SMRCSP/ergebnisse/*
+!/BDD3/SMRCSP/ergebnisse/paket/
+/BDD3/SMRCSP/ergebnisse/paket/**/instanzen/
+/BDD3/SMRCSP/ergebnisse/paket/**/Results/
+/BDD3/SMRCSP/ergebnisse/paket/**/stdout.log
+/BDD3/SMRCSP/ergebnisse/paket/**/auftrag.json
+/BDD3/SMRCSP/ergebnisse/paket/**/gurobi.env
+/BDD3/SMRCSP/ergebnisse/paket/**/*.log
+
 # überall
 __pycache__/
 *.pyc
