@@ -279,6 +279,19 @@
 /BDD3/FMCND/ergebnisse/**/cuts.npz
 /BDD3/FMCND/ergebnisse/**/lauf/
 
+# CFL-S-Paket A (20.12.2026, BDD3/CFLS/AUFTRAG_PAKET_A.md): BDD3-Code mit den 16 Bodur-Rohdateien (bitgleich via .gitattributes)
+!/today/plan-cfls-replikation.md
+!/BDD3/PROX/
+/BDD3/PROX/*
+!/BDD3/PROX/bdd3_cfls/
+!/BDD3/PROX/daten/
+!/BDD3/PROX/tests/
+!/BDD3/PROX/pytest.ini
+!/BDD3/PROX/README.md
+!/BDD3/PROX/requirements-lock.txt
+!/BDD3/CFLS/
+/BDD3/CFLS/ergebnisse/
+
 # überall
 __pycache__/
 *.pyc
