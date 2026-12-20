@@ -221,13 +221,6 @@
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_50_40_200.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_50_40_200.txt
 
-# C&L-Originalcode (Freigabe 20.12.2026 fürs private Repo)
-!/BDD3/SSLP/daten/chen_luedtke/master.py
-!/BDD3/SSLP/daten/chen_luedtke/snipMaster.py
-!/BDD3/SSLP/daten/chen_luedtke/runTest.py
-!/BDD3/SSLP/daten/chen_luedtke/sslpMaster.py
-!/BDD3/SSLP/daten/chen_luedtke/sslpvMaster.py
-
 # Referenzpläne für das SMRCSP-Gesamtpaket auf der WS08
 !/today/
 /today/*
@@ -235,6 +228,13 @@
 !/today/prompts-pakete-ws08.md
 !/today/smrcsp-pruefung.md
 !/today/plan-smrcsp-dx-rls-nlrb.md
+
+# C&L-Originalcode (Freigabe 20.12.2026 fürs private Repo)
+!/BDD3/SSLP/daten/chen_luedtke/master.py
+!/BDD3/SSLP/daten/chen_luedtke/snipMaster.py
+!/BDD3/SSLP/daten/chen_luedtke/runTest.py
+!/BDD3/SSLP/daten/chen_luedtke/sslpMaster.py
+!/BDD3/SSLP/daten/chen_luedtke/sslpvMaster.py
 
 # SMRCSP-Paket Teil 1 (19.12.2026, BDD3/SMRCSP/AUFTRAG_PAKET.md): Code, Tests, Plan und Auftrag; von den Ergebnissen
 # nur die kleinen Dateien des Pakets (Stand, Protokoll, Urteile, je Auftrag ergebnis.json und status.json).
@@ -255,6 +255,29 @@
 /BDD3/SMRCSP/ergebnisse/paket/**/auftrag.json
 /BDD3/SMRCSP/ergebnisse/paket/**/gurobi.env
 /BDD3/SMRCSP/ergebnisse/paket/**/*.log
+
+# FMCND-Paket A (20.12.2026, BDD3/FMCND/AUFTRAG_PAKET_A.md): Code, Tests, SHA-Manifest und Auftrag.
+# BCompose-Rohdaten (ohne Lizenz) bleiben lokal und werden auf der WS08 per `python -m fmcnd.holen` geladen.
+!/today/plan-fmcnd-replikation.md
+!/today/fmcnd-pruefung.md
+!/BDD3/FMCND/
+/BDD3/FMCND/*
+!/BDD3/FMCND/README.md
+!/BDD3/FMCND/AUFTRAG_PAKET_A.md
+!/BDD3/FMCND/pytest.ini
+!/BDD3/FMCND/r1_lauf.py
+!/BDD3/FMCND/fmcnd/
+!/BDD3/FMCND/tests/
+!/BDD3/FMCND/daten/
+/BDD3/FMCND/daten/*
+!/BDD3/FMCND/daten/sha256.json
+!/BDD3/FMCND/ergebnisse/
+/BDD3/FMCND/ergebnisse/*
+!/BDD3/FMCND/ergebnisse/*_paket_a*/
+!/BDD3/FMCND/ergebnisse/*_speicher*/
+/BDD3/FMCND/ergebnisse/**/stdout.log
+/BDD3/FMCND/ergebnisse/**/cuts.npz
+/BDD3/FMCND/ergebnisse/**/lauf/
 
 # überall
 __pycache__/
