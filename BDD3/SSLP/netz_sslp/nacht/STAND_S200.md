@@ -74,3 +74,11 @@ Auftrag `netz_sslp/AUFTRAG_S200.md`, Paket f6ddd253.
   1 × Lbb.
 - B&C im Orakel-Lauf / im Online-Lauf am Paper-Stand (gleiche Knoten, Median): A1 0,72, C1 0,74, RLS 0,81, Lbb 0,69.
 - `cuts.npz` der Nachläufe: 48 Dateien, zusammen 26,5 MB, nicht committet (bleiben liegen). Korrekturen: keine.
+
+## Block 4: Bericht
+
+- Beginn 20.12. 08:25, Ende 08:23. **Bestanden.**
+- `netz_sslp.s200_ub bericht <O10> --orakel <OR>` Rückgabe 0: `<O10>/ERGEBNIS_S200.md`, `<O10>/ergebnis_s200.json`.
+- `netz_sslp/nacht/BERICHT_S200.md` geschrieben (nur Bericht).
+- `cuts.npz` von `<O10>`: 96 Dateien, 48 MB (< 300 MB), mit `git add -f` committet. Korrekturen: keine.
+- Paket abgeschlossen. Nichts gelöscht.
