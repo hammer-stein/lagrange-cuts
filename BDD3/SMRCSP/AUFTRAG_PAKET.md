@@ -90,6 +90,11 @@ die Gurobi-Lizenz und `master.py` und verwende anschließend das Arbeitsverzeich
 ```
 - Prüft Code-Hashes, Umgebung (Gurobi 10.0.x), `pytest` (alle grün), misst den Spitzenspeicher von 4 Probeaufträgen
   (EF und RLS auf 15/20/20/200, 300 s) und setzt die Parallelzahl P = min(56, ⌊0,8 · frei / Spitze⌋).
+- Hinweis zum Zeitlimit in `cl_klasse.py`: Endet ein Szenario-Unterproblem in `IterRstrLag` genau am Zeitlimit ohne
+  gefundene Lösung (`IP Status 9`, `SolCount == 0`), beendet `cl_klasse.lauf` die Wurzelphase sauber mit den bis dahin
+  zertifizierten Master-Cuts und übergibt an `BendersBnC` (kein `AttributeError` auf `.x`). Bereits fertige
+  EF-Probeaufträge in `ergebnisse\paket\s0\probe` werden beim Neustart von `paket s0` automatisch übernommen; nichts
+  löschen.
 
 | Ergebnis | Weiter |
 |---|---|

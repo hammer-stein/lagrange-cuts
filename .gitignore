@@ -228,6 +228,14 @@
 !/BDD3/SSLP/daten/chen_luedtke/sslpMaster.py
 !/BDD3/SSLP/daten/chen_luedtke/sslpvMaster.py
 
+# Referenzpläne für das SMRCSP-Gesamtpaket auf der WS08
+!/today/
+/today/*
+!/today/plan-nlrb-neue-probleme.md
+!/today/prompts-pakete-ws08.md
+!/today/smrcsp-pruefung.md
+!/today/plan-smrcsp-dx-rls-nlrb.md
+
 # SMRCSP-Paket Teil 1 (19.12.2026, BDD3/SMRCSP/AUFTRAG_PAKET.md): Code, Tests, Plan und Auftrag; von den Ergebnissen
 # nur die kleinen Dateien des Pakets (Stand, Protokoll, Urteile, je Auftrag ergebnis.json und status.json).
 !/BDD3/SMRCSP/

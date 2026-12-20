@@ -354,9 +354,9 @@ class DX:
             nz = np.flatnonzero(np.abs(g) > 1e-12)
             return gp.LinExpr([float(g[i]) for i in nz], [x[i] for i in nz]) + konst
 
-        # Wurzel: Benders (Kelley) bis die LP-Relaxation optimal ist
+        # Wurzel: Benders (Kelley) bis die LP-Relaxation optimal ist (mindestens eine LP-Runde für gültiges ms.ObjVal)
         runden = 0
-        while time.time() - t_start < zeit:
+        while runden == 0 or time.time() - t_start < zeit:
             ms.optimize()
             xv = np.array([v.X for v in x])
             tv = [v.X for v in th]

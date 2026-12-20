@@ -30,6 +30,10 @@ import master  # noqa: E402  (Originalcode C&L)
 from .daten import Instanz  # noqa: E402
 
 
+class _ZeitlimitOhneLoesung(Exception):
+    """Szenario-Unterproblem endete am Zeitlimit ohne zulässige Lösung (SolCount == 0)."""
+
+
 class SMRCSPinst(master.StochIPinst):
     def __init__(self, pfad: str | Path):
         self.inst = Instanz.laden(Path(pfad))
@@ -170,7 +174,7 @@ class SMRCSPinst(master.StochIPinst):
 
     def SolveScenSub(self, scen_id, objCoef, regCoefy, tlimit, MIPgap="nan"):
         m = self.scensub[scen_id]
-        m.params.TimeLimit = tlimit
+        m.params.TimeLimit = max(float(tlimit), 0.0)
         if MIPgap != "nan":
             m.params.MIPGap = MIPgap
         for j in range(self.Nfv):
@@ -182,6 +186,10 @@ class SMRCSPinst(master.StochIPinst):
         m.optimize()
         if m.status != 2:
             print("IP Status: " + str(m.status))
+        if m.SolCount == 0:
+            if m.status == GRB.TIME_LIMIT:
+                raise _ZeitlimitOhneLoesung(f"scensub[{scen_id}] am Zeitlimit ({tlimit:.2f} s) ohne Lösung")
+            raise RuntimeError(f"scensub[{scen_id}] ohne Lösung (Status {m.status})")
         ObjReturn = m.objval
         BestBound = m.ObjBound
         x_value = {j: m.getVarByName("x" + str(j)).x for j in range(self.Nfv)}
@@ -265,11 +273,20 @@ def lauf(pfad, method, BendersMethod="level", pi0Coefficient=1.0, tolerance=1e-6
     ss.BuildPrimal()
     t0 = time.time()
     if method == 1:
-        ss.addBenders(method=BendersMethod, store=True, ifBnC=ifBnC)
+        ss.addBenders(method=BendersMethod, timeLimit=tTotalLimit, store=True, ifBnC=ifBnC)
     elif method == 4:
-        ss.IterRstrLag(BDmethod=BendersMethod, pi0Coef=pi0Coefficient, tol=tolerance, gapTol=gapTolCoef,
-                       timeLimit=tTotalLimit, maxNcuts=maxNum, newn=newn, mip=mip, poolplus=pplus,
-                       LevelParam=LevelParam, earlyTmn=earlyTmn)
+        try:
+            ss.IterRstrLag(BDmethod=BendersMethod, pi0Coef=pi0Coefficient, tol=tolerance, gapTol=gapTolCoef,
+                           timeLimit=tTotalLimit, maxNcuts=maxNum, newn=newn, mip=mip, poolplus=pplus,
+                           LevelParam=LevelParam, earlyTmn=earlyTmn)
+        except _ZeitlimitOhneLoesung as exc:
+            # Alle bis hierher dem PrimalMaster hinzugefügten Cuts sind gültige Zertifikate; Restbudget ist aufgebraucht.
+            print(f"IterRstrLag am Zeitlimit beendet ({exc}); weiter mit aktuellem Master.")
+        except UnboundLocalError as exc:
+            # Bekannter Log-Fehler im unveränderten C&L-Original (master.py:777), falls ScenSet in Runde 1 leer ist.
+            if "MaxSize" not in str(exc):
+                raise
+            print("IterRstrLag: ScenSet in Runde 1 leer (C&L-Logzeile MaxSize übersprungen).")
     else:
         raise ValueError(method)
     if ifBnC:

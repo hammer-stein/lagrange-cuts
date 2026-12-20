@@ -222,3 +222,35 @@ def test_s1a_ohne_auswertbares_k_haelt(tmp_path):
     k = _konf(tmp_path, s1_saaten=[1])
     u = P.s1a_auswerten(k)
     assert u["urteil"] == "halt_daten" and u["K"] is None
+
+
+def test_cl_zeitlimit_ohne_loesung_geht_sauber_in_bnc(monkeypatch):
+    """Endet ein Szenario-Unterproblem in IterRstrLag am Zeitlimit ohne Lösung (Status 9, SolCount 0), bricht
+    cl_klasse.lauf nicht mit AttributeError ab, sondern übergibt den zertifizierten Master sauber an BendersBnC."""
+    from smrcsp import cl_klasse
+
+    aufrufe = []
+
+    class DummyInst:
+        def __init__(self, pfad):
+            aufrufe.append("init")
+
+        def readData(self):
+            aufrufe.append("read")
+
+        def BuildPrimal(self):
+            aufrufe.append("build")
+
+        def IterRstrLag(self, **kw):
+            aufrufe.append("rstr")
+            raise cl_klasse._ZeitlimitOhneLoesung("scensub[42] am Zeitlimit (0.00 s) ohne Lösung")
+
+        def BendersBnC(self, **kw):
+            aufrufe.append(("bnc", kw["methodName"]))
+
+        def FreeMemory(self):
+            aufrufe.append("free")
+
+    monkeypatch.setattr(cl_klasse, "SMRCSPinst", DummyInst)
+    cl_klasse.lauf("dummy.json", method=4, ifBnC=True, tTotalLimit=300.0, earlyTmn=True)
+    assert aufrufe == ["init", "read", "build", "rstr", ("bnc", "BnC"), "free"]
