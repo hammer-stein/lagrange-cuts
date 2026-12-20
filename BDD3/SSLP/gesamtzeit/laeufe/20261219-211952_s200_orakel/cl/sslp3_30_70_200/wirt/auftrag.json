@@ -1,0 +1,15 @@
+{
+ "instanz": "sslp3_30_70_200",
+ "arm": "cl",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  "paper"
+ ],
+ "konfig": {
+  "early": false,
+  "zeitlimit": 7200.0,
+  "nachlauf": 15.016290664672852
+ },
+ "leiter": false,
+ "nachlauf_budget": 15.016290664672852
+}

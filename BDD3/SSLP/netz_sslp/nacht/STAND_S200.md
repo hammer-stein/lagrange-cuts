@@ -61,3 +61,16 @@ Auftrag `netz_sslp/AUFTRAG_S200.md`, Paket f6ddd253.
 - Beginn 19.12. 21:19 (allein, eigenes Fenster, `--pool 60`, `GRB_LICENSE_FILE` vorher gesetzt; vorher keine
   python.exe, 252 GB frei). Lauf `gesamtzeit/laeufe/20261219-211952_s200_orakel` (`<OR>`), Konsole
   `gesamtzeit/laeufe/konsole_s200_orakel.log`. Erste Paper-Stände nach weniger als 1 min mit Rückgabe 0 fertig.
+- Ende 20.12. 08:20 (`meta.json` „ende“), Fensterrückgabe 0. **Bestanden.** Ab 00:19 auf Nutzeranweisung („alle
+  Blöcke automatisch nacheinander“) ohne Halt weiter mit Block 4.
+- Rückgaben ≠ 0: 0 von 944 (darin 48 Nachläufe `…/wirt`, alle 0). Nachmessung fehlt: 0.
+- `nachlauf_gleich` = **47 von 48**. Abweichend: `cl/sslp2_50_40_200` (RLS). Online lief der Wirt dort bis zum Limit
+  7.200 s („zeit“, Paper-Stand = Endstand 8.260 Zeilen); im Nachlauf griff das Frühabbruch-Kriterium bei 5.566 s, der
+  Wirt endete nach dem Restbudget 97 s bei 6.113 s mit 8.449 Zeilen. Paper-Stand neu bei 8.449 gerechnet, die alte
+  Messung liegt als `vor_bnc_8260.jsonl` daneben.
+- Paper-Stand in 3.600 s nicht gelöst: 6 (A1 sslp1_40_50 und sslp2_40_50; C1 sslp2_40_50; Lbb sslp1_40_50,
+  sslp2_40_50, sslp2_30_70). Nachmessung nicht gelöst: 5 (`ERGEBNIS_ORAKEL.md`).
+- Nicht gerechnet (Limit unter der Mindestgrenze, weil die Wirtszeit die Kappe schon erreicht): 6 Kandidaten, 5 × RLS,
+  1 × Lbb.
+- B&C im Orakel-Lauf / im Online-Lauf am Paper-Stand (gleiche Knoten, Median): A1 0,72, C1 0,74, RLS 0,81, Lbb 0,69.
+- `cuts.npz` der Nachläufe: 48 Dateien, zusammen 26,5 MB, nicht committet (bleiben liegen). Korrekturen: keine.

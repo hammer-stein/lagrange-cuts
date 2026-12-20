@@ -1,0 +1,4987 @@
+{
+ "start": "2026-12-19T21:19:52+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\gesamtzeit\\orakel_staende.py alle gesamtzeit\\laeufe\\20261218-163912_s200_ub --paper-zuerst --nachlauf --arme reih_zent_b0.05_netz_UB_A1,reih_zent_b0.05_netz_UB_C1,cl,lg --pool 60 --label s200_orakel",
+ "art": "orakel_staende",
+ "quelle": "gesamtzeit/laeufe/20261218-163912_s200_ub",
+ "s_lauf": null,
+ "arme": [
+  "reih_zent_b0.05_netz_UB_A1",
+  "reih_zent_b0.05_netz_UB_C1",
+  "cl",
+  "lg"
+ ],
+ "instanzen": [
+  "sslp1_50_40_200",
+  "sslp2_50_40_200",
+  "sslp3_50_40_200",
+  "sslp1_40_50_200",
+  "sslp2_40_50_200",
+  "sslp3_40_50_200",
+  "sslp1_30_70_200",
+  "sslp2_30_70_200",
+  "sslp3_30_70_200",
+  "sslp1_20_100_200",
+  "sslp2_20_100_200",
+  "sslp3_20_100_200"
+ ],
+ "kappe": 10800.0,
+ "bnc_max": 3600.0,
+ "pool": 60,
+ "rechner": "Windows-10-10.0.26300-SP0",
+ "gurobi": "10.0.3",
+ "rueckgaben": {
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/4328": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4458": 0,
+  "lg/sslp3_40_50_200/5216": 0,
+  "lg/sslp3_50_40_200/4298": 0,
+  "cl/sslp3_50_40_200/5699": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/4020": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4421": 0,
+  "cl/sslp3_40_50_200/6774": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3771": 0,
+  "cl/sslp1_20_100_200/6091": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4757": 0,
+  "lg/sslp1_20_100_200/4405": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4622": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3996": 0,
+  "cl/sslp3_30_70_200/6764": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5998": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/6006": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4523": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4759": 0,
+  "lg/sslp2_50_40_200/6078": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4689": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3964": 0,
+  "cl/sslp2_20_100_200/5215": 0,
+  "lg/sslp1_50_40_200/4859": 0,
+  "lg/sslp1_30_70_200/5313": 0,
+  "cl/sslp1_30_70_200/7308": 0,
+  "lg/sslp3_30_70_200/4455": 0,
+  "cl/sslp1_50_40_200/6869": 0,
+  "cl/sslp2_50_40_200/8260": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4432": 0,
+  "cl/sslp3_20_100_200/5572": 0,
+  "lg/sslp2_20_100_200/3789": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4318": 0,
+  "cl/sslp1_40_50_200/8702": 0,
+  "lg/sslp3_20_100_200/4171": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4888": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4703": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4962": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4476": 0,
+  "cl/sslp2_30_70_200/6469": 0,
+  "cl/sslp2_40_50_200/7392": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4340": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4150": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4673": 0,
+  "lg/sslp2_30_70_200/4696": 0,
+  "lg/sslp2_40_50_200/4686": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4508": 0,
+  "lg/sslp1_40_50_200/4684": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/wirt": 0,
+  "lg/sslp1_20_100_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/wirt": 0,
+  "lg/sslp2_20_100_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/wirt": 0,
+  "cl/sslp1_20_100_200/wirt": 0,
+  "cl/sslp2_20_100_200/wirt": 0,
+  "lg/sslp3_50_40_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/wirt": 0,
+  "lg/sslp3_20_100_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/wirt": 0,
+  "lg/sslp3_30_70_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/wirt": 0,
+  "cl/sslp3_20_100_200/wirt": 0,
+  "lg/sslp1_50_40_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/wirt": 0,
+  "cl/sslp3_50_40_200/wirt": 0,
+  "lg/sslp1_40_50_200/wirt": 0,
+  "lg/sslp1_30_70_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/wirt": 0,
+  "lg/sslp2_40_50_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/wirt": 0,
+  "cl/sslp3_30_70_200/wirt": 0,
+  "cl/sslp1_30_70_200/wirt": 0,
+  "cl/sslp1_50_40_200/wirt": 0,
+  "lg/sslp3_40_50_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/wirt": 0,
+  "lg/sslp2_30_70_200/wirt": 0,
+  "lg/sslp2_50_40_200/wirt": 0,
+  "cl/sslp3_40_50_200/wirt": 0,
+  "cl/sslp2_30_70_200/wirt": 0,
+  "cl/sslp1_40_50_200/wirt": 0,
+  "cl/sslp2_40_50_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/wirt": 0,
+  "cl/sslp2_50_40_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/wirt": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/wirt": 0,
+  "cl/sslp2_50_40_200/8449": 0,
+  "cl/sslp2_20_100_200/5303": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3727": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4456": 0,
+  "lg/sslp3_40_50_200/5105": 0,
+  "lg/sslp3_50_40_200/4250": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3952": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4399": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/4293": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4611": 0,
+  "cl/sslp3_50_40_200/5494": 0,
+  "cl/sslp1_20_100_200/5956": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4587": 0,
+  "cl/sslp3_40_50_200/6619": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4732": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5971": 0,
+  "lg/sslp1_20_100_200/4321": 0,
+  "lg/sslp1_20_100_200/4375": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5884": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4487": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4704": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4664": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4690": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4963": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4614": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5907": 0,
+  "cl/sslp3_30_70_200/6634": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4310": 0,
+  "lg/sslp3_30_70_200/4505": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/4134": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3936": 0,
+  "cl/sslp3_40_50_200/6458": 0,
+  "lg/sslp3_40_50_200/4978": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4467": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3861": 0,
+  "cl/sslp3_20_100_200/5674": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3678": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4444": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4350": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3863": 0,
+  "lg/sslp3_50_40_200/4139": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4732": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3928": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4459": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4645": 0,
+  "cl/sslp3_50_40_200/5333": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4626": 0,
+  "lg/sslp1_50_40_200/4819": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4518": 0,
+  "cl/sslp2_50_40_200/8342": 0,
+  "cl/sslp1_20_100_200/5820": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5776": 0,
+  "lg/sslp1_30_70_200/5260": 0,
+  "cl/sslp2_20_100_200/5102": 0,
+  "lg/sslp2_20_100_200/3810": 0,
+  "lg/sslp1_20_100_200/4248": 0,
+  "lg/sslp3_30_70_200/4394": 0,
+  "lg/sslp2_50_40_200/5999": 0,
+  "lg/sslp2_50_40_200/6045": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3893": 0,
+  "lg/sslp1_30_70_200/5195": 0,
+  "lg/sslp2_20_100_200/3751": 0,
+  "lg/sslp3_20_100_200/4207": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/5010": 0,
+  "cl/sslp1_50_40_200/6789": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4838": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4397": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4571": 0,
+  "cl/sslp3_20_100_200/5457": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5784": 0,
+  "cl/sslp1_30_70_200/7198": 0,
+  "lg/sslp3_20_100_200/4113": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4275": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4563": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5686": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4347": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3792": 0,
+  "cl/sslp3_40_50_200/6293": 0,
+  "lg/sslp1_50_40_200/4757": 0,
+  "lg/sslp3_40_50_200/4861": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4335": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3583": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4521": 0,
+  "cl/sslp3_50_40_200/5172": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3763": 0,
+  "lg/sslp3_50_40_200/4008": 0,
+  "cl/sslp1_50_40_200/6681": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4389": 0,
+  "cl/sslp2_20_100_200/4961": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4481": 0,
+  "lg/sslp2_20_100_200/3698": 0,
+  "lg/sslp2_50_40_200/5935": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4173": 0,
+  "lg/sslp1_20_100_200/4162": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4670": 0,
+  "cl/sslp1_20_100_200/5685": 0,
+  "cl/sslp3_30_70_200/6502": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4883": 0,
+  "lg/sslp1_30_70_200/5112": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3830": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/5058": 0,
+  "lg/sslp3_30_70_200/4332": 0,
+  "cl/sslp2_50_40_200/8217": 0,
+  "cl/sslp1_30_70_200/7076": 0,
+  "lg/sslp3_20_100_200/4049": 0,
+  "lg/sslp2_20_100_200/3813": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/3938": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4349": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4519": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4791": 0,
+  "cl/sslp3_20_100_200/5311": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4420": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4471": 0,
+  "cl/sslp1_40_50_200/8638": 0,
+  "lg/sslp1_50_40_200/4690": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4229": 0,
+  "cl/sslp1_40_50_200/8531": 0,
+  "cl/sslp1_50_40_200/6544": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5655": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4552": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3672": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4620": 0,
+  "lg/sslp3_40_50_200/4722": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4791": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4218": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5601": 0,
+  "cl/sslp2_20_100_200/4816": 0,
+  "lg/sslp1_30_70_200/5022": 0,
+  "lg/sslp3_20_100_200/4235": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3564": 0,
+  "cl/sslp3_50_40_200/5017": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3704": 0,
+  "lg/sslp3_50_40_200/3826": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4198": 0,
+  "cl/sslp3_40_50_200/6133": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4728": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4108": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3698": 0,
+  "cl/sslp3_30_70_200/6334": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4248": 0,
+  "lg/sslp1_20_100_200/4038": 0,
+  "lg/sslp2_50_40_200/5859": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4337": 0,
+  "cl/sslp1_30_70_200/6955": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4347": 0,
+  "lg/sslp3_30_70_200/4259": 0,
+  "cl/sslp1_20_100_200/5537": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4262": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4143": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/3739": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4351": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4422": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4562": 0,
+  "lg/sslp1_50_40_200/4593": 0,
+  "lg/sslp2_20_100_200/3614": 0,
+  "cl/sslp1_50_40_200/6390": 0,
+  "lg/sslp1_30_70_200/4912": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3508": 0,
+  "cl/sslp2_50_40_200/8060": 0,
+  "cl/sslp2_20_100_200/4657": 0,
+  "cl/sslp2_30_70_200/6558": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4636": 0,
+  "cl/sslp2_40_50_200/7477": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4682": 0,
+  "cl/sslp1_30_70_200/6818": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5499": 0,
+  "cl/sslp2_30_70_200/6376": 0,
+  "cl/sslp1_40_50_200/8409": 0,
+  "lg/sslp3_40_50_200/4568": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5477": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3527": 0,
+  "cl/sslp1_40_50_200/8241": 0,
+  "lg/sslp2_50_40_200/5759": 0,
+  "cl/sslp3_50_40_200/4857": 0,
+  "lg/sslp3_50_40_200/3666": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3380": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3556": 0,
+  "cl/sslp2_30_70_200/6626": 0,
+  "cl/sslp3_30_70_200/6168": 0,
+  "cl/sslp2_40_50_200/7546": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4015": 0,
+  "lg/sslp1_20_100_200/3902": 0,
+  "lg/sslp3_20_100_200/3953": 0,
+  "cl/sslp2_40_50_200/7290": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4036": 0,
+  "cl/sslp3_40_50_200/5962": 0,
+  "lg/sslp3_30_70_200/4178": 0,
+  "cl/sslp3_20_100_200/5162": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3951": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4143": 0,
+  "cl/sslp1_20_100_200/5362": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4067": 0,
+  "cl/sslp2_30_70_200/6262": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4460": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4165": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4271": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/3540": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4055": 0,
+  "cl/sslp2_50_40_200/7908": 0,
+  "lg/sslp2_20_100_200/3814": 0,
+  "cl/sslp1_40_50_200/8084": 0,
+  "cl/sslp2_40_50_200/7164": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4292": 0,
+  "lg/sslp1_50_40_200/4488": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4214": 0,
+  "cl/sslp1_50_40_200/6236": 0,
+  "lg/sslp1_30_70_200/4800": 0,
+  "cl/sslp2_20_100_200/4480": 0,
+  "lg/sslp3_20_100_200/4253": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3315": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4499": 0,
+  "cl/sslp1_30_70_200/6656": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4550": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3332": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5330": 0,
+  "lg/sslp2_50_40_200/5638": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5320": 0,
+  "lg/sslp3_40_50_200/4420": 0,
+  "cl/sslp2_30_70_200/6672": 0,
+  "cl/sslp3_50_40_200/4689": 0,
+  "cl/sslp2_30_70_200/6129": 0,
+  "cl/sslp2_40_50_200/7619": 0,
+  "cl/sslp3_30_70_200/5999": 0,
+  "cl/sslp3_20_100_200/5002": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4333": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4375": 0,
+  "lg/sslp3_50_40_200/3510": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4176": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3187": 0,
+  "lg/sslp3_30_70_200/4070": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3365": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/3817": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3839": 0,
+  "cl/sslp2_40_50_200/7045": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4296": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4014": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4117": 0,
+  "lg/sslp1_40_50_200/4646": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4186": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4470": 0,
+  "lg/sslp1_40_50_200/4713": 0,
+  "lg/sslp2_40_50_200/4625": 0,
+  "lg/sslp2_30_70_200/4644": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3815": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4608": 0,
+  "lg/sslp2_30_70_200/4727": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4404": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3916": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4546": 0,
+  "lg/sslp2_40_50_200/4737": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4727": 0,
+  "cl/sslp3_40_50_200/5783": 0,
+  "lg/sslp1_20_100_200/3776": 0,
+  "lg/sslp1_40_50_200/4602": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4070": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4234": 0,
+  "cl/sslp1_40_50_200/7900": 0,
+  "lg/sslp2_30_70_200/4585": 0,
+  "lg/sslp2_40_50_200/4555": 0,
+  "cl/sslp1_20_100_200/5187": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4429": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4540": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/3943": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/3867": 0,
+  "cl/sslp2_50_40_200/7736": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4214": 0,
+  "lg/sslp1_40_50_200/4729": 0,
+  "lg/sslp2_20_100_200/3500": 0,
+  "cl/sslp3_50_40_200/4517": 0,
+  "lg/sslp2_30_70_200/4759": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4572": 0,
+  "lg/sslp2_40_50_200/4776": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4765": 0,
+  "lg/sslp3_40_50_200/4270": 0,
+  "lg/sslp3_20_100_200/3846": 0,
+  "lg/sslp1_50_40_200/4380": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/2988": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4114": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3165": 0,
+  "lg/sslp1_30_70_200/4662": 0,
+  "cl/sslp2_20_100_200/4320": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4022": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5140": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/3617": 0,
+  "lg/sslp3_50_40_200/3343": 0,
+  "lg/sslp2_50_40_200/5497": 0,
+  "lg/sslp1_40_50_200/4531": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3115": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4008": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4164": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4350": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4412": 0,
+  "cl/sslp3_30_70_200/5828": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5130": 0,
+  "lg/sslp2_20_100_200/3815": 0,
+  "cl/sslp1_50_40_200/6050": 0,
+  "lg/sslp3_30_70_200/3940": 0,
+  "cl/sslp1_30_70_200/6515": 0,
+  "lg/sslp1_20_100_200/3637": 0,
+  "cl/sslp3_20_100_200/4827": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3634": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3643": 0,
+  "cl/sslp3_40_50_200/5622": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3134": 0,
+  "cl/sslp1_20_100_200/5012": 0,
+  "lg/sslp2_30_70_200/4512": 0,
+  "lg/sslp3_20_100_200/4265": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/3668": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4392": 0,
+  "lg/sslp2_40_50_200/4469": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3837": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/3745": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4464": 0,
+  "cl/sslp2_50_40_200/7567": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3741": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4432": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4015": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4137": 0,
+  "cl/sslp3_50_40_200/4340": 0,
+  "lg/sslp1_50_40_200/4254": 0,
+  "cl/sslp2_20_100_200/4129": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/3916": 0,
+  "cl/sslp2_30_70_200/6720": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/3823": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/2915": 0,
+  "lg/sslp3_50_40_200/3175": 0,
+  "lg/sslp1_30_70_200/4521": 0,
+  "cl/sslp2_40_50_200/7669": 0,
+  "cl/sslp1_40_50_200/7720": 0,
+  "lg/sslp3_40_50_200/4115": 0,
+  "lg/sslp1_20_100_200/3473": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4237": 0,
+  "lg/sslp1_40_50_200/4733": 0,
+  "cl/sslp1_50_40_200/5872": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/4941": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4266": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/3545": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4153": 0,
+  "cl/sslp1_20_100_200/4837": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/2934": 0,
+  "lg/sslp2_50_40_200/5345": 0,
+  "cl/sslp3_30_70_200/5639": 0,
+  "cl/sslp1_30_70_200/6362": 0,
+  "lg/sslp3_30_70_200/3804": 0,
+  "cl/sslp3_20_100_200/4651": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/4933": 0,
+  "lg/sslp2_30_70_200/4780": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/3468": 0,
+  "cl/sslp2_30_70_200/5973": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3446": 0,
+  "lg/sslp2_40_50_200/4799": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4593": 0,
+  "cl/sslp3_40_50_200/5467": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4796": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3438": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3642": 0,
+  "lg/sslp2_20_100_200/3352": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3544": 0,
+  "cl/sslp2_40_50_200/6884": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3844": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3941": 0,
+  "lg/sslp3_20_100_200/3723": 0,
+  "cl/sslp2_20_100_200/3947": 0,
+  "cl/sslp3_50_40_200/4136": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/3716": 0,
+  "cl/sslp2_50_40_200/7396": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/2715": 0,
+  "lg/sslp1_50_40_200/4104": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/3624": 0,
+  "lg/sslp3_50_40_200/2969": 0,
+  "lg/sslp1_30_70_200/4375": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4083": 0,
+  "cl/sslp1_40_50_200/7525": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/3955": 0,
+  "cl/sslp1_30_70_200/6198": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/2734": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/4741": 0,
+  "lg/sslp3_40_50_200/3955": 0,
+  "lg/sslp1_20_100_200/3298": 0,
+  "cl/sslp1_50_40_200/5691": 0,
+  "cl/sslp3_20_100_200/4471": 0,
+  "cl/sslp1_20_100_200/4663": 0,
+  "lg/sslp3_30_70_200/3670": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/4733": 0,
+  "lg/sslp1_40_50_200/4452": 0,
+  "cl/sslp3_30_70_200/5474": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3246": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3929": 0,
+  "lg/sslp3_20_100_200/4283": 0,
+  "lg/sslp2_50_40_200/5184": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4086": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3239": 0,
+  "lg/sslp2_30_70_200/4397": 0,
+  "lg/sslp2_40_50_200/4366": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4286": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4366": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3443": 0,
+  "cl/sslp3_40_50_200/5284": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4455": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3346": 0,
+  "lg/sslp2_20_100_200/3189": 0,
+  "cl/sslp2_30_70_200/6760": 0,
+  "cl/sslp2_50_40_200/7204": 0,
+  "cl/sslp2_40_50_200/7707": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3647": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3742": 0,
+  "cl/sslp2_20_100_200/3756": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/3516": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/3755": 0,
+  "lg/sslp1_40_50_200/4738": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4255": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/3424": 0,
+  "cl/sslp3_50_40_200/3914": 0,
+  "lg/sslp1_30_70_200/4226": 0,
+  "cl/sslp2_30_70_200/5799": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/3883": 0,
+  "lg/sslp1_50_40_200/3933": 0,
+  "cl/sslp1_40_50_200/7335": 0,
+  "lg/sslp2_40_50_200/4821": 0,
+  "lg/sslp2_30_70_200/4812": 0,
+  "lg/sslp1_20_100_200/3046": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4616": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4828": 0,
+  "cl/sslp1_30_70_200/6042": 0,
+  "cl/sslp1_20_100_200/4468": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/4541": 0,
+  "cl/sslp1_50_40_200/5502": 0,
+  "lg/sslp3_40_50_200/3788": 0,
+  "cl/sslp3_20_100_200/4285": 0,
+  "cl/sslp2_40_50_200/6722": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/4533": 0,
+  "lg/sslp3_30_70_200/3539": 0,
+  "cl/sslp3_30_70_200/5279": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3039": 0,
+  "lg/sslp2_20_100_200/3012": 0,
+  "lg/sslp2_50_40_200/5017": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3243": 0,
+  "cl/sslp3_40_50_200/5098": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3147": 0,
+  "lg/sslp3_20_100_200/3598": 0,
+  "lg/sslp1_40_50_200/4342": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3820": 0,
+  "cl/sslp3_50_40_200/3652": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3982": 0,
+  "cl/sslp2_20_100_200/3525": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/3683": 0,
+  "lg/sslp2_30_70_200/4291": 0,
+  "lg/sslp2_40_50_200/4252": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3448": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4258": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4126": 0,
+  "cl/sslp2_50_40_200/7018": 0,
+  "cl/sslp1_20_100_200/4243": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3544": 0,
+  "lg/sslp3_20_100_200/4289": 0,
+  "lg/sslp1_30_70_200/4077": 0,
+  "lg/sslp1_50_40_200/3769": 0,
+  "cl/sslp1_30_70_200/5887": 0,
+  "lg/sslp3_40_50_200/3552": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4484": 0,
+  "cl/sslp1_40_50_200/7139": 0,
+  "cl/sslp1_50_40_200/5317": 0,
+  "cl/sslp3_20_100_200/4102": 0,
+  "lg/sslp3_30_70_200/3392": 0,
+  "cl/sslp2_30_70_200/6788": 0,
+  "cl/sslp2_40_50_200/7737": 0,
+  "cl/sslp3_30_70_200/5099": 0,
+  "lg/sslp2_20_100_200/2833": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3043": 0,
+  "cl/sslp3_40_50_200/4891": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/2947": 0,
+  "cl/sslp3_50_40_200/3371": 0,
+  "lg/sslp2_50_40_200/4840": 0,
+  "lg/sslp1_40_50_200/4750": 0,
+  "cl/sslp2_20_100_200/3293": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4278": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/3483": 0,
+  "cl/sslp1_20_100_200/3972": 0,
+  "lg/sslp2_30_70_200/4838": 0,
+  "lg/sslp2_40_50_200/4839": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4848": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4631": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3344": 0,
+  "lg/sslp1_30_70_200/3898": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3249": 0,
+  "lg/sslp1_50_40_200/3586": 0,
+  "cl/sslp2_30_70_200/5627": 0,
+  "cl/sslp2_50_40_200/6831": 0,
+  "cl/sslp1_40_50_200/6940": 0,
+  "cl/sslp1_30_70_200/5693": 0,
+  "cl/sslp1_50_40_200/5125": 0,
+  "lg/sslp2_20_100_200/2647": 0,
+  "cl/sslp3_20_100_200/3890": 0,
+  "lg/sslp3_30_70_200/3237": 0,
+  "cl/sslp2_40_50_200/6559": 0,
+  "lg/sslp1_40_50_200/4222": 0,
+  "cl/sslp2_20_100_200/3023": 0,
+  "cl/sslp3_30_70_200/4922": 0,
+  "lg/sslp3_20_100_200/3449": 0,
+  "cl/sslp3_50_40_200/3060": 0,
+  "cl/sslp3_40_50_200/4664": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3643": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3824": 0,
+  "cl/sslp2_40_50_200/7764": 0,
+  "cl/sslp2_30_70_200/6809": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4508": 0,
+  "lg/sslp2_50_40_200/4628": 0,
+  "lg/sslp1_30_70_200/3482": 0,
+  "lg/sslp1_50_40_200/3371": 0,
+  "lg/sslp2_30_70_200/4180": 0,
+  "lg/sslp2_40_50_200/4122": 0,
+  "cl/sslp1_20_100_200/3443": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3930": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4102": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3049": 0,
+  "cl/sslp1_50_40_200/4905": 0,
+  "cl/sslp1_30_70_200/5509": 0,
+  "cl/sslp3_20_100_200/3666": 0,
+  "lg/sslp2_20_100_200/2434": 0,
+  "cl/sslp1_40_50_200/6733": 0,
+  "lg/sslp3_30_70_200/3036": 0,
+  "lg/sslp1_40_50_200/4764": 0,
+  "cl/sslp2_50_40_200/6636": 0,
+  "cl/sslp2_20_100_200/2730": 0,
+  "cl/sslp3_30_70_200/4727": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4294": 0,
+  "lg/sslp3_20_100_200/3285": 0,
+  "cl/sslp3_40_50_200/4419": 0,
+  "cl/sslp1_20_100_200/3125": 0,
+  "lg/sslp2_50_40_200/4116": 0,
+  "lg/sslp2_30_70_200/4855": 0,
+  "lg/sslp2_40_50_200/4852": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4649": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4866": 0,
+  "cl/sslp2_40_50_200/7783": 0,
+  "cl/sslp2_30_70_200/5447": 0,
+  "cl/sslp2_30_70_200/6817": 0,
+  "cl/sslp1_50_40_200/4679": 0,
+  "cl/sslp3_20_100_200/3415": 0,
+  "cl/sslp1_40_50_200/6510": 0,
+  "cl/sslp2_20_100_200/2380": 0,
+  "cl/sslp1_30_70_200/5304": 0,
+  "lg/sslp3_20_100_200/3124": 0,
+  "cl/sslp3_30_70_200/4507": 0,
+  "lg/sslp1_40_50_200/4087": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3445": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3637": 0,
+  "cl/sslp2_50_40_200/6459": 0,
+  "cl/sslp2_40_50_200/6380": 0,
+  "cl/sslp3_40_50_200/4124": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4537": 0,
+  "lg/sslp2_30_70_200/4041": 0,
+  "lg/sslp2_40_50_200/3971": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3734": 0,
+  "cl/sslp3_20_100_200/2922": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3910": 0,
+  "cl/sslp1_50_40_200/4391": 0,
+  "cl/sslp2_40_50_200/7805": 0,
+  "cl/sslp1_30_70_200/4812": 0,
+  "cl/sslp3_30_70_200/4084": 0,
+  "cl/sslp2_30_70_200/6832": 0,
+  "cl/sslp3_40_50_200/3802": 0,
+  "lg/sslp1_40_50_200/4775": 0,
+  "cl/sslp1_40_50_200/6281": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4305": 0,
+  "lg/sslp3_20_100_200/2940": 0,
+  "cl/sslp2_50_40_200/6259": 0,
+  "lg/sslp2_30_70_200/4867": 0,
+  "lg/sslp2_40_50_200/4859": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4669": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4886": 0,
+  "cl/sslp3_20_100_200/2571": 0,
+  "cl/sslp1_30_70_200/4477": 0,
+  "cl/sslp1_50_40_200/3908": 0,
+  "lg/sslp3_20_100_200/2733": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4560": 0,
+  "cl/sslp2_30_70_200/5276": 0,
+  "cl/sslp2_40_50_200/7817": 0,
+  "cl/sslp3_30_70_200/3482": 0,
+  "cl/sslp1_40_50_200/5716": 0,
+  "lg/sslp1_40_50_200/3940": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3246": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3441": 0,
+  "cl/sslp2_30_70_200/6839": 0,
+  "cl/sslp2_50_40_200/6025": 0,
+  "lg/sslp2_30_70_200/3900": 0,
+  "cl/sslp2_40_50_200/6211": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3535": 0,
+  "lg/sslp2_40_50_200/3828": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3716": 0,
+  "cl/sslp2_40_50_200/7829": 0,
+  "cl/sslp1_50_40_200/3340": 0,
+  "cl/sslp3_30_70_200/3160": 0,
+  "cl/sslp1_40_50_200/4948": 0,
+  "lg/sslp1_40_50_200/4781": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4319": 0,
+  "cl/sslp2_30_70_200/6842": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4588": 0,
+  "lg/sslp2_30_70_200/4871": 0,
+  "cl/sslp2_40_50_200/7845": 0,
+  "lg/sslp2_40_50_200/4865": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4687": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4900": 0,
+  "cl/sslp2_50_40_200/5749": 0,
+  "cl/sslp2_30_70_200/6846": 0,
+  "lg/sslp1_40_50_200/3779": 0,
+  "cl/sslp1_40_50_200/4069": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3046": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3241": 0,
+  "cl/sslp2_30_70_200/5103": 0,
+  "cl/sslp2_40_50_200/6040": 0,
+  "lg/sslp2_30_70_200/3746": 0,
+  "lg/sslp2_40_50_200/3669": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3335": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3517": 0,
+  "cl/sslp2_50_40_200/5267": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4612": 0,
+  "lg/sslp1_40_50_200/4783": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4334": 0,
+  "cl/sslp2_30_70_200/6847": 0,
+  "lg/sslp2_30_70_200/3600": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4626": 0,
+  "lg/sslp2_40_50_200/3516": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4710": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4641": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4652": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4917": 0,
+  "cl/sslp2_50_40_200/4546": 0,
+  "cl/sslp2_30_70_200/6849": 0,
+  "lg/sslp1_40_50_200/3620": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4349": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3041": 0,
+  "cl/sslp2_30_70_200/4913": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4666": 0,
+  "lg/sslp2_30_70_200/3439": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4679": 0,
+  "lg/sslp2_40_50_200/3344": 0,
+  "cl/sslp2_40_50_200/5859": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3317": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4730": 0,
+  "cl/sslp2_30_70_200/6852": 0,
+  "lg/sslp1_40_50_200/3442": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4363": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4691": 0,
+  "lg/sslp2_30_70_200/3278": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4705": 0,
+  "lg/sslp2_40_50_200/3125": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4747": 0,
+  "cl/sslp2_30_70_200/6857": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4716": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4929": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4376": 0,
+  "lg/sslp1_40_50_200/3239": 0,
+  "cl/sslp2_30_70_200/6860": 0,
+  "cl/sslp2_30_70_200/4730": 0,
+  "lg/sslp2_30_70_200/3057": 0,
+  "cl/sslp2_40_50_200/5675": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4725": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4759": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4943": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4737": 0,
+  "cl/sslp2_30_70_200/6863": 0,
+  "cl/sslp2_30_70_200/6864": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4382": 0,
+  "cl/sslp2_30_70_200/6865": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4746": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4755": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4769": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4960": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4393": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4763": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4791": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4783": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4794": 0,
+  "cl/sslp2_30_70_200/4543": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4775": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4808": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4801": 0,
+  "cl/sslp2_40_50_200/5491": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4775": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4400": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4974": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4784": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4987": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4405": 0,
+  "cl/sslp2_30_70_200/4312": 0,
+  "cl/sslp2_40_50_200/5267": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4791": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4996": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4413": 0,
+  "cl/sslp2_40_50_200/5022": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4804": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5007": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4420": 0,
+  "cl/sslp2_40_50_200/4741": 0,
+  "cl/sslp2_30_70_200/4051": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4813": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5020": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4428": 0,
+  "cl/sslp2_40_50_200/4423": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4821": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5030": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4437": 0,
+  "cl/sslp2_30_70_200/3747": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4828": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5036": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4441": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4836": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5043": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4446": 0,
+  "cl/sslp2_30_70_200/3421": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4840": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5057": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4454": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4848": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5063": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4461": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4854": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5072": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4468": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4862": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4476": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5081": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4873": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5088": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4482": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4880": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5093": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4491": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4889": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5097": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4502": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4893": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5104": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4510": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4900": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5109": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4518": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4904": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5115": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4525": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4909": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5119": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4531": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4914": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5127": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4535": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4920": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4540": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5131": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4926": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5134": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4545": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4930": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4549": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5138": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4937": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5141": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4552": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4943": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5146": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4555": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4946": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5149": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4559": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4950": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5151": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4564": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4957": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5155": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4567": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4960": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5158": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4577": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4965": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4583": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4970": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5159": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4589": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4975": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4597": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4602": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4978": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4980": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4605": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4988": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4611": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4997": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4616": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4625": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4620": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4629": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4634": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4640": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4648": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4645": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4667": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4651": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4655": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4659": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4662": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4665": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4670": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4677": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4675": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/nach_3380": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/nach_3556": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/nach_4134": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/nach_4198": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/nach_4218": 0,
+  "cl/sslp3_50_40_200/nach_4689": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/nach_5499": 0,
+  "lg/sslp3_40_50_200/nach_4420": 0,
+  "cl/sslp1_20_100_200/nach_5685": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/nach_4248": 0,
+  "lg/sslp1_20_100_200/nach_4038": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/nach_4108": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/nach_3672": 0,
+  "cl/sslp2_20_100_200/nach_5215": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/nach_5477": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/nach_4422": 0,
+  "lg/sslp1_50_40_200/nach_4690": 0,
+  "cl/sslp3_30_70_200/nach_6168": 0,
+  "lg/sslp3_30_70_200/nach_4455": 0,
+  "lg/sslp3_50_40_200/nach_3510": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/nach_4351": 0,
+  "lg/sslp1_30_70_200/nach_5195": 0,
+  "cl/sslp1_50_40_200/nach_6390": 0,
+  "cl/sslp3_40_50_200/nach_5962": 0,
+  "lg/sslp2_50_40_200/nach_5638": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/nach_4838": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/nach_3698": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/nach_4143": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/nach_4432": 0,
+  "cl/sslp3_20_100_200/nach_5572": 0,
+  "lg/sslp2_20_100_200/nach_3789": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/nach_4318": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/nach_4883": 0,
+  "lg/sslp3_20_100_200/nach_4171": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/nach_4703": 0,
+  "cl/sslp1_30_70_200/nach_6818": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/nach_4476": 0,
+  "cl/sslp2_50_40_200/nach_7567": 0,
+  "cl/sslp1_40_50_200/nach_8084": 0,
+  "cl/sslp2_30_70_200/nach_6376": 0,
+  "cl/sslp2_40_50_200/nach_7392": 0,
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/nach_4662": 0,
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/nach_4340": 0
+ },
+ "frisch": false,
+ "paper_zuerst": true,
+ "nachlauf": true,
+ "jobzeiten": {
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/4328": [
+   1797711594.2097828,
+   1797711602.100868
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4458": [
+   1797711594.2097828,
+   1797711602.2875862
+  ],
+  "lg/sslp3_40_50_200/5216": [
+   1797711594.2097828,
+   1797711602.5455954
+  ],
+  "lg/sslp3_50_40_200/4298": [
+   1797711594.1938946,
+   1797711603.3099806
+  ],
+  "cl/sslp3_50_40_200/5699": [
+   1797711594.1938946,
+   1797711605.5379405
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/4020": [
+   1797711594.1938946,
+   1797711606.6390047
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4421": [
+   1797711594.2097828,
+   1797711608.5822315
+  ],
+  "cl/sslp3_40_50_200/6774": [
+   1797711594.2097828,
+   1797711609.1739964
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3771": [
+   1797711594.1938946,
+   1797711609.2490234
+  ],
+  "cl/sslp1_20_100_200/6091": [
+   1797711594.2097828,
+   1797711609.8147097
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4757": [
+   1797711594.2097828,
+   1797711613.814286
+  ],
+  "lg/sslp1_20_100_200/4405": [
+   1797711594.2097828,
+   1797711614.0963902
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4622": [
+   1797711594.2097828,
+   1797711614.4769142
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3996": [
+   1797711594.2255006,
+   1797711616.6937206
+  ],
+  "cl/sslp3_30_70_200/6764": [
+   1797711594.2097828,
+   1797711616.878688
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5998": [
+   1797711594.1938946,
+   1797711618.4649827
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/6006": [
+   1797711594.1938946,
+   1797711619.6150303
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4523": [
+   1797711594.2097828,
+   1797711619.9568732
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4759": [
+   1797711594.1938946,
+   1797711635.0521061
+  ],
+  "lg/sslp2_50_40_200/6078": [
+   1797711594.1938946,
+   1797711636.9731035
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4689": [
+   1797711594.1938946,
+   1797711641.7858539
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3964": [
+   1797711594.2255006,
+   1797711655.2907455
+  ],
+  "cl/sslp2_20_100_200/5215": [
+   1797711594.2255006,
+   1797711659.3979337
+  ],
+  "lg/sslp1_50_40_200/4859": [
+   1797711594.1938946,
+   1797711662.0648222
+  ],
+  "lg/sslp1_30_70_200/5313": [
+   1797711594.2097828,
+   1797711666.3271837
+  ],
+  "cl/sslp1_30_70_200/7308": [
+   1797711594.2097828,
+   1797711678.0509996
+  ],
+  "lg/sslp3_30_70_200/4455": [
+   1797711594.2097828,
+   1797711679.4673822
+  ],
+  "cl/sslp1_50_40_200/6869": [
+   1797711594.1938946,
+   1797711703.109186
+  ],
+  "cl/sslp2_50_40_200/8260": [
+   1797711594.1938946,
+   1797711706.01408
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4432": [
+   1797711594.2255006,
+   1797711732.4041193
+  ],
+  "cl/sslp3_20_100_200/5572": [
+   1797711594.2255006,
+   1797711740.0163765
+  ],
+  "lg/sslp2_20_100_200/3789": [
+   1797711594.2255006,
+   1797711750.5416453
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4318": [
+   1797711594.2255006,
+   1797711752.2315156
+  ],
+  "cl/sslp1_40_50_200/8702": [
+   1797711594.2050955,
+   1797711752.678806
+  ],
+  "lg/sslp3_20_100_200/4171": [
+   1797711594.2255006,
+   1797711791.1739063
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4888": [
+   1797711594.2097828,
+   1797711813.0781248
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4703": [
+   1797711594.2097828,
+   1797711845.2697468
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4962": [
+   1797711594.2097828,
+   1797711896.4631655
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4476": [
+   1797711594.2097828,
+   1797712038.9793997
+  ],
+  "cl/sslp2_30_70_200/6469": [
+   1797711594.2097828,
+   1797713183.896998
+  ],
+  "cl/sslp2_40_50_200/7392": [
+   1797711594.2050955,
+   1797713254.907514
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4340": [
+   1797711594.2050955,
+   1797715065.006618
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4150": [
+   1797711594.2050955,
+   1797715201.8676264
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4673": [
+   1797711594.2050955,
+   1797715202.0116136
+  ],
+  "lg/sslp2_30_70_200/4696": [
+   1797711594.2097828,
+   1797715202.5191493
+  ],
+  "lg/sslp2_40_50_200/4686": [
+   1797711594.2097828,
+   1797715203.0050223
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4508": [
+   1797711594.2050955,
+   1797715208.2913518
+  ],
+  "lg/sslp1_40_50_200/4684": [
+   1797711594.2050955,
+   1797715208.8283772
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/wirt": [
+   1797715208.8601758,
+   1797716264.8628814
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/wirt": [
+   1797715208.8758883,
+   1797716339.706574
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/wirt": [
+   1797715208.8601758,
+   1797716444.6673048
+  ],
+  "lg/sslp1_20_100_200/wirt": [
+   1797715208.891769,
+   1797716466.984494
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/wirt": [
+   1797715208.8758883,
+   1797716530.9007318
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/wirt": [
+   1797715208.891769,
+   1797716546.4680464
+  ],
+  "lg/sslp2_20_100_200/wirt": [
+   1797715208.891769,
+   1797716549.2591248
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/wirt": [
+   1797715208.891769,
+   1797716615.5014231
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/wirt": [
+   1797715208.891769,
+   1797716688.4750462
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/wirt": [
+   1797715208.891769,
+   1797716722.2792666
+  ],
+  "cl/sslp1_20_100_200/wirt": [
+   1797715208.891769,
+   1797716815.1864722
+  ],
+  "cl/sslp2_20_100_200/wirt": [
+   1797715208.891769,
+   1797716891.7944672
+  ],
+  "lg/sslp3_50_40_200/wirt": [
+   1797715208.8601758,
+   1797716891.969051
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/wirt": [
+   1797715208.8601758,
+   1797716920.3962564
+  ],
+  "lg/sslp3_20_100_200/wirt": [
+   1797715208.9046147,
+   1797716925.9989998
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/wirt": [
+   1797715208.8799875,
+   1797717034.544782
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/wirt": [
+   1797715208.8486578,
+   1797717039.6185799
+  ],
+  "lg/sslp3_30_70_200/wirt": [
+   1797715208.891769,
+   1797717075.6756637
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/wirt": [
+   1797715208.891769,
+   1797717151.4534595
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/wirt": [
+   1797715208.8799875,
+   1797717225.303075
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/wirt": [
+   1797715208.891769,
+   1797717226.816666
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/wirt": [
+   1797715208.9046147,
+   1797717244.9169555
+  ],
+  "cl/sslp3_20_100_200/wirt": [
+   1797715208.891769,
+   1797717273.230553
+  ],
+  "lg/sslp1_50_40_200/wirt": [
+   1797715208.8486578,
+   1797717304.4833627
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/wirt": [
+   1797715208.891769,
+   1797717309.507839
+  ],
+  "cl/sslp3_50_40_200/wirt": [
+   1797715208.8601758,
+   1797717374.4175615
+  ],
+  "lg/sslp1_40_50_200/wirt": [
+   1797715208.8601758,
+   1797717556.8669922
+  ],
+  "lg/sslp1_30_70_200/wirt": [
+   1797715208.8799875,
+   1797717586.8494053
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/wirt": [
+   1797715208.8601758,
+   1797717637.5987763
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/wirt": [
+   1797715208.8486578,
+   1797717693.755578
+  ],
+  "lg/sslp2_40_50_200/wirt": [
+   1797715208.8601758,
+   1797717855.662286
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/wirt": [
+   1797715208.8799875,
+   1797717944.4668906
+  ],
+  "cl/sslp3_30_70_200/wirt": [
+   1797715208.891769,
+   1797717973.5630877
+  ],
+  "cl/sslp1_30_70_200/wirt": [
+   1797715208.8799875,
+   1797718071.942135
+  ],
+  "cl/sslp1_50_40_200/wirt": [
+   1797715208.8486578,
+   1797718079.91367
+  ],
+  "lg/sslp3_40_50_200/wirt": [
+   1797715208.8799875,
+   1797718090.0058637
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/wirt": [
+   1797715208.8799875,
+   1797718097.3883462
+  ],
+  "lg/sslp2_30_70_200/wirt": [
+   1797715208.8799875,
+   1797718293.702784
+  ],
+  "lg/sslp2_50_40_200/wirt": [
+   1797715208.8601758,
+   1797718391.100776
+  ],
+  "cl/sslp3_40_50_200/wirt": [
+   1797715208.8601758,
+   1797718517.2595117
+  ],
+  "cl/sslp2_30_70_200/wirt": [
+   1797715208.8799875,
+   1797719895.9300919
+  ],
+  "cl/sslp1_40_50_200/wirt": [
+   1797715208.8601758,
+   1797720290.3037455
+  ],
+  "cl/sslp2_40_50_200/wirt": [
+   1797715208.8601758,
+   1797720321.6096592
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/wirt": [
+   1797715208.8601758,
+   1797720423.7565336
+  ],
+  "cl/sslp2_50_40_200/wirt": [
+   1797715208.8601758,
+   1797721330.0724664
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/wirt": [
+   1797715208.8601758,
+   1797722418.3283389
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/wirt": [
+   1797715208.8601758,
+   1797722419.1706922
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/wirt": [
+   1797715208.8601758,
+   1797722419.3129137
+  ],
+  "cl/sslp2_50_40_200/8449": [
+   1797722420.5830083,
+   1797722450.9613261
+  ],
+  "cl/sslp2_20_100_200/5303": [
+   1797722451.0456264,
+   1797722462.123709
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3727": [
+   1797722451.0087552,
+   1797722462.3002112
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4456": [
+   1797722451.0087552,
+   1797722463.0227392
+  ],
+  "lg/sslp3_40_50_200/5105": [
+   1797722451.0087552,
+   1797722463.6640744
+  ],
+  "lg/sslp3_50_40_200/4250": [
+   1797722451.0087552,
+   1797722464.5318959
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3952": [
+   1797722451.0087552,
+   1797722470.1839085
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4399": [
+   1797722451.0087552,
+   1797722473.3642175
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/4293": [
+   1797722451.0087552,
+   1797722473.636225
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4611": [
+   1797722450.9771464,
+   1797722476.746726
+  ],
+  "cl/sslp3_50_40_200/5494": [
+   1797722451.0087552,
+   1797722477.5482445
+  ],
+  "cl/sslp1_20_100_200/5956": [
+   1797722450.9771464,
+   1797722478.6235301
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4587": [
+   1797722451.0087552,
+   1797722479.200149
+  ],
+  "cl/sslp3_40_50_200/6619": [
+   1797722451.0087552,
+   1797722480.2593303
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4732": [
+   1797722450.9771464,
+   1797722480.4668748
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5971": [
+   1797722450.9971857,
+   1797722481.3314037
+  ],
+  "lg/sslp1_20_100_200/4321": [
+   1797722451.0087552,
+   1797722483.9132698
+  ],
+  "lg/sslp1_20_100_200/4375": [
+   1797722450.9771464,
+   1797722486.4678185
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5884": [
+   1797722450.9971857,
+   1797722487.239433
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4487": [
+   1797722451.0087552,
+   1797722497.414308
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4704": [
+   1797722450.9929802,
+   1797722498.6651406
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4664": [
+   1797722450.9929802,
+   1797722501.2174766
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4690": [
+   1797722451.0087552,
+   1797722506.0666857
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4963": [
+   1797722451.0087552,
+   1797722511.218768
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4614": [
+   1797722451.0242484,
+   1797722511.5710835
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5907": [
+   1797722481.3470566,
+   1797722511.7154484
+  ],
+  "cl/sslp3_30_70_200/6634": [
+   1797722451.0087552,
+   1797722525.7603717
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4310": [
+   1797722506.0666857,
+   1797722534.5107398
+  ],
+  "lg/sslp3_30_70_200/4505": [
+   1797722498.6812487,
+   1797722535.9408805
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/4134": [
+   1797722511.7154484,
+   1797722537.4313574
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3936": [
+   1797722450.9971857,
+   1797722537.912139
+  ],
+  "cl/sslp3_40_50_200/6458": [
+   1797722511.218768,
+   1797722538.5912383
+  ],
+  "lg/sslp3_40_50_200/4978": [
+   1797722511.5710835,
+   1797722540.0918627
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4467": [
+   1797722487.239433,
+   1797722540.7828014
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3861": [
+   1797722463.0227392,
+   1797722541.166945
+  ],
+  "cl/sslp3_20_100_200/5674": [
+   1797722483.9132698,
+   1797722542.7046478
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3678": [
+   1797722537.912139,
+   1797722549.3215425
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4444": [
+   1797722525.7603717,
+   1797722549.578879
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4350": [
+   1797722497.414308,
+   1797722554.8783715
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3863": [
+   1797722537.4313574,
+   1797722558.6989381
+  ],
+  "lg/sslp3_50_40_200/4139": [
+   1797722535.9408805,
+   1797722558.8595977
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4732": [
+   1797722470.1839085,
+   1797722564.1403127
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3928": [
+   1797722450.9929802,
+   1797722565.055713
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4459": [
+   1797722501.2174766,
+   1797722566.6270006
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4645": [
+   1797722451.0446172,
+   1797722567.555745
+  ],
+  "cl/sslp3_50_40_200/5333": [
+   1797722534.5107398,
+   1797722569.3187618
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4626": [
+   1797722540.798831,
+   1797722571.466408
+  ],
+  "lg/sslp1_50_40_200/4819": [
+   1797722450.9771464,
+   1797722575.0781612
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4518": [
+   1797722541.166945,
+   1797722575.5106912
+  ],
+  "cl/sslp2_50_40_200/8342": [
+   1797722479.200149,
+   1797722578.6090372
+  ],
+  "cl/sslp1_20_100_200/5820": [
+   1797722538.5912383,
+   1797722584.567466
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5776": [
+   1797722480.4668748,
+   1797722585.5892193
+  ],
+  "lg/sslp1_30_70_200/5260": [
+   1797722450.9771464,
+   1797722585.6853797
+  ],
+  "cl/sslp2_20_100_200/5102": [
+   1797722450.9929802,
+   1797722589.8487327
+  ],
+  "lg/sslp2_20_100_200/3810": [
+   1797722462.123709,
+   1797722592.6664472
+  ],
+  "lg/sslp1_20_100_200/4248": [
+   1797722540.1079917,
+   1797722592.7629795
+  ],
+  "lg/sslp3_30_70_200/4394": [
+   1797722451.0087552,
+   1797722598.1444852
+  ],
+  "lg/sslp2_50_40_200/5999": [
+   1797722480.2593303,
+   1797722614.413558
+  ],
+  "lg/sslp2_50_40_200/6045": [
+   1797722450.9971857,
+   1797722618.1931393
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3893": [
+   1797722462.3002112,
+   1797722626.2383366
+  ],
+  "lg/sslp1_30_70_200/5195": [
+   1797722451.0087552,
+   1797722638.3266652
+  ],
+  "lg/sslp2_20_100_200/3751": [
+   1797722450.9929802,
+   1797722647.9806612
+  ],
+  "lg/sslp3_20_100_200/4207": [
+   1797722486.4678185,
+   1797722648.4278746
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/5010": [
+   1797722451.0087552,
+   1797722650.522705
+  ],
+  "cl/sslp1_50_40_200/6789": [
+   1797722450.9771464,
+   1797722675.3822548
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4838": [
+   1797722450.9771464,
+   1797722676.0047674
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4397": [
+   1797722450.9971857,
+   1797722682.2239187
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4571": [
+   1797722571.466408,
+   1797722692.7820573
+  ],
+  "cl/sslp3_20_100_200/5457": [
+   1797722450.9971857,
+   1797722694.3659673
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5784": [
+   1797722648.4278746,
+   1797722699.8751128
+  ],
+  "cl/sslp1_30_70_200/7198": [
+   1797722450.9771464,
+   1797722700.516379
+  ],
+  "lg/sslp3_20_100_200/4113": [
+   1797722450.9971857,
+   1797722704.4827204
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4275": [
+   1797722450.9971857,
+   1797722719.2276413
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4563": [
+   1797722569.3346837,
+   1797722722.915707
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5686": [
+   1797722647.9806612,
+   1797722727.6795232
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4347": [
+   1797722699.8751128,
+   1797722732.6439211
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3792": [
+   1797722584.5832703,
+   1797722739.17037
+  ],
+  "cl/sslp3_40_50_200/6293": [
+   1797722704.4827204,
+   1797722740.384927
+  ],
+  "lg/sslp1_50_40_200/4757": [
+   1797722567.5717711,
+   1797722745.22107
+  ],
+  "lg/sslp3_40_50_200/4861": [
+   1797722719.2276413,
+   1797722745.8436189
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4335": [
+   1797722727.6795232,
+   1797722756.247457
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3583": [
+   1797722745.22107,
+   1797722759.414617
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4521": [
+   1797722473.3642175,
+   1797722761.4704754
+  ],
+  "cl/sslp3_50_40_200/5172": [
+   1797722732.6600068,
+   1797722761.5184116
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3763": [
+   1797722740.384927,
+   1797722762.39717
+  ],
+  "lg/sslp3_50_40_200/4008": [
+   1797722739.1864636,
+   1797722764.2956336
+  ],
+  "cl/sslp1_50_40_200/6681": [
+   1797722566.6270006,
+   1797722793.6166368
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4389": [
+   1797722761.4704754,
+   1797722802.4011257
+  ],
+  "cl/sslp2_20_100_200/4961": [
+   1797722575.0781612,
+   1797722810.3657649
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4481": [
+   1797722759.414617,
+   1797722813.5892324
+  ],
+  "lg/sslp2_20_100_200/3698": [
+   1797722575.5106912,
+   1797722815.7438974
+  ],
+  "lg/sslp2_50_40_200/5935": [
+   1797722638.3296564,
+   1797722819.3354833
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4173": [
+   1797722700.516379,
+   1797722824.7247868
+  ],
+  "lg/sslp1_20_100_200/4162": [
+   1797722756.247457,
+   1797722834.0571175
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4670": [
+   1797722450.9971857,
+   1797722835.7345138
+  ],
+  "cl/sslp1_20_100_200/5685": [
+   1797722745.85974,
+   1797722843.0590603
+  ],
+  "cl/sslp3_30_70_200/6502": [
+   1797722692.798208,
+   1797722845.9177632
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4883": [
+   1797722450.9771464,
+   1797722847.1992671
+  ],
+  "lg/sslp1_30_70_200/5112": [
+   1797722549.3375874,
+   1797722872.326157
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3830": [
+   1797722578.6090372,
+   1797722892.2442772
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/5058": [
+   1797722793.6166368,
+   1797722892.847569
+  ],
+  "lg/sslp3_30_70_200/4332": [
+   1797722694.3659673,
+   1797722921.203749
+  ],
+  "cl/sslp2_50_40_200/8217": [
+   1797722626.2383366,
+   1797722928.2338579
+  ],
+  "cl/sslp1_30_70_200/7076": [
+   1797722542.7046478,
+   1797722997.3422487
+  ],
+  "lg/sslp3_20_100_200/4049": [
+   1797722675.3822548,
+   1797722997.6100686
+  ],
+  "lg/sslp2_20_100_200/3813": [
+   1797722845.9334593,
+   1797722999.4547808
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/3938": [
+   1797722722.915707,
+   1797723014.0157547
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4349": [
+   1797722676.0047674,
+   1797723017.4078197
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4519": [
+   1797722835.7506316,
+   1797723018.6624827
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4791": [
+   1797722549.578879,
+   1797723030.3510196
+  ],
+  "cl/sslp3_20_100_200/5311": [
+   1797722650.522705,
+   1797723037.8197546
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4420": [
+   1797722450.9971857,
+   1797723059.4367585
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4471": [
+   1797722834.0571175,
+   1797723060.612046
+  ],
+  "cl/sslp1_40_50_200/8638": [
+   1797722450.9771464,
+   1797723062.187888
+  ],
+  "lg/sslp1_50_40_200/4690": [
+   1797722824.7247868,
+   1797723066.5683665
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4229": [
+   1797722682.2239187,
+   1797723071.4613073
+  ],
+  "cl/sslp1_40_50_200/8531": [
+   1797722451.0087552,
+   1797723088.7962472
+  ],
+  "cl/sslp1_50_40_200/6544": [
+   1797722819.3511624,
+   1797723091.005821
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5655": [
+   1797723037.8354287,
+   1797723098.1829996
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4552": [
+   1797722928.246399,
+   1797723105.4574208
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3672": [
+   1797722872.326157,
+   1797723107.0921154
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4620": [
+   1797722589.852484,
+   1797723138.2872097
+  ],
+  "lg/sslp3_40_50_200/4722": [
+   1797723105.4574208,
+   1797723146.2333739
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4791": [
+   1797722554.8783715,
+   1797723150.8851612
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4218": [
+   1797723088.7962472,
+   1797723156.6440573
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5601": [
+   1797723030.3667123,
+   1797723158.5836706
+  ],
+  "cl/sslp2_20_100_200/4816": [
+   1797722843.0590603,
+   1797723213.0455618
+  ],
+  "lg/sslp1_30_70_200/5022": [
+   1797722762.39717,
+   1797723213.2821577
+  ],
+  "lg/sslp3_20_100_200/4235": [
+   1797723059.4367585,
+   1797723214.12412
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3564": [
+   1797723158.5836706,
+   1797723221.6725795
+  ],
+  "cl/sslp3_50_40_200/5017": [
+   1797723146.2490392,
+   1797723223.601912
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3704": [
+   1797723156.6440573,
+   1797723223.950643
+  ],
+  "lg/sslp3_50_40_200/3826": [
+   1797723150.8851612,
+   1797723226.279186
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4198": [
+   1797723138.3028939,
+   1797723232.5354614
+  ],
+  "cl/sslp3_40_50_200/6133": [
+   1797723098.1829996,
+   1797723237.644536
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4728": [
+   1797722764.2956336,
+   1797723268.9541538
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/4108": [
+   1797723091.0098326,
+   1797723274.354637
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3698": [
+   1797722847.1992671,
+   1797723285.2384183
+  ],
+  "cl/sslp3_30_70_200/6334": [
+   1797723066.5844874,
+   1797723294.3586223
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4248": [
+   1797723221.6725795,
+   1797723307.110601
+  ],
+  "lg/sslp1_20_100_200/4038": [
+   1797723213.2821577,
+   1797723307.6508229
+  ],
+  "lg/sslp2_50_40_200/5859": [
+   1797723018.6624827,
+   1797723343.9400325
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4337": [
+   1797723214.1402524,
+   1797723387.2155836
+  ],
+  "cl/sslp1_30_70_200/6955": [
+   1797722761.5184116,
+   1797723388.914029
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4347": [
+   1797722592.6664472,
+   1797723392.868655
+  ],
+  "lg/sslp3_30_70_200/4259": [
+   1797723071.466339,
+   1797723394.5873458
+  ],
+  "cl/sslp1_20_100_200/5537": [
+   1797723213.0455618,
+   1797723434.2662082
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4262": [
+   1797723060.612046,
+   1797723569.9476485
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4143": [
+   1797723062.187888,
+   1797723601.6551337
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/3739": [
+   1797723107.1081946,
+   1797723605.486619
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4351": [
+   1797723307.6508229,
+   1797723643.9774652
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4422": [
+   1797723343.9400325,
+   1797723648.1744723
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4562": [
+   1797722921.203749,
+   1797723655.5370882
+  ],
+  "lg/sslp1_50_40_200/4593": [
+   1797723307.110601,
+   1797723687.3624425
+  ],
+  "lg/sslp2_20_100_200/3614": [
+   1797723388.914029,
+   1797723711.7300122
+  ],
+  "cl/sslp1_50_40_200/6390": [
+   1797723294.3586223,
+   1797723761.6627975
+  ],
+  "lg/sslp1_30_70_200/4912": [
+   1797723223.9667828,
+   1797723806.8488002
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3508": [
+   1797723394.6034803,
+   1797723824.4606187
+  ],
+  "cl/sslp2_50_40_200/8060": [
+   1797723017.4078197,
+   1797723837.7093313
+  ],
+  "cl/sslp2_20_100_200/4657": [
+   1797723387.2155836,
+   1797723879.7963157
+  ],
+  "cl/sslp2_30_70_200/6558": [
+   1797722463.6640744,
+   1797723898.5153952
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4636": [
+   1797723226.279186,
+   1797723917.3653548
+  ],
+  "cl/sslp2_40_50_200/7477": [
+   1797722473.636225,
+   1797723941.5740519
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4682": [
+   1797723232.5354614,
+   1797723950.10762
+  ],
+  "cl/sslp1_30_70_200/6818": [
+   1797723223.6176524,
+   1797723953.0475328
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5499": [
+   1797723824.4762797,
+   1797723971.116183
+  ],
+  "cl/sslp2_30_70_200/6376": [
+   1797722450.9971857,
+   1797723977.443514
+  ],
+  "cl/sslp1_40_50_200/8409": [
+   1797722558.7150822,
+   1797723985.3550744
+  ],
+  "lg/sslp3_40_50_200/4568": [
+   1797723985.3550744,
+   1797724026.3778555
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5477": [
+   1797723806.8488002,
+   1797724029.6647594
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3527": [
+   1797723392.884801,
+   1797724042.2852929
+  ],
+  "cl/sslp1_40_50_200/8241": [
+   1797722802.4172645,
+   1797724048.6079218
+  ],
+  "lg/sslp2_50_40_200/5759": [
+   1797723761.6627975,
+   1797724062.0233843
+  ],
+  "cl/sslp3_50_40_200/4857": [
+   1797724042.2852929,
+   1797724074.9218938
+  ],
+  "lg/sslp3_50_40_200/3666": [
+   1797724048.6079218,
+   1797724093.4240937
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3380": [
+   1797724074.9218938,
+   1797724099.2304094
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3556": [
+   1797724062.0393527,
+   1797724105.3822453
+  ],
+  "cl/sslp2_30_70_200/6626": [
+   1797722892.2442772,
+   1797724219.1704643
+  ],
+  "cl/sslp3_30_70_200/6168": [
+   1797723941.5897398,
+   1797724242.5904922
+  ],
+  "cl/sslp2_40_50_200/7546": [
+   1797722997.3422487,
+   1797724294.8852117
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/4015": [
+   1797724029.6647594,
+   1797724310.2024393
+  ],
+  "lg/sslp1_20_100_200/3902": [
+   1797724099.246063,
+   1797724324.141966
+  ],
+  "lg/sslp3_20_100_200/3953": [
+   1797723879.7963157,
+   1797724357.7888038
+  ],
+  "cl/sslp2_40_50_200/7290": [
+   1797722450.9971857,
+   1797724367.0777292
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/4036": [
+   1797723953.0475328,
+   1797724367.3154109
+  ],
+  "cl/sslp3_40_50_200/5962": [
+   1797723977.443514,
+   1797724381.8277237
+  ],
+  "lg/sslp3_30_70_200/4178": [
+   1797723950.10762,
+   1797724382.4647403
+  ],
+  "cl/sslp3_20_100_200/5162": [
+   1797723837.7093313,
+   1797724393.086706
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3951": [
+   1797723971.116183,
+   1797724405.9329374
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/4143": [
+   1797724105.3822453,
+   1797724441.130742
+  ],
+  "cl/sslp1_20_100_200/5362": [
+   1797724093.4240937,
+   1797724463.2419136
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/4067": [
+   1797724219.1861222,
+   1797724524.0297375
+  ],
+  "cl/sslp2_30_70_200/6262": [
+   1797722585.5892193,
+   1797724564.0416527
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4460": [
+   1797723601.6551337,
+   1797724564.2983642
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4165": [
+   1797723898.5153952,
+   1797724590.1229386
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4271": [
+   1797723605.486619,
+   1797724600.7677667
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/3540": [
+   1797724026.3778555,
+   1797724605.2330472
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/4055": [
+   1797723917.7299736,
+   1797724620.2341497
+  ],
+  "cl/sslp2_50_40_200/7908": [
+   1797723711.7456715,
+   1797724646.7827032
+  ],
+  "lg/sslp2_20_100_200/3814": [
+   1797724524.0297375,
+   1797724659.9893556
+  ],
+  "cl/sslp1_40_50_200/8084": [
+   1797723237.644536,
+   1797724696.9005785
+  ],
+  "cl/sslp2_40_50_200/7164": [
+   1797722592.7629795,
+   1797724742.6555426
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4292": [
+   1797724441.130742,
+   1797724899.2085345
+  ],
+  "lg/sslp1_50_40_200/4488": [
+   1797724393.086706,
+   1797724924.733686
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4214": [
+   1797724405.9490857,
+   1797724931.3875606
+  ],
+  "cl/sslp1_50_40_200/6236": [
+   1797724382.4647403,
+   1797725035.3914294
+  ],
+  "lg/sslp1_30_70_200/4800": [
+   1797724294.8852117,
+   1797725068.68369
+  ],
+  "cl/sslp2_20_100_200/4480": [
+   1797724463.2419136,
+   1797725078.9693172
+  ],
+  "lg/sslp3_20_100_200/4253": [
+   1797725078.9849806,
+   1797725190.6758986
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3315": [
+   1797724564.2983642,
+   1797725201.7122002
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4499": [
+   1797724310.2024393,
+   1797725255.391873
+  ],
+  "cl/sslp1_30_70_200/6656": [
+   1797724242.5904922,
+   1797725257.0258396
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4550": [
+   1797724324.141966,
+   1797725278.8491058
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3332": [
+   1797724564.0416527,
+   1797725424.266213
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5330": [
+   1797725035.395303,
+   1797725429.5600095
+  ],
+  "lg/sslp2_50_40_200/5638": [
+   1797724924.7362103,
+   1797725440.4023955
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5320": [
+   1797724931.4032245,
+   1797725448.4240572
+  ],
+  "lg/sslp3_40_50_200/4420": [
+   1797725440.4023955,
+   1797725556.3520546
+  ],
+  "cl/sslp2_30_70_200/6672": [
+   1797724590.1229386,
+   1797725592.3362129
+  ],
+  "cl/sslp3_50_40_200/4689": [
+   1797725556.3520546,
+   1797725624.6378152
+  ],
+  "cl/sslp2_30_70_200/6129": [
+   1797723434.2662082,
+   1797725630.40819
+  ],
+  "cl/sslp2_40_50_200/7619": [
+   1797724646.7988498,
+   1797725752.0565276
+  ],
+  "cl/sslp3_30_70_200/5999": [
+   1797725255.391873,
+   1797725776.5655818
+  ],
+  "cl/sslp3_20_100_200/5002": [
+   1797725068.68369,
+   1797725779.7921524
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4333": [
+   1797724605.2330472,
+   1797725779.8400378
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4375": [
+   1797722451.0242484,
+   1797725811.493949
+  ],
+  "lg/sslp3_50_40_200/3510": [
+   1797725592.3362129,
+   1797725824.2885318
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4176": [
+   1797724620.2498028,
+   1797725828.9130652
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/3187": [
+   1797725630.4241333,
+   1797725836.9230464
+  ],
+  "lg/sslp3_30_70_200/4070": [
+   1797725257.0258396,
+   1797725837.1613672
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3365": [
+   1797725624.6378152,
+   1797725845.79955
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/3817": [
+   1797725448.4305692,
+   1797725910.2292697
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3839": [
+   1797725278.8652415,
+   1797725981.0488105
+  ],
+  "cl/sslp2_40_50_200/7045": [
+   1797723643.993106,
+   1797726002.9235992
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4296": [
+   1797722450.9771464,
+   1797726033.3761463
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/4014": [
+   1797725190.6758986,
+   1797726033.7928994
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4117": [
+   1797722450.9771464,
+   1797726061.0012975
+  ],
+  "lg/sslp1_40_50_200/4646": [
+   1797722450.9771464,
+   1797726061.096309
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4186": [
+   1797722451.0087552,
+   1797726062.4181745
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4470": [
+   1797722450.9971857,
+   1797726062.434308
+  ],
+  "lg/sslp1_40_50_200/4713": [
+   1797722451.0087552,
+   1797726062.4978497
+  ],
+  "lg/sslp2_40_50_200/4625": [
+   1797722450.9971857,
+   1797726063.0362725
+  ],
+  "lg/sslp2_30_70_200/4644": [
+   1797722450.9971857,
+   1797726063.1948864
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3815": [
+   1797725424.2818904,
+   1797726063.5772922
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4608": [
+   1797722450.9971857,
+   1797726063.8638532
+  ],
+  "lg/sslp2_30_70_200/4727": [
+   1797722464.5318959,
+   1797726073.6617904
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4404": [
+   1797722815.7595744,
+   1797726080.6986048
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3916": [
+   1797725201.7122002,
+   1797726081.1882555
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4546": [
+   1797722477.5482445,
+   1797726086.2862706
+  ],
+  "lg/sslp2_40_50_200/4737": [
+   1797722476.746726,
+   1797726087.841066
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4727": [
+   1797722478.6235301,
+   1797726089.288594
+  ],
+  "cl/sslp3_40_50_200/5783": [
+   1797725429.5600095,
+   1797726090.2266037
+  ],
+  "lg/sslp1_20_100_200/3776": [
+   1797725776.5817277,
+   1797726148.0158417
+  ],
+  "lg/sslp1_40_50_200/4602": [
+   1797722558.8595977,
+   1797726168.4636624
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4070": [
+   1797722564.1403127,
+   1797726174.6976137
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4234": [
+   1797722565.055713,
+   1797726175.143401
+  ],
+  "cl/sslp1_40_50_200/7900": [
+   1797724357.9531922,
+   1797726213.4876192
+  ],
+  "lg/sslp2_30_70_200/4585": [
+   1797722585.6853797,
+   1797726215.0401392
+  ],
+  "lg/sslp2_40_50_200/4555": [
+   1797722598.1444852,
+   1797726215.8663633
+  ],
+  "cl/sslp1_20_100_200/5187": [
+   1797725752.0565276,
+   1797726219.8410218
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4429": [
+   1797722614.413558,
+   1797726225.6600928
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4540": [
+   1797722618.1931393,
+   1797726229.3013947
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/3943": [
+   1797725779.7921524,
+   1797726253.7834826
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/3867": [
+   1797725779.856177,
+   1797726256.4797044
+  ],
+  "cl/sslp2_50_40_200/7736": [
+   1797724899.221523,
+   1797726259.248499
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4214": [
+   1797722813.5892324,
+   1797726448.8506029
+  ],
+  "lg/sslp1_40_50_200/4729": [
+   1797722810.3657649,
+   1797726451.285159
+  ],
+  "lg/sslp2_20_100_200/3500": [
+   1797726062.434308,
+   1797726468.7872734
+  ],
+  "cl/sslp3_50_40_200/4517": [
+   1797726259.2646446,
+   1797726512.3351386
+  ],
+  "lg/sslp2_30_70_200/4759": [
+   1797722892.8637059,
+   1797726523.4583745
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4572": [
+   1797722999.4547808,
+   1797726646.0033157
+  ],
+  "lg/sslp2_40_50_200/4776": [
+   1797722997.6100686,
+   1797726646.5573776
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4765": [
+   1797723014.0318716,
+   1797726647.0018618
+  ],
+  "lg/sslp3_40_50_200/4270": [
+   1797726253.799649,
+   1797726656.0801957
+  ],
+  "lg/sslp3_20_100_200/3846": [
+   1797726174.6976137,
+   1797726726.712477
+  ],
+  "lg/sslp1_50_40_200/4380": [
+   1797726033.3761463,
+   1797726750.847069
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/2988": [
+   1797726468.7872734,
+   1797726751.6535683
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/4114": [
+   1797726061.0012975,
+   1797726754.780145
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/3165": [
+   1797726451.3012877,
+   1797726767.0555873
+  ],
+  "lg/sslp1_30_70_200/4662": [
+   1797725824.2885318,
+   1797726790.6769345
+  ],
+  "cl/sslp2_20_100_200/4320": [
+   1797726061.112049,
+   1797726797.1363676
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/4022": [
+   1797726033.7928994,
+   1797726799.2355173
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/5140": [
+   1797726148.0318906,
+   1797726819.5191948
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/3617": [
+   1797726256.4958375,
+   1797726837.4396105
+  ],
+  "lg/sslp3_50_40_200/3343": [
+   1797726448.8506029,
+   1797726874.9847896
+  ],
+  "lg/sslp2_50_40_200/5497": [
+   1797726089.288594,
+   1797726877.6310735
+  ],
+  "lg/sslp1_40_50_200/4531": [
+   1797723268.9541538,
+   1797726883.4037979
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/3115": [
+   1797726062.4978497,
+   1797726888.5398524
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4008": [
+   1797723274.354637,
+   1797726889.252422
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4164": [
+   1797723285.2384183,
+   1797726913.1479683
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4350": [
+   1797725828.9130652,
+   1797726917.9960294
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4412": [
+   1797725836.9290707,
+   1797726922.151499
+  ],
+  "cl/sslp3_30_70_200/5828": [
+   1797726215.0558271,
+   1797726932.052977
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/5130": [
+   1797726090.242752,
+   1797726934.9239836
+  ],
+  "lg/sslp2_20_100_200/3815": [
+   1797726877.6467428,
+   1797726953.450423
+  ],
+  "cl/sslp1_50_40_200/6050": [
+   1797726002.9235992,
+   1797726967.2097151
+  ],
+  "lg/sslp3_30_70_200/3940": [
+   1797726215.8820157,
+   1797726978.3972282
+  ],
+  "cl/sslp1_30_70_200/6515": [
+   1797725811.493949,
+   1797727000.393415
+  ],
+  "lg/sslp1_20_100_200/3637": [
+   1797726523.4583745,
+   1797727065.1477976
+  ],
+  "cl/sslp3_20_100_200/4827": [
+   1797726168.4793348,
+   1797727080.355555
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3634": [
+   1797726225.6600928,
+   1797727111.9367373
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3643": [
+   1797726219.8410218,
+   1797727113.81395
+  ],
+  "cl/sslp3_40_50_200/5622": [
+   1797726229.3013947,
+   1797727114.37008
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/3134": [
+   1797726062.4504464,
+   1797727123.6572845
+  ],
+  "cl/sslp1_20_100_200/5012": [
+   1797726512.3351386,
+   1797727133.8919933
+  ],
+  "lg/sslp2_30_70_200/4512": [
+   1797723569.9633336,
+   1797727195.9828784
+  ],
+  "lg/sslp3_20_100_200/4265": [
+   1797727113.8298464,
+   1797727198.160703
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/3668": [
+   1797726646.5573776,
+   1797727279.2657878
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4392": [
+   1797723655.5370882,
+   1797727279.9331453
+  ],
+  "lg/sslp2_40_50_200/4469": [
+   1797723648.1901567,
+   1797727282.6027253
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3837": [
+   1797726175.143401,
+   1797727284.5140412
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/3745": [
+   1797726646.0033157,
+   1797727284.5454805
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4464": [
+   1797723687.3624425,
+   1797727313.8810053
+  ],
+  "cl/sslp2_50_40_200/7567": [
+   1797726087.841066,
+   1797727318.0850258
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3741": [
+   1797726213.5032864,
+   1797727326.7632964
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4432": [
+   1797724381.8434548,
+   1797727527.4315438
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/4015": [
+   1797726063.8638532,
+   1797727546.9975672
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/4137": [
+   1797726063.593039,
+   1797727611.899729
+  ],
+  "cl/sslp3_50_40_200/4340": [
+   1797727284.5297172,
+   1797727713.309486
+  ],
+  "lg/sslp1_50_40_200/4254": [
+   1797726799.2516537,
+   1797727731.8027005
+  ],
+  "cl/sslp2_20_100_200/4129": [
+   1797726874.9847896,
+   1797727772.5939074
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/3916": [
+   1797726837.4396105,
+   1797727802.203246
+  ],
+  "cl/sslp2_30_70_200/6720": [
+   1797726889.268565,
+   1797727818.0215702
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/3823": [
+   1797726819.5348887,
+   1797727859.0378206
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/2915": [
+   1797726888.5559564,
+   1797727870.6277523
+  ],
+  "lg/sslp3_50_40_200/3175": [
+   1797727284.5454805,
+   1797727871.7096832
+  ],
+  "lg/sslp1_30_70_200/4521": [
+   1797726656.0958765,
+   1797727877.6566246
+  ],
+  "cl/sslp2_40_50_200/7669": [
+   1797726932.052977,
+   1797727879.2341723
+  ],
+  "cl/sslp1_40_50_200/7720": [
+   1797725837.1770341,
+   1797727913.1718528
+  ],
+  "lg/sslp3_40_50_200/4115": [
+   1797727282.6107492,
+   1797727962.5454812
+  ],
+  "lg/sslp1_20_100_200/3473": [
+   1797727318.1011658,
+   1797727976.0260708
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4237": [
+   1797724367.3310795,
+   1797727982.2155778
+  ],
+  "lg/sslp1_40_50_200/4733": [
+   1797724367.0777292,
+   1797727986.7226532
+  ],
+  "cl/sslp1_50_40_200/5872": [
+   1797726797.1363676,
+   1797727993.8751369
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/4941": [
+   1797727080.371638,
+   1797728000.0582893
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4266": [
+   1797726750.86321,
+   1797728019.298012
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/3545": [
+   1797727326.7761848,
+   1797728033.4229562
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/4153": [
+   1797726726.7281773,
+   1797728034.6283703
+  ],
+  "cl/sslp1_20_100_200/4837": [
+   1797727313.897145,
+   1797728083.5367703
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/2934": [
+   1797726883.4037979,
+   1797728084.7975552
+  ],
+  "lg/sslp2_50_40_200/5345": [
+   1797727000.393415,
+   1797728095.0319786
+  ],
+  "cl/sslp3_30_70_200/5639": [
+   1797727133.9081242,
+   1797728109.5014913
+  ],
+  "cl/sslp1_30_70_200/6362": [
+   1797726647.0175223,
+   1797728127.6873288
+  ],
+  "lg/sslp3_30_70_200/3804": [
+   1797727195.9828784,
+   1797728152.574152
+  ],
+  "cl/sslp3_20_100_200/4651": [
+   1797727111.9367373,
+   1797728156.6034043
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/4933": [
+   1797727065.1616225,
+   1797728188.1996906
+  ],
+  "lg/sslp2_30_70_200/4780": [
+   1797724600.7677667,
+   1797728220.1538641
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/3468": [
+   1797727527.4315438,
+   1797728223.6672397
+  ],
+  "cl/sslp2_30_70_200/5973": [
+   1797726063.0362725,
+   1797728264.8132274
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3446": [
+   1797727198.1767864,
+   1797728304.0661361
+  ],
+  "lg/sslp2_40_50_200/4799": [
+   1797724659.9893556,
+   1797728304.6096916
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4593": [
+   1797724696.9005785,
+   1797728319.9395905
+  ],
+  "cl/sslp3_40_50_200/5467": [
+   1797727279.9331453,
+   1797728388.9396503
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4796": [
+   1797724742.6555426,
+   1797728400.4185174
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3438": [
+   1797727279.2657878,
+   1797728421.903342
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3642": [
+   1797727114.37008,
+   1797728431.354327
+  ],
+  "lg/sslp2_20_100_200/3352": [
+   1797727962.5454812,
+   1797728503.3006063
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3544": [
+   1797727123.6572845,
+   1797728518.9757977
+  ],
+  "cl/sslp2_40_50_200/6884": [
+   1797726073.6617904,
+   1797728681.7815616
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3844": [
+   1797726922.151499,
+   1797728732.5433276
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3941": [
+   1797726918.0117142,
+   1797728803.9990647
+  ],
+  "lg/sslp3_20_100_200/3723": [
+   1797728188.2153695,
+   1797728847.8083267
+  ],
+  "cl/sslp2_20_100_200/3947": [
+   1797727913.1718528,
+   1797728975.0424435
+  ],
+  "cl/sslp3_50_40_200/4136": [
+   1797728421.9194477,
+   1797728986.8855157
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/3716": [
+   1797727879.2341723,
+   1797729008.922899
+  ],
+  "cl/sslp2_50_40_200/7396": [
+   1797726978.4133542,
+   1797729016.5885668
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/2715": [
+   1797727982.231458,
+   1797729029.1903257
+  ],
+  "lg/sslp1_50_40_200/4104": [
+   1797727871.7096832,
+   1797729059.113291
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/3624": [
+   1797727877.6566246,
+   1797729089.5154529
+  ],
+  "lg/sslp3_50_40_200/2969": [
+   1797728431.3700345,
+   1797729101.6335313
+  ],
+  "lg/sslp1_30_70_200/4375": [
+   1797727611.899729,
+   1797729111.6642895
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/4083": [
+   1797727731.818826,
+   1797729191.0869381
+  ],
+  "cl/sslp1_40_50_200/7525": [
+   1797726751.6535683,
+   1797729193.047204
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/3955": [
+   1797727713.3251455,
+   1797729198.937032
+  ],
+  "cl/sslp1_30_70_200/6198": [
+   1797727547.0136538,
+   1797729258.2904325
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/2734": [
+   1797727976.0260708,
+   1797729264.7489042
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/4741": [
+   1797728152.5902796,
+   1797729275.9707844
+  ],
+  "lg/sslp3_40_50_200/3955": [
+   1797728400.434613,
+   1797729298.216175
+  ],
+  "lg/sslp1_20_100_200/3298": [
+   1797728519.023532,
+   1797729311.8540697
+  ],
+  "cl/sslp1_50_40_200/5691": [
+   1797727870.6277523,
+   1797729318.7722473
+  ],
+  "cl/sslp3_20_100_200/4471": [
+   1797728156.6195085,
+   1797729391.579981
+  ],
+  "cl/sslp1_20_100_200/4663": [
+   1797728503.367611,
+   1797729397.619499
+  ],
+  "lg/sslp3_30_70_200/3670": [
+   1797728304.0821967,
+   1797729455.455997
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/4733": [
+   1797728127.6873288,
+   1797729461.7268171
+  ],
+  "lg/sslp1_40_50_200/4452": [
+   1797725845.79955,
+   1797729464.2881186
+  ],
+  "cl/sslp3_30_70_200/5474": [
+   1797728264.8132274,
+   1797729477.0520115
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/3246": [
+   1797728304.6096916,
+   1797729500.2830186
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3929": [
+   1797725910.2488725,
+   1797729531.265085
+  ],
+  "lg/sslp3_20_100_200/4283": [
+   1797729477.0676837,
+   1797729532.660109
+  ],
+  "lg/sslp2_50_40_200/5184": [
+   1797728109.5014913,
+   1797729598.9007413
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4086": [
+   1797725981.0648875,
+   1797729601.7385025
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3239": [
+   1797728319.9556568,
+   1797729648.3430026
+  ],
+  "lg/sslp2_30_70_200/4397": [
+   1797726063.2105832,
+   1797729678.7115898
+  ],
+  "lg/sslp2_40_50_200/4366": [
+   1797726080.7143285,
+   1797729695.7276428
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4286": [
+   1797726081.2039213,
+   1797729696.2041838
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4366": [
+   1797726086.2862706,
+   1797729703.303876
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3443": [
+   1797728220.1538641,
+   1797729758.3349087
+  ],
+  "cl/sslp3_40_50_200/5284": [
+   1797728388.9396503,
+   1797729807.741685
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4455": [
+   1797726790.6769345,
+   1797729832.098481
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3346": [
+   1797728223.6832573,
+   1797729848.3805687
+  ],
+  "lg/sslp2_20_100_200/3189": [
+   1797729191.0869381,
+   1797729882.0423536
+  ],
+  "cl/sslp2_30_70_200/6760": [
+   1797729193.047204,
+   1797730039.8584285
+  ],
+  "cl/sslp2_50_40_200/7204": [
+   1797728095.0319786,
+   1797730071.6920726
+  ],
+  "cl/sslp2_40_50_200/7707": [
+   1797729275.9864595,
+   1797730111.3378818
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3647": [
+   1797728019.3141015,
+   1797730126.7832024
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3742": [
+   1797728000.0740366,
+   1797730203.6381269
+  ],
+  "cl/sslp2_20_100_200/3756": [
+   1797729111.6800053,
+   1797730263.129878
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/3516": [
+   1797729101.649658,
+   1797730331.2006524
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/3755": [
+   1797728804.0147228,
+   1797730368.5571177
+  ],
+  "lg/sslp1_40_50_200/4738": [
+   1797726754.780145,
+   1797730374.7836127
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4255": [
+   1797726767.0712707,
+   1797730383.3165574
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/3424": [
+   1797729089.5174596,
+   1797730391.0035064
+  ],
+  "cl/sslp3_50_40_200/3914": [
+   1797729695.7276428,
+   1797730397.9963834
+  ],
+  "lg/sslp1_30_70_200/4226": [
+   1797728732.558989,
+   1797730433.8728678
+  ],
+  "cl/sslp2_30_70_200/5799": [
+   1797727986.7226532,
+   1797730471.212815
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/3883": [
+   1797728847.8083267,
+   1797730488.5609176
+  ],
+  "lg/sslp1_50_40_200/3933": [
+   1797729059.113291,
+   1797730489.2571602
+  ],
+  "cl/sslp1_40_50_200/7335": [
+   1797727772.5939074,
+   1797730499.7222424
+  ],
+  "lg/sslp2_40_50_200/4821": [
+   1797726934.934237,
+   1797730561.4864988
+  ],
+  "lg/sslp2_30_70_200/4812": [
+   1797726913.163627,
+   1797730562.580289
+  ],
+  "lg/sslp1_20_100_200/3046": [
+   1797729703.319538,
+   1797730564.007234
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4616": [
+   1797726953.450423,
+   1797730571.5376654
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4828": [
+   1797726967.2258475,
+   1797730596.1790044
+  ],
+  "cl/sslp1_30_70_200/6042": [
+   1797728681.7972598,
+   1797730624.471438
+  ],
+  "cl/sslp1_20_100_200/4468": [
+   1797729696.2199013,
+   1797730647.9545908
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/4541": [
+   1797729461.742474,
+   1797730691.9981964
+  ],
+  "cl/sslp1_50_40_200/5502": [
+   1797729029.1903257,
+   1797730697.7041373
+  ],
+  "lg/sslp3_40_50_200/3788": [
+   1797729678.7115898,
+   1797730787.938363
+  ],
+  "cl/sslp3_20_100_200/4285": [
+   1797729464.3037899,
+   1797730874.6430454
+  ],
+  "cl/sslp2_40_50_200/6722": [
+   1797728033.436074,
+   1797730881.4945822
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/4533": [
+   1797729455.4716654,
+   1797730917.261045
+  ],
+  "lg/sslp3_30_70_200/3539": [
+   1797729598.914518,
+   1797730941.380563
+  ],
+  "cl/sslp3_30_70_200/5279": [
+   1797729532.6762521,
+   1797730970.986319
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/3039": [
+   1797729601.7385025,
+   1797731022.9208403
+  ],
+  "lg/sslp2_20_100_200/3012": [
+   1797730263.129878,
+   1797731120.8059266
+  ],
+  "lg/sslp2_50_40_200/5017": [
+   1797729397.619499,
+   1797731194.9650767
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3243": [
+   1797729500.2991576,
+   1797731235.8271098
+  ],
+  "cl/sslp3_40_50_200/5098": [
+   1797729648.3430026,
+   1797731254.8628252
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/3147": [
+   1797729531.2788646,
+   1797731338.3457637
+  ],
+  "lg/sslp3_20_100_200/3598": [
+   1797730561.5026333,
+   1797731377.2379673
+  ],
+  "lg/sslp1_40_50_200/4342": [
+   1797727802.203246,
+   1797731444.7306516
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3820": [
+   1797727818.0377147,
+   1797731445.3783715
+  ],
+  "cl/sslp3_50_40_200/3652": [
+   1797730691.9981964,
+   1797731456.655151
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3982": [
+   1797727859.1173081,
+   1797731489.3886225
+  ],
+  "cl/sslp2_20_100_200/3525": [
+   1797730203.6537952,
+   1797731492.1383948
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/3683": [
+   1797729832.098481,
+   1797731606.2784405
+  ],
+  "lg/sslp2_30_70_200/4291": [
+   1797727993.890831,
+   1797731626.339623
+  ],
+  "lg/sslp2_40_50_200/4252": [
+   1797728034.6444485,
+   1797731650.3700173
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3448": [
+   1797729264.7489042,
+   1797731666.8025455
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4258": [
+   1797728084.8136585,
+   1797731698.1362715
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4126": [
+   1797728083.5367703,
+   1797731700.5146918
+  ],
+  "cl/sslp2_50_40_200/7018": [
+   1797729391.579981,
+   1797731701.152035
+  ],
+  "cl/sslp1_20_100_200/4243": [
+   1797730697.7041373,
+   1797731702.4536777
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3544": [
+   1797729258.306579,
+   1797731704.9360883
+  ],
+  "lg/sslp3_20_100_200/4289": [
+   1797731666.8025455,
+   1797731711.4773068
+  ],
+  "lg/sslp1_30_70_200/4077": [
+   1797729807.757832,
+   1797731725.9341276
+  ],
+  "lg/sslp1_50_40_200/3769": [
+   1797730126.7988522,
+   1797731804.0691733
+  ],
+  "cl/sslp1_30_70_200/5887": [
+   1797729758.3505974,
+   1797731919.6213696
+  ],
+  "lg/sslp3_40_50_200/3552": [
+   1797730647.970672,
+   1797731924.1174476
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4484": [
+   1797729016.6042442,
+   1797731944.2534094
+  ],
+  "cl/sslp1_40_50_200/7139": [
+   1797728975.0424435,
+   1797731975.368893
+  ],
+  "cl/sslp1_50_40_200/5317": [
+   1797730111.3540244,
+   1797732030.7590418
+  ],
+  "cl/sslp3_20_100_200/4102": [
+   1797730499.73726,
+   1797732035.368186
+  ],
+  "lg/sslp3_30_70_200/3392": [
+   1797730596.1790044,
+   1797732095.18139
+  ],
+  "cl/sslp2_30_70_200/6788": [
+   1797731338.3457637,
+   1797732133.8129046
+  ],
+  "cl/sslp2_40_50_200/7737": [
+   1797731445.3945158,
+   1797732158.9146502
+  ],
+  "cl/sslp3_30_70_200/5099": [
+   1797730571.5533583,
+   1797732244.6622105
+  ],
+  "lg/sslp2_20_100_200/2833": [
+   1797731254.8788004,
+   1797732293.1753814
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/3043": [
+   1797730562.5960145,
+   1797732371.4601939
+  ],
+  "cl/sslp3_40_50_200/4891": [
+   1797730624.471438,
+   1797732427.58369
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/2947": [
+   1797730564.023377,
+   1797732468.031299
+  ],
+  "cl/sslp3_50_40_200/3371": [
+   1797731702.4698122,
+   1797732527.2288907
+  ],
+  "lg/sslp2_50_40_200/4840": [
+   1797730489.2728167,
+   1797732537.5295458
+  ],
+  "lg/sslp1_40_50_200/4750": [
+   1797728986.8855157,
+   1797732607.914111
+  ],
+  "cl/sslp2_20_100_200/3293": [
+   1797731235.8271098,
+   1797732621.2855132
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4278": [
+   1797729008.939024,
+   1797732648.7485273
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/3483": [
+   1797730881.4945822,
+   1797732716.0402038
+  ],
+  "cl/sslp1_20_100_200/3972": [
+   1797731704.9517987,
+   1797732777.678144
+  ],
+  "lg/sslp2_30_70_200/4838": [
+   1797729198.9527025,
+   1797732828.5017936
+  ],
+  "lg/sslp2_40_50_200/4839": [
+   1797729298.223943,
+   1797732915.0029678
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4848": [
+   1797729318.7722473,
+   1797732935.1223133
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4631": [
+   1797729311.8540697,
+   1797732936.3276813
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/3344": [
+   1797730374.7997558,
+   1797732952.7792182
+  ],
+  "lg/sslp1_30_70_200/3898": [
+   1797730874.659176,
+   1797732982.905832
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3249": [
+   1797730383.3165574,
+   1797732995.3939269
+  ],
+  "lg/sslp1_50_40_200/3586": [
+   1797731194.980814,
+   1797733037.741904
+  ],
+  "cl/sslp2_30_70_200/5627": [
+   1797730331.216775,
+   1797733074.9883058
+  ],
+  "cl/sslp2_50_40_200/6831": [
+   1797730488.5609176,
+   1797733082.160462
+  ],
+  "cl/sslp1_40_50_200/6940": [
+   1797729848.3962524,
+   1797733118.5489256
+  ],
+  "cl/sslp1_30_70_200/5693": [
+   1797730787.9540136,
+   1797733136.9931457
+  ],
+  "cl/sslp1_50_40_200/5125": [
+   1797731120.8059266,
+   1797733171.8220353
+  ],
+  "lg/sslp2_20_100_200/2647": [
+   1797732095.1970992,
+   1797733274.3222008
+  ],
+  "cl/sslp3_20_100_200/3890": [
+   1797731650.3861659,
+   1797733295.3719466
+  ],
+  "lg/sslp3_30_70_200/3237": [
+   1797731700.5146918,
+   1797733323.7361648
+  ],
+  "cl/sslp2_40_50_200/6559": [
+   1797730391.0196357,
+   1797733493.6977327
+  ],
+  "lg/sslp1_40_50_200/4222": [
+   1797729882.0579958,
+   1797733501.7246273
+  ],
+  "cl/sslp2_20_100_200/3023": [
+   1797732035.383848,
+   1797733501.8035328
+  ],
+  "cl/sslp3_30_70_200/4922": [
+   1797731698.1362715,
+   1797733536.4914045
+  ],
+  "lg/sslp3_20_100_200/3449": [
+   1797732607.9300754,
+   1797733591.5475757
+  ],
+  "cl/sslp3_50_40_200/3060": [
+   1797732777.6938362,
+   1797733639.8177416
+  ],
+  "cl/sslp3_40_50_200/4664": [
+   1797731701.1677213,
+   1797733641.4429686
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3643": [
+   1797730039.874111,
+   1797733660.431514
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3824": [
+   1797730071.6998417,
+   1797733689.3058221
+  ],
+  "cl/sslp2_40_50_200/7764": [
+   1797733136.9931457,
+   1797733718.510355
+  ],
+  "cl/sslp2_30_70_200/6809": [
+   1797733082.1761196,
+   1797733793.2153385
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4508": [
+   1797731022.9365232,
+   1797733839.862999
+  ],
+  "lg/sslp2_50_40_200/4628": [
+   1797731626.6585605,
+   1797733913.598269
+  ],
+  "lg/sslp1_30_70_200/3482": [
+   1797731725.9497876,
+   1797733935.6839437
+  ],
+  "lg/sslp1_50_40_200/3371": [
+   1797732030.7751703,
+   1797733943.849644
+  ],
+  "lg/sslp2_30_70_200/4180": [
+   1797730368.5571177,
+   1797733986.4502742
+  ],
+  "lg/sslp2_40_50_200/4122": [
+   1797730398.0041525,
+   1797734027.0428004
+  ],
+  "cl/sslp1_20_100_200/3443": [
+   1797732828.5017936,
+   1797734027.5793943
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3930": [
+   1797730433.8728678,
+   1797734048.7709227
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4102": [
+   1797730471.2284715,
+   1797734098.5440607
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/3049": [
+   1797731444.7463448,
+   1797734169.5703328
+  ],
+  "cl/sslp1_50_40_200/4905": [
+   1797731975.368893,
+   1797734178.6689653
+  ],
+  "cl/sslp1_30_70_200/5509": [
+   1797731711.4773068,
+   1797734235.3457537
+  ],
+  "cl/sslp3_20_100_200/3666": [
+   1797732537.545224,
+   1797734271.9788384
+  ],
+  "lg/sslp2_20_100_200/2434": [
+   1797733074.9883058,
+   1797734340.6159506
+  ],
+  "cl/sslp1_40_50_200/6733": [
+   1797730917.276709,
+   1797734391.2195842
+  ],
+  "lg/sslp3_30_70_200/3036": [
+   1797732648.9868102,
+   1797734396.3671255
+  ],
+  "lg/sslp1_40_50_200/4764": [
+   1797730941.380563,
+   1797734557.9875538
+  ],
+  "cl/sslp2_50_40_200/6636": [
+   1797731606.2945478,
+   1797734576.3620143
+  ],
+  "cl/sslp2_20_100_200/2730": [
+   1797733037.7456558,
+   1797734588.8790023
+  ],
+  "cl/sslp3_30_70_200/4727": [
+   1797732621.3011725,
+   1797734596.3409765
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4294": [
+   1797730971.0019693,
+   1797734635.0575347
+  ],
+  "lg/sslp3_20_100_200/3285": [
+   1797733501.7246273,
+   1797734708.254351
+  ],
+  "cl/sslp3_40_50_200/4419": [
+   1797732716.0563512,
+   1797734772.2817264
+  ],
+  "cl/sslp1_20_100_200/3125": [
+   1797733591.5632708,
+   1797734796.7421129
+  ],
+  "lg/sslp2_50_40_200/4116": [
+   1797732527.2445784,
+   1797734938.2504067
+  ],
+  "lg/sslp2_30_70_200/4855": [
+   1797731377.2536325,
+   1797734995.5000303
+  ],
+  "lg/sslp2_40_50_200/4852": [
+   1797731456.6712933,
+   1797735084.7183263
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4649": [
+   1797731489.4042928,
+   1797735109.7512467
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4866": [
+   1797731492.1383948,
+   1797735118.557935
+  ],
+  "cl/sslp2_40_50_200/7783": [
+   1797734635.0575347,
+   1797735120.6641698
+  ],
+  "cl/sslp2_30_70_200/5447": [
+   1797732133.8129046,
+   1797735161.905886
+  ],
+  "cl/sslp2_30_70_200/6817": [
+   1797734588.8790023,
+   1797735252.8277647
+  ],
+  "cl/sslp1_50_40_200/4679": [
+   1797732995.3939269,
+   1797735273.7088082
+  ],
+  "cl/sslp3_20_100_200/3415": [
+   1797733493.713878,
+   1797735328.659125
+  ],
+  "cl/sslp1_40_50_200/6510": [
+   1797731804.0691733,
+   1797735422.678875
+  ],
+  "cl/sslp2_20_100_200/2380": [
+   1797733839.8791306,
+   1797735423.8055458
+  ],
+  "cl/sslp1_30_70_200/5304": [
+   1797732915.0029678,
+   1797735489.6053936
+  ],
+  "lg/sslp3_20_100_200/3124": [
+   1797734169.5703328,
+   1797735510.4288557
+  ],
+  "cl/sslp3_30_70_200/4507": [
+   1797733501.8191898,
+   1797735531.6228492
+  ],
+  "lg/sslp1_40_50_200/4087": [
+   1797731919.6213696,
+   1797735535.6818717
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3445": [
+   1797731924.1174476,
+   1797735545.1752691
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3637": [
+   1797731944.2695441,
+   1797735559.854278
+  ],
+  "cl/sslp2_50_40_200/6459": [
+   1797732468.031299,
+   1797735639.6418908
+  ],
+  "cl/sslp2_40_50_200/6380": [
+   1797732244.672866,
+   1797735653.0240746
+  ],
+  "cl/sslp3_40_50_200/4124": [
+   1797733536.4914045,
+   1797735657.3576055
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4537": [
+   1797732982.9215167,
+   1797735695.3539863
+  ],
+  "lg/sslp2_30_70_200/4041": [
+   1797732158.9146502,
+   1797735774.125566
+  ],
+  "lg/sslp2_40_50_200/3971": [
+   1797732293.1910331,
+   1797735912.8588111
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3734": [
+   1797732371.4601939,
+   1797735985.4595933
+  ],
+  "cl/sslp3_20_100_200/2922": [
+   1797734098.5602074,
+   1797735987.8986235
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3910": [
+   1797732427.599345,
+   1797736070.8635292
+  ],
+  "cl/sslp1_50_40_200/4391": [
+   1797733793.2314472,
+   1797736191.184176
+  ],
+  "cl/sslp2_40_50_200/7805": [
+   1797735912.8744676,
+   1797736262.3819976
+  ],
+  "cl/sslp1_30_70_200/4812": [
+   1797733639.8177416,
+   1797736266.5678096
+  ],
+  "cl/sslp3_30_70_200/4084": [
+   1797734178.6850305,
+   1797736273.7939177
+  ],
+  "cl/sslp2_30_70_200/6832": [
+   1797735695.370022,
+   1797736298.337811
+  ],
+  "cl/sslp3_40_50_200/3802": [
+   1797734235.350788,
+   1797736423.9754028
+  ],
+  "lg/sslp1_40_50_200/4775": [
+   1797732936.3276813,
+   1797736552.185869
+  ],
+  "cl/sslp1_40_50_200/6281": [
+   1797732935.1380775,
+   1797736552.3773592
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4305": [
+   1797732952.7948918,
+   1797736568.853354
+  ],
+  "lg/sslp3_20_100_200/2940": [
+   1797735084.7559378,
+   1797736571.3777795
+  ],
+  "cl/sslp2_50_40_200/6259": [
+   1797733323.7361648,
+   1797736676.8945582
+  ],
+  "lg/sslp2_30_70_200/4867": [
+   1797733118.5489256,
+   1797736735.8954458
+  ],
+  "lg/sslp2_40_50_200/4859": [
+   1797733171.8380072,
+   1797736783.9263859
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4669": [
+   1797733274.3378806,
+   1797736890.3805685
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4886": [
+   1797733295.3719466,
+   1797736922.4272678
+  ],
+  "cl/sslp3_20_100_200/2571": [
+   1797734995.515704,
+   1797736965.9905121
+  ],
+  "cl/sslp1_30_70_200/4477": [
+   1797734271.994501,
+   1797736993.4534118
+  ],
+  "cl/sslp1_50_40_200/3908": [
+   1797734576.3620143,
+   1797737012.852129
+  ],
+  "lg/sslp3_20_100_200/2733": [
+   1797735545.1909366,
+   1797737145.7666845
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4560": [
+   1797734557.9958885,
+   1797737158.858784
+  ],
+  "cl/sslp2_30_70_200/5276": [
+   1797733913.6139288,
+   1797737166.2548618
+  ],
+  "cl/sslp2_40_50_200/7817": [
+   1797736966.0061858,
+   1797737212.9807904
+  ],
+  "cl/sslp3_30_70_200/3482": [
+   1797735109.766954,
+   1797737256.1268857
+  ],
+  "cl/sslp1_40_50_200/5716": [
+   1797733641.4586248,
+   1797737258.8451552
+  ],
+  "lg/sslp1_40_50_200/3940": [
+   1797733660.4470124,
+   1797737278.2674568
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3246": [
+   1797733689.3215227,
+   1797737305.0812385
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3441": [
+   1797733718.5262547,
+   1797737336.1731093
+  ],
+  "cl/sslp2_30_70_200/6839": [
+   1797736890.3854587,
+   1797737452.297663
+  ],
+  "cl/sslp2_50_40_200/6025": [
+   1797734048.786634,
+   1797737513.7719686
+  ],
+  "lg/sslp2_30_70_200/3900": [
+   1797733935.6995955,
+   1797737553.953961
+  ],
+  "cl/sslp2_40_50_200/6211": [
+   1797733943.849644,
+   1797737562.738104
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3535": [
+   1797734027.058469,
+   1797737669.1992788
+  ],
+  "lg/sslp2_40_50_200/3828": [
+   1797733986.4502742,
+   1797737669.7363381
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3716": [
+   1797734027.5954268,
+   1797737673.095805
+  ],
+  "cl/sslp2_40_50_200/7829": [
+   1797737562.7542346,
+   1797737704.8171456
+  ],
+  "cl/sslp1_50_40_200/3340": [
+   1797735273.7088082,
+   1797737755.5236228
+  ],
+  "cl/sslp3_30_70_200/3160": [
+   1797735559.870421,
+   1797737812.6529746
+  ],
+  "cl/sslp1_40_50_200/4948": [
+   1797734340.623714,
+   1797737959.9671311
+  ],
+  "lg/sslp1_40_50_200/4781": [
+   1797734391.2352614,
+   1797738011.077759
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4319": [
+   1797734396.3831177,
+   1797738012.8702567
+  ],
+  "cl/sslp2_30_70_200/6842": [
+   1797737553.969632,
+   1797738055.8337634
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4588": [
+   1797735657.3576055,
+   1797738144.7376268
+  ],
+  "lg/sslp2_30_70_200/4871": [
+   1797734596.3571157,
+   1797738257.9637554
+  ],
+  "cl/sslp2_40_50_200/7845": [
+   1797738257.9797266,
+   1797738295.1585631
+  ],
+  "lg/sslp2_40_50_200/4865": [
+   1797734708.2700024,
+   1797738329.1677651
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4687": [
+   1797734772.2975955,
+   1797738390.9623475
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4900": [
+   1797734796.7421129,
+   1797738416.3628361
+  ],
+  "cl/sslp2_50_40_200/5749": [
+   1797734938.266074,
+   1797738533.1873758
+  ],
+  "cl/sslp2_30_70_200/6846": [
+   1797738144.7533147,
+   1797738588.935458
+  ],
+  "lg/sslp1_40_50_200/3779": [
+   1797735120.6641698,
+   1797738769.9179218
+  ],
+  "cl/sslp1_40_50_200/4069": [
+   1797735118.574061,
+   1797738770.6489215
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/3046": [
+   1797735161.922034,
+   1797738779.3027673
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3241": [
+   1797735252.8439145,
+   1797738875.2096424
+  ],
+  "cl/sslp2_30_70_200/5103": [
+   1797735328.675273,
+   1797738879.8934739
+  ],
+  "cl/sslp2_40_50_200/6040": [
+   1797735423.8212154,
+   1797739040.1122363
+  ],
+  "lg/sslp2_30_70_200/3746": [
+   1797735422.695023,
+   1797739048.993094
+  ],
+  "lg/sslp2_40_50_200/3669": [
+   1797735489.6094139,
+   1797739110.6781914
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/3335": [
+   1797735510.44453,
+   1797739129.7309213
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3517": [
+   1797735531.638517,
+   1797739152.057941
+  ],
+  "cl/sslp2_50_40_200/5267": [
+   1797735535.6975772,
+   1797739152.667541
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4612": [
+   1797736783.9425335,
+   1797739159.1985197
+  ],
+  "lg/sslp1_40_50_200/4783": [
+   1797735639.6527765,
+   1797739261.4198556
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4334": [
+   1797735653.0452914,
+   1797739269.4095843
+  ],
+  "cl/sslp2_30_70_200/6847": [
+   1797738879.8934739,
+   1797739313.2109096
+  ],
+  "lg/sslp2_30_70_200/3600": [
+   1797735774.125566,
+   1797739389.9725714
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4626": [
+   1797737212.9969177,
+   1797739495.2178304
+  ],
+  "lg/sslp2_40_50_200/3516": [
+   1797735985.4752483,
+   1797739601.990421
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4710": [
+   1797735987.9142647,
+   1797739609.4293392
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4641": [
+   1797737513.7719686,
+   1797739634.4619174
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4652": [
+   1797737704.8332903,
+   1797739715.109223
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4917": [
+   1797736070.8791976,
+   1797739724.2475548
+  ],
+  "cl/sslp2_50_40_200/4546": [
+   1797736191.200271,
+   1797739809.257279
+  ],
+  "cl/sslp2_30_70_200/6849": [
+   1797739495.2178304,
+   1797739861.9615357
+  ],
+  "lg/sslp1_40_50_200/3620": [
+   1797736262.3981261,
+   1797739884.9509556
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4349": [
+   1797736266.583459,
+   1797739887.1153038
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/3041": [
+   1797736273.8100607,
+   1797739893.9623816
+  ],
+  "cl/sslp2_30_70_200/4913": [
+   1797736298.337811,
+   1797739930.1674438
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4666": [
+   1797738055.8494823,
+   1797739930.3646069
+  ],
+  "lg/sslp2_30_70_200/3439": [
+   1797736423.9915164,
+   1797740046.981132
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4679": [
+   1797738416.378968,
+   1797740160.76679
+  ],
+  "lg/sslp2_40_50_200/3344": [
+   1797736552.3930619,
+   1797740171.5592966
+  ],
+  "cl/sslp2_40_50_200/5859": [
+   1797736552.185869,
+   1797740174.3074508
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/3317": [
+   1797736571.3934777,
+   1797740187.778034
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4730": [
+   1797736568.8694944,
+   1797740196.2607362
+  ],
+  "cl/sslp2_30_70_200/6852": [
+   1797739930.1674438,
+   1797740234.99162
+  ],
+  "lg/sslp1_40_50_200/3442": [
+   1797736676.8945582,
+   1797740306.2154932
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4363": [
+   1797736735.9111602,
+   1797740383.17315
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4691": [
+   1797738875.2257652,
+   1797740483.6855514
+  ],
+  "lg/sslp2_30_70_200/3278": [
+   1797736922.6671627,
+   1797740571.2441008
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4705": [
+   1797739152.057941,
+   1797740608.1094809
+  ],
+  "lg/sslp2_40_50_200/3125": [
+   1797736993.4534118,
+   1797740611.7988262
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4747": [
+   1797737012.867817,
+   1797740631.8745482
+  ],
+  "cl/sslp2_30_70_200/6857": [
+   1797740383.1892877,
+   1797740634.8871813
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4716": [
+   1797739389.9884143,
+   1797740711.9701006
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4929": [
+   1797737145.7666845,
+   1797740771.9118388
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4376": [
+   1797737166.2710085,
+   1797740824.8906605
+  ],
+  "lg/sslp1_40_50_200/3239": [
+   1797737158.8749075,
+   1797740827.9087794
+  ],
+  "cl/sslp2_30_70_200/6860": [
+   1797740631.8745482,
+   1797740850.2536664
+  ],
+  "cl/sslp2_30_70_200/4730": [
+   1797737256.1426058,
+   1797740872.5509508
+  ],
+  "lg/sslp2_30_70_200/3057": [
+   1797737258.8774192,
+   1797740882.2873719
+  ],
+  "cl/sslp2_40_50_200/5675": [
+   1797737278.2831218,
+   1797740902.1069293
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4725": [
+   1797739724.2632194,
+   1797740918.5589948
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4759": [
+   1797737305.0812385,
+   1797740926.8988104
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4943": [
+   1797737336.1731093,
+   1797740958.2352028
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4737": [
+   1797739893.9623816,
+   1797740979.5882034
+  ],
+  "cl/sslp2_30_70_200/6863": [
+   1797740827.924482,
+   1797740991.8470337
+  ],
+  "cl/sslp2_30_70_200/6864": [
+   1797740918.5750854,
+   1797741031.9022512
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4382": [
+   1797737452.3133154,
+   1797741067.501729
+  ],
+  "cl/sslp2_30_70_200/6865": [
+   1797741031.918308,
+   1797741097.7963543
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4746": [
+   1797740171.5754275,
+   1797741122.0643213
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4755": [
+   1797740306.2154932,
+   1797741131.9103405
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4769": [
+   1797737669.2153783,
+   1797741284.5512428
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4960": [
+   1797737669.7540586,
+   1797741293.3133576
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4393": [
+   1797737673.095805,
+   1797741298.7838974
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4763": [
+   1797740611.8145604,
+   1797741325.0045195
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4791": [
+   1797740991.8792024,
+   1797741365.8805532
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4783": [
+   1797740902.123058,
+   1797741374.6337535
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4794": [
+   1797741131.9260159,
+   1797741412.7407367
+  ],
+  "cl/sslp2_30_70_200/4543": [
+   1797737755.5397692,
+   1797741413.2345715
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4775": [
+   1797740824.9067454,
+   1797741413.8080919
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4808": [
+   1797741413.2502556,
+   1797741452.7867763
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/4801": [
+   1797741325.0206678,
+   1797741466.48018
+  ],
+  "cl/sslp2_40_50_200/5491": [
+   1797737812.668698,
+   1797741470.9372227
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4775": [
+   1797737959.9671311,
+   1797741598.2219946
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4400": [
+   1797738012.886354,
+   1797741662.021962
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4974": [
+   1797738011.0938969,
+   1797741666.213571
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4784": [
+   1797738295.1585631,
+   1797741917.2243283
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4987": [
+   1797738329.1838918,
+   1797741951.1221244
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4405": [
+   1797738390.9783819,
+   1797742011.4766467
+  ],
+  "cl/sslp2_30_70_200/4312": [
+   1797738533.2030458,
+   1797742158.9005158
+  ],
+  "cl/sslp2_40_50_200/5267": [
+   1797738588.9515965,
+   1797742210.8458939
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4791": [
+   1797738769.9340365,
+   1797742399.8578954
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/4996": [
+   1797738770.6650596,
+   1797742399.9214895
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4413": [
+   1797738779.3027673,
+   1797742402.7292237
+  ],
+  "cl/sslp2_40_50_200/5022": [
+   1797739040.1122363,
+   1797742658.305859
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4804": [
+   1797739049.009229,
+   1797742664.6524615
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5007": [
+   1797739110.6781914,
+   1797742728.0770433
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4420": [
+   1797739129.7309213,
+   1797742747.831694
+  ],
+  "cl/sslp2_40_50_200/4741": [
+   1797739159.1985197,
+   1797742774.7199628
+  ],
+  "cl/sslp2_30_70_200/4051": [
+   1797739152.68369,
+   1797742774.967682
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4813": [
+   1797739261.4198556,
+   1797742891.6626234
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5020": [
+   1797739269.4252427,
+   1797742892.288878
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4428": [
+   1797739313.2269993,
+   1797742932.268163
+  ],
+  "cl/sslp2_40_50_200/4423": [
+   1797739602.006558,
+   1797743229.3551464
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4821": [
+   1797739609.4454696,
+   1797743234.6347475
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5030": [
+   1797739634.477583,
+   1797743259.5836234
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4437": [
+   1797739715.1249168,
+   1797743344.730221
+  ],
+  "cl/sslp2_30_70_200/3747": [
+   1797739809.257279,
+   1797743431.1229117
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4828": [
+   1797739861.9615357,
+   1797743480.6574466
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5036": [
+   1797739884.9666402,
+   1797743516.9242015
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4441": [
+   1797739887.131243,
+   1797743535.9447207
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4836": [
+   1797739930.3743832,
+   1797743544.442368
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5043": [
+   1797740046.981132,
+   1797743662.2979434
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4446": [
+   1797740160.782932,
+   1797743777.3504996
+  ],
+  "cl/sslp2_30_70_200/3421": [
+   1797740174.3074508,
+   1797743789.8249018
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4840": [
+   1797740187.794147,
+   1797743812.1768029
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5057": [
+   1797740196.2764046,
+   1797743817.8988547
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4454": [
+   1797740235.007769,
+   1797743857.1064289
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4848": [
+   1797740483.6855514,
+   1797744108.7481296
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5063": [
+   1797740571.259756,
+   1797744219.3976536
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4461": [
+   1797740608.1094809,
+   1797744254.574176
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4854": [
+   1797740634.9028542,
+   1797744256.6999197
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5072": [
+   1797740711.9760242,
+   1797744335.4273999
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4468": [
+   1797740771.927945,
+   1797744391.7185721
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4862": [
+   1797740850.2594244,
+   1797744471.3028603
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4476": [
+   1797740882.3030765,
+   1797744518.3339887
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5081": [
+   1797740872.5666776,
+   1797744518.6045513
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4873": [
+   1797740926.914958,
+   1797744546.2612205
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5088": [
+   1797740958.250876,
+   1797744575.2883928
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4482": [
+   1797740979.6043258,
+   1797744596.5848172
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4880": [
+   1797741067.5178707,
+   1797744687.4569519
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5093": [
+   1797741097.8120096,
+   1797744739.5989513
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4491": [
+   1797741122.079993,
+   1797744749.4895859
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4889": [
+   1797741284.5669048,
+   1797744932.312635
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5097": [
+   1797741293.3294942,
+   1797744932.6782992
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4502": [
+   1797741298.7838974,
+   1797744934.9222229
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4893": [
+   1797741365.904314,
+   1797745019.1983774
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5104": [
+   1797741374.6498787,
+   1797745026.53029
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4510": [
+   1797741412.7407367,
+   1797745033.5501513
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4900": [
+   1797741413.8242195,
+   1797745034.2014604
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5109": [
+   1797741452.8029087,
+   1797745074.7693362
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4518": [
+   1797741466.4958842,
+   1797745088.852345
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4904": [
+   1797741470.9528923,
+   1797745097.817382
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5115": [
+   1797741598.508188,
+   1797745241.833064
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4525": [
+   1797741662.0360081,
+   1797745285.4005587
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4909": [
+   1797741666.2193584,
+   1797745288.9549024
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5119": [
+   1797741917.239996,
+   1797745534.0787346
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4531": [
+   1797741951.1378157,
+   1797745596.6543114
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4914": [
+   1797742011.4927883,
+   1797745639.9960089
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5127": [
+   1797742158.9166126,
+   1797745809.1436486
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4535": [
+   1797742210.8620164,
+   1797745838.8531103
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4920": [
+   1797742399.8740187,
+   1797746021.600989
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4540": [
+   1797742402.74535,
+   1797746023.674601
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5131": [
+   1797742399.937184,
+   1797746024.3664708
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4926": [
+   1797742658.3219419,
+   1797746275.4667397
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5134": [
+   1797742664.6739237,
+   1797746297.1360226
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4545": [
+   1797742728.0931733,
+   1797746347.6398075
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4930": [
+   1797742747.8473663,
+   1797746376.3804772
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4549": [
+   1797742774.9805732,
+   1797746394.1250613
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5138": [
+   1797742774.736115,
+   1797746403.6451154
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4937": [
+   1797742891.6711228,
+   1797746504.9799767
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5141": [
+   1797742892.304971,
+   1797746510.369164
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4552": [
+   1797742932.3003519,
+   1797746545.0840588
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4943": [
+   1797743229.3551464,
+   1797746844.2666328
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5146": [
+   1797743234.6508913,
+   1797746850.885638
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4555": [
+   1797743259.5997705,
+   1797746875.3515804
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4946": [
+   1797743344.745881,
+   1797746962.5012355
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5149": [
+   1797743431.127232,
+   1797747048.5529668
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4559": [
+   1797743480.673558,
+   1797747093.8598254
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4950": [
+   1797743516.9280589,
+   1797747139.1111755
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5151": [
+   1797743535.9447207,
+   1797747149.6089144
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4564": [
+   1797743544.442368,
+   1797747164.5137486
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4957": [
+   1797743662.3140836,
+   1797747282.2004805
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5155": [
+   1797743777.3661637,
+   1797747392.4287488
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4567": [
+   1797743789.852702,
+   1797747410.1921725
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4960": [
+   1797743812.1929445,
+   1797747465.0984893
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5158": [
+   1797743817.9145236,
+   1797747467.6831818
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4577": [
+   1797743857.122563,
+   1797747476.355674
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4965": [
+   1797744108.7637894,
+   1797747723.8507051
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4583": [
+   1797744254.590315,
+   1797747867.769652
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4970": [
+   1797744256.7156076,
+   1797747869.2875464
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_40_50_200/5159": [
+   1797744219.3976536,
+   1797747874.1982605
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4589": [
+   1797744335.443179,
+   1797747950.2354126
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4975": [
+   1797744391.7505627,
+   1797748005.1983905
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4597": [
+   1797744471.3185258,
+   1797748117.1454196
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4602": [
+   1797744518.620269,
+   1797748142.1921518
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4978": [
+   1797744518.3662376,
+   1797748143.4644384
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4980": [
+   1797744546.292541,
+   1797748171.8965352
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4605": [
+   1797744575.3043888,
+   1797748199.4916196
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4988": [
+   1797744596.6005104,
+   1797748223.3721948
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4611": [
+   1797744687.4726055,
+   1797748346.5644736
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_40_50_200/4997": [
+   1797744739.6150563,
+   1797748364.538242
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4616": [
+   1797744749.4895859,
+   1797748377.847482
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4625": [
+   1797744932.7105646,
+   1797748554.3431475
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4620": [
+   1797744932.3283794,
+   1797748554.5820544
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4629": [
+   1797744934.9379032,
+   1797748565.2178688
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4634": [
+   1797745019.214028,
+   1797748646.4228225
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4640": [
+   1797745026.5464268,
+   1797748649.2187202
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4648": [
+   1797745034.2171218,
+   1797748655.3022518
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4645": [
+   1797745033.5819845,
+   1797748661.8203773
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4667": [
+   1797745288.9710474,
+   1797748664.9066317
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4651": [
+   1797745074.7849948,
+   1797748692.5988066
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4655": [
+   1797745088.8590367,
+   1797748707.5254354
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4659": [
+   1797745097.8330634,
+   1797748728.459726
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4662": [
+   1797745241.8492024,
+   1797748781.449919
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4665": [
+   1797745285.416244,
+   1797748840.1558342
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4670": [
+   1797745534.0944927,
+   1797748878.5827842
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4677": [
+   1797745640.0121515,
+   1797748977.211537
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/4675": [
+   1797745596.669987,
+   1797749212.743288
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200/nach_3380": [
+   1797749215.262239,
+   1797749231.3162925
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200/nach_3556": [
+   1797749215.262239,
+   1797749231.6032732
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200/nach_4134": [
+   1797749215.262239,
+   1797749233.4962604
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200/nach_4198": [
+   1797749215.262239,
+   1797749247.8883522
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200/nach_4218": [
+   1797749215.262239,
+   1797749252.0274835
+  ],
+  "cl/sslp3_50_40_200/nach_4689": [
+   1797749215.262239,
+   1797749264.9340217
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200/nach_5499": [
+   1797749215.246421,
+   1797749270.5303452
+  ],
+  "lg/sslp3_40_50_200/nach_4420": [
+   1797749215.262239,
+   1797749274.1528926
+  ],
+  "cl/sslp1_20_100_200/nach_5685": [
+   1797749215.230709,
+   1797749278.3746486
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200/nach_4248": [
+   1797749215.230709,
+   1797749280.2409651
+  ],
+  "lg/sslp1_20_100_200/nach_4038": [
+   1797749215.230709,
+   1797749286.7072845
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200/nach_4108": [
+   1797749215.262239,
+   1797749291.6863236
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200/nach_3672": [
+   1797749215.246421,
+   1797749301.366569
+  ],
+  "cl/sslp2_20_100_200/nach_5215": [
+   1797749215.246421,
+   1797749303.5540109
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200/nach_5477": [
+   1797749215.246421,
+   1797749306.8448331
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200/nach_4422": [
+   1797749215.246421,
+   1797749317.8534198
+  ],
+  "lg/sslp1_50_40_200/nach_4690": [
+   1797749215.246421,
+   1797749318.5707104
+  ],
+  "cl/sslp3_30_70_200/nach_6168": [
+   1797749215.262239,
+   1797749328.1663518
+  ],
+  "lg/sslp3_30_70_200/nach_4455": [
+   1797749215.262239,
+   1797749332.8319347
+  ],
+  "lg/sslp3_50_40_200/nach_3510": [
+   1797749215.262239,
+   1797749336.173863
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200/nach_4351": [
+   1797749215.246421,
+   1797749337.8311431
+  ],
+  "lg/sslp1_30_70_200/nach_5195": [
+   1797749215.230709,
+   1797749338.978703
+  ],
+  "cl/sslp1_50_40_200/nach_6390": [
+   1797749215.246421,
+   1797749354.5802183
+  ],
+  "cl/sslp3_40_50_200/nach_5962": [
+   1797749215.262239,
+   1797749356.2017052
+  ],
+  "lg/sslp2_50_40_200/nach_5638": [
+   1797749215.246421,
+   1797749358.8132725
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200/nach_4838": [
+   1797749215.246421,
+   1797749365.78297
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200/nach_3698": [
+   1797749215.246421,
+   1797749366.5508027
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200/nach_4143": [
+   1797749215.230709,
+   1797749384.6633866
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200/nach_4432": [
+   1797749215.262239,
+   1797749393.1216257
+  ],
+  "cl/sslp3_20_100_200/nach_5572": [
+   1797749215.246421,
+   1797749396.2377093
+  ],
+  "lg/sslp2_20_100_200/nach_3789": [
+   1797749215.246421,
+   1797749423.1472082
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200/nach_4318": [
+   1797749215.262239,
+   1797749430.768989
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200/nach_4883": [
+   1797749215.246421,
+   1797749451.6093743
+  ],
+  "lg/sslp3_20_100_200/nach_4171": [
+   1797749215.262239,
+   1797749472.266723
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200/nach_4703": [
+   1797749215.246421,
+   1797749540.9428241
+  ],
+  "cl/sslp1_30_70_200/nach_6818": [
+   1797749215.230709,
+   1797749561.887076
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200/nach_4476": [
+   1797749215.246421,
+   1797749615.6469908
+  ],
+  "cl/sslp2_50_40_200/nach_7567": [
+   1797749215.246421,
+   1797749654.6793392
+  ],
+  "cl/sslp1_40_50_200/nach_8084": [
+   1797749215.246421,
+   1797749830.7050295
+  ],
+  "cl/sslp2_30_70_200/nach_6376": [
+   1797749215.246421,
+   1797749848.72015
+  ],
+  "cl/sslp2_40_50_200/nach_7392": [
+   1797749215.246421,
+   1797750413.5432909
+  ],
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200/nach_4662": [
+   1797749215.246421,
+   1797750460.5725172
+  ],
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200/nach_4340": [
+   1797749215.246421,
+   1797751246.045483
+  ]
+ },
+ "nachlauf_gleich": 47,
+ "jobs": 810,
+ "nicht_gerechnet": {
+  "cl/sslp1_20_100_200/6097": -0.02,
+  "cl/sslp1_30_70_200/7349": -0.04,
+  "cl/sslp1_50_40_200/6938": -0.07,
+  "lg/sslp1_50_40_200/4899": 0.73,
+  "cl/sslp3_30_70_200/6765": -0.03,
+  "cl/sslp3_20_100_200/5731": -0.03
+ },
+ "wahl": {
+  "reih_zent_b0.05_netz_UB_A1/sslp1_50_40_200": {
+   "n": 4351,
+   "phase": 6,
+   "T1": 1417.5901336669922
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp2_50_40_200": {
+   "n": 5477,
+   "phase": 6,
+   "T1": 1618.1960928440094
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp3_50_40_200": {
+   "n": 3556,
+   "phase": 3,
+   "T1": 414.5006904602051
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp1_40_50_200": {
+   "n": 4662,
+   "phase": 71,
+   "T1": 10243.457564592361
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp3_40_50_200": {
+   "n": 4134,
+   "phase": 4,
+   "T1": 707.1034140586853
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp1_30_70_200": {
+   "n": 4838,
+   "phase": 9,
+   "T1": 1686.1645293235779
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp2_30_70_200": {
+   "n": 4703,
+   "phase": 11,
+   "T1": 2725.532604932785
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp3_30_70_200": {
+   "n": 4218,
+   "phase": 6,
+   "T1": 1324.9530112743378
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp1_20_100_200": {
+   "n": 4143,
+   "phase": 4,
+   "T1": 809.9304218292236
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp2_20_100_200": {
+   "n": 3698,
+   "phase": 6,
+   "T1": 1400.4066317081451
+  },
+  "reih_zent_b0.05_netz_UB_A1/sslp3_20_100_200": {
+   "n": 4432,
+   "phase": 11,
+   "T1": 1934.408618927002
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp1_50_40_200": {
+   "n": 4422,
+   "phase": 6,
+   "T1": 1330.9031584262848
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp2_50_40_200": {
+   "n": 5499,
+   "phase": 6,
+   "T1": 1380.3724491596222
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp3_50_40_200": {
+   "n": 3380,
+   "phase": 3,
+   "T1": 379.68804931640625
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp1_40_50_200": {
+   "n": 4340,
+   "phase": 11,
+   "T1": 5204.209094047546
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp3_40_50_200": {
+   "n": 4198,
+   "phase": 4,
+   "T1": 712.0682468414307
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp1_30_70_200": {
+   "n": 4883,
+   "phase": 10,
+   "T1": 1959.4894127845764
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp2_30_70_200": {
+   "n": 4476,
+   "phase": 11,
+   "T1": 2878.443648815155
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp3_30_70_200": {
+   "n": 4108,
+   "phase": 7,
+   "T1": 1553.0121443271637
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp1_20_100_200": {
+   "n": 4248,
+   "phase": 5,
+   "T1": 795.95955991745
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp2_20_100_200": {
+   "n": 3672,
+   "phase": 6,
+   "T1": 1153.8378603458405
+  },
+  "reih_zent_b0.05_netz_UB_C1/sslp3_20_100_200": {
+   "n": 4318,
+   "phase": 11,
+   "T1": 2026.3547279834747
+  },
+  "cl/sslp1_50_40_200": {
+   "n": 6390,
+   "phase": 13,
+   "T1": 2555.5304193496704
+  },
+  "cl/sslp2_50_40_200": {
+   "n": 7567,
+   "phase": 12,
+   "T1": 3823.398057937622
+  },
+  "cl/sslp3_50_40_200": {
+   "n": 4689,
+   "phase": 8,
+   "T1": 911.9734580516815
+  },
+  "cl/sslp1_40_50_200": {
+   "n": 8084,
+   "phase": 13,
+   "T1": 3996.793944120407
+  },
+  "cl/sslp2_40_50_200": {
+   "n": 7392,
+   "phase": 17,
+   "T1": 5038.678898334503
+  },
+  "cl/sslp3_40_50_200": {
+   "n": 5962,
+   "phase": 11,
+   "T1": 2265.4809885025024
+  },
+  "cl/sslp1_30_70_200": {
+   "n": 6818,
+   "phase": 12,
+   "T1": 2795.345282793045
+  },
+  "cl/sslp2_30_70_200": {
+   "n": 6376,
+   "phase": 16,
+   "T1": 4679.547885656357
+  },
+  "cl/sslp3_30_70_200": {
+   "n": 6168,
+   "phase": 13,
+   "T1": 2289.8324813842773
+  },
+  "cl/sslp1_20_100_200": {
+   "n": 5685,
+   "phase": 12,
+   "T1": 1329.515480518341
+  },
+  "cl/sslp2_20_100_200": {
+   "n": 5215,
+   "phase": 15,
+   "T1": 1674.074862241745
+  },
+  "cl/sslp3_20_100_200": {
+   "n": 5572,
+   "phase": 15,
+   "T1": 2055.650178194046
+  },
+  "lg/sslp1_50_40_200": {
+   "n": 4690,
+   "phase": 10,
+   "T1": 2024.2558057308197
+  },
+  "lg/sslp2_50_40_200": {
+   "n": 5638,
+   "phase": 8,
+   "T1": 2511.731973171234
+  },
+  "lg/sslp3_50_40_200": {
+   "n": 3510,
+   "phase": 4,
+   "T1": 773.2090332508087
+  },
+  "lg/sslp3_40_50_200": {
+   "n": 4420,
+   "phase": 6,
+   "T1": 1414.784616947174
+  },
+  "lg/sslp1_30_70_200": {
+   "n": 5195,
+   "phase": 12,
+   "T1": 2337.8544290065765
+  },
+  "lg/sslp3_30_70_200": {
+   "n": 4455,
+   "phase": 13,
+   "T1": 1857.858184337616
+  },
+  "lg/sslp1_20_100_200": {
+   "n": 4038,
+   "phase": 7,
+   "T1": 994.1934723854065
+  },
+  "lg/sslp2_20_100_200": {
+   "n": 3789,
+   "phase": 11,
+   "T1": 1392.5192573070526
+  },
+  "lg/sslp3_20_100_200": {
+   "n": 4171,
+   "phase": 12,
+   "T1": 1708.3683145046234
+  }
+ },
+ "ende": "2026-12-20T08:20:46+01:00"
+}

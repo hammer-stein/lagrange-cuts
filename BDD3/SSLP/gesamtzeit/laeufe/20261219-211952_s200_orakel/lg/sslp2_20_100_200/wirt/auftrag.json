@@ -1,0 +1,18 @@
+{
+ "instanz": "sslp2_20_100_200",
+ "arm": "lg",
+ "bnc_limit": 3600.0,
+ "ziele": [
+  "paper"
+ ],
+ "konfig": {
+  "zeitlimit": 7200.0,
+  "beta": 0.05,
+  "eps": 0.0,
+  "mittel": false,
+  "laufend": true,
+  "nachlauf": 148.4682412147522
+ },
+ "leiter": false,
+ "nachlauf_budget": 148.4682412147522
+}
