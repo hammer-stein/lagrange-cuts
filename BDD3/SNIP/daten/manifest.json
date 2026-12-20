@@ -1,0 +1,679 @@
+{
+ "erstellt": "2026-11-18T11:31:48+01:00",
+ "quellen": {
+  "bodur_original": {
+   "archiv": "tmp/bdd3_datenrecherche/STOCHIPCUTS_Instances.zip",
+   "archiv_sha256": "122c06d84086ff726290fb4729e44e00ffce020a47e4701e1f473b9ef1a4e1f4",
+   "herkunft": "https://mervebodur.github.io/research/ (Google-Drive-Archiv, gesichert 30.10.2026)",
+   "inhalt": "SNIP.zip unverändert; Dateien daraus entpackt (ohne __MACOSX/.DS_Store)"
+  },
+  "chen_luedtke": {
+   "repo": "https://github.com/rchen234/SIP_LAG",
+   "commit": "f68d740fc32e96cdd67b736ecb23328593076449",
+   "lizenz": "keine angegeben – nur lokale Vergleichsreferenz, nicht weitergeben",
+   "inhalt": "Instances/SNIP (Daten), Ergebnisdateien der 20 Fokusinstanzen (BDD, BendersBnC, StrBenders, IterRstrLag K=10/20 mit MIP-Basis), Code snipMaster/master/runTest zum Nachlesen"
+  }
+ },
+ "dateien": [
+  {
+   "pfad": "bodur_original/SNIP.zip",
+   "bytes": 172492,
+   "sha256": "e872bb477495726c90be05aeb4d2f7ce67c6795f8824bb3346747d2835935d91"
+  },
+  {
+   "pfad": "bodur_original/Scenarios.txt",
+   "bytes": 8501,
+   "sha256": "a6874fedd62b41cf3582fffe18819254bc73079dd93b82cdcb5317c32b1fc47f"
+  },
+  {
+   "pfad": "bodur_original/Stochipcuts_DataExplanation.pdf",
+   "bytes": 175369,
+   "sha256": "aebad99255ed0906eb795f3dfaaa2004d84112ed2938419d6920b9781278f775"
+  },
+  {
+   "pfad": "bodur_original/Stochipcuts_DataExplanation.txt",
+   "bytes": 9279,
+   "sha256": "d41fb80fc6267d676077198ef6dc8a3ac18693023fe8c5a819bd5a2d7735ac77"
+  },
+  {
+   "pfad": "bodur_original/arcgain0.txt",
+   "bytes": 45117,
+   "sha256": "2ed04e0f17480e379fcce1d2d7c18198169b4d81bd0a5eb4f54f4917ad2a4271"
+  },
+  {
+   "pfad": "bodur_original/arcgain1.txt",
+   "bytes": 45117,
+   "sha256": "341539037e3f3c58ebb33f5404493d89d23858f2ef1e2108978f68ae8d47b99e"
+  },
+  {
+   "pfad": "bodur_original/arcgain2.txt",
+   "bytes": 45117,
+   "sha256": "d1ee960a905764274d7407a32de2e4d6006d444378c5b06e541128cc3d2f89d6"
+  },
+  {
+   "pfad": "bodur_original/arcgain3.txt",
+   "bytes": 45117,
+   "sha256": "6f54b59134e3d7dd249d98949b258e202a85023f2b8a501f84f4226e79f956e8"
+  },
+  {
+   "pfad": "bodur_original/arcgain4.txt",
+   "bytes": 45117,
+   "sha256": "c151cc8dc362453778cb7e22bbe348fe8724eed8158c1bb69fc2bcb36ce6b890"
+  },
+  {
+   "pfad": "bodur_original/intd_arc0.txt",
+   "bytes": 9917,
+   "sha256": "fd893543191c5f6eeed96691e356a8e98ef589e348a7bebf7769e466bb788fc1"
+  },
+  {
+   "pfad": "bodur_original/intd_arc1.txt",
+   "bytes": 9917,
+   "sha256": "4966a18fc11b2136ae3acc0d8dbff01785bb6238a8c55aaab0d073b36ae9bbe5"
+  },
+  {
+   "pfad": "bodur_original/intd_arc2.txt",
+   "bytes": 9917,
+   "sha256": "69f04221c1f522405cc0f87a416141365ecbfbaa80b7da92342ffdeade36cfad"
+  },
+  {
+   "pfad": "bodur_original/intd_arc3.txt",
+   "bytes": 9917,
+   "sha256": "03604dc9b7d33a086ed7eb06103473533760142bbfda53eb1318044f0ad5de25"
+  },
+  {
+   "pfad": "bodur_original/intd_arc4.txt",
+   "bytes": 9917,
+   "sha256": "0909fd63a69df5668ba4bd4cf360f6a96dc9563c08ed428dbf59d9c692ebf7a8"
+  },
+  {
+   "pfad": "bodur_original/psi.txt",
+   "bytes": 4167346,
+   "sha256": "cdd488de4bb82cf82a5fc592fccc19773f963b2f64b7f12851e922e18e7a79c0"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/Scenarios.txt",
+   "bytes": 8502,
+   "sha256": "06096dafece59633f052929418df00ecdf4f31668343870c4c95bb127229fc11"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/int_instance0.txt",
+   "bytes": 9917,
+   "sha256": "fd893543191c5f6eeed96691e356a8e98ef589e348a7bebf7769e466bb788fc1"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/int_instance1.txt",
+   "bytes": 9917,
+   "sha256": "4966a18fc11b2136ae3acc0d8dbff01785bb6238a8c55aaab0d073b36ae9bbe5"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/int_instance2.txt",
+   "bytes": 9917,
+   "sha256": "69f04221c1f522405cc0f87a416141365ecbfbaa80b7da92342ffdeade36cfad"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/int_instance3.txt",
+   "bytes": 9917,
+   "sha256": "03604dc9b7d33a086ed7eb06103473533760142bbfda53eb1318044f0ad5de25"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/int_instance4.txt",
+   "bytes": 9917,
+   "sha256": "0909fd63a69df5668ba4bd4cf360f6a96dc9563c08ed428dbf59d9c692ebf7a8"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/nonint_instance0.txt",
+   "bytes": 45117,
+   "sha256": "2ed04e0f17480e379fcce1d2d7c18198169b4d81bd0a5eb4f54f4917ad2a4271"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/nonint_instance1.txt",
+   "bytes": 45117,
+   "sha256": "341539037e3f3c58ebb33f5404493d89d23858f2ef1e2108978f68ae8d47b99e"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/nonint_instance2.txt",
+   "bytes": 45117,
+   "sha256": "d1ee960a905764274d7407a32de2e4d6006d444378c5b06e541128cc3d2f89d6"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/nonint_instance3.txt",
+   "bytes": 45117,
+   "sha256": "6f54b59134e3d7dd249d98949b258e202a85023f2b8a501f84f4226e79f956e8"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/nonint_instance4.txt",
+   "bytes": 45117,
+   "sha256": "c151cc8dc362453778cb7e22bbe348fe8724eed8158c1bb69fc2bcb36ce6b890"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/psi_by_sink.txt",
+   "bytes": 100246,
+   "sha256": "e66c423855bb972a48ebfd45483487e0653ac27bbc6d6ed9910d3a1d16a45668"
+  },
+  {
+   "pfad": "chen_luedtke/Instances_SNIP/psi_reformat.txt",
+   "bytes": 3809385,
+   "sha256": "b1eca240cc9258ad4b526c8ecdb5944f83a6de10e5dbc23bb994872c8036460d"
+  },
+  {
+   "pfad": "chen_luedtke/README.md",
+   "bytes": 394,
+   "sha256": "c9bcdd69627fca521c67453220bcdfb1f0399d06cdb39d0528c6c95337b8e014"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_30_3_BDD.txt",
+   "bytes": 1836,
+   "sha256": "9e48fcc7cc3645b1cf5273047e36b8b2f082e52b1382b386c46e0a5b34ca7aee"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_30_3_BendersBnC.txt",
+   "bytes": 2384,
+   "sha256": "c32918224f3fb71bb525ed20812601f99f56087c15cc1e03f00b9264851e1a87"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_30_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 2567,
+   "sha256": "42fbcf4ee2f0598ecde09e623c35cac42c290246ea2dc181a41800910f153a75"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_30_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 2680,
+   "sha256": "12e5a8f30ea60e66d9d4c04ae037292c5425a932f5ddc1f55c3b195712492e86"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_30_3_StrBenders.txt",
+   "bytes": 214,
+   "sha256": "d4ee36ef64c30b993fca8a17c80356bdf5a7e79d1feae295498a00a9a573136e"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_50_3_BDD.txt",
+   "bytes": 1559,
+   "sha256": "9eb790969eece44a2f312ec2bd7db2dc10e89f1c014aa8f68278caae0c34851b"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_50_3_BendersBnC.txt",
+   "bytes": 2836,
+   "sha256": "38830c9cca706ae58cc8593b09243d7c69f1d6c6eedffb2e1f4d45ba14776d7e"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_50_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 6314,
+   "sha256": "566a68097e9fc857f35b67a77421d7552078e21ad55f6c1974e3680798d65fc1"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_50_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 4527,
+   "sha256": "97f36c28834e83a0b0f4225e9d7240e90b0b1c3d3fb799bdb10eac9817f53210"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_50_3_StrBenders.txt",
+   "bytes": 214,
+   "sha256": "8b40ea401402ccd270b34d6715ec50ab52d52393dec48bba94d04fe7b7f666dd"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_70_3_BDD.txt",
+   "bytes": 1555,
+   "sha256": "7151ba86897e0002393fa2a0e7775885d74328c0eda5974d550a27c01c45f112"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_70_3_BendersBnC.txt",
+   "bytes": 2998,
+   "sha256": "de1111ad33e581aa4c69ffd3909c70e81f28fb4aeec3abd1ca0e054847ba9922"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_70_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 6629,
+   "sha256": "bfaf7059538c04511f2ec306f14665797a633980dd716b220f0e08cd72188549"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_70_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3362,
+   "sha256": "940a1e180ffb7b81383781e415760d0401c5f32eda75e6e7424c996d6e914ada"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_70_3_StrBenders.txt",
+   "bytes": 212,
+   "sha256": "4786e098df014575a3f23d762753d4fc717d41c0eecb673f028b02c584a91b4e"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_90_3_BDD.txt",
+   "bytes": 1977,
+   "sha256": "7f91472368d313862eb885c6401be082ddc080892d27fefcdd1cde5cc84735c1"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_90_3_BendersBnC.txt",
+   "bytes": 3426,
+   "sha256": "1f96740818773d951ae7d305091024453e7c1cd99f64a76049603352fa6cb50b"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_90_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 6401,
+   "sha256": "9f70e7da48e52fcf545117c018d8a88e9f19860767ea0842183e1eff040df654"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_90_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3326,
+   "sha256": "1941af037d11fb8a1c108e11471c9c1f80c7ddc9a789a3ad97581bd2804694eb"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance0_90_3_StrBenders.txt",
+   "bytes": 215,
+   "sha256": "af99b159e15df270b2f48f3fac90f7edc8426130678e8cb0333c198844321611"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_30_3_BDD.txt",
+   "bytes": 1840,
+   "sha256": "5543b0b396d77b7d5be2922408e9bb559027190e68306d8aaa38bced02141c72"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_30_3_BendersBnC.txt",
+   "bytes": 2073,
+   "sha256": "182f7c2c16e9d67293d434185d788d84367dfb8ee94b393722cfaeacaf094fe5"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_30_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 3544,
+   "sha256": "5e0d39daf27a65e079f9833f8b16dd33b0c8b403570c7d505b901b58d45bc5cb"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_30_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 2289,
+   "sha256": "ba50b19b99d0cf6dbcc76fdf3f7c7e33d89d76fa1ddef64aa8ae6b75afc9fd8f"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_30_3_StrBenders.txt",
+   "bytes": 213,
+   "sha256": "03b7c188bd4eba3680e22d9424201da22960f0e2e401e7860579747f755d6167"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_50_3_BDD.txt",
+   "bytes": 1557,
+   "sha256": "d9ef5d71ea97de7f78a36d95c2dafe1a6e88f50ea9a903f6c1a93623125c003f"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_50_3_BendersBnC.txt",
+   "bytes": 2538,
+   "sha256": "ac37fd82a309271e309aea0cd6d02457fc4355c2065186b54dd5869b167da716"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_50_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 4168,
+   "sha256": "c42e478d3c8901feecf8d9c1b468f4d139dfaac153a173ae61a6b1d859c80cfa"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_50_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 2679,
+   "sha256": "280c11f9f457e373f939b6d1c1b9dedf6cb04c3790dc2f7ee1ea0b3a20fa7c62"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_50_3_StrBenders.txt",
+   "bytes": 215,
+   "sha256": "5a84ac74cd7681bb78c1d46a2b369ffbffadda863df157e745aa246d60793c3e"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_70_3_BDD.txt",
+   "bytes": 1562,
+   "sha256": "c89d80238d331f4a59fab8e356a9127358485d9700af48b78e2cca30730049c1"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_70_3_BendersBnC.txt",
+   "bytes": 2533,
+   "sha256": "605f4b2c613693d8685c4fdf62b50d1e93d0f44fa45343d36502745f518d072a"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_70_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 6393,
+   "sha256": "c08f72e0032d4635b7e7b80453c292f3793d55cffa411fef113279fd35fcf3d5"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_70_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3325,
+   "sha256": "ebb3b3290a99479404e2b0e91428d3e268b2fbccf680e839d1855d8d88b4bef4"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_70_3_StrBenders.txt",
+   "bytes": 214,
+   "sha256": "f3b568bb2100b9f1f15b09ac98c766710cae552fd3c77a44c3b20c1134047a94"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_90_3_BDD.txt",
+   "bytes": 1839,
+   "sha256": "423344860d64d8172d560d93823d9c3363b04d27f645f8fa3946102644d41fbf"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_90_3_BendersBnC.txt",
+   "bytes": 3149,
+   "sha256": "a797e48de5a7722fa0f181f29d44977d6d983b879a132a7c51c4828a5c36caf7"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_90_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 8073,
+   "sha256": "69b9c1774afb2f9fc0ce38e0828eaf7215e7c3421978c48a4290a170adcaee9f"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_90_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 5627,
+   "sha256": "2cae2df09a6a2de3093a24bd2a8fda41cd8ec9943997fc00831219596c0d637f"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance1_90_3_StrBenders.txt",
+   "bytes": 213,
+   "sha256": "ab72b8585c6ab8ddee76ed678e2995d98b8748f7b5a284aa3641cae95b453c4a"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_30_3_BDD.txt",
+   "bytes": 2122,
+   "sha256": "c16da8ab5a3391d1f7649fe1cfb6b1ae431019d9154c0f1e3cd516ba410c5db4"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_30_3_BendersBnC.txt",
+   "bytes": 2233,
+   "sha256": "bbcee9f4df26d214f6cb4003b786c0ca87489f32e86ace876b6a40a22e0e4e6d"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_30_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 3529,
+   "sha256": "58aca48752b27561b7603ea147f908ec682d3198ff48f98948b5e425faef2055"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_30_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 2491,
+   "sha256": "bc0ad6571b7d669cfe9221db3d6681b21181e21ced3dc94c6f052a38585300a5"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_30_3_StrBenders.txt",
+   "bytes": 212,
+   "sha256": "c820f0fb5be5496ffbcc9bf2b308e3b302cb61f9da421ddbf54b53e4faf2cec7"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_50_3_BDD.txt",
+   "bytes": 1977,
+   "sha256": "ac87a1f59826eb94d1f7fe97c282964dafe45a878d9032d187bf41997bf8468c"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_50_3_BendersBnC.txt",
+   "bytes": 2373,
+   "sha256": "ccc657ace9b365126a7ed5e08fbcd78880aae82d3969fb3e8e1b27176c2d77a8"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_50_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 5790,
+   "sha256": "5e3c67a02aa70e10ccdcc2a13b8f9e82987e60b501d6f5d3c75ea607a1f4e427"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_50_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3934,
+   "sha256": "e0efb0ef6c797bba6cbe1b036db4dcc8449e0949d7fcd37b3e5358cdf52c4d79"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_50_3_StrBenders.txt",
+   "bytes": 212,
+   "sha256": "4ca32b07bba4e19205a36eb9e8642a19fbaf65337fbaaf0ccfe81e2154741fdc"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_70_3_BDD.txt",
+   "bytes": 1707,
+   "sha256": "2e0c41f12fbf0ad51cac00f21cb98998b2fe1f50d3aadde87d3f90db2e885898"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_70_3_BendersBnC.txt",
+   "bytes": 2516,
+   "sha256": "e2c7e3990b4c13881b01c564a9e233ab28018508b75127560231204a3669b695"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_70_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 7456,
+   "sha256": "7f7c43d957a4c071fa886e95f049a7746a083ae8722d61a5ccde89790723a858"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_70_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3762,
+   "sha256": "d2c854a9f58b4b852a640525710a2f047518c0e13bc28a5dea1b5f422b702e80"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_70_3_StrBenders.txt",
+   "bytes": 212,
+   "sha256": "bd764e8ceb8e2342008c9c402c43853eba321222242902dbe290964f921baf62"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_90_3_BDD.txt",
+   "bytes": 1841,
+   "sha256": "d79a2e4b8238a022d78f16badfac33bb9f4a9de3ba4389f898aa06938f82c7dd"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_90_3_BendersBnC.txt",
+   "bytes": 2858,
+   "sha256": "b51df762f1dcf14a09deaea56f01051d3549e1002bf464a7240e043263aa02c3"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_90_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 7444,
+   "sha256": "13ffca010d19daa7c272eae5ef3b0199195a54a6d449cc54964925fc7520a144"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_90_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 6407,
+   "sha256": "81ede7096a82f253584f47671824dbe8f46f56c5d37ae92bf0744d33b3f76b6c"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance2_90_3_StrBenders.txt",
+   "bytes": 214,
+   "sha256": "386faf663e79595c5a6bb4ae81577e681c8b0e0185e726d51408e838f7e45a87"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_30_3_BDD.txt",
+   "bytes": 2120,
+   "sha256": "c087d3a3e5a408041d7be01f6b608cea93569427f46e713183639856fbe857f5"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_30_3_BendersBnC.txt",
+   "bytes": 2074,
+   "sha256": "b3ff57c5d65846d1274737a4cf5f71ec668518d4ac3d1be01db6c41e48bcca51"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_30_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 3318,
+   "sha256": "3bbef1f8858e68b1cd810264d6ed01ea4340f33ccbf26e305098e3c51c459e2d"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_30_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 2903,
+   "sha256": "f3b1ee4a073801a1105e26bab32cb9aa5d8a47bc7ad3dbab1910bec14aad5b43"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_30_3_StrBenders.txt",
+   "bytes": 213,
+   "sha256": "1da1181f449cc7ff0799761dde54a575828d3326a4b3cad8f961132fc191f900"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_50_3_BDD.txt",
+   "bytes": 1981,
+   "sha256": "5eb3662118d35de642830252d20ac0cbbb881cd73044d935037e5a0f17222f50"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_50_3_BendersBnC.txt",
+   "bytes": 2845,
+   "sha256": "f67c43812fc3b4adf9a48cfddbd3fdee2eb3c3657ceba3adb01b22cfdc097866"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_50_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 7975,
+   "sha256": "798b6e37c213541da126a29544fd745fb39729c6833f02b0ad517bd5d89cb8cb"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_50_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 4742,
+   "sha256": "a0b4d45bfbd57ad11ef2e99e31a920d4c3f9a52cb04309d6bed03851c0bfb780"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_50_3_StrBenders.txt",
+   "bytes": 212,
+   "sha256": "73ecf6433222ba95a9cc4c233fe065f77fc252d5f7d4b8e305d145e586d13691"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_70_3_BDD.txt",
+   "bytes": 1980,
+   "sha256": "1a2153110451db3884cdf5f2ef03b698a5e5073460e393f9b0c46d2c454c367a"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_70_3_BendersBnC.txt",
+   "bytes": 2852,
+   "sha256": "b0b28f5312f2d57703866867bcfb0b25ece9e89e3345c43a5a08031e6af1de9f"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_70_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 6616,
+   "sha256": "e18f7148a9905bf754864d3105478d58c2f47ec815f286339353d4cffb192169"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_70_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3328,
+   "sha256": "45a5c8818cc08e1005c1c13a8737aee423268419c7c896798159fd575237ff60"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_70_3_StrBenders.txt",
+   "bytes": 213,
+   "sha256": "5cc0a044f808c4bbead2de024a562c0b48790f0c0f8c8ddbff1665acbc0424dc"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_90_3_BDD.txt",
+   "bytes": 1979,
+   "sha256": "c73d9e9b55d97ee16f5e11c7152a87fa0d51a49dc2994ecc688a9490e398cfd8"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_90_3_BendersBnC.txt",
+   "bytes": 3172,
+   "sha256": "e818c8957b61e9d217376cf42c9c090b4c0b022b061a09bcb5ced241ebfc1530"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_90_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 7829,
+   "sha256": "1d8831c7a7e190392d6718669c9591eadc3dc3ceaa9323762495590b23512de4"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_90_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 4371,
+   "sha256": "c855132262e563a83fc54c287548e5a83ad4579003d3a1569a74bb6e5b9407ae"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance3_90_3_StrBenders.txt",
+   "bytes": 215,
+   "sha256": "9d57b8fdbfd8c7ad3e454d21c5207a4f5301d009883518a7b2fed88b717b013d"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_30_3_BDD.txt",
+   "bytes": 1971,
+   "sha256": "91c540e2e205e700be278d2bfcd81dbf0007ed24ea0a879d1449d9ff29e20954"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_30_3_BendersBnC.txt",
+   "bytes": 2224,
+   "sha256": "8b91d49280c1eee70100b93ec200b88f49a1d7602257eaf34627fef8464e4a4f"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_30_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 3320,
+   "sha256": "c84db857cdf29d09aa30b6d315db5df58934b9a1e2515df5e4f636e3ae946ee1"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_30_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 2314,
+   "sha256": "1f707437fa1fa0906f9acfadc32ac71a711c72444911875a54cae32d136d517f"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_30_3_StrBenders.txt",
+   "bytes": 213,
+   "sha256": "607e0ab663ca61b25f027ce6bc4307165d80ba62241c3eb2156edeb73e88b085"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_50_3_BDD.txt",
+   "bytes": 1980,
+   "sha256": "eb94c8d736beba3bb5358b122ab4e618cef0e0f921c323320269c73dade06d24"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_50_3_BendersBnC.txt",
+   "bytes": 2544,
+   "sha256": "8fc0639d96891aa3f4eacacd3d70fc65674252b211e1a39e656b5da04770e1b1"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_50_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 5379,
+   "sha256": "eee8f7bd9bb57d197e00e3a06402f1bac8f61ae2365e1a5d8031a507c015244b"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_50_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3145,
+   "sha256": "5cfb4aef928eb7c92aa93dc1ad7f8bb0c5de46a1ed3fef50baa7ce96fd697a96"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_50_3_StrBenders.txt",
+   "bytes": 212,
+   "sha256": "732791b02fb4e71edb11a6e1eb19ce74d1f67591d7e4771d9e7887e688494ada"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_70_3_BDD.txt",
+   "bytes": 1844,
+   "sha256": "19783cc14ed94936294115105a8c95c9711c32450792d85094e4ad71c16e6300"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_70_3_BendersBnC.txt",
+   "bytes": 2852,
+   "sha256": "6744d004e8bb9381b030be1df328fae801eaab2d1bee26299077b89670e7d25e"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_70_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 6621,
+   "sha256": "17c881b2a33b12bc1b91fd2c3e64c13635f4bb52830dc1348bd1e7af0e4e4f1c"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_70_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3787,
+   "sha256": "7f334d2da724f4f748b8f4dd9de4964fe0c14c4fe2fe764deb965b0fcd3a613c"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_70_3_StrBenders.txt",
+   "bytes": 214,
+   "sha256": "afd8932a44317d4642eabd4fd13e4e7ec069252f046005071f1ea2f6afbc2096"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_90_3_BDD.txt",
+   "bytes": 1845,
+   "sha256": "77226dd3f187fa8d258b17438bcb5ff3fee1d02111568d598db720f98745cc7a"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_90_3_BendersBnC.txt",
+   "bytes": 3150,
+   "sha256": "a99282b00290b5ee71a97c1aa44d7303db48d8157be52c24cd439ef484d7ddf3"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_90_3_IterRstrLag_0.5_10_True_0.1_0.01_True.txt",
+   "bytes": 6607,
+   "sha256": "3b41f074934db2587c70fbea970b778f3c0a27cc8b00b570af7e9dd99b4b0dd6"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_90_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt",
+   "bytes": 3387,
+   "sha256": "ac0b9c94dce1b8f3bb6d8e6513b9199ae4f2082e6cfced5ecdf81353e850342b"
+  },
+  {
+   "pfad": "chen_luedtke/Results_in_the_paper/instance4_90_3_StrBenders.txt",
+   "bytes": 214,
+   "sha256": "23053c34027166e42179bb6c6bc18bda8f5c793cba3668aa3b0c068a6cdbd774"
+  },
+  {
+   "pfad": "chen_luedtke/master.py",
+   "bytes": 30900,
+   "sha256": "e38f27ca267818fd1227ad5d44c6fe0ea0877743e6466c44bc9c6ff89300c2d5"
+  },
+  {
+   "pfad": "chen_luedtke/runTest.py",
+   "bytes": 4185,
+   "sha256": "82916cc01f6904ae488cd79ae682115f35ea9e5085f66e2b963ee4e5edcc5ba2"
+  },
+  {
+   "pfad": "chen_luedtke/snipMaster.py",
+   "bytes": 12628,
+   "sha256": "5e2d2c2425a0b14ba5d0fdbf66db092e922cd626325a63f43165d13714764a6a"
+  }
+ ]
+}

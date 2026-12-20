@@ -292,6 +292,35 @@
 !/BDD3/CFLS/
 /BDD3/CFLS/ergebnisse/
 
+# SNIP-Paket A (20.12.2026, BDD3/SNIP/AUFTRAG_PAKET_A.md): C&L-Replikation (Originalcode + bitgleiche SNIP-Daten)
+!/today/plan-snip-replikation.md
+!/BDD3/SNIP/
+/BDD3/SNIP/*
+!/BDD3/SNIP/README.md
+!/BDD3/SNIP/AUFTRAG_CL_REPLIKATION.md
+!/BDD3/SNIP/AUFTRAG_PAKET_A.md
+!/BDD3/SNIP/AUFTRAG_WS08.md
+!/BDD3/SNIP/repro_cl/
+!/BDD3/SNIP/snip_wirt/
+!/BDD3/SNIP/daten/
+/BDD3/SNIP/daten/*
+!/BDD3/SNIP/daten/manifest.json
+!/BDD3/SNIP/daten/chen_luedtke/
+/BDD3/SNIP/daten/chen_luedtke/*
+!/BDD3/SNIP/daten/chen_luedtke/Instances_SNIP/
+/BDD3/SNIP/daten/chen_luedtke/Instances_SNIP/psi_by_sink.txt
+!/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/
+/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/*
+!/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/*_BendersBnC.txt
+!/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/*_IterRstrLag_0.5_20_True_0.1_0.01_True.txt
+!/BDD3/SNIP/ergebnisse/
+/BDD3/SNIP/ergebnisse/*
+!/BDD3/SNIP/ergebnisse/*_cl_*/
+/BDD3/SNIP/ergebnisse/*_cl_*/*/Instances/
+!/BDD3/SNIP/ergebnisse/STAND_CL.md
+!/BDD3/SNIP/ergebnisse/KORREKTUREN_CL.md
+!/BDD3/SNIP/ergebnisse/BERICHT_CL.md
+
 # überall
 __pycache__/
 *.pyc
