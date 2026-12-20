@@ -75,12 +75,13 @@ enden oder eine nicht erlaubte Änderung nötig wäre.
 Das Paket in der vorhandenen Projektkopie bereitstellen, dann:
 1. Es läuft nichts anderes: `Get-CimInstance Win32_Process -Filter "Name='python.exe'"`.
 2. Freier Arbeitsspeicher: `Get-CimInstance Win32_OperatingSystem | Select FreePhysicalMemory` (KB).
-3. Der lokal bereitgestellte C&L-Originalcode liegt vor: `..\SSLP\daten\chen_luedtke\master.py`. Fehlt er, **Halt** (S0 hält dann ohnehin).
+3. Der C&L-Originalcode liegt nach `git pull` vor: `..\SSLP\daten\chen_luedtke\master.py`
+   (SHA-256 `e38f27ca267818fd1227ad5d44c6fe0ea0877743e6466c44bc9c6ff89300c2d5`, bitgleich per `.gitattributes`).
+   Fehlt er, **Halt** (S0 hält dann ohnehin).
 
-Der ZIP-Transfer enthält die Dateien relativ zur Repo-Wurzel. Entpacke sie in die bestehende Projektkopie und
-prüfe dort die Python-Umgebung, die Gurobi-Lizenz und den lokal vorhandenen C&L-Code. Verwende anschließend
-das Arbeitsverzeichnis `BDD3\SMRCSP`. Die Ergebnisübertragung per Git setzt voraus, dass die Paketdateien
-und die zugehörigen Ignore-Regeln im gemeinsamen Repo bereitgestellt wurden.
+Nach `git pull` liegen alle Paketdateien, die Ignore-Regeln für die Ergebnisübertragung und der C&L-Originalcode
+vollständig in der Projektkopie vor (ein separater ZIP-Transfer ist nicht mehr nötig). Prüfe die Python-Umgebung,
+die Gurobi-Lizenz und `master.py` und verwende anschließend das Arbeitsverzeichnis `BDD3\SMRCSP`.
 
 ## Block 1: S0 Bestand (etwa 10 min)
 

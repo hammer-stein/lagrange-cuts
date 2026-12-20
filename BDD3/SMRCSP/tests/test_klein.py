@@ -9,6 +9,7 @@ from __future__ import annotations
 import itertools
 import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -87,7 +88,7 @@ def test_optimum_gleich(inst_pfad):
                   ("bbc", dict(method=1, ifBnC=True))]:
         cl_klasse.lauf(inst_pfad, tTotalLimit=60, **kw)
         datei = f"Results/{I.name}_{'BnC' if v == 'lbc' else 'BendersBnC'}.txt"
-        zeile = [z for z in open(datei).read().splitlines() if z.startswith("ObjVal:")][-1]
+        zeile = [z for z in Path(datei).read_text(encoding="utf-8").splitlines() if z.startswith("ObjVal:")][-1]
         werte[v] = float(zeile.split("\t")[0].split(":")[1])
     print(json.dumps(werte))
     assert werte["lbc"] == pytest.approx(werte["ef"], rel=2e-4)

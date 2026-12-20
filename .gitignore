@@ -3,6 +3,7 @@
 # von C&L nur die 8 SSLP-Trainingsinstanzen, die der Lauf braucht (nur für den eigenen Gebrauch).
 /*
 !/.gitignore
+!/.gitattributes
 !/*.md
 # Anleitungen für den Wechselbetrieb auf dem Mac: nicht auf den IOR-Rechner (Claude dort liest CLAUDE.md automatisch)
 /CLAUDE.md
@@ -220,9 +221,15 @@
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_50_40_200.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_50_40_200.txt
 
+# C&L-Originalcode (Freigabe 20.12.2026 fürs private Repo)
+!/BDD3/SSLP/daten/chen_luedtke/master.py
+!/BDD3/SSLP/daten/chen_luedtke/snipMaster.py
+!/BDD3/SSLP/daten/chen_luedtke/runTest.py
+!/BDD3/SSLP/daten/chen_luedtke/sslpMaster.py
+!/BDD3/SSLP/daten/chen_luedtke/sslpvMaster.py
+
 # SMRCSP-Paket Teil 1 (19.12.2026, BDD3/SMRCSP/AUFTRAG_PAKET.md): Code, Tests, Plan und Auftrag; von den Ergebnissen
-# nur die kleinen Dateien des Pakets (Stand, Protokoll, Urteile, je Auftrag ergebnis.json und status.json). Braucht
-# den C&L-Originalcode (oben, Freigabe offen).
+# nur die kleinen Dateien des Pakets (Stand, Protokoll, Urteile, je Auftrag ergebnis.json und status.json).
 !/BDD3/SMRCSP/
 /BDD3/SMRCSP/*
 !/BDD3/SMRCSP/smrcsp/
@@ -244,5 +251,6 @@
 # überall
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store
 *.tmp.npz

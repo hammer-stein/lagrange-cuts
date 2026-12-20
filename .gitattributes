@@ -1,0 +1,6 @@
+# Rohdaten bitgleich halten (SHA-256-Prüfung beim Laden), auch unter Windows mit core.autocrlf
+/BDD3/SSLP/daten/chen_luedtke/*.py -text
+/BDD3/PROX/daten/bodur_original/*.dat -text
+
+/BDD3/SNIP/daten/chen_luedtke/Instances_SNIP/*.txt -text
+/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/*.txt -text
