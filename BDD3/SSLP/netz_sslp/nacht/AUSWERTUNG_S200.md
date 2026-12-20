@@ -1,4 +1,4 @@
-# Auswertung |S|=200-Lauf U-B, Block 2 (Mac, 19.12.2026)
+# Auswertung |S|=200-Lauf U-B, Blöcke 2 und 3 (Mac, 19./20.12.2026)
 
 Grundlage:
 - WS08-Lauf `gesamtzeit/laeufe/20261218-163912_s200_ub`, 18.12. 16:39–19:02, Commit dbb9d0f; Stand in
@@ -6,7 +6,7 @@ Grundlage:
 - Konzept `netz_sslp/KONZEPT_S200_UB.md`.
 - Zahlen aus `netz_sslp.s200_ub bericht` (auf dem Mac gerechnet, ohne Orakel) und eigener Nachrechnung aus den
   `bnc.jsonl`.
-- Das Orakel (Block 3) fehlt noch.
+- Orakel (Block 3) in Abschnitt 5, nachgetragen am 20.12.
 
 ## 1. Ablauf und Prüfungen
 
@@ -68,10 +68,9 @@ und Lbb (beide). RLS ist es nicht.
   | ohne die zwei Instanzen (10 Instanzen) | 0,619 | 0,006 | 0,778 | 0,13 |
 
   Für A sieht es gleich aus (0,664 / 0,632 gegen RLS, p ≤ 0,004).
-- **Folge für das Orakel (Block 3):** Weil der Wirt jetzt am Paper-Stand endet, gibt es für das Orakel nur Kandidaten
-  bis dorthin. Auf diesen zwei Instanzen hätte nur ein späterer Stand mit kleinerer Lücke helfen können. Dort werden
-  U-B und Lbb also auch unter dem Orakel zensiert bleiben. Das folgt aus dem Entscheid „Läufe nur kürzer“ und ist für
-  alle Arme gleich. Gegen RLS spricht es aber gegen U-B.
+- **Folge für das Orakel (Block 3):** Ursprünglich hätte das Orakel nur Kandidaten bis zum Paper-Stand gehabt. Auf
+  Nutzerentscheid vom 19.12. läuft der Wirt im Orakel nun nach der Regel weiter, solange ein späterer Stand noch
+  gewinnen kann (`--nachlauf`). Das Ergebnis steht in Abschnitt 5.
 
 ## 4. Einordnung
 
@@ -88,3 +87,108 @@ und Lbb (beide). RLS ist es nicht.
   - ein höheres B&C-Limit nur für die zensierten Paare, um die echten Zeiten auf 40_50 zu kennen.
 
   Beides wäre neu zu entscheiden.
+
+## 5. Orakel mit Wirts-Nachlauf (Block 3, Saat 1, nachgetragen 20.12.)
+
+Grundlage:
+- WS08-Lauf `gesamtzeit/laeufe/20261219-211952_s200_orakel`, 19.12. 21:19 – 20.12. 08:20, Bericht
+  `nacht/BERICHT_S200.md`.
+- Nachgerechnet auf dem Mac aus `orakel_staende.ergebnisse`; die SGM-Verhältnisse stimmen mit dem WS08-Bericht überein.
+- Prüfungen bestanden:
+  - 944/944 Rückgaben 0, darunter 48 Nachläufe.
+  - `nachlauf_gleich` 47/48. Abweichend ist RLS auf sslp2_50_40 (Abschnitt 5.4).
+
+### 5.1 Ergebnis
+
+Nachmessung des Orakel-Stands; nicht gelöst = 10.800 s. p wie im WS08-Bericht (exakter Wilcoxon, zweiseitig).
+
+| | Orakel (s) | Orakel / Paper | / RLS | schneller | p | / Lbb | schneller | p |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| A1 | 1.654 | 0,710 | 0,739 | 10/12 | 0,176 | **0,671** | 10/12 | **0,002** |
+| C1 | 1.557 | 0,698 | **0,696** | 10/12 | **0,042** | **0,632** | 10/12 | **0,002** |
+| RLS | 2.241 | 0,745 | – | | | 0,908 | | |
+| Lbb | 2.470 | 0,824 | 1,101 | | | – | | |
+
+- **Unter dem Orakel ist U-B gegen Lbb klar und signifikant schneller** (0,63–0,67, 10/12). Gegen RLS ist C1
+  signifikant schneller (0,696), A1 nicht (0,739, p 0,18).
+- **Lbb gewinnt durch den besten Wechselzeitpunkt am wenigsten** (Orakel / Paper 0,824, die anderen 0,70–0,75). Unter
+  dem Orakel ist Lbb sogar langsamer als RLS (1,10).
+- **Ohne sslp1/2_40_50** (10 Instanzen): U-B / RLS 0,58 (10/10), U-B / Lbb 0,64 (9/10), jeweils p ≤ 0,004.
+
+### 5.2 Hat der Nachlauf geholfen?
+
+Lage des Orakel-Stands zum Paper-Stand, 48 Paare:
+
+| | vor dem Paper-Stand | am Paper-Stand | danach | kein Stand gelöst |
+|---|--:|--:|--:|--:|
+| A1 | 8 | 2 | **1** | 1 |
+| C1 | 8 | 3 | 0 | 1 |
+| RLS | 9 | 3 | 0 | 0 |
+| Lbb | 6 | 3 | 0 | 3 |
+
+- **Nur einmal lag der beste Stand hinter dem Paper-Stand:** A1 auf sslp1_40_50.
+  - Der Paper-Stand war ungelöst; der Wirt lief bis 7.200 s.
+  - Phase 71 löste mit 7.958 s Gesamtzeit; ohne Nachlauf wären es 10.800 s gewesen.
+- **C1 auf sslp1_40_50** ist schon am Paper-Stand gelöst (3.770 s nach Nachmessung), online war das nicht gelungen.
+  Das liegt an der geringeren Last im Orakel-Lauf (Abschnitt 5.3), nicht am Nachlauf.
+- **Nicht zu retten waren:**
+  - U-B auf sslp2_40_50: Nachlauf bis 7.200 s mit 53 bzw. 59 Ständen, keiner im B&C-Limit lösbar.
+  - Lbb auf sslp1_40_50, sslp2_40_50 und sslp2_30_70: Der Wirt endete von selbst kurz nach dem Paper-Stand
+    („kein_cut“ nach 2.340–3.076 s) bei 1,5–3 % Lücke. Einen späteren Stand gibt es dort nicht; die Wurzelschranke von
+    Lbb bleibt einfach stehen.
+  - RLS löst alle 12; auf sslp2_40_50 braucht es 4.576 s.
+- **Im Normalfall liegt das Optimum vor dem Paper-Stand.** Die Paper-Regel wechselt also eher zu spät als zu früh.
+  Das deckt sich mit |S| = 50.
+
+### 5.3 Last: Online-Lauf langsamer als Orakel-Lauf
+
+Anders als im Bauform-Lauf war diesmal der Orakel-Lauf der schnellere. Im Online-Lauf liefen 96 Wirte über einen Pool
+von 60, im Nachlauf nur 48.
+
+| | Wirt bis Paper-Stand, Orakel / online (Median) | B&C am Paper-Stand, Orakel / online (Median) |
+|---|--:|--:|
+| A1 | 0,74 | 0,72 |
+| C1 | 0,72 | 0,74 |
+| RLS | 0,62 | 0,81 |
+| Lbb | 0,66 | 0,69 |
+
+- Die Wirte von RLS und Lbb gewinnen bei geringerer Last mehr als U-B.
+- Deshalb fällt die Paper-Regel im Orakel-Lauf für U-B etwas schwächer aus als online:
+
+  | Paper-Regel | C1 / RLS | A1 / RLS | C1 / Lbb | A1 / Lbb |
+  |---|--:|--:|--:|--:|
+  | online, Saat 1 | 0,725 | 0,699 | 0,817 | 0,787 |
+  | im Orakel-Lauf | 0,743 | 0,776 | 0,746 | 0,779 |
+
+- Die Größenordnung bleibt gleich. Der Vorsprung von U-B vor RLS ist unter der Paper-Regel aber nicht ganz unabhängig
+  von der Rechnerlast (etwa 0,70–0,78).
+
+### 5.4 Abweichung RLS sslp2_50_40
+
+- Online lief der Wirt bis zum Wirtslimit von 7.200 s; das Frühabbruch-Kriterium griff nicht.
+- Im Nachlauf griff es bei 5.566 s, also bei geringerer Last früher; der Wirt endete bei 6.113 s mit 8.449 statt 8.260
+  Zeilen.
+- Der Verlauf von RLS ist hier also nicht bitgleich. Die Ursache habe ich nicht geklärt; vermutlich hängt ein Teil
+  des Verlaufs von der Uhr ab. Bei den übrigen 47 Paaren sind die Verläufe gleich.
+- Der Paper-Stand wurde neu gelöst; die alte Messung liegt als `vor_bnc_8260.jsonl` daneben.
+
+### 5.5 Gesamtbild |S| = 200
+
+| Maß | C / RLS | C / Lbb | A / RLS | A / Lbb |
+|---|--:|--:|--:|--:|
+| Paper-Regel online, 3 Saaten (Hauptmaß) | 0,721 (p 0,064) | 0,811 (p 0,13) | 0,720 (p 0,034) | 0,810 (p 0,067) |
+| Orakel, Saat 1 | 0,696 (p 0,042) | 0,632 (p 0,002) | 0,739 (p 0,18) | 0,671 (p 0,002) |
+
+- U-B ist bei |S| = 200 mit jeder Regel 20–37 % schneller als beide Bezüge.
+- Unsicher bleibt das Hauptmaß gegen Lbb. Es hängt an zwei Instanzen, auf denen beide bei der Paper-Regel nicht
+  lösen, und an der Klasse 20_100, auf der Lbb vorn liegt.
+- **A gegen C:** Gleichstand unter der Paper-Regel (1,001); unter dem Orakel ist C1 etwas schneller (1.557 gegen
+  1.654 s, nur Saat 1). Bauform C bleibt.
+
+## 6. Entscheid des Nutzers (20.12.)
+
+**C1 ist das Netz von NLrb.**
+- Gemeint ist das U-B-Modell Bauform C, Saat 1: `netz_sslp/nacht/20261217-182012_BF/online/UB_C1.npz`, Arm
+  `reih_zent_b0.05_netz_UB_C1`.
+- Es heißt ab jetzt einfach **NLrb**. Bezeichnungen wie „U-B“, „Bauform C“ oder „C1“ entfallen in Texten. Die Arm- und
+  Dateinamen im Code bleiben unverändert.
