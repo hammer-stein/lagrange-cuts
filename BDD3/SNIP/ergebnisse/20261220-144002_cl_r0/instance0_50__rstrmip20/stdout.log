@@ -1,0 +1,2220 @@
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2880010
+Set parameter Threads to value 1
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Build scenario subproblems: 8.941841840744019
+Build recourse subproblems: 0.01464080810546875
+Benders Iter 1, PrimalMaster LB: 0.041553204519196404, UB: 0.4218316066038651, Cuts Added: 456
+Benders Iter 1, PrimalMaster LB: 0.043775699085128454, UB: 0.28095755124076316, Cuts Added: 382
+Benders Iter 2, PrimalMaster LB: 0.05236367383791883, UB: 0.21520457265203613, Cuts Added: 331
+Benders Iter 3, PrimalMaster LB: 0.05948702228227822, UB: 0.21520457265203613, Cuts Added: 310
+Benders Iter 4, PrimalMaster LB: 0.08180196023281078, UB: 0.2097999102593233, Cuts Added: 294
+Benders Iter 5, PrimalMaster LB: 0.08882751923162195, UB: 0.2097999102593233, Cuts Added: 254
+Benders Iter 6, PrimalMaster LB: 0.100814208784083, UB: 0.19302866163201657, Cuts Added: 203
+Benders Iter 7, PrimalMaster LB: 0.11765367038382236, UB: 0.18065247099219736, Cuts Added: 137
+Benders Iter 8, PrimalMaster LB: 0.12570006575212492, UB: 0.16593929204582702, Cuts Added: 184
+Benders Iter 9, PrimalMaster LB: 0.1298859820095644, UB: 0.15907615446167214, Cuts Added: 172
+Benders Iter 10, PrimalMaster LB: 0.13173234918581417, UB: 0.14803236873621212, Cuts Added: 231
+Benders Iter 11, PrimalMaster LB: 0.13266371895107995, UB: 0.14058667801048255, Cuts Added: 100
+Benders Iter 12, PrimalMaster LB: 0.1331918263935007, UB: 0.1375909501608742, Cuts Added: 77
+Benders Iter 13, PrimalMaster LB: 0.13329191521119377, UB: 0.13519234506457606, Cuts Added: 54
+Benders Iter 14, PrimalMaster LB: 0.13342193049032142, UB: 0.1348116494501994, Cuts Added: 51
+Benders Iter 15, PrimalMaster LB: 0.13342776702272438, UB: 0.13350693442814365, Cuts Added: 25
+Benders Iter 16, PrimalMaster LB: 0.13342776702272438, UB: 0.13342776702272438, Cuts Added: 0
+RstrLag. Iter 1, PrimalMaster LB: 0.13342776702272438, Total Time: 44.33310008049011, Ncuts: 3261
+Scen 76 predicted value <= tol
+Scen 77 predicted value <= tol
+Scen 78 predicted value <= tol
+Scen 79 predicted value <= tol
+Scen 80 predicted value <= tol
+Scen 81 predicted value <= tol
+Scen 82 predicted value <= tol
+Scen 83 predicted value <= tol
+Scen 84 predicted value <= tol
+Scen 85 predicted value <= tol
+Scen 86 predicted value <= tol
+Scen 87 predicted value <= tol
+Scen 88 predicted value <= tol
+Scen 89 predicted value <= tol
+Scen 90 predicted value <= tol
+Scen 91 predicted value <= tol
+Scen 92 predicted value <= tol
+Scen 93 predicted value <= tol
+Scen 94 predicted value <= tol
+Scen 95 predicted value <= tol
+Scen 96 predicted value <= tol
+Scen 97 predicted value <= tol
+Scen 98 predicted value <= tol
+Scen 99 predicted value <= tol
+Scen 100 predicted value <= tol
+Scen 101 predicted value <= tol
+Scen 102 predicted value <= tol
+Scen 103 predicted value <= tol
+Scen 104 predicted value <= tol
+Scen 105 predicted value <= tol
+Scen 106 predicted value <= tol
+Scen 107 predicted value <= tol
+Scen 108 predicted value <= tol
+Scen 109 predicted value <= tol
+Scen 110 predicted value <= tol
+Scen 112 predicted value <= tol
+Scen 113 predicted value <= tol
+Scen 266 predicted value <= tol
+Scen 267 predicted value <= tol
+Scen 268 predicted value <= tol
+Scen 269 predicted value <= tol
+Scen 270 predicted value <= tol
+Scen 271 predicted value <= tol
+Scen 272 predicted value <= tol
+Scen 273 predicted value <= tol
+Scen 274 predicted value <= tol
+Scen 275 predicted value <= tol
+Scen 276 predicted value <= tol
+Scen 277 predicted value <= tol
+Scen 278 predicted value <= tol
+Scen 279 predicted value <= tol
+Scen 280 predicted value <= tol
+Scen 281 predicted value <= tol
+Scen 282 predicted value <= tol
+Scen 283 predicted value <= tol
+Scen 284 predicted value <= tol
+Scen 285 predicted value <= tol
+Scen 286 predicted value <= tol
+Scen 287 predicted value <= tol
+Scen 288 predicted value <= tol
+Scen 289 predicted value <= tol
+Scen 290 predicted value <= tol
+Scen 291 predicted value <= tol
+Scen 292 predicted value <= tol
+Scen 293 predicted value <= tol
+Scen 294 predicted value <= tol
+Scen 295 predicted value <= tol
+Scen 296 predicted value <= tol
+Scen 297 predicted value <= tol
+Scen 298 predicted value <= tol
+Scen 299 predicted value <= tol
+Scen 300 predicted value <= tol
+Scen 302 predicted value <= tol
+Scen 303 predicted value <= tol
+RstrLag. Cut iter: 2, scenario: 0, violation: 0.014158400539581149, total time: 47.43375205993652, base size: 2
+RstrLag. Cut iter: 2, scenario: 1, violation: 0.015477523359678261, total time: 47.54866409301758, base size: 2
+RstrLag. Cut iter: 2, scenario: 2, violation: 0.014128410050204354, total time: 47.670255184173584, base size: 2
+RstrLag. Cut iter: 2, scenario: 3, violation: 0.012508769418364566, total time: 47.78813195228577, base size: 2
+RstrLag. Cut iter: 2, scenario: 4, violation: 0.01578377596472222, total time: 47.906646966934204, base size: 2
+RstrLag. Cut iter: 2, scenario: 5, violation: 0.013652820414842089, total time: 48.025206089019775, base size: 2
+RstrLag. Cut iter: 2, scenario: 6, violation: 0.01719559389219043, total time: 48.13730716705322, base size: 2
+RstrLag. Cut iter: 2, scenario: 7, violation: 0.016985626897065533, total time: 48.2549250125885, base size: 2
+RstrLag. Cut iter: 2, scenario: 8, violation: 0.016799751320790656, total time: 48.361412048339844, base size: 2
+RstrLag. Cut iter: 2, scenario: 9, violation: 0.017275667785743635, total time: 48.48593306541443, base size: 2
+RstrLag. Cut iter: 2, scenario: 10, violation: 0.016080464109318533, total time: 48.61192607879639, base size: 2
+RstrLag. Cut iter: 2, scenario: 11, violation: 0.01811175507734245, total time: 48.73773789405823, base size: 2
+RstrLag. Cut iter: 2, scenario: 12, violation: 0.013096362110238412, total time: 48.853190183639526, base size: 2
+RstrLag. Cut iter: 2, scenario: 13, violation: 0.015860057732874893, total time: 48.97005605697632, base size: 2
+RstrLag. Cut iter: 2, scenario: 14, violation: 0.015971683152231842, total time: 49.096811056137085, base size: 2
+RstrLag. Cut iter: 2, scenario: 15, violation: 0.01670680812423699, total time: 49.23630905151367, base size: 2
+RstrLag. Cut iter: 2, scenario: 16, violation: 0.016418519342581556, total time: 49.39929008483887, base size: 2
+RstrLag. Cut iter: 2, scenario: 17, violation: 0.013197521679791218, total time: 49.54105997085571, base size: 2
+RstrLag. Cut iter: 2, scenario: 18, violation: 0.015901319564768184, total time: 49.65928316116333, base size: 2
+RstrLag. Cut iter: 2, scenario: 19, violation: 0.01692517598264056, total time: 49.89011812210083, base size: 2
+RstrLag. Cut iter: 2, scenario: 20, violation: 0.016066509983521205, total time: 50.0587592124939, base size: 2
+RstrLag. Cut iter: 2, scenario: 21, violation: 0.015053877316060641, total time: 50.22990822792053, base size: 2
+RstrLag. Cut iter: 2, scenario: 22, violation: 0.01757117988911985, total time: 50.36903500556946, base size: 2
+RstrLag. Cut iter: 2, scenario: 23, violation: 0.010410028350012038, total time: 50.48220992088318, base size: 2
+RstrLag. Cut iter: 2, scenario: 24, violation: 0.013132769325163099, total time: 50.665327072143555, base size: 2
+RstrLag. Cut iter: 2, scenario: 25, violation: 0.01589782522555162, total time: 50.821840047836304, base size: 2
+RstrLag. Cut iter: 2, scenario: 26, violation: 0.017196056220655457, total time: 50.96494507789612, base size: 2
+RstrLag. Cut iter: 2, scenario: 27, violation: 0.008165273504294772, total time: 51.09436011314392, base size: 2
+RstrLag. Cut iter: 2, scenario: 28, violation: 0.016395334102118957, total time: 51.430214166641235, base size: 2
+RstrLag. Cut iter: 2, scenario: 29, violation: 0.01756220281619571, total time: 51.72133708000183, base size: 2
+RstrLag. Cut iter: 2, scenario: 30, violation: 0.014520746109037403, total time: 53.6833291053772, base size: 2
+RstrLag. Cut iter: 2, scenario: 31, violation: 0.01341492345271158, total time: 55.40848088264465, base size: 2
+RstrLag. Cut iter: 2, scenario: 32, violation: 0.015474990381099283, total time: 56.17345094680786, base size: 2
+RstrLag. Cut iter: 2, scenario: 33, violation: 0.014266964466306476, total time: 56.516108989715576, base size: 2
+RstrLag. Cut iter: 2, scenario: 34, violation: 0.0176118506231036, total time: 56.71246314048767, base size: 2
+RstrLag. Cut iter: 5, scenario: 35, violation: 0.0017497930114801293, total time: 57.10484600067139, base size: 3
+RstrLag. Cut iter: 2, scenario: 36, violation: 0.006942683356511736, total time: 57.30672812461853, base size: 2
+RstrLag. Cut iter: 2, scenario: 37, violation: 0.013619086336964981, total time: 57.474863052368164, base size: 2
+RstrLag. Cut iter: 3, scenario: 38, violation: 0.013528739184378451, total time: 57.76398515701294, base size: 4
+RstrLag. Cut iter: 5, scenario: 39, violation: 0.027988753238738073, total time: 58.24936485290527, base size: 6
+RstrLag. Cut iter: 5, scenario: 40, violation: 0.025549086463088743, total time: 58.90442419052124, base size: 6
+RstrLag. Cut iter: 7, scenario: 41, violation: 0.017328869930134258, total time: 59.509644985198975, base size: 6
+RstrLag. Cut iter: 5, scenario: 42, violation: 0.028542564620062317, total time: 59.85690522193909, base size: 6
+RstrLag. Cut iter: 5, scenario: 43, violation: 0.02422346212963002, total time: 60.21891188621521, base size: 6
+RstrLag. Cut iter: 4, scenario: 44, violation: 0.023126452194502406, total time: 60.50313115119934, base size: 6
+RstrLag. Cut iter: 5, scenario: 45, violation: 0.030057476789400864, total time: 60.85925006866455, base size: 6
+RstrLag. Cut iter: 4, scenario: 46, violation: 0.022594081264985348, total time: 61.144729137420654, base size: 6
+RstrLag. Cut iter: 4, scenario: 47, violation: 0.025074061273000693, total time: 61.44417190551758, base size: 6
+RstrLag. Cut iter: 4, scenario: 48, violation: 0.017878895280646102, total time: 61.760504961013794, base size: 5
+RstrLag. Cut iter: 4, scenario: 49, violation: 0.0251249396986026, total time: 62.038142919540405, base size: 6
+RstrLag. Cut iter: 4, scenario: 50, violation: 0.02078820932141259, total time: 62.32178711891174, base size: 6
+RstrLag. Cut iter: 5, scenario: 51, violation: 0.027976777142096444, total time: 62.70092701911926, base size: 6
+RstrLag. Cut iter: 5, scenario: 52, violation: 0.028882366265381425, total time: 63.04648494720459, base size: 6
+RstrLag. Cut iter: 4, scenario: 53, violation: 0.023175973001241742, total time: 63.34574103355408, base size: 6
+RstrLag. Cut iter: 5, scenario: 54, violation: 0.02964915078259979, total time: 63.70539307594299, base size: 6
+RstrLag. Cut iter: 8, scenario: 55, violation: 0.01828302440793588, total time: 64.20837116241455, base size: 6
+RstrLag. Cut iter: 5, scenario: 56, violation: 0.028735231783798453, total time: 64.55622816085815, base size: 6
+RstrLag. Cut iter: 5, scenario: 57, violation: 0.030606613415583503, total time: 64.90004801750183, base size: 6
+RstrLag. Cut iter: 4, scenario: 58, violation: 0.021607940812978985, total time: 65.18969702720642, base size: 6
+RstrLag. Cut iter: 4, scenario: 59, violation: 0.02024604536921343, total time: 65.47640895843506, base size: 6
+RstrLag. Cut iter: 4, scenario: 60, violation: 0.025502970226266634, total time: 65.74742007255554, base size: 6
+RstrLag. Cut iter: 6, scenario: 61, violation: 0.016528419712593206, total time: 66.1802830696106, base size: 6
+RstrLag. Cut iter: 5, scenario: 62, violation: 0.02374431623395117, total time: 66.54233002662659, base size: 6
+RstrLag. Cut iter: 5, scenario: 63, violation: 0.028733763796265643, total time: 66.98627400398254, base size: 6
+RstrLag. Cut iter: 4, scenario: 64, violation: 0.023210549005393405, total time: 67.27225589752197, base size: 6
+RstrLag. Cut iter: 5, scenario: 65, violation: 0.014755868309623334, total time: 67.66198706626892, base size: 6
+RstrLag. Cut iter: 4, scenario: 66, violation: 0.023796336961695003, total time: 67.9396562576294, base size: 6
+RstrLag. Cut iter: 3, scenario: 67, violation: 0.022203352608671477, total time: 68.1430881023407, base size: 7
+RstrLag. Cut iter: 4, scenario: 68, violation: 0.019528806193068647, total time: 68.4304711818695, base size: 6
+RstrLag. Cut iter: 6, scenario: 69, violation: 0.01863079060595447, total time: 68.8162169456482, base size: 6
+RstrLag. Cut iter: 4, scenario: 70, violation: 0.022460541718393148, total time: 69.10832190513611, base size: 6
+RstrLag. Cut iter: 4, scenario: 71, violation: 0.01918772179428078, total time: 69.40002608299255, base size: 6
+RstrLag. Cut iter: 3, scenario: 72, violation: 0.02226612080321574, total time: 69.61291408538818, base size: 7
+RstrLag. Cut iter: 2, scenario: 73, pi0Hat <= 1e-6, total time: 69.7440071105957, base size: 2
+RstrLag. Cut iter: 2, scenario: 74, pi0Hat <= 1e-6, total time: 69.92724800109863, base size: 3
+RstrLag. Cut iter: 6, scenario: 75, violation: 0.020293102278867308, total time: 70.44346308708191, base size: 5
+RstrLag. Cut iter: 3, scenario: 111, violation: 0.0, total time: 70.60090708732605, base size: 2
+RstrLag. Cut iter: 4, scenario: 114, violation: 0.10020829439272706, total time: 71.09862208366394, base size: 3
+RstrLag. Cut iter: 12, scenario: 115, violation: 0.1425456927539832, total time: 72.67248606681824, base size: 13
+RstrLag. Cut iter: 10, scenario: 116, violation: 0.1041567139367199, total time: 74.6035361289978, base size: 10
+RstrLag. Cut iter: 6, scenario: 117, violation: 0.09337579120217172, total time: 75.24622511863708, base size: 5
+RstrLag. Cut iter: 14, scenario: 118, violation: 0.1453662339529536, total time: 77.04359793663025, base size: 13
+RstrLag. Cut iter: 6, scenario: 119, violation: 0.05525775007974479, total time: 77.72754716873169, base size: 6
+RstrLag. Cut iter: 13, scenario: 120, violation: 0.11558797558990835, total time: 79.51094818115234, base size: 12
+RstrLag. Cut iter: 8, scenario: 121, violation: 0.07638539767089642, total time: 80.60412096977234, base size: 9
+RstrLag. Cut iter: 11, scenario: 122, violation: 0.09678379579599196, total time: 82.04023003578186, base size: 12
+RstrLag. Cut iter: 12, scenario: 123, violation: 0.10968834062840031, total time: 83.95079326629639, base size: 12
+RstrLag. Cut iter: 11, scenario: 124, violation: 0.09132163867542928, total time: 86.3063862323761, base size: 10
+RstrLag. Cut iter: 12, scenario: 125, violation: 0.10991091207453514, total time: 87.81536722183228, base size: 12
+RstrLag. Cut iter: 6, scenario: 126, violation: 0.09269723524867997, total time: 88.59412908554077, base size: 5
+RstrLag. Cut iter: 11, scenario: 127, violation: 0.09078254000914232, total time: 89.99216294288635, base size: 11
+RstrLag. Cut iter: 9, scenario: 128, violation: 0.10909982331165693, total time: 91.19565105438232, base size: 10
+RstrLag. Cut iter: 11, scenario: 129, violation: 0.14252245324294613, total time: 92.81585192680359, base size: 12
+RstrLag. Cut iter: 13, scenario: 130, violation: 0.10841905317370114, total time: 94.32126522064209, base size: 12
+RstrLag. Cut iter: 6, scenario: 131, violation: 0.09851720721215998, total time: 94.94792699813843, base size: 5
+RstrLag. Cut iter: 11, scenario: 132, violation: 0.14165292985614558, total time: 96.20771598815918, base size: 10
+RstrLag. Cut iter: 11, scenario: 133, violation: 0.09687924825111724, total time: 97.39391207695007, base size: 11
+RstrLag. Cut iter: 10, scenario: 134, violation: 0.1406624488908871, total time: 98.69899320602417, base size: 10
+RstrLag. Cut iter: 10, scenario: 135, violation: 0.1307144117051403, total time: 99.9360659122467, base size: 11
+RstrLag. Cut iter: 12, scenario: 136, violation: 0.14952241819389767, total time: 101.64511823654175, base size: 12
+RstrLag. Cut iter: 8, scenario: 137, violation: 0.06267219000767336, total time: 102.68846416473389, base size: 9
+RstrLag. Cut iter: 12, scenario: 138, violation: 0.07700094242953068, total time: 104.14255619049072, base size: 12
+RstrLag. Cut iter: 10, scenario: 139, violation: 0.06823044210428378, total time: 105.43449997901917, base size: 8
+RstrLag. Cut iter: 12, scenario: 140, violation: 0.1480042413599944, total time: 106.97730803489685, base size: 12
+RstrLag. Cut iter: 12, scenario: 141, violation: 0.06215470279036752, total time: 108.86521220207214, base size: 10
+RstrLag. Cut iter: 12, scenario: 142, violation: 0.13951652749078022, total time: 110.45979309082031, base size: 12
+RstrLag. Cut iter: 10, scenario: 143, violation: 0.104380333909202, total time: 111.67641806602478, base size: 11
+RstrLag. Cut iter: 10, scenario: 144, violation: 0.12039916990756397, total time: 113.36922311782837, base size: 10
+RstrLag. Cut iter: 11, scenario: 145, violation: 0.11473788480873078, total time: 114.76320719718933, base size: 11
+RstrLag. Cut iter: 10, scenario: 146, violation: 0.1233862322432274, total time: 116.15763902664185, base size: 10
+RstrLag. Cut iter: 11, scenario: 147, violation: 0.11065591452197952, total time: 117.69181513786316, base size: 10
+RstrLag. Cut iter: 13, scenario: 148, violation: 0.11527895501955336, total time: 119.64489483833313, base size: 12
+RstrLag. Cut iter: 1, scenario: 149, pi0Hat <= 1e-6, total time: 119.73308420181274, base size: 2
+RstrLag. Cut iter: 1, scenario: 150, pi0Hat <= 1e-6, total time: 119.80757713317871, base size: 2
+RstrLag. Cut iter: 7, scenario: 151, violation: 0.05777168796653199, total time: 120.6771628856659, base size: 7
+RstrLag. Cut iter: 7, scenario: 152, violation: 0.01745456464256264, total time: 121.1092300415039, base size: 6
+RstrLag. Cut iter: 8, scenario: 153, violation: 0.040709997887511305, total time: 121.68310284614563, base size: 7
+RstrLag. Cut iter: 7, scenario: 154, violation: 0.035509922266476465, total time: 122.20017194747925, base size: 6
+RstrLag. Cut iter: 8, scenario: 155, violation: 0.03373845322554664, total time: 122.93815016746521, base size: 7
+RstrLag. Cut iter: 8, scenario: 156, violation: 0.041515523589814037, total time: 124.62543725967407, base size: 7
+RstrLag. Cut iter: 7, scenario: 157, violation: 0.036170940729189215, total time: 125.10682415962219, base size: 6
+RstrLag. Cut iter: 8, scenario: 158, violation: 0.045863309917825716, total time: 125.61041188240051, base size: 7
+RstrLag. Cut iter: 8, scenario: 159, violation: 0.04120195684207364, total time: 126.36330103874207, base size: 7
+RstrLag. Cut iter: 8, scenario: 160, violation: 0.04480753652351678, total time: 126.83855509757996, base size: 7
+RstrLag. Cut iter: 5, scenario: 161, violation: 0.02285817346533519, total time: 127.15951991081238, base size: 8
+RstrLag. Cut iter: 7, scenario: 162, violation: 0.031116143217391576, total time: 127.6279022693634, base size: 6
+RstrLag. Cut iter: 7, scenario: 163, violation: 0.03623239113580122, total time: 128.05658793449402, base size: 8
+RstrLag. Cut iter: 8, scenario: 164, violation: 0.02170550535727692, total time: 128.52246284484863, base size: 4
+RstrLag. Cut iter: 7, scenario: 165, violation: 0.041457128524385406, total time: 129.04628491401672, base size: 7
+RstrLag. Cut iter: 7, scenario: 166, violation: 0.041811966543301674, total time: 129.4885323047638, base size: 6
+RstrLag. Cut iter: 8, scenario: 167, violation: 0.04476317835374213, total time: 129.97040605545044, base size: 7
+RstrLag. Cut iter: 8, scenario: 168, violation: 0.04387887349905245, total time: 130.40966701507568, base size: 7
+RstrLag. Cut iter: 8, scenario: 169, violation: 0.03559614461778702, total time: 130.89488005638123, base size: 7
+RstrLag. Cut iter: 8, scenario: 170, violation: 0.042521864059252006, total time: 131.5671091079712, base size: 7
+RstrLag. Cut iter: 7, scenario: 171, violation: 0.04424127628209308, total time: 132.03075098991394, base size: 7
+RstrLag. Cut iter: 8, scenario: 172, violation: 0.0428518684149377, total time: 132.5892572402954, base size: 7
+RstrLag. Cut iter: 8, scenario: 173, violation: 0.04015102037999816, total time: 133.1397020816803, base size: 7
+RstrLag. Cut iter: 5, scenario: 174, violation: 0.02324917814334964, total time: 133.45945596694946, base size: 8
+RstrLag. Cut iter: 7, scenario: 175, violation: 0.020196409417755017, total time: 133.87801098823547, base size: 4
+RstrLag. Cut iter: 7, scenario: 176, violation: 0.035287602386115086, total time: 134.50169587135315, base size: 6
+RstrLag. Cut iter: 7, scenario: 177, violation: 0.042847268109044934, total time: 135.29688906669617, base size: 7
+RstrLag. Cut iter: 7, scenario: 178, violation: 0.04577226168193838, total time: 136.56460213661194, base size: 7
+RstrLag. Cut iter: 7, scenario: 179, violation: 0.021832472434212557, total time: 137.43992590904236, base size: 6
+RstrLag. Cut iter: 5, scenario: 180, violation: 0.0216933663911754, total time: 137.8064579963684, base size: 8
+RstrLag. Cut iter: 7, scenario: 181, violation: 0.028791862223092726, total time: 138.25301694869995, base size: 4
+RstrLag. Cut iter: 6, scenario: 182, violation: 0.033814032525388914, total time: 138.78693294525146, base size: 5
+RstrLag. Cut iter: 8, scenario: 183, violation: 0.03601079802635394, total time: 139.4206042289734, base size: 7
+RstrLag. Cut iter: 7, scenario: 184, violation: 0.03239009296838578, total time: 140.10072803497314, base size: 8
+RstrLag. Cut iter: 7, scenario: 185, violation: 0.037186367026138034, total time: 140.67788410186768, base size: 6
+RstrLag. Cut iter: 8, scenario: 186, violation: 0.04438462979000345, total time: 141.48240399360657, base size: 7
+RstrLag. Cut iter: 2, scenario: 187, pi0Hat <= 1e-6, total time: 141.63761806488037, base size: 2
+RstrLag. Cut iter: 2, scenario: 188, pi0Hat <= 1e-6, total time: 141.80573797225952, base size: 2
+RstrLag. Cut iter: 7, scenario: 189, violation: 0.021654018038695558, total time: 142.48772025108337, base size: 6
+RstrLag. Cut iter: 8, scenario: 190, violation: 0.04627436548826099, total time: 142.9893879890442, base size: 7
+RstrLag. Cut iter: 6, scenario: 191, violation: 0.01080584502513805, total time: 143.33962416648865, base size: 11
+RstrLag. Cut iter: 6, scenario: 192, violation: 0.009863943080962433, total time: 143.70017004013062, base size: 11
+RstrLag. Cut iter: 7, scenario: 193, violation: 0.010181090042746773, total time: 144.17339897155762, base size: 10
+RstrLag. Cut iter: 6, scenario: 194, violation: 0.01101965947799183, total time: 144.6838812828064, base size: 11
+RstrLag. Cut iter: 7, scenario: 195, violation: 0.013395178135512442, total time: 145.94950103759766, base size: 10
+RstrLag. Cut iter: 7, scenario: 196, violation: 0.013995772397711105, total time: 146.34854817390442, base size: 10
+RstrLag. Cut iter: 7, scenario: 197, violation: 0.013490960732052582, total time: 146.74391913414001, base size: 11
+RstrLag. Cut iter: 5, scenario: 198, violation: 0.014916180757673831, total time: 147.03480911254883, base size: 11
+RstrLag. Cut iter: 7, scenario: 199, violation: 0.014802964598396253, total time: 147.4746332168579, base size: 10
+RstrLag. Cut iter: 5, scenario: 200, violation: 0.017437579978681908, total time: 147.76020288467407, base size: 10
+RstrLag. Cut iter: 8, scenario: 201, violation: 0.0185716910410299, total time: 148.24415397644043, base size: 10
+RstrLag. Cut iter: 6, scenario: 202, violation: 0.019978076958955364, total time: 148.91033220291138, base size: 9
+RstrLag. Cut iter: 7, scenario: 203, violation: 0.012908757885047946, total time: 149.59920620918274, base size: 10
+RstrLag. Cut iter: 8, scenario: 204, violation: 0.013610734779788145, total time: 150.11769485473633, base size: 11
+RstrLag. Cut iter: 7, scenario: 205, violation: 0.011122373834886784, total time: 150.50247311592102, base size: 11
+RstrLag. Cut iter: 8, scenario: 206, violation: 0.016629497151217577, total time: 150.91409993171692, base size: 10
+RstrLag. Cut iter: 7, scenario: 207, violation: 0.010741676664515316, total time: 151.28314018249512, base size: 10
+RstrLag. Cut iter: 6, scenario: 208, violation: 0.010598468287858525, total time: 151.6005220413208, base size: 11
+RstrLag. Cut iter: 7, scenario: 209, violation: 0.01377567488098424, total time: 151.95988702774048, base size: 10
+RstrLag. Cut iter: 7, scenario: 210, violation: 0.013076792715898155, total time: 152.3259801864624, base size: 10
+RstrLag. Cut iter: 7, scenario: 211, violation: 0.012043905362471465, total time: 152.6956388950348, base size: 10
+RstrLag. Cut iter: 7, scenario: 212, violation: 0.015056179423947056, total time: 153.1067430973053, base size: 10
+RstrLag. Cut iter: 7, scenario: 213, violation: 0.00807593824552345, total time: 153.48094606399536, base size: 10
+RstrLag. Cut iter: 7, scenario: 214, violation: 0.010217346560685047, total time: 153.85887718200684, base size: 10
+RstrLag. Cut iter: 7, scenario: 215, violation: 0.012939497459083009, total time: 154.22542715072632, base size: 10
+RstrLag. Cut iter: 6, scenario: 216, violation: 0.019263916721473436, total time: 154.5574278831482, base size: 10
+RstrLag. Cut iter: 8, scenario: 217, violation: 0.006691356253962553, total time: 154.97508597373962, base size: 10
+RstrLag. Cut iter: 8, scenario: 218, violation: 0.014470571869346138, total time: 155.40127992630005, base size: 10
+RstrLag. Cut iter: 4, scenario: 219, violation: 0.015661112773984628, total time: 155.62452816963196, base size: 9
+RstrLag. Cut iter: 7, scenario: 220, violation: 0.0115122194038883, total time: 155.99738788604736, base size: 10
+RstrLag. Cut iter: 7, scenario: 221, violation: 0.01091862348890104, total time: 156.38081192970276, base size: 10
+RstrLag. Cut iter: 8, scenario: 222, violation: 0.013658273694965336, total time: 156.80940890312195, base size: 10
+RstrLag. Cut iter: 7, scenario: 223, violation: 0.01161211343367711, total time: 157.1785020828247, base size: 10
+RstrLag. Cut iter: 4, scenario: 224, violation: 0.01570538625784608, total time: 157.39989113807678, base size: 9
+RstrLag. Cut iter: 5, scenario: 225, violation: 0.04751648555032106, total time: 157.6579110622406, base size: 3
+RstrLag. Cut iter: 4, scenario: 226, violation: 0.10907281926160413, total time: 157.85445499420166, base size: 3
+RstrLag. Cut iter: 4, scenario: 227, violation: 0.0556027055119033, total time: 158.05045700073242, base size: 6
+RstrLag. Cut iter: 4, scenario: 228, violation: 0.07236637661630817, total time: 158.29909491539001, base size: 3
+RstrLag. Cut iter: 9, scenario: 229, violation: 0.076576198441443, total time: 158.98888421058655, base size: 9
+RstrLag. Cut iter: 6, scenario: 230, violation: 0.06601845869870519, total time: 159.36002612113953, base size: 5
+RstrLag. Cut iter: 3, scenario: 231, violation: 0.00018358605187094383, total time: 159.58207201957703, base size: 3
+RstrLag. Cut iter: 9, scenario: 232, violation: 0.07809140599190413, total time: 160.28289604187012, base size: 9
+RstrLag. Cut iter: 9, scenario: 233, violation: 0.09823400759857358, total time: 160.82569122314453, base size: 9
+RstrLag. Cut iter: 9, scenario: 234, violation: 0.08467538406354727, total time: 161.57877111434937, base size: 9
+RstrLag. Cut iter: 7, scenario: 235, violation: 0.07667310861605595, total time: 162.1739010810852, base size: 8
+RstrLag. Cut iter: 7, scenario: 236, violation: 0.05837333811572424, total time: 162.7532079219818, base size: 7
+RstrLag. Cut iter: 7, scenario: 237, violation: 0.07675275830510792, total time: 163.24407315254211, base size: 7
+RstrLag. Cut iter: 8, scenario: 238, violation: 0.058308466831051356, total time: 163.74942803382874, base size: 8
+RstrLag. Cut iter: 7, scenario: 239, violation: 0.07690849931015056, total time: 164.24412512779236, base size: 7
+RstrLag. Cut iter: 8, scenario: 240, violation: 0.08756813577170236, total time: 164.81963205337524, base size: 9
+RstrLag. Cut iter: 8, scenario: 241, violation: 0.06322348993556916, total time: 165.40342593193054, base size: 8
+RstrLag. Cut iter: 8, scenario: 242, violation: 0.08266663640573145, total time: 165.9507031440735, base size: 8
+RstrLag. Cut iter: 10, scenario: 243, violation: 0.05865135808401409, total time: 166.74208092689514, base size: 8
+RstrLag. Cut iter: 9, scenario: 244, violation: 0.06913553283543987, total time: 167.27751111984253, base size: 9
+RstrLag. Cut iter: 3, scenario: 245, violation: 0.00019369458486691597, total time: 167.48333501815796, base size: 3
+RstrLag. Cut iter: 9, scenario: 246, violation: 0.08158107712913595, total time: 168.14411687850952, base size: 9
+RstrLag. Cut iter: 8, scenario: 247, violation: 0.07589202192924438, total time: 168.73093700408936, base size: 8
+RstrLag. Cut iter: 9, scenario: 248, violation: 0.07911549388436866, total time: 169.40898394584656, base size: 9
+RstrLag. Cut iter: 9, scenario: 249, violation: 0.07607231126419566, total time: 170.08703899383545, base size: 9
+RstrLag. Cut iter: 7, scenario: 250, violation: 0.07806566668745828, total time: 170.60111618041992, base size: 7
+RstrLag. Cut iter: 8, scenario: 251, violation: 0.039542908745283656, total time: 171.20580005645752, base size: 8
+RstrLag. Cut iter: 8, scenario: 252, violation: 0.0567732402074269, total time: 171.7277491092682, base size: 7
+RstrLag. Cut iter: 8, scenario: 253, violation: 0.07077002576382256, total time: 172.29183721542358, base size: 8
+RstrLag. Cut iter: 9, scenario: 254, violation: 0.08415068412398792, total time: 173.06783819198608, base size: 9
+RstrLag. Cut iter: 6, scenario: 255, violation: 0.03599014951199176, total time: 173.5138840675354, base size: 5
+RstrLag. Cut iter: 7, scenario: 256, violation: 0.07284159033839914, total time: 174.02168226242065, base size: 7
+RstrLag. Cut iter: 8, scenario: 257, violation: 0.04460236061236009, total time: 174.56164121627808, base size: 9
+RstrLag. Cut iter: 9, scenario: 258, violation: 0.07402850332367068, total time: 175.36202788352966, base size: 9
+RstrLag. Cut iter: 4, scenario: 259, violation: 0.006559698158554502, total time: 175.63297820091248, base size: 4
+RstrLag. Cut iter: 6, scenario: 260, violation: 0.06834169275323232, total time: 176.0229790210724, base size: 6
+RstrLag. Cut iter: 9, scenario: 261, violation: 0.06013887811834662, total time: 176.68132901191711, base size: 7
+RstrLag. Cut iter: 9, scenario: 262, violation: 0.044728450113230185, total time: 177.2703981399536, base size: 9
+RstrLag. Cut iter: 4, scenario: 263, violation: 0.007379452290443575, total time: 177.5491509437561, base size: 3
+RstrLag. Cut iter: 2, scenario: 264, pi0Hat <= 1e-6, total time: 177.68551397323608, base size: 2
+RstrLag. Cut iter: 9, scenario: 265, violation: 0.06464917898306329, total time: 178.48889422416687, base size: 9
+RstrLag. Cut iter: 3, scenario: 301, violation: 8.915327477893962e-18, total time: 178.6262559890747, base size: 2
+RstrLag. Cut iter: 16, scenario: 304, violation: 0.08415997998984037, total time: 180.50492095947266, base size: 14
+RstrLag. Cut iter: 14, scenario: 305, violation: 0.11537612451656787, total time: 181.87714505195618, base size: 15
+RstrLag. Cut iter: 13, scenario: 306, violation: 0.07859470699076566, total time: 182.98041224479675, base size: 13
+RstrLag. Cut iter: 5, scenario: 307, violation: 0.06313148567336557, total time: 183.64693593978882, base size: 5
+RstrLag. Cut iter: 15, scenario: 308, violation: 0.11558703667813364, total time: 185.09449219703674, base size: 15
+RstrLag. Cut iter: 14, scenario: 309, violation: 0.0932046508840197, total time: 186.404443025589, base size: 15
+RstrLag. Cut iter: 14, scenario: 310, violation: 0.16040862896397626, total time: 187.89737701416016, base size: 15
+RstrLag. Cut iter: 14, scenario: 311, violation: 0.1081527101913291, total time: 189.76371502876282, base size: 10
+RstrLag. Cut iter: 14, scenario: 312, violation: 0.12541628520720446, total time: 191.33126211166382, base size: 15
+RstrLag. Cut iter: 13, scenario: 313, violation: 0.12590204620289042, total time: 192.67670798301697, base size: 14
+RstrLag. Cut iter: 10, scenario: 314, violation: 0.12205799416428566, total time: 194.1037781238556, base size: 10
+RstrLag. Cut iter: 11, scenario: 315, violation: 0.11522102821173241, total time: 195.05801796913147, base size: 10
+RstrLag. Cut iter: 14, scenario: 316, violation: 0.07584130902125338, total time: 196.18197393417358, base size: 15
+RstrLag. Cut iter: 18, scenario: 317, violation: 0.08981311458788532, total time: 197.99820613861084, base size: 13
+RstrLag. Cut iter: 11, scenario: 318, violation: 0.12249309618354141, total time: 199.11645007133484, base size: 12
+RstrLag. Cut iter: 13, scenario: 319, violation: 0.0922927473928803, total time: 200.4825530052185, base size: 13
+RstrLag. Cut iter: 14, scenario: 320, violation: 0.1037107502089226, total time: 201.95954823493958, base size: 16
+RstrLag. Cut iter: 5, scenario: 321, violation: 0.06660760312532653, total time: 202.75003623962402, base size: 5
+RstrLag. Cut iter: 14, scenario: 322, violation: 0.11574585538201702, total time: 204.19012308120728, base size: 14
+RstrLag. Cut iter: 16, scenario: 323, violation: 0.09348161061535198, total time: 205.50945401191711, base size: 14
+RstrLag. Cut iter: 14, scenario: 324, violation: 0.11704556704493847, total time: 207.01322603225708, base size: 15
+RstrLag. Cut iter: 10, scenario: 325, violation: 0.08561018342483498, total time: 208.10426998138428, base size: 11
+RstrLag. Cut iter: 13, scenario: 326, violation: 0.12175101976468987, total time: 209.4813621044159, base size: 14
+RstrLag. Cut iter: 13, scenario: 327, violation: 0.08191055976890159, total time: 210.91236019134521, base size: 12
+RstrLag. Cut iter: 14, scenario: 328, violation: 0.0850528098682974, total time: 212.22255396842957, base size: 15
+RstrLag. Cut iter: 14, scenario: 329, violation: 0.12738605914511758, total time: 213.8478262424469, base size: 15
+RstrLag. Cut iter: 15, scenario: 330, violation: 0.12673733622837982, total time: 215.33962893486023, base size: 16
+RstrLag. Cut iter: 13, scenario: 331, violation: 0.0417551047213731, total time: 216.41620016098022, base size: 13
+RstrLag. Cut iter: 12, scenario: 332, violation: 0.11003213685348864, total time: 217.60827803611755, base size: 14
+RstrLag. Cut iter: 15, scenario: 333, violation: 0.10182347511108811, total time: 219.17839097976685, base size: 15
+RstrLag. Cut iter: 14, scenario: 334, violation: 0.09102052863034157, total time: 220.35540390014648, base size: 15
+RstrLag. Cut iter: 15, scenario: 335, violation: 0.046904817035382275, total time: 221.7777020931244, base size: 9
+RstrLag. Cut iter: 10, scenario: 336, violation: 0.100572165121892, total time: 222.97002601623535, base size: 11
+RstrLag. Cut iter: 14, scenario: 337, violation: 0.10959289217543172, total time: 224.3943169116974, base size: 15
+RstrLag. Cut iter: 13, scenario: 338, violation: 0.101815038738271, total time: 225.71201300621033, base size: 14
+RstrLag. Cut iter: 3, scenario: 339, violation: 0.02497964981984252, total time: 226.26486015319824, base size: 4
+RstrLag. Cut iter: 4, scenario: 340, pi0Hat <= 1e-6, total time: 226.55972027778625, base size: 3
+RstrLag. Cut iter: 6, scenario: 341, violation: 0.05185194561783215, total time: 227.35587310791016, base size: 6
+RstrLag. Cut iter: 10, scenario: 342, violation: 0.09839195960310355, total time: 228.11431694030762, base size: 11
+RstrLag. Cut iter: 11, scenario: 343, violation: 0.11199472835516633, total time: 229.0055890083313, base size: 11
+RstrLag. Cut iter: 12, scenario: 344, violation: 0.09666621299202906, total time: 229.96735405921936, base size: 12
+RstrLag. Cut iter: 5, scenario: 345, violation: 0.08841201282229506, total time: 230.34652304649353, base size: 4
+RstrLag. Cut iter: 12, scenario: 346, violation: 0.105369542072377, total time: 231.33484315872192, base size: 11
+RstrLag. Cut iter: 9, scenario: 347, violation: 0.0789425379843936, total time: 232.04216504096985, base size: 11
+RstrLag. Cut iter: 10, scenario: 348, violation: 0.10036117437596549, total time: 232.80765414237976, base size: 11
+RstrLag. Cut iter: 12, scenario: 349, violation: 0.1104778398785664, total time: 233.73911023139954, base size: 12
+RstrLag. Cut iter: 9, scenario: 350, violation: 0.12719461639978621, total time: 234.47644805908203, base size: 10
+RstrLag. Cut iter: 9, scenario: 351, violation: 0.08807379710174533, total time: 235.19091606140137, base size: 12
+RstrLag. Cut iter: 9, scenario: 352, violation: 0.10843092808458368, total time: 235.91809105873108, base size: 10
+RstrLag. Cut iter: 12, scenario: 353, violation: 0.06681591348648362, total time: 236.9622790813446, base size: 10
+RstrLag. Cut iter: 12, scenario: 354, violation: 0.09295220729200071, total time: 237.91429615020752, base size: 12
+RstrLag. Cut iter: 9, scenario: 355, violation: 0.11021740452909651, total time: 238.61274003982544, base size: 11
+RstrLag. Cut iter: 11, scenario: 356, violation: 0.1298328615271121, total time: 239.48791813850403, base size: 10
+RstrLag. Cut iter: 8, scenario: 357, violation: 0.08881104045736968, total time: 240.1178650856018, base size: 9
+RstrLag. Cut iter: 11, scenario: 358, violation: 0.11768068646222415, total time: 240.967707157135, base size: 12
+RstrLag. Cut iter: 5, scenario: 359, violation: 0.09328011548945907, total time: 241.34237790107727, base size: 4
+RstrLag. Cut iter: 10, scenario: 360, violation: 0.14165118143525754, total time: 242.34317207336426, base size: 11
+RstrLag. Cut iter: 9, scenario: 361, violation: 0.11761930501286118, total time: 243.0269591808319, base size: 11
+RstrLag. Cut iter: 10, scenario: 362, violation: 0.08918072027072285, total time: 243.80021810531616, base size: 11
+RstrLag. Cut iter: 10, scenario: 363, violation: 0.10012996544039166, total time: 244.70331692695618, base size: 11
+RstrLag. Cut iter: 11, scenario: 364, violation: 0.09160893763735359, total time: 245.61620020866394, base size: 12
+RstrLag. Cut iter: 7, scenario: 365, violation: 0.03590927449534604, total time: 246.23338103294373, base size: 6
+RstrLag. Cut iter: 11, scenario: 366, violation: 0.11894076903745433, total time: 247.37943696975708, base size: 11
+RstrLag. Cut iter: 9, scenario: 367, violation: 0.06224439459263026, total time: 248.12371921539307, base size: 9
+RstrLag. Cut iter: 9, scenario: 368, violation: 0.09349648102617572, total time: 248.80602407455444, base size: 11
+RstrLag. Cut iter: 11, scenario: 369, violation: 0.06859675170454495, total time: 249.96503400802612, base size: 11
+RstrLag. Cut iter: 10, scenario: 370, violation: 0.07767520200459918, total time: 250.79444193840027, base size: 12
+RstrLag. Cut iter: 9, scenario: 371, violation: 0.09732933423588694, total time: 251.4865379333496, base size: 11
+RstrLag. Cut iter: 10, scenario: 372, violation: 0.1198533241327824, total time: 252.52148699760437, base size: 11
+RstrLag. Cut iter: 12, scenario: 373, violation: 0.06302770073808533, total time: 253.43934893608093, base size: 11
+RstrLag. Cut iter: 9, scenario: 374, violation: 0.0738414419559638, total time: 254.15214610099792, base size: 12
+RstrLag. Cut iter: 9, scenario: 375, violation: 0.07919194451607778, total time: 254.85633611679077, base size: 11
+RstrLag. Cut iter: 9, scenario: 376, violation: 0.09505182525092025, total time: 255.54321813583374, base size: 11
+RstrLag. Cut iter: 5, scenario: 377, violation: 0.03256408071490616, total time: 255.96221113204956, base size: 6
+RstrLag. Cut iter: 3, scenario: 378, violation: 0.0014340053406286524, total time: 256.20620799064636, base size: 2
+RstrLag. Cut iter: 10, scenario: 379, violation: 0.08499011361029618, total time: 257.05968618392944, base size: 11
+RstrLag. Cut iter: 6, scenario: 380, violation: 0.07532780403240344, total time: 257.5646319389343, base size: 6
+RstrLag. Cut iter: 13, scenario: 381, violation: 0.1121275308188235, total time: 258.53107023239136, base size: 13
+RstrLag. Cut iter: 12, scenario: 382, violation: 0.07810128128241611, total time: 259.4110209941864, base size: 12
+RstrLag. Cut iter: 11, scenario: 383, violation: 0.054952254527287775, total time: 260.28007793426514, base size: 10
+RstrLag. Cut iter: 13, scenario: 384, violation: 0.1151631534840668, total time: 261.20544505119324, base size: 13
+RstrLag. Cut iter: 11, scenario: 385, violation: 0.08242183562983531, total time: 262.1123480796814, base size: 11
+RstrLag. Cut iter: 10, scenario: 386, violation: 0.07192165620497025, total time: 262.79467511177063, base size: 11
+RstrLag. Cut iter: 11, scenario: 387, violation: 0.06803451464160797, total time: 263.56474709510803, base size: 9
+RstrLag. Cut iter: 11, scenario: 388, violation: 0.07148954672240473, total time: 264.3101589679718, base size: 11
+RstrLag. Cut iter: 13, scenario: 389, violation: 0.11272198536908602, total time: 265.6139922142029, base size: 12
+RstrLag. Cut iter: 12, scenario: 390, violation: 0.06169425603182557, total time: 266.45653009414673, base size: 10
+RstrLag. Cut iter: 12, scenario: 391, violation: 0.06565988333157195, total time: 267.29890394210815, base size: 12
+RstrLag. Cut iter: 14, scenario: 392, violation: 0.07566251901637905, total time: 268.28973722457886, base size: 13
+RstrLag. Cut iter: 12, scenario: 393, violation: 0.0858019617138206, total time: 269.13133907318115, base size: 12
+RstrLag. Cut iter: 12, scenario: 394, violation: 0.11365506057739615, total time: 269.9673111438751, base size: 11
+RstrLag. Cut iter: 8, scenario: 395, violation: 0.08328638995051045, total time: 270.5546181201935, base size: 9
+RstrLag. Cut iter: 10, scenario: 396, violation: 0.06680980053046141, total time: 271.219172000885, base size: 11
+RstrLag. Cut iter: 11, scenario: 397, violation: 0.05797801096344918, total time: 272.07545590400696, base size: 10
+RstrLag. Cut iter: 11, scenario: 398, violation: 0.08735323004132642, total time: 272.87824988365173, base size: 10
+RstrLag. Cut iter: 13, scenario: 399, violation: 0.08171393095597035, total time: 273.7544229030609, base size: 12
+RstrLag. Cut iter: 11, scenario: 400, violation: 0.06465335015060253, total time: 274.52139806747437, base size: 12
+RstrLag. Cut iter: 11, scenario: 401, violation: 0.06280754263625153, total time: 275.2917330265045, base size: 11
+RstrLag. Cut iter: 12, scenario: 402, violation: 0.10092140911249924, total time: 276.1242780685425, base size: 12
+RstrLag. Cut iter: 7, scenario: 403, violation: 0.041672793039735034, total time: 276.65250611305237, base size: 7
+RstrLag. Cut iter: 12, scenario: 404, violation: 0.05684586568246689, total time: 277.47242999076843, base size: 13
+RstrLag. Cut iter: 12, scenario: 405, violation: 0.09440386117359091, total time: 278.2976779937744, base size: 12
+RstrLag. Cut iter: 11, scenario: 406, violation: 0.07300659034934587, total time: 279.03690004348755, base size: 11
+RstrLag. Cut iter: 12, scenario: 407, violation: 0.05855314580771088, total time: 279.9922752380371, base size: 12
+RstrLag. Cut iter: 13, scenario: 408, violation: 0.09411627402271887, total time: 280.90031814575195, base size: 12
+RstrLag. Cut iter: 9, scenario: 409, violation: 0.0875128755694993, total time: 281.6486539840698, base size: 11
+RstrLag. Cut iter: 7, scenario: 410, violation: 0.0766857547726488, total time: 282.2596299648285, base size: 8
+RstrLag. Cut iter: 11, scenario: 411, violation: 0.09340918755240261, total time: 283.0975239276886, base size: 11
+RstrLag. Cut iter: 12, scenario: 412, violation: 0.06519327743842582, total time: 283.9203939437866, base size: 12
+RstrLag. Cut iter: 12, scenario: 413, violation: 0.08890464744638409, total time: 284.7715630531311, base size: 12
+RstrLag. Cut iter: 10, scenario: 414, violation: 0.08776027177563554, total time: 285.59756994247437, base size: 11
+RstrLag. Cut iter: 2, scenario 415: UB = -0.0 < tol, base size: 2
+RstrLag. Cut iter: 3, scenario: 416, pi0Hat <= 1e-6, total time: 285.8766691684723, base size: 3
+RstrLag. Cut iter: 4, scenario 417: UB = -5.898059818321144e-17 < tol, base size: 3
+RstrLag. Cut iter: 10, scenario: 418, violation: 0.05166040750927588, total time: 287.10734009742737, base size: 10
+RstrLag. Cut iter: 12, scenario: 419, violation: 0.10387054019371837, total time: 288.1459720134735, base size: 11
+RstrLag. Cut iter: 11, scenario: 420, violation: 0.09895196753145255, total time: 289.0542480945587, base size: 11
+RstrLag. Cut iter: 12, scenario: 421, violation: 0.07264574663911814, total time: 290.0090820789337, base size: 11
+RstrLag. Cut iter: 12, scenario: 422, violation: 0.10298768827732438, total time: 291.259330034256, base size: 11
+RstrLag. Cut iter: 11, scenario: 423, violation: 0.075902911311347, total time: 292.13164615631104, base size: 11
+RstrLag. Cut iter: 14, scenario: 424, violation: 0.11195000392724921, total time: 293.1955370903015, base size: 13
+RstrLag. Cut iter: 13, scenario: 425, violation: 0.1030305439614647, total time: 294.38530921936035, base size: 12
+RstrLag. Cut iter: 10, scenario: 426, violation: 0.0710956961712362, total time: 295.15207600593567, base size: 9
+RstrLag. Cut iter: 12, scenario: 427, violation: 0.12055573100792771, total time: 296.25177812576294, base size: 10
+RstrLag. Cut iter: 6, scenario: 428, violation: 0.0753717767361694, total time: 296.9241352081299, base size: 6
+RstrLag. Cut iter: 11, scenario: 429, violation: 0.07132603601889749, total time: 297.78351402282715, base size: 10
+RstrLag. Cut iter: 13, scenario: 430, violation: 0.11243475783574053, total time: 299.0336182117462, base size: 12
+RstrLag. Cut iter: 10, scenario: 431, violation: 0.08599146526861144, total time: 299.95847487449646, base size: 10
+RstrLag. Cut iter: 10, scenario: 432, violation: 0.10307701838147644, total time: 300.8528230190277, base size: 9
+RstrLag. Cut iter: 9, scenario: 433, violation: 0.06902841527283755, total time: 301.56521487236023, base size: 9
+RstrLag. Cut iter: 15, scenario: 434, violation: 0.1111551413290256, total time: 302.66044211387634, base size: 14
+RstrLag. Cut iter: 12, scenario: 435, violation: 0.0766457342164027, total time: 303.6406891345978, base size: 11
+RstrLag. Cut iter: 11, scenario: 436, violation: 0.05592066593418677, total time: 304.43823885917664, base size: 10
+RstrLag. Cut iter: 11, scenario: 437, violation: 0.061446908359380194, total time: 305.2614541053772, base size: 10
+RstrLag. Cut iter: 13, scenario: 438, violation: 0.10459922855991433, total time: 306.23107290267944, base size: 13
+RstrLag. Cut iter: 14, scenario: 439, violation: 0.08908958772123995, total time: 307.2716841697693, base size: 13
+RstrLag. Cut iter: 12, scenario: 440, violation: 0.12820912589522032, total time: 308.29376101493835, base size: 11
+RstrLag. Cut iter: 14, scenario: 441, violation: 0.0647478251491478, total time: 309.4049799442291, base size: 13
+RstrLag. Cut iter: 11, scenario: 442, violation: 0.08501882530934504, total time: 310.55439710617065, base size: 11
+RstrLag. Cut iter: 13, scenario: 443, violation: 0.0930693132216295, total time: 311.58187890052795, base size: 12
+RstrLag. Cut iter: 13, scenario: 444, violation: 0.10566605980811355, total time: 312.60062313079834, base size: 13
+RstrLag. Cut iter: 15, scenario: 445, violation: 0.048844604191951996, total time: 313.75213408470154, base size: 14
+RstrLag. Cut iter: 12, scenario: 446, violation: 0.11962949939943797, total time: 314.74531602859497, base size: 11
+RstrLag. Cut iter: 10, scenario: 447, violation: 0.04700473082846275, total time: 315.5651180744171, base size: 10
+RstrLag. Cut iter: 14, scenario: 448, violation: 0.08612496973357506, total time: 316.6793751716614, base size: 13
+RstrLag. Cut iter: 13, scenario: 449, violation: 0.0988044527960431, total time: 317.7901620864868, base size: 13
+RstrLag. Cut iter: 12, scenario: 450, violation: 0.10798996605350882, total time: 318.92836117744446, base size: 10
+RstrLag. Cut iter: 14, scenario: 451, violation: 0.10231600425213244, total time: 320.09910798072815, base size: 13
+RstrLag. Cut iter: 11, scenario: 452, violation: 0.045454729394582394, total time: 321.03406500816345, base size: 10
+RstrLag. Cut iter: 2, scenario: 453, pi0Hat <= 1e-6, total time: 321.1738951206207, base size: 2
+RstrLag. Cut iter: 1, scenario: 454, pi0Hat <= 1e-6, total time: 321.24256706237793, base size: 2
+RstrLag. Cut iter: 4, scenario: 455, violation: 0.004584265923493676, total time: 321.5753471851349, base size: 3
+Benders Iter 1, PrimalMaster LB: 0.15476045372014416, UB: 0.15124738197835305, Cuts Added: 59
+Benders Iter 2, PrimalMaster LB: 0.15479468539674784, UB: 0.1495149902102549, Cuts Added: 30
+Benders Iter 3, PrimalMaster LB: 0.15479555619971513, UB: 0.14911126253236723, Cuts Added: 2
+Benders Iter 4, PrimalMaster LB: 0.15479555619971513, UB: 0.1491094805364373, Cuts Added: 0
+RstrLag. Iter 2, PrimalMaster LB: 0.15479555619971513, Total Time: 325.0827829837799, Ncuts: 3719
+Scen 0 predicted value <= tol
+Scen 1 predicted value <= tol
+Scen 2 predicted value <= tol
+Scen 3 predicted value <= tol
+Scen 4 predicted value <= tol
+Scen 5 predicted value <= tol
+Scen 6 predicted value <= tol
+Scen 7 predicted value <= tol
+Scen 8 predicted value <= tol
+Scen 9 predicted value <= tol
+Scen 10 predicted value <= tol
+Scen 11 predicted value <= tol
+Scen 12 predicted value <= tol
+Scen 13 predicted value <= tol
+Scen 14 predicted value <= tol
+Scen 15 predicted value <= tol
+Scen 16 predicted value <= tol
+Scen 17 predicted value <= tol
+Scen 18 predicted value <= tol
+Scen 19 predicted value <= tol
+Scen 20 predicted value <= tol
+Scen 21 predicted value <= tol
+Scen 22 predicted value <= tol
+Scen 23 predicted value <= tol
+Scen 24 predicted value <= tol
+Scen 25 predicted value <= tol
+Scen 26 predicted value <= tol
+Scen 27 predicted value <= tol
+Scen 28 predicted value <= tol
+Scen 29 predicted value <= tol
+Scen 30 predicted value <= tol
+Scen 31 predicted value <= tol
+Scen 32 predicted value <= tol
+Scen 33 predicted value <= tol
+Scen 34 predicted value <= tol
+Scen 35 predicted value <= tol
+Scen 36 predicted value <= tol
+Scen 37 predicted value <= tol
+Scen 73 predicted value <= tol
+Scen 74 predicted value <= tol
+Scen 76 predicted value <= tol
+Scen 77 predicted value <= tol
+Scen 78 predicted value <= tol
+Scen 79 predicted value <= tol
+Scen 80 predicted value <= tol
+Scen 81 predicted value <= tol
+Scen 82 predicted value <= tol
+Scen 83 predicted value <= tol
+Scen 84 predicted value <= tol
+Scen 85 predicted value <= tol
+Scen 86 predicted value <= tol
+Scen 87 predicted value <= tol
+Scen 88 predicted value <= tol
+Scen 89 predicted value <= tol
+Scen 90 predicted value <= tol
+Scen 91 predicted value <= tol
+Scen 92 predicted value <= tol
+Scen 93 predicted value <= tol
+Scen 94 predicted value <= tol
+Scen 95 predicted value <= tol
+Scen 96 predicted value <= tol
+Scen 97 predicted value <= tol
+Scen 98 predicted value <= tol
+Scen 99 predicted value <= tol
+Scen 100 predicted value <= tol
+Scen 101 predicted value <= tol
+Scen 102 predicted value <= tol
+Scen 103 predicted value <= tol
+Scen 104 predicted value <= tol
+Scen 105 predicted value <= tol
+Scen 106 predicted value <= tol
+Scen 107 predicted value <= tol
+Scen 108 predicted value <= tol
+Scen 109 predicted value <= tol
+Scen 110 predicted value <= tol
+Scen 111 predicted value <= tol
+Scen 112 predicted value <= tol
+Scen 113 predicted value <= tol
+Scen 149 predicted value <= tol
+Scen 150 predicted value <= tol
+Scen 187 predicted value <= tol
+Scen 188 predicted value <= tol
+Scen 225 predicted value <= tol
+Scen 226 predicted value <= tol
+Scen 264 predicted value <= tol
+Scen 266 predicted value <= tol
+Scen 267 predicted value <= tol
+Scen 268 predicted value <= tol
+Scen 269 predicted value <= tol
+Scen 270 predicted value <= tol
+Scen 271 predicted value <= tol
+Scen 272 predicted value <= tol
+Scen 273 predicted value <= tol
+Scen 274 predicted value <= tol
+Scen 275 predicted value <= tol
+Scen 276 predicted value <= tol
+Scen 277 predicted value <= tol
+Scen 278 predicted value <= tol
+Scen 279 predicted value <= tol
+Scen 280 predicted value <= tol
+Scen 281 predicted value <= tol
+Scen 282 predicted value <= tol
+Scen 283 predicted value <= tol
+Scen 284 predicted value <= tol
+Scen 285 predicted value <= tol
+Scen 286 predicted value <= tol
+Scen 287 predicted value <= tol
+Scen 288 predicted value <= tol
+Scen 289 predicted value <= tol
+Scen 290 predicted value <= tol
+Scen 291 predicted value <= tol
+Scen 292 predicted value <= tol
+Scen 293 predicted value <= tol
+Scen 294 predicted value <= tol
+Scen 295 predicted value <= tol
+Scen 296 predicted value <= tol
+Scen 297 predicted value <= tol
+Scen 298 predicted value <= tol
+Scen 299 predicted value <= tol
+Scen 300 predicted value <= tol
+Scen 301 predicted value <= tol
+Scen 302 predicted value <= tol
+Scen 303 predicted value <= tol
+Scen 340 predicted value <= tol
+Scen 378 predicted value <= tol
+Scen 415 predicted value <= tol
+Scen 416 predicted value <= tol
+Scen 417 predicted value <= tol
+Scen 453 predicted value <= tol
+Scen 454 predicted value <= tol
+RstrLag. Cut iter: 5, scenario: 38, violation: 0.0288887037668076, total time: 329.12291717529297, base size: 5
+RstrLag. Cut iter: 2, scenario: 39, violation: 0.03160677820241452, total time: 329.27411103248596, base size: 6
+RstrLag. Cut iter: 2, scenario: 40, violation: 0.028851742777719208, total time: 329.417827129364, base size: 6
+RstrLag. Cut iter: 2, scenario: 41, violation: 0.021650579371333325, total time: 329.6043629646301, base size: 6
+RstrLag. Cut iter: 2, scenario: 42, violation: 0.03223217917494471, total time: 329.7528910636902, base size: 6
+RstrLag. Cut iter: 2, scenario: 43, violation: 0.02780420979316032, total time: 329.8965091705322, base size: 6
+RstrLag. Cut iter: 3, scenario: 44, violation: 0.03494882537498507, total time: 330.0893511772156, base size: 6
+RstrLag. Cut iter: 2, scenario: 45, violation: 0.030331597854308157, total time: 330.2348880767822, base size: 6
+RstrLag. Cut iter: 3, scenario: 46, violation: 0.029806089316775364, total time: 330.4254472255707, base size: 7
+RstrLag. Cut iter: 2, scenario: 47, violation: 0.017701412708300203, total time: 330.565190076828, base size: 7
+RstrLag. Cut iter: 3, scenario: 48, violation: 0.03248469898496288, total time: 330.8589951992035, base size: 5
+RstrLag. Cut iter: 2, scenario: 49, violation: 0.017737331102201926, total time: 330.99896216392517, base size: 7
+RstrLag. Cut iter: 2, scenario: 50, violation: 0.021163234599817043, total time: 331.14213490486145, base size: 6
+RstrLag. Cut iter: 2, scenario: 51, violation: 0.03172952071959473, total time: 331.2843141555786, base size: 6
+RstrLag. Cut iter: 2, scenario: 52, violation: 0.03261590599352346, total time: 331.42368507385254, base size: 6
+RstrLag. Cut iter: 3, scenario: 53, violation: 0.030458894840636047, total time: 331.61477613449097, base size: 7
+RstrLag. Cut iter: 2, scenario: 54, violation: 0.03373471925535603, total time: 331.7617042064667, base size: 6
+RstrLag. Cut iter: 2, scenario: 55, violation: 0.022842693879517206, total time: 331.9962441921234, base size: 6
+RstrLag. Cut iter: 2, scenario: 56, violation: 0.03250823048005478, total time: 332.14508414268494, base size: 6
+RstrLag. Cut iter: 2, scenario: 57, violation: 0.03456304157251253, total time: 332.28760600090027, base size: 6
+RstrLag. Cut iter: 3, scenario: 58, violation: 0.032654042385507245, total time: 332.47943210601807, base size: 6
+RstrLag. Cut iter: 3, scenario: 59, violation: 0.030595938287098508, total time: 332.67321014404297, base size: 6
+RstrLag. Cut iter: 2, scenario: 60, violation: 0.018004207469521534, total time: 332.82152009010315, base size: 7
+RstrLag. Cut iter: 2, scenario: 61, violation: 0.020040044902695345, total time: 332.9651801586151, base size: 6
+RstrLag. Cut iter: 2, scenario: 62, violation: 0.026920705108917458, total time: 333.1165852546692, base size: 6
+RstrLag. Cut iter: 2, scenario: 63, violation: 0.03282205498335422, total time: 333.25900888442993, base size: 6
+RstrLag. Cut iter: 3, scenario: 64, violation: 0.03494830766370461, total time: 333.4567542076111, base size: 6
+RstrLag. Cut iter: 2, scenario: 65, violation: 0.016906719344692754, total time: 333.59886503219604, base size: 6
+RstrLag. Cut iter: 2, scenario: 66, violation: 0.0167993839098697, total time: 333.7367699146271, base size: 7
+RstrLag. Cut iter: 2, scenario: 67, violation: 0.014908145053060567, total time: 333.8858759403229, base size: 7
+RstrLag. Cut iter: 3, scenario: 68, violation: 0.029522861470052824, total time: 334.099839925766, base size: 6
+RstrLag. Cut iter: 2, scenario: 69, violation: 0.02310451974740909, total time: 334.3028700351715, base size: 6
+RstrLag. Cut iter: 2, scenario: 70, violation: 0.01585635905888892, total time: 334.4415509700775, base size: 7
+RstrLag. Cut iter: 3, scenario: 71, violation: 0.02899659361098125, total time: 334.6327290534973, base size: 6
+RstrLag. Cut iter: 3, scenario: 72, violation: 0.015017946558053887, total time: 334.8350660800934, base size: 7
+RstrLag. Cut iter: 4, scenario: 75, violation: 0.0013603689197494513, total time: 335.0770699977875, base size: 5
+RstrLag. Cut iter: 1, scenario: 114, violation: 0.011257255907288195, total time: 335.26550221443176, base size: 3
+RstrLag. Cut iter: 16, scenario: 115, violation: 0.04600293550393564, total time: 339.368469953537, base size: 15
+RstrLag. Cut iter: 15, scenario: 116, violation: 0.01265945789065471, total time: 345.21283292770386, base size: 10
+RstrLag. Cut iter: 3, scenario 117: UB = -0.0 < tol, base size: 5
+RstrLag. Cut iter: 9, scenario: 118, violation: 0.05167724216757865, total time: 347.69127321243286, base size: 15
+RstrLag. Cut iter: 3, scenario: 119, violation: 0.03684456693253823, total time: 348.482784986496, base size: 6
+RstrLag. Cut iter: 7, scenario: 120, violation: 0.049761450259915234, total time: 352.1386411190033, base size: 13
+RstrLag. Cut iter: 5, scenario: 121, violation: 0.029655659033056357, total time: 353.4366190433502, base size: 9
+RstrLag. Cut iter: 9, scenario: 122, violation: 0.05781681457545156, total time: 356.6317548751831, base size: 12
+RstrLag. Cut iter: 4, scenario: 123, violation: 0.05118424234187273, total time: 358.2254550457001, base size: 12
+RstrLag. Cut iter: 3, scenario: 124, violation: 0.016513834088045316, total time: 359.41932010650635, base size: 10
+RstrLag. Cut iter: 4, scenario: 125, violation: 0.05128810172922387, total time: 360.7812740802765, base size: 12
+RstrLag. Cut iter: 2, scenario 126: UB = -0.0 < tol, base size: 5
+RstrLag. Cut iter: 8, scenario: 127, violation: 0.040290203019332886, total time: 362.922935962677, base size: 13
+RstrLag. Cut iter: 3, scenario: 128, violation: 0.02537481717559887, total time: 363.8621790409088, base size: 10
+RstrLag. Cut iter: 16, scenario: 129, violation: 0.011157959861138805, total time: 369.4249310493469, base size: 12
+RstrLag. Cut iter: 5, scenario: 130, violation: 0.04778002445367959, total time: 371.2980992794037, base size: 13
+RstrLag. Cut iter: 3, scenario 131: UB = -0.0 < tol, base size: 5
+RstrLag. Cut iter: 6, scenario: 132, violation: 0.008649182335468259, total time: 374.10308718681335, base size: 10
+RstrLag. Cut iter: 9, scenario: 133, violation: 0.05175055685145655, total time: 376.2938768863678, base size: 13
+RstrLag. Cut iter: 4, scenario 134: UB = 2.0096416458031952e-10 < tol, base size: 10
+RstrLag. Cut iter: 7, scenario: 135, violation: 0.0019176839006536553, total time: 379.8624310493469, base size: 11
+RstrLag. Cut iter: 8, scenario: 136, violation: 0.017319786180279913, total time: 383.79607796669006, base size: 12
+RstrLag. Cut iter: 6, scenario: 137, violation: 0.01668838262437552, total time: 385.13720703125, base size: 9
+RstrLag. Cut iter: 10, scenario: 138, violation: 0.026688423378092466, total time: 387.7398850917816, base size: 13
+RstrLag. Cut iter: 3, scenario: 139, violation: 0.02208872849165456, total time: 388.76554584503174, base size: 8
+RstrLag. Cut iter: 9, scenario: 140, violation: 0.001415690238062036, total time: 392.42829608917236, base size: 12
+RstrLag. Cut iter: 4, scenario: 141, violation: 0.02245114978572893, total time: 393.2863070964813, base size: 10
+RstrLag. Cut iter: 7, scenario: 142, violation: 0.016160763520679702, total time: 396.1211760044098, base size: 12
+RstrLag. Cut iter: 5, scenario: 143, violation: 0.03476273296252104, total time: 397.3383231163025, base size: 11
+RstrLag. Cut iter: 8, scenario: 144, violation: 0.017695315714795067, total time: 400.3560070991516, base size: 10
+RstrLag. Cut iter: 11, scenario: 145, violation: 0.0009981899965379995, total time: 406.03119111061096, base size: 11
+RstrLag. Cut iter: 17, scenario: 146, violation: 0.0009872431690256024, total time: 411.09245109558105, base size: 10
+RstrLag. Cut iter: 1, scenario: 147, violation: 0.017305732824191025, total time: 411.5292971134186, base size: 10
+RstrLag. Cut iter: 3, scenario: 148, violation: 0.030010056890704212, total time: 413.1084678173065, base size: 12
+RstrLag. Cut iter: 4, scenario: 151, violation: 0.008108923867462975, total time: 413.9579200744629, base size: 7
+RstrLag. Cut iter: 3, scenario: 152, violation: 0.038271616798255616, total time: 414.32249903678894, base size: 6
+RstrLag. Cut iter: 3, scenario: 153, violation: 0.038128769513309575, total time: 414.6368670463562, base size: 7
+RstrLag. Cut iter: 2, scenario: 154, violation: 0.029684286888882187, total time: 414.8948242664337, base size: 6
+RstrLag. Cut iter: 3, scenario: 155, violation: 0.027798471749344335, total time: 415.2413401603699, base size: 7
+RstrLag. Cut iter: 3, scenario: 156, violation: 0.03889818887013383, total time: 415.5405192375183, base size: 7
+RstrLag. Cut iter: 3, scenario: 157, violation: 0.027280587846292514, total time: 415.88218426704407, base size: 6
+RstrLag. Cut iter: 3, scenario: 158, violation: 0.03562109724161632, total time: 416.26767897605896, base size: 7
+RstrLag. Cut iter: 3, scenario: 159, violation: 0.03860439107006236, total time: 416.6576180458069, base size: 7
+RstrLag. Cut iter: 3, scenario: 160, violation: 0.034801099796618475, total time: 416.9261190891266, base size: 7
+RstrLag. Cut iter: 6, scenario: 161, violation: 0.0448092957019571, total time: 417.4249279499054, base size: 8
+RstrLag. Cut iter: 3, scenario: 162, violation: 0.03801400846123364, total time: 417.70174503326416, base size: 6
+RstrLag. Cut iter: 4, scenario: 163, violation: 0.02390976954694, total time: 417.9452941417694, base size: 8
+RstrLag. Cut iter: 1, scenario: 164, violation: 0.015062744923154557, total time: 418.03007411956787, base size: 4
+RstrLag. Cut iter: 5, scenario: 165, violation: 0.03956979687687564, total time: 418.47117710113525, base size: 7
+RstrLag. Cut iter: 4, scenario: 166, violation: 0.03665697383627422, total time: 418.7178249359131, base size: 6
+RstrLag. Cut iter: 3, scenario: 167, violation: 0.03501848164685375, total time: 419.0391070842743, base size: 7
+RstrLag. Cut iter: 3, scenario: 168, violation: 0.03495345798108188, total time: 419.34790897369385, base size: 7
+RstrLag. Cut iter: 3, scenario: 169, violation: 0.029329098969434697, total time: 419.6380798816681, base size: 7
+RstrLag. Cut iter: 3, scenario: 170, violation: 0.035638438734632245, total time: 419.9356379508972, base size: 7
+RstrLag. Cut iter: 5, scenario: 171, violation: 0.0422271963676439, total time: 420.3809599876404, base size: 7
+RstrLag. Cut iter: 3, scenario: 172, violation: 0.033282172256203175, total time: 420.69723320007324, base size: 7
+RstrLag. Cut iter: 3, scenario: 173, violation: 0.03125257454466754, total time: 421.0145242214203, base size: 7
+RstrLag. Cut iter: 6, scenario: 174, violation: 0.04557578932685938, total time: 421.5187430381775, base size: 8
+RstrLag. Cut iter: 2, scenario: 175, violation: 0.015478337863988787, total time: 421.66334414482117, base size: 4
+RstrLag. Cut iter: 2, scenario: 176, violation: 0.029114887977320047, total time: 421.9272780418396, base size: 6
+RstrLag. Cut iter: 3, scenario: 177, violation: 0.035168879984786815, total time: 422.1913731098175, base size: 7
+RstrLag. Cut iter: 3, scenario: 178, violation: 0.03560933088341534, total time: 422.4977300167084, base size: 7
+RstrLag. Cut iter: 3, scenario: 179, violation: 0.017183665128488457, total time: 422.81906819343567, base size: 6
+RstrLag. Cut iter: 7, scenario: 180, violation: 0.04252590308089075, total time: 423.42818808555603, base size: 8
+RstrLag. Cut iter: 1, scenario: 181, violation: 0.025794316880219454, total time: 423.51643991470337, base size: 4
+RstrLag. Cut iter: 2, scenario: 182, violation: 0.02832096155301878, total time: 423.6687431335449, base size: 5
+RstrLag. Cut iter: 3, scenario: 183, violation: 0.028949935028488777, total time: 423.96566104888916, base size: 7
+RstrLag. Cut iter: 4, scenario: 184, violation: 0.02481213780184262, total time: 424.2287631034851, base size: 8
+RstrLag. Cut iter: 3, scenario: 185, violation: 0.028227748147397095, total time: 424.5002899169922, base size: 6
+RstrLag. Cut iter: 4, scenario: 186, violation: 0.03452979840835461, total time: 424.95792603492737, base size: 7
+RstrLag. Cut iter: 4, scenario: 189, violation: 0.012729495015426017, total time: 425.25844717025757, base size: 6
+RstrLag. Cut iter: 2, scenario: 190, violation: 0.006727579400512418, total time: 425.40398812294006, base size: 7
+RstrLag. Cut iter: 3, scenario: 191, violation: 0.016648803755963316, total time: 425.6181230545044, base size: 11
+RstrLag. Cut iter: 3, scenario: 192, violation: 0.015197594656678531, total time: 425.8190710544586, base size: 11
+RstrLag. Cut iter: 4, scenario: 193, violation: 0.03226973774428531, total time: 426.0858840942383, base size: 10
+RstrLag. Cut iter: 3, scenario: 194, violation: 0.016978232399205415, total time: 426.29875206947327, base size: 11
+RstrLag. Cut iter: 5, scenario: 195, violation: 0.030943743172356812, total time: 426.61507511138916, base size: 10
+RstrLag. Cut iter: 4, scenario: 196, violation: 0.038053807854497225, total time: 426.8425409793854, base size: 10
+RstrLag. Cut iter: 3, scenario: 197, violation: 0.038629371137659525, total time: 427.0383360385895, base size: 11
+RstrLag. Cut iter: 4, scenario: 198, violation: 0.037601449569415385, total time: 427.2806761264801, base size: 11
+RstrLag. Cut iter: 2, scenario: 199, violation: 0.03562877158959124, total time: 427.41002321243286, base size: 10
+RstrLag. Cut iter: 4, scenario: 200, violation: 0.04275862680069292, total time: 427.70558619499207, base size: 10
+RstrLag. Cut iter: 3, scenario: 201, violation: 0.031885159353997015, total time: 427.8906500339508, base size: 10
+RstrLag. Cut iter: 4, scenario: 202, violation: 0.020143236754188797, total time: 428.1376371383667, base size: 9
+RstrLag. Cut iter: 4, scenario: 203, violation: 0.04091528802966375, total time: 428.37894010543823, base size: 10
+RstrLag. Cut iter: 2, scenario: 204, violation: 0.0321099634721373, total time: 428.5296108722687, base size: 11
+RstrLag. Cut iter: 3, scenario: 205, violation: 0.03912585454854491, total time: 428.72720193862915, base size: 11
+RstrLag. Cut iter: 4, scenario: 206, violation: 0.03687209674898947, total time: 428.9894802570343, base size: 10
+RstrLag. Cut iter: 4, scenario: 207, violation: 0.034046559596507174, total time: 429.24571418762207, base size: 10
+RstrLag. Cut iter: 4, scenario: 208, violation: 0.031966466642292926, total time: 429.48404598236084, base size: 11
+RstrLag. Cut iter: 5, scenario: 209, violation: 0.05640924143906807, total time: 429.78142523765564, base size: 10
+RstrLag. Cut iter: 4, scenario: 210, violation: 0.0414478874790247, total time: 430.02987408638, base size: 10
+RstrLag. Cut iter: 3, scenario: 211, violation: 0.0376041557079593, total time: 430.23541593551636, base size: 10
+RstrLag. Cut iter: 3, scenario: 212, violation: 0.03623822607573352, total time: 430.43615889549255, base size: 10
+RstrLag. Cut iter: 4, scenario: 213, violation: 0.025133364985979352, total time: 430.6778841018677, base size: 10
+RstrLag. Cut iter: 2, scenario: 214, violation: 0.010892147314886544, total time: 430.8273160457611, base size: 10
+RstrLag. Cut iter: 4, scenario: 215, violation: 0.041012719443026556, total time: 431.0726718902588, base size: 10
+RstrLag. Cut iter: 4, scenario: 216, violation: 0.043233138807070914, total time: 431.39643001556396, base size: 10
+RstrLag. Cut iter: 3, scenario: 217, violation: 0.020769200069425807, total time: 431.5926592350006, base size: 10
+RstrLag. Cut iter: 2, scenario: 218, violation: 0.0415291534862999, total time: 431.7374498844147, base size: 10
+RstrLag. Cut iter: 3, scenario: 219, violation: 0.05820120377540851, total time: 431.9810690879822, base size: 9
+RstrLag. Cut iter: 3, scenario: 220, violation: 0.036512728311830736, total time: 432.1966140270233, base size: 10
+RstrLag. Cut iter: 4, scenario: 221, violation: 0.0346074059885615, total time: 432.4441840648651, base size: 10
+RstrLag. Cut iter: 2, scenario: 222, violation: 0.039197935628079765, total time: 432.5784251689911, base size: 10
+RstrLag. Cut iter: 4, scenario: 223, violation: 0.03680547518172619, total time: 432.8226320743561, base size: 10
+RstrLag. Cut iter: 3, scenario: 224, violation: 0.05836573678741229, total time: 433.0499382019043, base size: 9
+RstrLag. Cut iter: 3, scenario: 227, violation: 0.010655933181337245, total time: 433.22598695755005, base size: 6
+RstrLag. Cut iter: 2, scenario 228: UB = -3.469446951953614e-17 < tol, base size: 3
+RstrLag. Cut iter: 1, scenario: 229, violation: 0.0404356763714208, total time: 433.39145493507385, base size: 9
+RstrLag. Cut iter: 1, scenario: 230, violation: 0.046474815433738256, total time: 433.46581387519836, base size: 5
+RstrLag. Cut iter: 4, scenario: 231, violation: 0.04216557751502358, total time: 433.75812005996704, base size: 6
+RstrLag. Cut iter: 1, scenario: 232, violation: 0.04123577409620902, total time: 433.9075360298157, base size: 9
+RstrLag. Cut iter: 1, scenario: 233, violation: 0.04889866751286691, total time: 434.0490400791168, base size: 9
+RstrLag. Cut iter: 1, scenario: 234, violation: 0.04964301938804112, total time: 434.27655124664307, base size: 9
+RstrLag. Cut iter: 3, scenario: 235, violation: 0.02785426846123947, total time: 434.5388870239258, base size: 9
+RstrLag. Cut iter: 3, scenario: 236, violation: 0.028683448439421107, total time: 434.82411217689514, base size: 7
+RstrLag. Cut iter: 1, scenario: 237, violation: 0.04213442952610239, total time: 434.91168999671936, base size: 7
+RstrLag. Cut iter: 1, scenario: 238, violation: 0.05237822167795764, total time: 435.03104519844055, base size: 8
+RstrLag. Cut iter: 1, scenario: 239, violation: 0.0422199255857383, total time: 435.1255552768707, base size: 7
+RstrLag. Cut iter: 2, scenario: 240, violation: 0.04094511374976427, total time: 435.3011770248413, base size: 9
+RstrLag. Cut iter: 1, scenario: 241, violation: 0.05441604269255818, total time: 435.4119710922241, base size: 8
+RstrLag. Cut iter: 1, scenario: 242, violation: 0.048381407281970004, total time: 435.5758492946625, base size: 8
+RstrLag. Cut iter: 1, scenario: 243, violation: 0.028742344297158422, total time: 435.72188687324524, base size: 8
+RstrLag. Cut iter: 1, scenario: 244, violation: 0.05110099631851963, total time: 435.83423709869385, base size: 9
+RstrLag. Cut iter: 4, scenario: 245, violation: 0.04448727966624562, total time: 436.12497091293335, base size: 6
+RstrLag. Cut iter: 1, scenario: 246, violation: 0.049008305432420914, total time: 436.30034613609314, base size: 9
+RstrLag. Cut iter: 1, scenario: 247, violation: 0.055674660289545874, total time: 436.4756991863251, base size: 8
+RstrLag. Cut iter: 1, scenario: 248, violation: 0.04637637490074479, total time: 436.6315839290619, base size: 9
+RstrLag. Cut iter: 1, scenario: 249, violation: 0.04334218856244762, total time: 436.812744140625, base size: 9
+RstrLag. Cut iter: 1, scenario: 250, violation: 0.042855167737105584, total time: 436.8987891674042, base size: 7
+RstrLag. Cut iter: 1, scenario: 251, violation: 0.037218851753694736, total time: 437.0134902000427, base size: 8
+RstrLag. Cut iter: 1, scenario: 252, violation: 0.04237240869539858, total time: 437.11156010627747, base size: 7
+RstrLag. Cut iter: 1, scenario: 253, violation: 0.049404702553511884, total time: 437.2422089576721, base size: 8
+RstrLag. Cut iter: 1, scenario: 254, violation: 0.049644924080767566, total time: 437.3452341556549, base size: 9
+RstrLag. Cut iter: 1, scenario: 255, violation: 0.02497794530356187, total time: 437.4338049888611, base size: 5
+RstrLag. Cut iter: 1, scenario: 256, violation: 0.03998734276730511, total time: 437.51955914497375, base size: 7
+RstrLag. Cut iter: 1, scenario: 257, violation: 0.04217561966078499, total time: 437.6557631492615, base size: 9
+RstrLag. Cut iter: 1, scenario: 258, violation: 0.04179994330437411, total time: 437.8488349914551, base size: 9
+RstrLag. Cut iter: 4, scenario: 259, violation: 0.026357586431085406, total time: 438.11075806617737, base size: 5
+RstrLag. Cut iter: 1, scenario: 260, violation: 0.04830916321192848, total time: 438.21173214912415, base size: 6
+RstrLag. Cut iter: 1, scenario: 261, violation: 0.041026326873135316, total time: 438.41504406929016, base size: 7
+RstrLag. Cut iter: 1, scenario: 262, violation: 0.04229484883966542, total time: 438.64853501319885, base size: 9
+RstrLag. Cut iter: 2, scenario: 263, violation: 0.0014691934315058145, total time: 438.86427211761475, base size: 3
+RstrLag. Cut iter: 3, scenario: 265, violation: 0.005248856738324297, total time: 439.1722741127014, base size: 9
+RstrLag. Cut iter: 12, scenario: 304, violation: 0.03890963607230276, total time: 442.70510625839233, base size: 14
+RstrLag. Cut iter: 1, scenario: 305, violation: 0.08152523113264033, total time: 442.8372800350189, base size: 15
+RstrLag. Cut iter: 5, scenario: 306, violation: 0.07759583406066231, total time: 443.6309769153595, base size: 13
+RstrLag. Cut iter: 1, scenario: 307, violation: 0.010129188256385901, total time: 443.7894780635834, base size: 5
+RstrLag. Cut iter: 4, scenario: 308, violation: 0.07440074358793587, total time: 444.8380289077759, base size: 15
+RstrLag. Cut iter: 8, scenario: 309, violation: 0.06015840115418668, total time: 446.11886405944824, base size: 15
+RstrLag. Cut iter: 5, scenario: 310, violation: 0.02660460304610215, total time: 446.92702412605286, base size: 15
+RstrLag. Cut iter: 6, scenario: 311, violation: 0.0033735430297488953, total time: 448.6687059402466, base size: 10
+RstrLag. Cut iter: 5, scenario: 312, violation: 0.06834672263300841, total time: 449.50055503845215, base size: 15
+RstrLag. Cut iter: 3, scenario: 313, violation: 0.04925812698432852, total time: 450.14543199539185, base size: 14
+RstrLag. Cut iter: 2, scenario: 314, violation: 0.0338492411691046, total time: 450.66894817352295, base size: 10
+RstrLag. Cut iter: 4, scenario: 315, violation: 0.010615108234688322, total time: 451.6621561050415, base size: 10
+RstrLag. Cut iter: 4, scenario: 316, violation: 0.06663597968995896, total time: 452.05792212486267, base size: 15
+RstrLag. Cut iter: 11, scenario: 317, violation: 0.05906161838583528, total time: 454.48075890541077, base size: 13
+RstrLag. Cut iter: 3, scenario: 318, violation: 0.050264487018364466, total time: 455.1525800228119, base size: 12
+RstrLag. Cut iter: 9, scenario: 319, violation: 0.022599172975763016, total time: 457.3423562049866, base size: 13
+RstrLag. Cut iter: 6, scenario: 320, violation: 0.08532656163905278, total time: 458.3955602645874, base size: 17
+RstrLag. Cut iter: 1, scenario: 321, violation: 0.010686917085229952, total time: 458.55130100250244, base size: 5
+RstrLag. Cut iter: 3, scenario: 322, violation: 0.09711255969405777, total time: 459.1497709751129, base size: 14
+RstrLag. Cut iter: 13, scenario: 323, violation: 0.08503831667701264, total time: 462.85809993743896, base size: 14
+RstrLag. Cut iter: 7, scenario: 324, violation: 0.07068169979861756, total time: 464.22904896736145, base size: 15
+RstrLag. Cut iter: 3, scenario: 325, violation: 0.03310754620093256, total time: 464.8694920539856, base size: 11
+RstrLag. Cut iter: 3, scenario: 326, violation: 0.029919230046372057, total time: 465.4301950931549, base size: 14
+RstrLag. Cut iter: 3, scenario: 327, violation: 0.02725638536705344, total time: 466.0223970413208, base size: 12
+RstrLag. Cut iter: 1, scenario: 328, violation: 0.06255924507759138, total time: 466.15604615211487, base size: 15
+RstrLag. Cut iter: 9, scenario: 329, violation: 0.03355502710149578, total time: 467.72867608070374, base size: 15
+RstrLag. Cut iter: 5, scenario: 330, violation: 0.07559509205633179, total time: 468.79706597328186, base size: 16
+RstrLag. Cut iter: 6, scenario: 331, violation: 0.04529795266312489, total time: 469.66433906555176, base size: 13
+RstrLag. Cut iter: 3, scenario: 332, violation: 0.0273246027683981, total time: 470.2515320777893, base size: 14
+RstrLag. Cut iter: 3, scenario: 333, violation: 0.07994692180828719, total time: 470.8888010978699, base size: 15
+RstrLag. Cut iter: 1, scenario: 334, violation: 0.07195420617085756, total time: 471.30773401260376, base size: 15
+RstrLag. Cut iter: 3, scenario: 335, violation: 0.032154721045991194, total time: 471.8537828922272, base size: 9
+RstrLag. Cut iter: 3, scenario: 336, violation: 0.0441238538925001, total time: 472.4206449985504, base size: 11
+RstrLag. Cut iter: 7, scenario: 337, violation: 0.05062858709702968, total time: 474.1927568912506, base size: 15
+RstrLag. Cut iter: 2, scenario: 338, violation: 0.07407546728034853, total time: 474.7768220901489, base size: 14
+RstrLag. Cut iter: 1, scenario: 339, violation: 0.02461473142496999, total time: 475.11573123931885, base size: 4
+RstrLag. Cut iter: 4, scenario: 341, violation: 0.009266003317836202, total time: 475.9266850948334, base size: 6
+RstrLag. Cut iter: 8, scenario: 342, violation: 0.08794849428371128, total time: 476.72962403297424, base size: 13
+RstrLag. Cut iter: 7, scenario: 343, violation: 0.08403751216562602, total time: 477.40093898773193, base size: 13
+RstrLag. Cut iter: 7, scenario: 344, violation: 0.08748059151269304, total time: 478.1256959438324, base size: 14
+RstrLag. Cut iter: 3, scenario: 345, violation: 0.0003674711730874653, total time: 478.3722972869873, base size: 4
+RstrLag. Cut iter: 5, scenario: 346, violation: 0.0807829142591288, total time: 478.86383724212646, base size: 13
+RstrLag. Cut iter: 3, scenario: 347, violation: 0.035716541915100306, total time: 479.16481614112854, base size: 11
+RstrLag. Cut iter: 1, scenario: 348, violation: 0.08282127241125817, total time: 479.28255009651184, base size: 11
+RstrLag. Cut iter: 1, scenario: 349, violation: 0.0691053248632551, total time: 479.3941459655762, base size: 14
+RstrLag. Cut iter: 8, scenario: 350, violation: 0.06048803640273998, total time: 480.24721002578735, base size: 11
+RstrLag. Cut iter: 10, scenario: 351, violation: 0.08012739487841611, total time: 481.11408615112305, base size: 13
+RstrLag. Cut iter: 6, scenario: 352, violation: 0.002694118890948805, total time: 481.7988910675049, base size: 10
+RstrLag. Cut iter: 4, scenario: 353, violation: 0.09864479592338522, total time: 482.1518099308014, base size: 12
+RstrLag. Cut iter: 8, scenario: 354, violation: 0.08916795066286873, total time: 483.03410720825195, base size: 13
+RstrLag. Cut iter: 4, scenario: 355, violation: 0.09146460125344834, total time: 483.39277505874634, base size: 13
+RstrLag. Cut iter: 5, scenario: 356, violation: 0.04678593761810617, total time: 483.8767669200897, base size: 11
+RstrLag. Cut iter: 11, scenario: 357, violation: 0.05125602625962878, total time: 484.88807797431946, base size: 10
+RstrLag. Cut iter: 3, scenario: 358, violation: 0.04545307483526026, total time: 485.19699811935425, base size: 13
+RstrLag. Cut iter: 3, scenario: 359, violation: 0.0003877047062999151, total time: 485.44422817230225, base size: 4
+RstrLag. Cut iter: 1, scenario: 360, violation: 0.06159729269423517, total time: 485.71621918678284, base size: 11
+RstrLag. Cut iter: 4, scenario: 361, violation: 0.087827367357966, total time: 486.13251304626465, base size: 13
+RstrLag. Cut iter: 2, scenario: 362, violation: 0.058981758866482534, total time: 486.3822419643402, base size: 11
+RstrLag. Cut iter: 2, scenario: 363, violation: 0.06945243438486455, total time: 486.63512897491455, base size: 11
+RstrLag. Cut iter: 9, scenario: 364, violation: 0.10028639083608938, total time: 487.39896392822266, base size: 14
+RstrLag. Cut iter: 2, scenario: 365, violation: 0.0383371993706657, total time: 487.5884530544281, base size: 6
+RstrLag. Cut iter: 1, scenario: 366, violation: 0.05038617608682289, total time: 487.841539144516, base size: 11
+RstrLag. Cut iter: 2, scenario: 367, violation: 0.04552984741042026, total time: 488.03241205215454, base size: 9
+RstrLag. Cut iter: 1, scenario: 368, violation: 0.05158693576432475, total time: 488.1446912288666, base size: 11
+RstrLag. Cut iter: 1, scenario: 369, violation: 0.03177945246526826, total time: 488.3903160095215, base size: 11
+RstrLag. Cut iter: 9, scenario: 370, violation: 0.07531790452592782, total time: 489.1551730632782, base size: 14
+RstrLag. Cut iter: 6, scenario: 371, violation: 0.047549142010468684, total time: 489.70671820640564, base size: 12
+RstrLag. Cut iter: 1, scenario: 372, violation: 0.05498224951620161, total time: 489.84590888023376, base size: 11
+RstrLag. Cut iter: 5, scenario: 373, violation: 0.04049780664878013, total time: 490.3680250644684, base size: 12
+RstrLag. Cut iter: 3, scenario: 374, violation: 0.07169806173407695, total time: 490.61589908599854, base size: 13
+RstrLag. Cut iter: 2, scenario: 375, violation: 0.052375447977019735, total time: 490.8613791465759, base size: 11
+RstrLag. Cut iter: 8, scenario: 376, violation: 0.054094706535164114, total time: 491.56496810913086, base size: 12
+RstrLag. Cut iter: 6, scenario: 377, violation: 0.008617424363056724, total time: 492.3718891143799, base size: 6
+RstrLag. Cut iter: 7, scenario: 379, violation: 0.0768331453431921, total time: 493.0054771900177, base size: 13
+RstrLag. Cut iter: 2, scenario: 380, violation: 0.005065601367019611, total time: 493.23491501808167, base size: 6
+RstrLag. Cut iter: 19, scenario: 381, violation: 0.03991383401130282, total time: 494.83963418006897, base size: 14
+RstrLag. Cut iter: 4, scenario: 382, violation: 0.03516872474480564, total time: 495.2489631175995, base size: 12
+RstrLag. Cut iter: 1, scenario: 383, violation: 0.0386719382745768, total time: 495.35484409332275, base size: 10
+RstrLag. Cut iter: 13, scenario: 384, violation: 0.04197616021203989, total time: 496.3181450366974, base size: 14
+RstrLag. Cut iter: 1, scenario: 385, violation: 0.03371224613909104, total time: 496.55824303627014, base size: 11
+RstrLag. Cut iter: 8, scenario: 386, violation: 0.05556536279623515, total time: 497.1239809989929, base size: 13
+RstrLag. Cut iter: 4, scenario: 387, violation: 0.026951991803312408, total time: 497.4503901004791, base size: 9
+RstrLag. Cut iter: 11, scenario: 388, violation: 0.046717577454625465, total time: 498.25916504859924, base size: 13
+RstrLag. Cut iter: 5, scenario: 389, violation: 0.026480947101521084, total time: 498.64633798599243, base size: 12
+RstrLag. Cut iter: 1, scenario: 390, violation: 0.033054857023502, total time: 498.7506868839264, base size: 10
+RstrLag. Cut iter: 4, scenario: 391, violation: 0.04402062437922992, total time: 499.05532789230347, base size: 12
+RstrLag. Cut iter: 5, scenario: 392, violation: 0.019806923758901376, total time: 499.5742702484131, base size: 13
+RstrLag. Cut iter: 7, scenario: 393, violation: 0.04003743395047217, total time: 500.0620310306549, base size: 12
+RstrLag. Cut iter: 11, scenario: 394, violation: 0.03850076950734396, total time: 500.85007405281067, base size: 11
+RstrLag. Cut iter: 2, scenario: 395, violation: 0.03867952664021551, total time: 501.0630769729614, base size: 9
+RstrLag. Cut iter: 8, scenario: 396, violation: 0.04122952309540778, total time: 501.64746594429016, base size: 13
+RstrLag. Cut iter: 1, scenario: 397, violation: 0.04080127522607434, total time: 501.7476110458374, base size: 10
+RstrLag. Cut iter: 10, scenario: 398, violation: 0.04022027541617782, total time: 502.46919798851013, base size: 11
+RstrLag. Cut iter: 7, scenario: 399, violation: 0.04039636163935579, total time: 503.0667419433594, base size: 12
+RstrLag. Cut iter: 17, scenario: 400, violation: 0.051498856443840696, total time: 504.4318971633911, base size: 14
+RstrLag. Cut iter: 6, scenario: 401, violation: 0.046417718178201416, total time: 504.86990904808044, base size: 13
+RstrLag. Cut iter: 3, scenario: 402, violation: 0.03106050659933065, total time: 505.11578702926636, base size: 12
+RstrLag. Cut iter: 4, scenario: 403, violation: 0.004091716377698071, total time: 505.43900418281555, base size: 7
+RstrLag. Cut iter: 6, scenario: 404, violation: 0.04100661568145713, total time: 505.9495270252228, base size: 14
+RstrLag. Cut iter: 2, scenario: 405, violation: 0.03978930405097484, total time: 506.25551104545593, base size: 12
+RstrLag. Cut iter: 10, scenario: 406, violation: 0.04797269550029897, total time: 506.97927594184875, base size: 13
+RstrLag. Cut iter: 4, scenario: 407, violation: 0.019062306301554584, total time: 507.49740624427795, base size: 12
+RstrLag. Cut iter: 3, scenario: 408, violation: 0.03292961962263059, total time: 507.8254110813141, base size: 12
+RstrLag. Cut iter: 4, scenario: 409, violation: 0.007684523723284749, total time: 508.1735870838165, base size: 11
+RstrLag. Cut iter: 3, scenario: 410, violation: 0.023143065335776786, total time: 508.4350152015686, base size: 9
+RstrLag. Cut iter: 8, scenario: 411, violation: 0.013365257808742103, total time: 509.04161190986633, base size: 11
+RstrLag. Cut iter: 6, scenario: 412, violation: 0.046485132801484565, total time: 509.51515889167786, base size: 12
+RstrLag. Cut iter: 1, scenario: 413, violation: 0.043866382296528124, total time: 509.73706316947937, base size: 12
+RstrLag. Cut iter: 3, scenario: 414, violation: 0.007706247417854278, total time: 509.9929802417755, base size: 11
+RstrLag. Cut iter: 1, scenario: 418, violation: 0.05150776221359621, total time: 510.2261538505554, base size: 10
+RstrLag. Cut iter: 1, scenario: 419, violation: 0.05336675630289476, total time: 510.42288303375244, base size: 11
+RstrLag. Cut iter: 2, scenario: 420, violation: 0.08331914135419, total time: 510.8359761238098, base size: 11
+RstrLag. Cut iter: 8, scenario: 421, violation: 0.033988236111889045, total time: 511.4821660518646, base size: 13
+RstrLag. Cut iter: 2, scenario: 422, violation: 0.08344966378653387, total time: 511.8719730377197, base size: 11
+RstrLag. Cut iter: 5, scenario: 423, violation: 0.05495886455301974, total time: 512.3111350536346, base size: 12
+RstrLag. Cut iter: 5, scenario: 424, violation: 0.050486649701427716, total time: 512.7461979389191, base size: 14
+RstrLag. Cut iter: 3, scenario: 425, violation: 0.041779252304696014, total time: 513.0096859931946, base size: 13
+RstrLag. Cut iter: 3, scenario: 426, violation: 0.07599765420260676, total time: 513.445708990097, base size: 9
+RstrLag. Cut iter: 2, scenario: 427, violation: 0.08800767937957876, total time: 513.6472160816193, base size: 10
+RstrLag. Cut iter: 2, scenario: 428, violation: 0.03322355663027263, total time: 514.0400390625, base size: 6
+RstrLag. Cut iter: 2, scenario: 429, violation: 0.06352129308911644, total time: 514.2588050365448, base size: 10
+RstrLag. Cut iter: 8, scenario: 430, violation: 0.05373471980351219, total time: 515.0603520870209, base size: 12
+RstrLag. Cut iter: 2, scenario: 431, violation: 0.05769833113560341, total time: 515.4261000156403, base size: 10
+RstrLag. Cut iter: 2, scenario: 432, violation: 0.07555692953738143, total time: 515.6852011680603, base size: 9
+RstrLag. Cut iter: 3, scenario: 433, violation: 0.07586193190060575, total time: 516.0919530391693, base size: 9
+RstrLag. Cut iter: 4, scenario: 434, violation: 0.04603473480140668, total time: 516.4326782226562, base size: 15
+RstrLag. Cut iter: 8, scenario: 435, violation: 0.03011529801136551, total time: 517.0691969394684, base size: 13
+RstrLag. Cut iter: 1, scenario: 436, violation: 0.08350578984843647, total time: 517.3341181278229, base size: 10
+RstrLag. Cut iter: 3, scenario: 437, violation: 0.06158929054047439, total time: 517.7078309059143, base size: 10
+RstrLag. Cut iter: 5, scenario: 438, violation: 0.048802426075912904, total time: 518.1512870788574, base size: 14
+RstrLag. Cut iter: 4, scenario: 439, violation: 0.04942883167267401, total time: 518.5948760509491, base size: 13
+RstrLag. Cut iter: 3, scenario: 440, violation: 0.06447703619665872, total time: 518.8988909721375, base size: 11
+RstrLag. Cut iter: 4, scenario: 441, violation: 0.04449677835442085, total time: 519.4263260364532, base size: 13
+RstrLag. Cut iter: 1, scenario: 442, violation: 0.07094106723628393, total time: 519.8143579959869, base size: 11
+RstrLag. Cut iter: 4, scenario: 443, violation: 0.03643628017049319, total time: 520.1235718727112, base size: 13
+RstrLag. Cut iter: 5, scenario: 444, violation: 0.05212573981600711, total time: 520.5672380924225, base size: 14
+RstrLag. Cut iter: 3, scenario: 445, violation: 0.02676553503296122, total time: 520.8488340377808, base size: 15
+RstrLag. Cut iter: 2, scenario: 446, violation: 0.060162297411415225, total time: 521.0740242004395, base size: 11
+RstrLag. Cut iter: 7, scenario: 447, violation: 0.06192021709274428, total time: 521.6401472091675, base size: 11
+RstrLag. Cut iter: 3, scenario: 448, violation: 0.047997502240221694, total time: 522.0212290287018, base size: 13
+RstrLag. Cut iter: 2, scenario: 449, violation: 0.049214314788825764, total time: 522.2836148738861, base size: 13
+RstrLag. Cut iter: 2, scenario: 450, violation: 0.07883446294248687, total time: 522.481682062149, base size: 10
+RstrLag. Cut iter: 4, scenario: 451, violation: 0.06353568765228657, total time: 522.9601168632507, base size: 13
+RstrLag. Cut iter: 5, scenario: 452, violation: 0.03681974624905485, total time: 523.3481650352478, base size: 11
+Same Solution!
+RstrLag. Cut iter: 2, scenario: 455, violation: -4.568284564368211e-11, total time: 523.5684680938721, base size: 3
+Benders Iter 1, PrimalMaster LB: 0.16462301181862873, UB: 0.15709659465616896, Cuts Added: 39
+Benders Iter 2, PrimalMaster LB: 0.16462617239623364, UB: 0.15548947534120178, Cuts Added: 2
+Benders Iter 3, PrimalMaster LB: 0.16462617239623364, UB: 0.15546020630916696, Cuts Added: 0
+RstrLag. Iter 3, PrimalMaster LB: 0.16462617239623364, Total Time: 525.9945850372314, Ncuts: 4080
+Scen 0 predicted value <= tol
+Scen 1 predicted value <= tol
+Scen 2 predicted value <= tol
+Scen 3 predicted value <= tol
+Scen 4 predicted value <= tol
+Scen 5 predicted value <= tol
+Scen 6 predicted value <= tol
+Scen 7 predicted value <= tol
+Scen 8 predicted value <= tol
+Scen 9 predicted value <= tol
+Scen 10 predicted value <= tol
+Scen 11 predicted value <= tol
+Scen 12 predicted value <= tol
+Scen 13 predicted value <= tol
+Scen 14 predicted value <= tol
+Scen 15 predicted value <= tol
+Scen 16 predicted value <= tol
+Scen 17 predicted value <= tol
+Scen 18 predicted value <= tol
+Scen 19 predicted value <= tol
+Scen 20 predicted value <= tol
+Scen 21 predicted value <= tol
+Scen 22 predicted value <= tol
+Scen 23 predicted value <= tol
+Scen 24 predicted value <= tol
+Scen 25 predicted value <= tol
+Scen 26 predicted value <= tol
+Scen 27 predicted value <= tol
+Scen 28 predicted value <= tol
+Scen 29 predicted value <= tol
+Scen 30 predicted value <= tol
+Scen 31 predicted value <= tol
+Scen 32 predicted value <= tol
+Scen 33 predicted value <= tol
+Scen 34 predicted value <= tol
+Scen 35 predicted value <= tol
+Scen 36 predicted value <= tol
+Scen 37 predicted value <= tol
+Scen 73 predicted value <= tol
+Scen 74 predicted value <= tol
+Scen 76 predicted value <= tol
+Scen 77 predicted value <= tol
+Scen 78 predicted value <= tol
+Scen 79 predicted value <= tol
+Scen 80 predicted value <= tol
+Scen 81 predicted value <= tol
+Scen 82 predicted value <= tol
+Scen 83 predicted value <= tol
+Scen 84 predicted value <= tol
+Scen 85 predicted value <= tol
+Scen 86 predicted value <= tol
+Scen 87 predicted value <= tol
+Scen 88 predicted value <= tol
+Scen 89 predicted value <= tol
+Scen 90 predicted value <= tol
+Scen 91 predicted value <= tol
+Scen 92 predicted value <= tol
+Scen 93 predicted value <= tol
+Scen 94 predicted value <= tol
+Scen 95 predicted value <= tol
+Scen 96 predicted value <= tol
+Scen 97 predicted value <= tol
+Scen 98 predicted value <= tol
+Scen 99 predicted value <= tol
+Scen 100 predicted value <= tol
+Scen 101 predicted value <= tol
+Scen 102 predicted value <= tol
+Scen 103 predicted value <= tol
+Scen 104 predicted value <= tol
+Scen 105 predicted value <= tol
+Scen 106 predicted value <= tol
+Scen 107 predicted value <= tol
+Scen 108 predicted value <= tol
+Scen 109 predicted value <= tol
+Scen 110 predicted value <= tol
+Scen 111 predicted value <= tol
+Scen 112 predicted value <= tol
+Scen 113 predicted value <= tol
+Scen 114 predicted value <= tol
+Scen 117 predicted value <= tol
+Scen 131 predicted value <= tol
+Scen 149 predicted value <= tol
+Scen 150 predicted value <= tol
+Scen 181 predicted value <= tol
+Scen 187 predicted value <= tol
+Scen 188 predicted value <= tol
+Scen 225 predicted value <= tol
+Scen 226 predicted value <= tol
+Scen 228 predicted value <= tol
+Scen 263 predicted value <= tol
+Scen 264 predicted value <= tol
+Scen 266 predicted value <= tol
+Scen 267 predicted value <= tol
+Scen 268 predicted value <= tol
+Scen 269 predicted value <= tol
+Scen 270 predicted value <= tol
+Scen 271 predicted value <= tol
+Scen 272 predicted value <= tol
+Scen 273 predicted value <= tol
+Scen 274 predicted value <= tol
+Scen 275 predicted value <= tol
+Scen 276 predicted value <= tol
+Scen 277 predicted value <= tol
+Scen 278 predicted value <= tol
+Scen 279 predicted value <= tol
+Scen 280 predicted value <= tol
+Scen 281 predicted value <= tol
+Scen 282 predicted value <= tol
+Scen 283 predicted value <= tol
+Scen 284 predicted value <= tol
+Scen 285 predicted value <= tol
+Scen 286 predicted value <= tol
+Scen 287 predicted value <= tol
+Scen 288 predicted value <= tol
+Scen 289 predicted value <= tol
+Scen 290 predicted value <= tol
+Scen 291 predicted value <= tol
+Scen 292 predicted value <= tol
+Scen 293 predicted value <= tol
+Scen 294 predicted value <= tol
+Scen 295 predicted value <= tol
+Scen 296 predicted value <= tol
+Scen 297 predicted value <= tol
+Scen 298 predicted value <= tol
+Scen 299 predicted value <= tol
+Scen 300 predicted value <= tol
+Scen 301 predicted value <= tol
+Scen 302 predicted value <= tol
+Scen 303 predicted value <= tol
+Scen 307 predicted value <= tol
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Scen 321 predicted value <= tol
+Scen 340 predicted value <= tol
+Scen 345 predicted value <= tol
+Scen 359 predicted value <= tol
+Scen 377 predicted value <= tol
+Scen 378 predicted value <= tol
+Scen 415 predicted value <= tol
+Scen 416 predicted value <= tol
+Scen 417 predicted value <= tol
+Scen 453 predicted value <= tol
+Scen 454 predicted value <= tol
+RstrLag. Cut iter: 1, scenario: 38, violation: 0.015192404676903686, total time: 530.1126930713654, base size: 5
+RstrLag. Cut iter: 2, scenario: 39, violation: 0.01705461686311026, total time: 530.2631070613861, base size: 6
+RstrLag. Cut iter: 2, scenario: 40, violation: 0.01556803467141641, total time: 530.418053150177, base size: 6
+RstrLag. Cut iter: 1, scenario: 41, violation: 0.010983741503876106, total time: 530.5129551887512, base size: 6
+RstrLag. Cut iter: 2, scenario: 42, violation: 0.017392075300158114, total time: 530.6590180397034, base size: 6
+RstrLag. Cut iter: 2, scenario: 43, violation: 0.013495564416708893, total time: 530.8028819561005, base size: 6
+RstrLag. Cut iter: 1, scenario: 44, violation: 0.008347243042478997, total time: 530.8798680305481, base size: 6
+RstrLag. Cut iter: 2, scenario: 45, violation: 0.014589605971361374, total time: 531.0260291099548, base size: 6
+RstrLag. Cut iter: 1, scenario: 46, violation: 0.006776558824239644, total time: 531.094259262085, base size: 7
+RstrLag. Cut iter: 2, scenario: 47, violation: 0.01440427785905513, total time: 531.2498381137848, base size: 7
+RstrLag. Cut iter: 1, scenario: 48, violation: 0.011435644686731502, total time: 531.3474652767181, base size: 5
+RstrLag. Cut iter: 2, scenario: 49, violation: 0.014433505951441354, total time: 531.5034680366516, base size: 7
+RstrLag. Cut iter: 3, scenario: 50, violation: 0.013598777747705041, total time: 531.6754689216614, base size: 6
+RstrLag. Cut iter: 2, scenario: 51, violation: 0.017476129854575497, total time: 531.8261620998383, base size: 6
+RstrLag. Cut iter: 2, scenario: 52, violation: 0.017599129427252006, total time: 531.9752910137177, base size: 6
+RstrLag. Cut iter: 2, scenario: 53, violation: 0.01489189428548269, total time: 532.0922181606293, base size: 7
+RstrLag. Cut iter: 2, scenario: 54, violation: 0.01637606197291776, total time: 532.2405521869659, base size: 6
+RstrLag. Cut iter: 1, scenario: 55, violation: 0.011588523361042217, total time: 532.3490250110626, base size: 6
+RstrLag. Cut iter: 2, scenario: 56, violation: 0.017098605972095518, total time: 532.4965128898621, base size: 6
+RstrLag. Cut iter: 2, scenario: 57, violation: 0.01864977910332696, total time: 532.6543321609497, base size: 6
+RstrLag. Cut iter: 1, scenario: 58, violation: 0.007799152766557696, total time: 532.7350080013275, base size: 6
+RstrLag. Cut iter: 1, scenario: 59, violation: 0.007307591321164222, total time: 532.8087940216064, base size: 6
+RstrLag. Cut iter: 2, scenario: 60, violation: 0.014650672875474302, total time: 532.9652142524719, base size: 7
+RstrLag. Cut iter: 1, scenario: 61, violation: 0.00505333152559186, total time: 533.0477211475372, base size: 6
+RstrLag. Cut iter: 2, scenario: 62, violation: 0.014205157884257665, total time: 533.1950199604034, base size: 6
+RstrLag. Cut iter: 2, scenario: 63, violation: 0.016589099178542583, total time: 533.3460311889648, base size: 6
+RstrLag. Cut iter: 2, scenario: 64, violation: 0.01666033573920457, total time: 533.4835629463196, base size: 6
+RstrLag. Cut iter: 2, scenario: 65, violation: 0.008392844829113753, total time: 533.6312282085419, base size: 6
+RstrLag. Cut iter: 3, scenario: 66, violation: 0.013670264497320493, total time: 533.8350310325623, base size: 7
+RstrLag. Cut iter: 2, scenario: 67, violation: 0.018778907904868844, total time: 533.9992570877075, base size: 7
+RstrLag. Cut iter: 1, scenario: 68, violation: 0.007048793876513181, total time: 534.0854051113129, base size: 6
+RstrLag. Cut iter: 3, scenario: 69, violation: 0.013613319847916175, total time: 534.2752461433411, base size: 6
+RstrLag. Cut iter: 2, scenario: 70, violation: 0.012902891169250249, total time: 534.4309711456299, base size: 7
+RstrLag. Cut iter: 1, scenario: 71, violation: 0.006925600869911562, total time: 534.5083010196686, base size: 6
+RstrLag. Cut iter: 2, scenario: 72, violation: 0.017357520559937365, total time: 534.6617200374603, base size: 7
+RstrLag. Cut iter: 3, scenario: 75, violation: 0.007403617894741028, total time: 534.8483281135559, base size: 5
+RstrLag. Cut iter: 4, scenario: 115, violation: 0.03464115416008556, total time: 535.9624600410461, base size: 15
+RstrLag. Cut iter: 2, scenario: 116, violation: 0.010446054065489502, total time: 536.4206740856171, base size: 10
+RstrLag. Cut iter: 8, scenario: 118, violation: 0.02461694083841086, total time: 540.6871421337128, base size: 15
+RstrLag. Cut iter: 2, scenario: 119, violation: 0.009928199448961247, total time: 541.4187572002411, base size: 6
+RstrLag. Cut iter: 5, scenario: 120, violation: 0.02819311920258196, total time: 544.998368024826, base size: 13
+RstrLag. Cut iter: 5, scenario: 121, violation: 0.03646100382364062, total time: 546.466875076294, base size: 9
+RstrLag. Cut iter: 6, scenario: 122, violation: 0.020623007233847926, total time: 548.7047090530396, base size: 12
+RstrLag. Cut iter: 1, scenario: 123, violation: 0.028065809012242027, total time: 549.2128849029541, base size: 12
+RstrLag. Cut iter: 2, scenario: 124, violation: 0.029826001392449154, total time: 549.8286929130554, base size: 10
+RstrLag. Cut iter: 1, scenario: 125, violation: 0.028122757667195686, total time: 550.4302361011505, base size: 12
+RstrLag. Cut iter: 2, scenario: 126, violation: 0.0016871062586365042, total time: 550.6972479820251, base size: 5
+RstrLag. Cut iter: 11, scenario: 127, violation: 0.03454872709302831, total time: 555.3837008476257, base size: 13
+RstrLag. Cut iter: 1, scenario: 128, violation: 0.016285868273334673, total time: 555.9551100730896, base size: 10
+RstrLag. Cut iter: 2, scenario: 129, violation: 0.023476411269162726, total time: 556.6746191978455, base size: 12
+RstrLag. Cut iter: 5, scenario: 130, violation: 0.03577909913981174, total time: 559.025377035141, base size: 13
+RstrLag. Cut iter: 2, scenario: 132, violation: 0.008108372118830868, total time: 559.6387901306152, base size: 10
+RstrLag. Cut iter: 8, scenario: 133, violation: 0.039172801813464685, total time: 563.0615680217743, base size: 13
+RstrLag. Cut iter: 2, scenario: 134, violation: 0.017534867762044017, total time: 563.7162852287292, base size: 10
+RstrLag. Cut iter: 2, scenario: 135, violation: 0.021301420676143427, total time: 564.6112842559814, base size: 11
+RstrLag. Cut iter: 2, scenario: 136, violation: 0.010331117271845257, total time: 565.5811371803284, base size: 12
+RstrLag. Cut iter: 2, scenario: 137, violation: 0.006232591303502838, total time: 566.2254869937897, base size: 9
+RstrLag. Cut iter: 3, scenario: 138, violation: 0.04378989985594928, total time: 567.3261420726776, base size: 13
+RstrLag. Cut iter: 4, scenario: 139, violation: 0.023562380868391818, total time: 568.1281180381775, base size: 8
+RstrLag. Cut iter: 2, scenario: 140, violation: 0.023381818041076762, total time: 568.9187960624695, base size: 12
+RstrLag. Cut iter: 3, scenario: 141, violation: 0.012892174954265565, total time: 569.5436580181122, base size: 10
+RstrLag. Cut iter: 2, scenario: 142, violation: 0.009639769228471696, total time: 570.1304402351379, base size: 12
+RstrLag. Cut iter: 3, scenario: 143, violation: 0.04468414513996682, total time: 571.3512351512909, base size: 11
+RstrLag. Cut iter: 2, scenario: 144, violation: 0.026519748537394677, total time: 572.038969039917, base size: 10
+RstrLag. Cut iter: 5, scenario: 145, violation: 0.01731447752690359, total time: 573.775472164154, base size: 11
+RstrLag. Cut iter: 2, scenario: 146, violation: 0.009098645842366119, total time: 574.3293311595917, base size: 10
+RstrLag. Cut iter: 1, scenario: 147, violation: 0.02057126505160288, total time: 574.4850161075592, base size: 10
+RstrLag. Cut iter: 7, scenario: 148, violation: 0.03349950541401938, total time: 577.6458370685577, base size: 12
+RstrLag. Cut iter: 3, scenario: 151, violation: 0.025808039893847858, total time: 578.6968750953674, base size: 7
+RstrLag. Cut iter: 5, scenario: 152, violation: 0.007156467956504257, total time: 579.1468291282654, base size: 6
+RstrLag. Cut iter: 2, scenario: 153, violation: 0.03198075526011167, total time: 579.3361141681671, base size: 7
+RstrLag. Cut iter: 1, scenario: 154, violation: 0.028587862905496815, total time: 579.4559059143066, base size: 6
+RstrLag. Cut iter: 1, scenario: 155, violation: 0.022938543909157855, total time: 579.6258580684662, base size: 7
+RstrLag. Cut iter: 2, scenario: 156, violation: 0.03261355630616903, total time: 579.8769221305847, base size: 7
+RstrLag. Cut iter: 1, scenario: 157, violation: 0.025547842652354914, total time: 579.9664301872253, base size: 6
+RstrLag. Cut iter: 1, scenario: 158, violation: 0.02876647815312938, total time: 580.1158702373505, base size: 7
+RstrLag. Cut iter: 2, scenario: 159, violation: 0.03236722611037224, total time: 580.3613109588623, base size: 7
+RstrLag. Cut iter: 1, scenario: 160, violation: 0.02810427382604272, total time: 580.5361649990082, base size: 7
+RstrLag. Cut iter: 1, scenario: 161, violation: 0.034229988828729956, total time: 580.7104051113129, base size: 8
+RstrLag. Cut iter: 1, scenario: 162, violation: 0.025798614224694868, total time: 580.8477449417114, base size: 6
+RstrLag. Cut iter: 1, scenario: 163, violation: 0.02497694311187768, total time: 580.9667949676514, base size: 8
+RstrLag. Cut iter: 3, scenario: 164, violation: 0.03399033985566287, total time: 581.1658401489258, base size: 6
+RstrLag. Cut iter: 1, scenario: 165, violation: 0.03305918215629866, total time: 581.3223140239716, base size: 7
+RstrLag. Cut iter: 1, scenario: 166, violation: 0.0307044558446002, total time: 581.4083840847015, base size: 6
+RstrLag. Cut iter: 1, scenario: 167, violation: 0.028357115448256375, total time: 581.5730211734772, base size: 7
+RstrLag. Cut iter: 1, scenario: 168, violation: 0.028459538008513207, total time: 581.7721331119537, base size: 7
+RstrLag. Cut iter: 1, scenario: 169, violation: 0.024201575752215456, total time: 581.9337630271912, base size: 7
+RstrLag. Cut iter: 1, scenario: 170, violation: 0.029728441087077336, total time: 582.1395790576935, base size: 7
+RstrLag. Cut iter: 1, scenario: 171, violation: 0.03527934672505509, total time: 582.2935390472412, base size: 7
+RstrLag. Cut iter: 1, scenario: 172, violation: 0.0268776357092254, total time: 582.4677109718323, base size: 7
+RstrLag. Cut iter: 1, scenario: 173, violation: 0.025224157374127903, total time: 582.6287741661072, base size: 7
+RstrLag. Cut iter: 2, scenario: 174, violation: 0.03481551603592753, total time: 582.8963260650635, base size: 8
+RstrLag. Cut iter: 2, scenario: 175, violation: 0.023391701884866986, total time: 583.0708270072937, base size: 6
+RstrLag. Cut iter: 1, scenario: 176, violation: 0.022531367162818606, total time: 583.2869050502777, base size: 6
+RstrLag. Cut iter: 1, scenario: 177, violation: 0.028981431508506423, total time: 583.4558970928192, base size: 7
+RstrLag. Cut iter: 1, scenario: 178, violation: 0.028775067914847522, total time: 583.6379308700562, base size: 7
+RstrLag. Cut iter: 1, scenario: 179, violation: 0.01533330957366748, total time: 583.7695889472961, base size: 6
+RstrLag. Cut iter: 2, scenario: 180, violation: 0.03248569671563873, total time: 583.9715938568115, base size: 8
+RstrLag. Cut iter: 1, scenario: 182, violation: 0.027297812172627608, total time: 584.0668621063232, base size: 5
+RstrLag. Cut iter: 1, scenario: 183, violation: 0.02368016325959741, total time: 584.2314901351929, base size: 7
+RstrLag. Cut iter: 1, scenario: 184, violation: 0.022328239569603843, total time: 584.2959122657776, base size: 8
+RstrLag. Cut iter: 1, scenario: 185, violation: 0.02449929485897988, total time: 584.4298632144928, base size: 6
+RstrLag. Cut iter: 1, scenario: 186, violation: 0.027902722955941796, total time: 584.6063821315765, base size: 7
+RstrLag. Cut iter: 2, scenario: 189, violation: 0.004176380447752435, total time: 584.7850961685181, base size: 6
+RstrLag. Cut iter: 2, scenario: 190, violation: 0.00763432314745245, total time: 584.9422509670258, base size: 7
+RstrLag. Cut iter: 3, scenario: 191, violation: 0.012869028091236542, total time: 585.1820468902588, base size: 12
+RstrLag. Cut iter: 3, scenario: 192, violation: 0.011747286797463447, total time: 585.4276351928711, base size: 12
+RstrLag. Cut iter: 1, scenario: 193, violation: 0.010195470349308997, total time: 585.5002710819244, base size: 11
+RstrLag. Cut iter: 3, scenario: 194, violation: 0.013123666594163813, total time: 585.7169620990753, base size: 12
+RstrLag. Cut iter: 1, scenario: 195, violation: 0.017715866954137773, total time: 585.8361220359802, base size: 11
+RstrLag. Cut iter: 3, scenario: 196, violation: 0.02483215763152313, total time: 586.040657043457, base size: 11
+RstrLag. Cut iter: 1, scenario: 197, violation: 0.01488461455947757, total time: 586.1378719806671, base size: 12
+RstrLag. Cut iter: 5, scenario: 198, violation: 0.010148073159172454, total time: 586.494332075119, base size: 12
+RstrLag. Cut iter: 2, scenario: 199, violation: 0.020604293121083292, total time: 586.6322989463806, base size: 11
+RstrLag. Cut iter: 2, scenario: 200, violation: 0.01631780482236035, total time: 586.7662341594696, base size: 11
+RstrLag. Cut iter: 3, scenario: 201, violation: 0.022962113721167094, total time: 586.9381940364838, base size: 11
+RstrLag. Cut iter: 2, scenario: 202, violation: 0.018634875737415683, total time: 587.1001710891724, base size: 9
+RstrLag. Cut iter: 1, scenario: 203, violation: 0.012926990893004388, total time: 587.1752440929413, base size: 11
+RstrLag. Cut iter: 2, scenario: 204, violation: 0.018283079405945823, total time: 587.3551731109619, base size: 12
+RstrLag. Cut iter: 2, scenario: 205, violation: 0.011557517125898953, total time: 587.5360159873962, base size: 12
+RstrLag. Cut iter: 3, scenario: 206, violation: 0.011785483192745864, total time: 587.7183148860931, base size: 11
+RstrLag. Cut iter: 1, scenario: 207, violation: 0.010756848773084736, total time: 587.7977631092072, base size: 11
+RstrLag. Cut iter: 1, scenario: 208, violation: 0.01218837166666457, total time: 587.8727679252625, base size: 12
+RstrLag. Cut iter: 1, scenario: 209, violation: 0.011789118902585691, total time: 587.9506449699402, base size: 11
+RstrLag. Cut iter: 1, scenario: 210, violation: 0.013095262364502173, total time: 588.0288100242615, base size: 11
+RstrLag. Cut iter: 2, scenario: 211, violation: 0.009848402457711975, total time: 588.1832821369171, base size: 11
+RstrLag. Cut iter: 2, scenario: 212, violation: 0.018972462897050492, total time: 588.3216731548309, base size: 11
+RstrLag. Cut iter: 1, scenario: 213, violation: 0.013027861287778207, total time: 588.3969130516052, base size: 11
+RstrLag. Cut iter: 4, scenario: 214, violation: 0.017675177164431635, total time: 588.6812629699707, base size: 11
+RstrLag. Cut iter: 3, scenario: 215, violation: 0.021800015413523475, total time: 588.8861110210419, base size: 11
+RstrLag. Cut iter: 3, scenario: 216, violation: 0.0172998408750509, total time: 589.1939260959625, base size: 10
+RstrLag. Cut iter: 4, scenario: 217, violation: 0.006637291779958917, total time: 589.4334900379181, base size: 11
+RstrLag. Cut iter: 3, scenario: 218, violation: 0.009430868094997177, total time: 589.6593110561371, base size: 11
+RstrLag. Cut iter: 5, scenario: 219, violation: 0.03291939937304561, total time: 590.0052468776703, base size: 9
+RstrLag. Cut iter: 6, scenario: 220, violation: 0.020052330508635512, total time: 590.4930620193481, base size: 11
+RstrLag. Cut iter: 1, scenario: 221, violation: 0.010934045526464556, total time: 590.5709009170532, base size: 11
+RstrLag. Cut iter: 3, scenario: 222, violation: 0.012116571431800472, total time: 590.7815022468567, base size: 11
+RstrLag. Cut iter: 3, scenario: 223, violation: 0.019563685023396706, total time: 590.972589969635, base size: 11
+RstrLag. Cut iter: 3, scenario: 224, violation: 0.01871218704739449, total time: 591.1726310253143, base size: 9
+RstrLag. Cut iter: 3, scenario 227: UB = -0.0 < tol, base size: 6
+RstrLag. Cut iter: 3, scenario: 229, violation: 0.0028932006231532008, total time: 591.5558760166168, base size: 9
+RstrLag. Cut iter: 2, scenario: 230, violation: 0.0006348153845729334, total time: 591.6807601451874, base size: 5
+RstrLag. Cut iter: 4, scenario: 231, violation: 0.002866372542385861, total time: 591.9797689914703, base size: 6
+RstrLag. Cut iter: 4, scenario: 232, violation: 0.0029504479763311736, total time: 592.3817801475525, base size: 9
+RstrLag. Cut iter: 2, scenario: 233, violation: 0.00022954495531465462, total time: 592.5464510917664, base size: 9
+RstrLag. Cut iter: 3, scenario: 234, violation: 0.004583708373165742, total time: 592.7925910949707, base size: 9
+RstrLag. Cut iter: 12, scenario: 235, violation: 0.0029281634272024333, total time: 593.8054850101471, base size: 9
+RstrLag. Cut iter: 4, scenario: 236, violation: 0.004496362489966014, total time: 594.1108920574188, base size: 7
+RstrLag. Cut iter: 2, scenario: 237, violation: 0.003470432382282971, total time: 594.255842924118, base size: 7
+RstrLag. Cut iter: 4, scenario: 238, violation: 0.002054788394773034, total time: 594.5375599861145, base size: 8
+RstrLag. Cut iter: 2, scenario: 239, violation: 0.003477474326297986, total time: 594.6839289665222, base size: 7
+RstrLag. Cut iter: 3, scenario: 240, violation: 0.0010602915881318673, total time: 594.9657330513, base size: 9
+RstrLag. Cut iter: 3, scenario: 241, violation: 0.0033572119596017454, total time: 595.20334815979, base size: 8
+RstrLag. Cut iter: 3, scenario: 242, violation: 0.005689723591420725, total time: 595.425754070282, base size: 8
+RstrLag. Cut iter: 6, scenario: 243, violation: 0.00448595790915696, total time: 595.8283681869507, base size: 8
+RstrLag. Cut iter: 5, scenario: 244, violation: 0.0040289060324285066, total time: 596.2809691429138, base size: 9
+RstrLag. Cut iter: 4, scenario: 245, violation: 0.003024199464013379, total time: 596.5740761756897, base size: 6
+RstrLag. Cut iter: 4, scenario: 246, violation: 0.005449241646997561, total time: 596.9371380805969, base size: 9
+RstrLag. Cut iter: 3, scenario: 247, violation: 0.003579094831251623, total time: 597.2058680057526, base size: 8
+RstrLag. Cut iter: 4, scenario: 248, violation: 0.004300114235257891, total time: 597.5004060268402, base size: 9
+RstrLag. Cut iter: 5, scenario: 249, violation: 0.004292929686857971, total time: 597.8605070114136, base size: 9
+RstrLag. Cut iter: 2, scenario: 250, violation: 0.0035297964998168363, total time: 598.0254518985748, base size: 7
+RstrLag. Cut iter: 3, scenario: 251, violation: 0.0020420303580316024, total time: 598.3168308734894, base size: 8
+RstrLag. Cut iter: 7, scenario: 252, violation: 0.001997084596084742, total time: 598.813591003418, base size: 7
+RstrLag. Cut iter: 3, scenario: 253, violation: 0.0038839022727908267, total time: 599.0806691646576, base size: 8
+RstrLag. Cut iter: 3, scenario: 254, violation: 0.0045917773387029225, total time: 599.3069770336151, base size: 9
+RstrLag. Cut iter: 3, scenario: 255, violation: 0.0007827118596608576, total time: 599.5238709449768, base size: 5
+RstrLag. Cut iter: 2, scenario: 256, violation: 0.0032935860478461266, total time: 599.6717958450317, base size: 7
+RstrLag. Cut iter: 5, scenario: 257, violation: 0.0044400212134093975, total time: 600.0126869678497, base size: 9
+RstrLag. Cut iter: 5, scenario: 258, violation: 0.004230158014048644, total time: 600.419557094574, base size: 9
+RstrLag. Cut iter: 4, scenario: 259, violation: 0.0033413328101206735, total time: 600.7245740890503, base size: 5
+RstrLag. Cut iter: 2, scenario: 260, violation: 0.002506332673204474, total time: 600.8772511482239, base size: 6
+RstrLag. Cut iter: 5, scenario: 261, violation: 0.0021695603008853068, total time: 601.3179619312286, base size: 7
+RstrLag. Cut iter: 5, scenario: 262, violation: 0.004452573016742444, total time: 601.6599221229553, base size: 9
+RstrLag. Cut iter: 3, scenario 265: UB = -0.0 < tol, base size: 9
+RstrLag. Cut iter: 6, scenario: 304, violation: 0.042678683422726224, total time: 602.5210721492767, base size: 14
+RstrLag. Cut iter: 4, scenario: 305, violation: 0.09330826477144226, total time: 602.9657781124115, base size: 16
+RstrLag. Cut iter: 3, scenario: 306, violation: 0.06701860791505053, total time: 603.4760510921478, base size: 14
+RstrLag. Cut iter: 5, scenario: 308, violation: 0.07940312932918286, total time: 604.2475171089172, base size: 16
+RstrLag. Cut iter: 4, scenario: 309, violation: 0.04172913454790552, total time: 605.4424691200256, base size: 15
+RstrLag. Cut iter: 6, scenario: 310, violation: 0.04191001046641828, total time: 606.5130732059479, base size: 15
+RstrLag. Cut iter: 3, scenario: 311, violation: 0.0617489863715706, total time: 607.2957701683044, base size: 10
+RstrLag. Cut iter: 5, scenario: 312, violation: 0.08389119227228674, total time: 608.0697729587555, base size: 15
+RstrLag. Cut iter: 10, scenario: 313, violation: 0.03875953777435921, total time: 610.1297430992126, base size: 14
+RstrLag. Cut iter: 3, scenario: 314, violation: 0.054171320913684214, total time: 611.0585708618164, base size: 10
+RstrLag. Cut iter: 4, scenario: 315, violation: 0.0025764081957258987, total time: 612.1815030574799, base size: 10
+RstrLag. Cut iter: 2, scenario: 316, violation: 0.06390255857027069, total time: 612.82000207901, base size: 15
+RstrLag. Cut iter: 4, scenario: 317, violation: 0.056155158965121854, total time: 613.5799798965454, base size: 13
+RstrLag. Cut iter: 3, scenario: 318, violation: 0.06411179434528494, total time: 614.2072911262512, base size: 12
+RstrLag. Cut iter: 7, scenario: 319, violation: 0.02363409000893686, total time: 615.7073571681976, base size: 13
+RstrLag. Cut iter: 3, scenario: 320, violation: 0.06897318212458121, total time: 616.2682480812073, base size: 17
+RstrLag. Cut iter: 4, scenario: 322, violation: 0.07381714942376703, total time: 617.0256712436676, base size: 14
+RstrLag. Cut iter: 3, scenario: 323, violation: 0.03912084935520121, total time: 617.5883729457855, base size: 14
+RstrLag. Cut iter: 5, scenario: 324, violation: 0.08562614383053761, total time: 618.6364741325378, base size: 15
+RstrLag. Cut iter: 5, scenario: 325, violation: 0.04851969948814211, total time: 619.4301910400391, base size: 11
+RstrLag. Cut iter: 8, scenario: 326, violation: 0.04180167370796154, total time: 621.3085269927979, base size: 14
+RstrLag. Cut iter: 9, scenario: 327, violation: 0.005994687393630945, total time: 623.5982520580292, base size: 12
+RstrLag. Cut iter: 4, scenario: 328, violation: 0.07556264044664705, total time: 624.4539601802826, base size: 15
+RstrLag. Cut iter: 6, scenario: 329, violation: 0.055374935274028474, total time: 625.5810310840607, base size: 15
+RstrLag. Cut iter: 5, scenario: 330, violation: 0.08937038008107595, total time: 626.4530611038208, base size: 16
+RstrLag. Cut iter: 4, scenario: 331, violation: 0.025115338861845634, total time: 627.1095621585846, base size: 13
+RstrLag. Cut iter: 6, scenario: 332, violation: 0.036987093367591, total time: 628.5120301246643, base size: 14
+RstrLag. Cut iter: 2, scenario: 333, violation: 0.07458213641507311, total time: 629.0010752677917, base size: 15
+RstrLag. Cut iter: 5, scenario: 334, violation: 0.08214359024340512, total time: 629.7381200790405, base size: 15
+RstrLag. Cut iter: 2, scenario: 335, violation: 0.00745418565256715, total time: 630.4529750347137, base size: 9
+RstrLag. Cut iter: 5, scenario: 336, violation: 0.03030831647094601, total time: 631.1760830879211, base size: 11
+RstrLag. Cut iter: 4, scenario: 337, violation: 0.06357718556341987, total time: 632.0024611949921, base size: 15
+RstrLag. Cut iter: 2, scenario: 338, violation: 0.07443469181056371, total time: 632.6504430770874, base size: 14
+RstrLag. Cut iter: 3, scenario 339: UB = 6.06158699623105e-12 < tol, base size: 4
+RstrLag. Cut iter: 2, scenario: 341, violation: 0.013590383282367585, total time: 633.7872650623322, base size: 6
+RstrLag. Cut iter: 4, scenario: 342, violation: 0.03325161674686057, total time: 634.1528670787811, base size: 13
+RstrLag. Cut iter: 1, scenario: 343, violation: 0.09701372358453025, total time: 634.2688760757446, base size: 14
+RstrLag. Cut iter: 1, scenario: 344, violation: 0.06966032967162639, total time: 634.3964579105377, base size: 14
+RstrLag. Cut iter: 1, scenario: 346, violation: 0.06864980239319136, total time: 634.4901230335236, base size: 14
+RstrLag. Cut iter: 3, scenario: 347, violation: 0.03405544910203073, total time: 635.0138499736786, base size: 11
+RstrLag. Cut iter: 2, scenario: 348, violation: 0.06465942849258458, total time: 635.3512361049652, base size: 11
+RstrLag. Cut iter: 1, scenario: 349, violation: 0.07687971421467095, total time: 635.4380340576172, base size: 15
+RstrLag. Cut iter: 4, scenario: 350, violation: 0.03303168880345839, total time: 635.8860411643982, base size: 11
+RstrLag. Cut iter: 10, scenario: 351, violation: 0.030810138999727066, total time: 636.852432012558, base size: 13
+RstrLag. Cut iter: 2, scenario: 352, violation: 0.028236263929637434, total time: 637.1690521240234, base size: 10
+RstrLag. Cut iter: 5, scenario: 353, violation: 0.04794889496465071, total time: 637.64071393013, base size: 12
+RstrLag. Cut iter: 3, scenario: 354, violation: 0.05016772612598312, total time: 638.067568063736, base size: 13
+RstrLag. Cut iter: 9, scenario: 355, violation: 0.05329171108284367, total time: 638.8180661201477, base size: 13
+RstrLag. Cut iter: 2, scenario: 356, violation: 0.03442542227318866, total time: 639.074816942215, base size: 11
+RstrLag. Cut iter: 3, scenario: 357, violation: 0.042313831161594435, total time: 639.415078163147, base size: 10
+RstrLag. Cut iter: 3, scenario: 358, violation: 0.06857341236283158, total time: 639.7374429702759, base size: 13
+RstrLag. Cut iter: 8, scenario: 360, violation: 0.003884715427263762, total time: 640.5790030956268, base size: 11
+RstrLag. Cut iter: 6, scenario: 361, violation: 0.04614608310857134, total time: 641.1376309394836, base size: 13
+RstrLag. Cut iter: 1, scenario: 362, violation: 0.05879484470953428, total time: 641.2983241081238, base size: 11
+RstrLag. Cut iter: 2, scenario: 363, violation: 0.04500408665483396, total time: 641.5562090873718, base size: 11
+RstrLag. Cut iter: 3, scenario: 364, violation: 0.0393370376493292, total time: 641.8799500465393, base size: 14
+RstrLag. Cut iter: 2, scenario 365: UB = 3.1259717037102064e-15 < tol, base size: 6
+RstrLag. Cut iter: 10, scenario: 366, violation: 0.003412012278704776, total time: 642.91526222229, base size: 11
+RstrLag. Cut iter: 3, scenario: 367, violation: 0.0011052666052136764, total time: 643.4258890151978, base size: 9
+RstrLag. Cut iter: 3, scenario: 368, violation: 0.0465483387526551, total time: 643.8456230163574, base size: 11
+RstrLag. Cut iter: 8, scenario: 369, violation: 0.0020314393834254163, total time: 644.7969090938568, base size: 11
+RstrLag. Cut iter: 1, scenario: 370, violation: 0.04135332579950483, total time: 644.8968648910522, base size: 15
+RstrLag. Cut iter: 1, scenario: 371, violation: 0.036639707186410235, total time: 645.0710189342499, base size: 12
+RstrLag. Cut iter: 2, scenario: 372, violation: 0.04439351177513444, total time: 645.5242819786072, base size: 11
+RstrLag. Cut iter: 3, scenario: 373, violation: 0.027498825772402327, total time: 645.8611190319061, base size: 12
+RstrLag. Cut iter: 3, scenario: 374, violation: 0.0386807414649744, total time: 646.1117300987244, base size: 13
+RstrLag. Cut iter: 1, scenario: 375, violation: 0.052209469334401584, total time: 646.2689168453217, base size: 11
+RstrLag. Cut iter: 2, scenario: 376, violation: 0.041537381025498886, total time: 646.4728310108185, base size: 12
+RstrLag. Cut iter: 1, scenario: 379, violation: 0.038786531533714225, total time: 646.578910112381, base size: 13
+RstrLag. Cut iter: 1, scenario: 380, violation: 0.0018120984709785852, total time: 646.7672319412231, base size: 6
+RstrLag. Cut iter: 2, scenario: 381, violation: 0.029150329423967357, total time: 646.9754040241241, base size: 14
+RstrLag. Cut iter: 3, scenario: 382, violation: 0.03423298465489041, total time: 647.2767012119293, base size: 12
+RstrLag. Cut iter: 5, scenario: 383, violation: 0.0031552607230483105, total time: 647.6873850822449, base size: 10
+RstrLag. Cut iter: 4, scenario: 384, violation: 0.03212178176501479, total time: 648.03449010849, base size: 14
+RstrLag. Cut iter: 2, scenario: 385, violation: 0.03133346932571318, total time: 648.3039689064026, base size: 11
+RstrLag. Cut iter: 1, scenario: 386, violation: 0.024591812529491445, total time: 648.4281420707703, base size: 13
+RstrLag. Cut iter: 2, scenario: 387, violation: 0.031990610922864135, total time: 648.6328659057617, base size: 9
+RstrLag. Cut iter: 1, scenario: 388, violation: 0.0423974834569757, total time: 648.7690322399139, base size: 13
+RstrLag. Cut iter: 2, scenario: 389, violation: 0.025034734091815614, total time: 648.9551861286163, base size: 12
+RstrLag. Cut iter: 6, scenario: 390, violation: 0.003093123366049388, total time: 649.4420120716095, base size: 10
+RstrLag. Cut iter: 5, scenario: 391, violation: 0.04294384792691812, total time: 649.9756789207458, base size: 12
+RstrLag. Cut iter: 8, scenario: 392, violation: 0.02205713881135, total time: 650.8302981853485, base size: 13
+RstrLag. Cut iter: 9, scenario: 393, violation: 0.004374243291259264, total time: 651.6143379211426, base size: 12
+RstrLag. Cut iter: 1, scenario: 394, violation: 0.03170389609013636, total time: 651.6935410499573, base size: 11
+RstrLag. Cut iter: 1, scenario: 395, violation: 0.032154408678528125, total time: 651.8219740390778, base size: 9
+RstrLag. Cut iter: 1, scenario: 396, violation: 0.038507819340681086, total time: 651.954653263092, base size: 13
+RstrLag. Cut iter: 6, scenario: 397, violation: 0.0033289937144036887, total time: 652.508120059967, base size: 10
+RstrLag. Cut iter: 3, scenario: 398, violation: 0.040278659481721706, total time: 652.8228280544281, base size: 11
+RstrLag. Cut iter: 1, scenario: 399, violation: 0.03379933464685864, total time: 652.901880979538, base size: 12
+RstrLag. Cut iter: 2, scenario: 400, violation: 0.034960114732099264, total time: 653.1051239967346, base size: 14
+RstrLag. Cut iter: 1, scenario: 401, violation: 0.038124254314813345, total time: 653.3114759922028, base size: 13
+RstrLag. Cut iter: 2, scenario: 402, violation: 0.034400830457145766, total time: 653.5180280208588, base size: 12
+RstrLag. Cut iter: 2, scenario 403: UB = -0.0 < tol, base size: 7
+RstrLag. Cut iter: 1, scenario: 404, violation: 0.03931788542159087, total time: 653.8180480003357, base size: 14
+RstrLag. Cut iter: 1, scenario: 405, violation: 0.027958788815424195, total time: 654.0271570682526, base size: 12
+RstrLag. Cut iter: 1, scenario: 406, violation: 0.04328749249275518, total time: 654.1579859256744, base size: 13
+RstrLag. Cut iter: 1, scenario: 407, violation: 0.01436439756692142, total time: 654.3564929962158, base size: 12
+RstrLag. Cut iter: 2, scenario: 408, violation: 0.027988237695652386, total time: 654.6148929595947, base size: 12
+RstrLag. Cut iter: 1, scenario: 409, violation: 0.023831874233232988, total time: 654.7465300559998, base size: 11
+RstrLag. Cut iter: 1, scenario: 410, violation: 0.02592244882395529, total time: 654.8551342487335, base size: 9
+RstrLag. Cut iter: 6, scenario 411: UB = -6.938893903907228e-17 < tol, base size: 11
+RstrLag. Cut iter: 3, scenario: 412, violation: 0.03318180423672388, total time: 655.5730700492859, base size: 12
+RstrLag. Cut iter: 1, scenario: 413, violation: 0.025098528488899152, total time: 655.7459950447083, base size: 12
+RstrLag. Cut iter: 1, scenario: 414, violation: 0.023899246425809584, total time: 655.8654041290283, base size: 11
+RstrLag. Cut iter: 2, scenario: 418, violation: 0.04275917274241403, total time: 656.1456019878387, base size: 10
+RstrLag. Cut iter: 1, scenario: 419, violation: 0.05923822932853658, total time: 656.3645260334015, base size: 11
+RstrLag. Cut iter: 1, scenario: 420, violation: 0.05231655667667596, total time: 656.5727069377899, base size: 11
+RstrLag. Cut iter: 3, scenario: 421, violation: 0.02922939536470172, total time: 656.8666589260101, base size: 13
+RstrLag. Cut iter: 2, scenario: 422, violation: 0.04145845533510784, total time: 657.048830986023, base size: 11
+RstrLag. Cut iter: 1, scenario: 423, violation: 0.04326879724268407, total time: 657.1516468524933, base size: 12
+RstrLag. Cut iter: 2, scenario: 424, violation: 0.049712459038361384, total time: 657.3379309177399, base size: 14
+RstrLag. Cut iter: 3, scenario: 425, violation: 0.0396044098093645, total time: 657.6448669433594, base size: 13
+RstrLag. Cut iter: 2, scenario: 426, violation: 0.06738267312623501, total time: 657.9166929721832, base size: 9
+RstrLag. Cut iter: 2, scenario: 427, violation: 0.05448462258556205, total time: 658.1507840156555, base size: 10
+RstrLag. Cut iter: 2, scenario 428: UB = -0.0 < tol, base size: 6
+RstrLag. Cut iter: 3, scenario: 429, violation: 0.05370267438144222, total time: 658.4877700805664, base size: 10
+RstrLag. Cut iter: 2, scenario: 430, violation: 0.04350973828331582, total time: 658.8089020252228, base size: 12
+RstrLag. Cut iter: 2, scenario: 431, violation: 0.04789827399316133, total time: 659.0704271793365, base size: 10
+RstrLag. Cut iter: 2, scenario: 432, violation: 0.061199590541350685, total time: 659.3179430961609, base size: 9
+RstrLag. Cut iter: 2, scenario: 433, violation: 0.06722674962062063, total time: 659.5672640800476, base size: 9
+RstrLag. Cut iter: 3, scenario: 434, violation: 0.06217746387231488, total time: 660.0157270431519, base size: 15
+RstrLag. Cut iter: 2, scenario: 435, violation: 0.023209718148408946, total time: 660.2317731380463, base size: 13
+RstrLag. Cut iter: 2, scenario: 436, violation: 0.05828356305885657, total time: 660.4719090461731, base size: 10
+RstrLag. Cut iter: 2, scenario: 437, violation: 0.05113108805703369, total time: 660.7781102657318, base size: 10
+RstrLag. Cut iter: 1, scenario: 438, violation: 0.04138145391380795, total time: 660.9039380550385, base size: 14
+RstrLag. Cut iter: 1, scenario: 439, violation: 0.058856803879649394, total time: 661.2184700965881, base size: 13
+RstrLag. Cut iter: 2, scenario: 440, violation: 0.05376094371692265, total time: 661.4056522846222, base size: 11
+RstrLag. Cut iter: 1, scenario: 441, violation: 0.02701557808611265, total time: 661.6505279541016, base size: 13
+RstrLag. Cut iter: 2, scenario: 442, violation: 0.048480345896858276, total time: 661.9923450946808, base size: 11
+RstrLag. Cut iter: 4, scenario: 443, violation: 0.038514225253401486, total time: 662.3608832359314, base size: 13
+RstrLag. Cut iter: 3, scenario: 444, violation: 0.06315964282461581, total time: 662.8597302436829, base size: 14
+RstrLag. Cut iter: 3, scenario: 445, violation: 0.03435473581001364, total time: 663.2519071102142, base size: 15
+RstrLag. Cut iter: 3, scenario: 446, violation: 0.050163315124329685, total time: 663.5102381706238, base size: 11
+RstrLag. Cut iter: 2, scenario: 447, violation: 0.0355191785652746, total time: 663.6846311092377, base size: 11
+RstrLag. Cut iter: 2, scenario: 448, violation: 0.041533109146377756, total time: 663.9216959476471, base size: 13
+RstrLag. Cut iter: 3, scenario: 449, violation: 0.029723934701948694, total time: 664.2175788879395, base size: 13
+RstrLag. Cut iter: 3, scenario: 450, violation: 0.048805581404224065, total time: 664.5928151607513, base size: 10
+RstrLag. Cut iter: 2, scenario: 451, violation: 0.03635098594814776, total time: 664.9395282268524, base size: 13
+RstrLag. Cut iter: 5, scenario: 452, violation: 0.05314952453665187, total time: 665.3705539703369, base size: 11
+Same Solution!
+RstrLag. Cut iter: 2, scenario: 455, violation: -4.0946645967420665e-11, total time: 665.5833740234375, base size: 3
+Benders Iter 1, PrimalMaster LB: 0.1686958077105763, UB: 0.16249357338014075, Cuts Added: 30
+Benders Iter 2, PrimalMaster LB: 0.16870088711466533, UB: 0.16047987835007205, Cuts Added: 17
+Benders Iter 3, PrimalMaster LB: 0.16870088711466533, UB: 0.16040801640224958, Cuts Added: 0
+RstrLag. Iter 4, PrimalMaster LB: 0.16870088711466533, Total Time: 667.9873840808868, Ncuts: 4434
+Scen 0 predicted value <= tol
+Scen 1 predicted value <= tol
+Scen 2 predicted value <= tol
+Scen 3 predicted value <= tol
+Scen 4 predicted value <= tol
+Scen 5 predicted value <= tol
+Scen 6 predicted value <= tol
+Scen 7 predicted value <= tol
+Scen 8 predicted value <= tol
+Scen 9 predicted value <= tol
+Scen 10 predicted value <= tol
+Scen 11 predicted value <= tol
+Scen 12 predicted value <= tol
+Scen 13 predicted value <= tol
+Scen 14 predicted value <= tol
+Scen 15 predicted value <= tol
+Scen 16 predicted value <= tol
+Scen 17 predicted value <= tol
+Scen 18 predicted value <= tol
+Scen 19 predicted value <= tol
+Scen 20 predicted value <= tol
+Scen 21 predicted value <= tol
+Scen 22 predicted value <= tol
+Scen 23 predicted value <= tol
+Scen 24 predicted value <= tol
+Scen 25 predicted value <= tol
+Scen 26 predicted value <= tol
+Scen 27 predicted value <= tol
+Scen 28 predicted value <= tol
+Scen 29 predicted value <= tol
+Scen 30 predicted value <= tol
+Scen 31 predicted value <= tol
+Scen 32 predicted value <= tol
+Scen 33 predicted value <= tol
+Scen 34 predicted value <= tol
+Scen 35 predicted value <= tol
+Scen 36 predicted value <= tol
+Scen 37 predicted value <= tol
+Scen 44 predicted value <= tol
+Scen 58 predicted value <= tol
+Scen 59 predicted value <= tol
+Scen 61 predicted value <= tol
+Scen 68 predicted value <= tol
+Scen 71 predicted value <= tol
+Scen 73 predicted value <= tol
+Scen 74 predicted value <= tol
+Scen 75 predicted value <= tol
+Scen 76 predicted value <= tol
+Scen 77 predicted value <= tol
+Scen 78 predicted value <= tol
+Scen 79 predicted value <= tol
+Scen 80 predicted value <= tol
+Scen 81 predicted value <= tol
+Scen 82 predicted value <= tol
+Scen 83 predicted value <= tol
+Scen 84 predicted value <= tol
+Scen 85 predicted value <= tol
+Scen 86 predicted value <= tol
+Scen 87 predicted value <= tol
+Scen 88 predicted value <= tol
+Scen 89 predicted value <= tol
+Scen 90 predicted value <= tol
+Scen 91 predicted value <= tol
+Scen 92 predicted value <= tol
+Scen 93 predicted value <= tol
+Scen 94 predicted value <= tol
+Scen 95 predicted value <= tol
+Scen 96 predicted value <= tol
+Scen 97 predicted value <= tol
+Scen 98 predicted value <= tol
+Scen 99 predicted value <= tol
+Scen 100 predicted value <= tol
+Scen 101 predicted value <= tol
+Scen 102 predicted value <= tol
+Scen 103 predicted value <= tol
+Scen 104 predicted value <= tol
+Scen 105 predicted value <= tol
+Scen 106 predicted value <= tol
+Scen 107 predicted value <= tol
+Scen 108 predicted value <= tol
+Scen 109 predicted value <= tol
+Scen 110 predicted value <= tol
+Scen 111 predicted value <= tol
+Scen 112 predicted value <= tol
+Scen 113 predicted value <= tol
+Scen 114 predicted value <= tol
+Scen 117 predicted value <= tol
+Scen 126 predicted value <= tol
+Scen 131 predicted value <= tol
+Scen 139 predicted value <= tol
+Scen 149 predicted value <= tol
+Scen 150 predicted value <= tol
+Scen 187 predicted value <= tol
+Scen 188 predicted value <= tol
+Scen 225 predicted value <= tol
+Scen 226 predicted value <= tol
+Scen 227 predicted value <= tol
+Scen 228 predicted value <= tol
+Scen 230 predicted value <= tol
+Scen 231 predicted value <= tol
+Scen 234 predicted value <= tol
+Scen 235 predicted value <= tol
+Scen 236 predicted value <= tol
+Scen 237 predicted value <= tol
+Scen 238 predicted value <= tol
+Scen 239 predicted value <= tol
+Scen 240 predicted value <= tol
+Scen 241 predicted value <= tol
+Scen 243 predicted value <= tol
+Scen 244 predicted value <= tol
+Scen 245 predicted value <= tol
+Scen 247 predicted value <= tol
+Scen 248 predicted value <= tol
+Scen 249 predicted value <= tol
+Scen 250 predicted value <= tol
+Scen 251 predicted value <= tol
+Scen 253 predicted value <= tol
+Scen 254 predicted value <= tol
+Scen 255 predicted value <= tol
+Scen 256 predicted value <= tol
+Scen 257 predicted value <= tol
+Scen 258 predicted value <= tol
+Scen 259 predicted value <= tol
+Scen 260 predicted value <= tol
+Scen 261 predicted value <= tol
+Scen 262 predicted value <= tol
+Scen 263 predicted value <= tol
+Scen 264 predicted value <= tol
+Scen 265 predicted value <= tol
+Scen 266 predicted value <= tol
+Scen 267 predicted value <= tol
+Scen 268 predicted value <= tol
+Scen 269 predicted value <= tol
+Scen 270 predicted value <= tol
+Scen 271 predicted value <= tol
+Scen 272 predicted value <= tol
+Scen 273 predicted value <= tol
+Scen 274 predicted value <= tol
+Scen 275 predicted value <= tol
+Scen 276 predicted value <= tol
+Scen 277 predicted value <= tol
+Scen 278 predicted value <= tol
+Scen 279 predicted value <= tol
+Scen 280 predicted value <= tol
+Scen 281 predicted value <= tol
+Scen 282 predicted value <= tol
+Scen 283 predicted value <= tol
+Scen 284 predicted value <= tol
+Scen 285 predicted value <= tol
+Scen 286 predicted value <= tol
+Scen 287 predicted value <= tol
+Scen 288 predicted value <= tol
+Scen 289 predicted value <= tol
+Scen 290 predicted value <= tol
+Scen 291 predicted value <= tol
+Scen 292 predicted value <= tol
+Scen 293 predicted value <= tol
+Scen 294 predicted value <= tol
+Scen 295 predicted value <= tol
+Scen 296 predicted value <= tol
+Scen 297 predicted value <= tol
+Scen 298 predicted value <= tol
+Scen 299 predicted value <= tol
+Scen 300 predicted value <= tol
+Scen 301 predicted value <= tol
+Scen 302 predicted value <= tol
+Scen 303 predicted value <= tol
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Scen 339 predicted value <= tol
+Scen 340 predicted value <= tol
+Scen 341 predicted value <= tol
+Scen 345 predicted value <= tol
+Scen 359 predicted value <= tol
+Scen 378 predicted value <= tol
+Scen 380 predicted value <= tol
+Scen 403 predicted value <= tol
+Scen 415 predicted value <= tol
+Scen 416 predicted value <= tol
+Scen 417 predicted value <= tol
+Scen 453 predicted value <= tol
+Scen 454 predicted value <= tol
+RstrLag. Cut iter: 1, scenario: 38, violation: 0.01188192024183037, total time: 672.3381259441376, base size: 5
+RstrLag. Cut iter: 1, scenario: 39, violation: 0.007513241472723851, total time: 672.4387860298157, base size: 6
+RstrLag. Cut iter: 1, scenario: 40, violation: 0.006858342505196075, total time: 672.5314509868622, base size: 6
+RstrLag. Cut iter: 1, scenario: 41, violation: 0.0060721216814100115, total time: 672.6290512084961, base size: 6
+RstrLag. Cut iter: 1, scenario: 42, violation: 0.007661905423659106, total time: 672.7245290279388, base size: 6
+RstrLag. Cut iter: 1, scenario: 43, violation: 0.006627477418491693, total time: 672.8162820339203, base size: 6
+RstrLag. Cut iter: 1, scenario: 45, violation: 0.0055338206820922204, total time: 672.9007720947266, base size: 6
+RstrLag. Cut iter: 2, scenario: 46, violation: 0.0002467831115415325, total time: 673.0685291290283, base size: 7
+RstrLag. Cut iter: 4, scenario: 47, violation: 0.01311028869478948, total time: 673.4208960533142, base size: 7
+RstrLag. Cut iter: 1, scenario: 48, violation: 0.006520067191376947, total time: 673.5145509243011, base size: 5
+RstrLag. Cut iter: 4, scenario: 49, violation: 0.013136891120328198, total time: 673.8664989471436, base size: 7
+RstrLag. Cut iter: 1, scenario: 50, violation: 0.006164974841852788, total time: 673.9425220489502, base size: 6
+RstrLag. Cut iter: 1, scenario: 51, violation: 0.007698934819820414, total time: 674.0335240364075, base size: 6
+RstrLag. Cut iter: 1, scenario: 52, violation: 0.007753121055604482, total time: 674.1168351173401, base size: 6
+RstrLag. Cut iter: 1, scenario: 53, violation: 0.006303878618769275, total time: 674.1795020103455, base size: 7
+RstrLag. Cut iter: 1, scenario: 54, violation: 0.007973899463606155, total time: 674.2705399990082, base size: 6
+RstrLag. Cut iter: 1, scenario: 55, violation: 0.006406462126887955, total time: 674.352618932724, base size: 6
+RstrLag. Cut iter: 1, scenario: 56, violation: 0.007722713656603118, total time: 674.4436740875244, base size: 6
+RstrLag. Cut iter: 1, scenario: 57, violation: 0.008215974298393106, total time: 674.5281069278717, base size: 6
+RstrLag. Cut iter: 1, scenario: 60, violation: 0.00840645447620942, total time: 674.5971891880035, base size: 7
+RstrLag. Cut iter: 1, scenario: 62, violation: 0.006375029444477661, total time: 674.6904559135437, base size: 6
+RstrLag. Cut iter: 1, scenario: 63, violation: 0.007717268262821235, total time: 674.7801940441132, base size: 6
+RstrLag. Cut iter: 1, scenario: 64, violation: 0.008351521876787203, total time: 674.8698642253876, base size: 6
+RstrLag. Cut iter: 1, scenario: 65, violation: 0.003963662021562477, total time: 674.9616339206696, base size: 6
+RstrLag. Cut iter: 5, scenario: 66, violation: 0.012442214448212873, total time: 675.3830382823944, base size: 7
+RstrLag. Cut iter: 1, scenario: 67, violation: 0.007447584477729404, total time: 675.5058002471924, base size: 7
+RstrLag. Cut iter: 1, scenario: 69, violation: 0.00651199529124395, total time: 675.5979740619659, base size: 6
+RstrLag. Cut iter: 4, scenario: 70, violation: 0.011743777083554001, total time: 675.9333748817444, base size: 7
+RstrLag. Cut iter: 1, scenario: 72, violation: 0.0071754193283958085, total time: 676.0039222240448, base size: 7
+RstrLag. Cut iter: 14, scenario: 115, violation: 0.02529624646076928, total time: 680.1120960712433, base size: 15
+RstrLag. Cut iter: 3, scenario: 116, violation: 0.001149137231545744, total time: 680.4335610866547, base size: 10
+RstrLag. Cut iter: 9, scenario: 118, violation: 0.02158835131702143, total time: 683.7907891273499, base size: 15
+RstrLag. Cut iter: 2, scenario 119: UB = 1.1416653213081052e-11 < tol, base size: 6
+RstrLag. Cut iter: 9, scenario: 120, violation: 0.0025108941526833413, total time: 689.2899298667908, base size: 13
+RstrLag. Cut iter: 2, scenario: 121, violation: 0.008779806539038522, total time: 689.5623950958252, base size: 9
+RstrLag. Cut iter: 7, scenario: 122, violation: 0.0019635953427216387, total time: 690.555123090744, base size: 12
+RstrLag. Cut iter: 7, scenario 123: UB = -1.6653345369377348e-16 < tol, base size: 12
+RstrLag. Cut iter: 7, scenario 124: UB = -0.0 < tol, base size: 10
+RstrLag. Cut iter: 7, scenario 125: UB = -1.6653345369377348e-16 < tol, base size: 12
+RstrLag. Cut iter: 6, scenario: 127, violation: 0.004716570644554458, total time: 695.0922501087189, base size: 14
+RstrLag. Cut iter: 14, scenario: 128, violation: 0.04592424099752551, total time: 699.3587651252747, base size: 11
+RstrLag. Cut iter: 1, scenario: 129, violation: 0.0010660195639565753, total time: 700.2811050415039, base size: 12
+RstrLag. Cut iter: 14, scenario: 130, violation: 0.001703811334890164, total time: 704.4567091464996, base size: 13
+RstrLag. Cut iter: 8, scenario: 132, violation: 0.00153840051668569, total time: 705.6340730190277, base size: 10
+RstrLag. Cut iter: 16, scenario: 133, violation: 0.0041365751403444374, total time: 708.8842310905457, base size: 14
+RstrLag. Cut iter: 3, scenario 134: UB = 2.336358195667923e-10 < tol, base size: 10
+RstrLag. Cut iter: 3, scenario 135: UB = -2.9819896552041314e-15 < tol, base size: 11
+RstrLag. Cut iter: 3, scenario: 136, violation: 0.001181529440718568, total time: 711.6988220214844, base size: 12
+RstrLag. Cut iter: 3, scenario 137: UB = -0.0 < tol, base size: 9
+RstrLag. Cut iter: 4, scenario 138: UB = -0.0 < tol, base size: 13
+RstrLag. Cut iter: 3, scenario 140: UB = 2.3040279927000196e-10 < tol, base size: 12
+RstrLag. Cut iter: 4, scenario: 141, violation: 0.0010443717173736198, total time: 713.2358510494232, base size: 10
+RstrLag. Cut iter: 7, scenario: 142, violation: 0.0011024626674576953, total time: 716.5257902145386, base size: 12
+RstrLag. Cut iter: 5, scenario: 143, violation: 2.223906152283405e-05, total time: 717.2663669586182, base size: 11
+RstrLag. Cut iter: 6, scenario: 144, violation: 0.0012295737631198842, total time: 718.5391819477081, base size: 10
+RstrLag. Cut iter: 4, scenario 145: UB = -0.0 < tol, base size: 11
+RstrLag. Cut iter: 4, scenario: 146, violation: 0.0010405766347773078, total time: 720.1704649925232, base size: 10
+RstrLag. Cut iter: 2, scenario: 147, violation: 0.008852531980449444, total time: 721.3281910419464, base size: 10
+Same Solution!
+RstrLag. Cut iter: 5, scenario: 148, violation: -8.287786274815745e-07, total time: 722.3767910003662, base size: 12
+RstrLag. Cut iter: 5, scenario: 151, violation: 0.002331799646520635, total time: 724.0298640727997, base size: 8
+RstrLag. Cut iter: 1, scenario: 152, violation: 0.021152335576272406, total time: 724.1697809696198, base size: 6
+RstrLag. Cut iter: 1, scenario: 153, violation: 0.024378239323789925, total time: 724.2626800537109, base size: 7
+RstrLag. Cut iter: 1, scenario: 154, violation: 0.0222532863158203, total time: 724.3616769313812, base size: 6
+RstrLag. Cut iter: 1, scenario: 155, violation: 0.01970223304224278, total time: 724.4519889354706, base size: 7
+RstrLag. Cut iter: 1, scenario: 156, violation: 0.02486060975426881, total time: 724.5637092590332, base size: 7
+RstrLag. Cut iter: 1, scenario: 157, violation: 0.021504197615322778, total time: 724.6533250808716, base size: 6
+RstrLag. Cut iter: 1, scenario: 158, violation: 0.02708432674969495, total time: 724.8304100036621, base size: 7
+RstrLag. Cut iter: 1, scenario: 159, violation: 0.024672837356751052, total time: 724.9260580539703, base size: 7
+RstrLag. Cut iter: 1, scenario: 160, violation: 0.026460845547917333, total time: 725.041118144989, base size: 7
+RstrLag. Cut iter: 1, scenario: 161, violation: 0.02582322343783362, total time: 725.1597940921783, base size: 8
+RstrLag. Cut iter: 1, scenario: 162, violation: 0.023182450300828043, total time: 725.2724840641022, base size: 6
+RstrLag. Cut iter: 1, scenario: 163, violation: 0.027988384037386876, total time: 725.369255065918, base size: 8
+RstrLag. Cut iter: 1, scenario: 164, violation: 0.020627734825807386, total time: 725.4578559398651, base size: 6
+RstrLag. Cut iter: 1, scenario: 165, violation: 0.024980758943220237, total time: 725.5489649772644, base size: 7
+RstrLag. Cut iter: 1, scenario: 166, violation: 0.025336411525492816, total time: 725.6575469970703, base size: 6
+RstrLag. Cut iter: 1, scenario: 167, violation: 0.026399615151320145, total time: 725.7535300254822, base size: 7
+RstrLag. Cut iter: 1, scenario: 168, violation: 0.025800515103752777, total time: 725.8425409793854, base size: 7
+RstrLag. Cut iter: 1, scenario: 169, violation: 0.02078706879140126, total time: 725.9363679885864, base size: 7
+RstrLag. Cut iter: 1, scenario: 170, violation: 0.024987772827029523, total time: 726.026859998703, base size: 7
+RstrLag. Cut iter: 1, scenario: 171, violation: 0.026658398844764668, total time: 726.1252031326294, base size: 7
+RstrLag. Cut iter: 1, scenario: 172, violation: 0.025305936442161687, total time: 726.2212991714478, base size: 7
+RstrLag. Cut iter: 1, scenario: 173, violation: 0.02371096541558087, total time: 726.3180429935455, base size: 7
+RstrLag. Cut iter: 1, scenario: 174, violation: 0.026264947321889952, total time: 726.4147062301636, base size: 8
+RstrLag. Cut iter: 1, scenario: 175, violation: 0.017735351612349588, total time: 726.5030150413513, base size: 6
+RstrLag. Cut iter: 1, scenario: 176, violation: 0.020685079246365343, total time: 726.6031420230865, base size: 6
+RstrLag. Cut iter: 1, scenario: 177, violation: 0.0250402455255685, total time: 726.6998360157013, base size: 7
+RstrLag. Cut iter: 1, scenario: 178, violation: 0.027022357810092133, total time: 726.7935121059418, base size: 7
+RstrLag. Cut iter: 1, scenario: 179, violation: 0.012860907100826846, total time: 726.876403093338, base size: 6
+RstrLag. Cut iter: 1, scenario: 180, violation: 0.024507323312060916, total time: 726.9757401943207, base size: 8
+RstrLag. Cut iter: 1, scenario: 181, violation: 0.022119279582135894, total time: 727.0711369514465, base size: 5
+RstrLag. Cut iter: 1, scenario: 182, violation: 0.023287290016147582, total time: 727.1662702560425, base size: 5
+RstrLag. Cut iter: 1, scenario: 183, violation: 0.021129492380051008, total time: 727.2583541870117, base size: 7
+RstrLag. Cut iter: 1, scenario: 184, violation: 0.025020329333240304, total time: 727.4212131500244, base size: 8
+RstrLag. Cut iter: 1, scenario: 185, violation: 0.022471519725015647, total time: 727.5062551498413, base size: 6
+RstrLag. Cut iter: 1, scenario: 186, violation: 0.026203148010721607, total time: 727.6004881858826, base size: 7
+RstrLag. Cut iter: 4, scenario: 189, violation: 0.01417118695227021, total time: 727.8545651435852, base size: 6
+RstrLag. Cut iter: 3, scenario 190: UB = -2.283305836070504e-11 < tol, base size: 7
+RstrLag. Cut iter: 4, scenario: 191, violation: 0.00945920194144912, total time: 728.2662470340729, base size: 12
+RstrLag. Cut iter: 5, scenario: 192, violation: 0.008634682078894722, total time: 728.6641099452972, base size: 12
+RstrLag. Cut iter: 4, scenario: 193, violation: 0.011812474438786231, total time: 728.9198760986328, base size: 11
+RstrLag. Cut iter: 6, scenario: 194, violation: 0.009646371175213284, total time: 729.370218038559, base size: 12
+RstrLag. Cut iter: 2, scenario: 195, violation: 0.010150866553152272, total time: 729.5331029891968, base size: 11
+RstrLag. Cut iter: 7, scenario: 196, violation: 0.012784917225745401, total time: 729.9417939186096, base size: 11
+RstrLag. Cut iter: 1, scenario: 197, violation: 0.01987314403821171, total time: 730.0226821899414, base size: 12
+RstrLag. Cut iter: 1, scenario: 198, violation: 0.01891596812376236, total time: 730.1383662223816, base size: 12
+RstrLag. Cut iter: 2, scenario: 199, violation: 0.023464038512817104, total time: 730.2483780384064, base size: 11
+RstrLag. Cut iter: 2, scenario: 200, violation: 0.00525755415765354, total time: 730.3721399307251, base size: 11
+RstrLag. Cut iter: 3, scenario: 201, violation: 0.019582167929689313, total time: 730.5256860256195, base size: 11
+RstrLag. Cut iter: 4, scenario: 202, violation: 0.0006880651732252134, total time: 730.8103730678558, base size: 9
+RstrLag. Cut iter: 4, scenario: 203, violation: 0.01497721480837102, total time: 731.0720500946045, base size: 11
+RstrLag. Cut iter: 2, scenario: 204, violation: 0.011401872491426124, total time: 731.2064099311829, base size: 12
+RstrLag. Cut iter: 3, scenario: 205, violation: 0.008279863428610808, total time: 731.4064371585846, base size: 12
+RstrLag. Cut iter: 1, scenario: 206, violation: 0.017492074938186206, total time: 731.5135960578918, base size: 11
+RstrLag. Cut iter: 4, scenario: 207, violation: 0.012462887617774228, total time: 731.7696418762207, base size: 11
+RstrLag. Cut iter: 1, scenario: 208, violation: 0.012061345604426146, total time: 731.8565249443054, base size: 12
+RstrLag. Cut iter: 4, scenario: 209, violation: 0.003205612175936108, total time: 732.1098699569702, base size: 11
+RstrLag. Cut iter: 2, scenario: 210, violation: 0.015164463354623339, total time: 732.2747881412506, base size: 11
+RstrLag. Cut iter: 4, scenario: 211, violation: 0.00916873250355164, total time: 732.5744581222534, base size: 11
+RstrLag. Cut iter: 1, scenario: 212, violation: 0.02386540692651252, total time: 732.6549282073975, base size: 11
+RstrLag. Cut iter: 2, scenario: 213, violation: 0.004900327336334465, total time: 732.7897901535034, base size: 11
+RstrLag. Cut iter: 3, scenario: 214, violation: 0.007666099048561572, total time: 733.0237300395966, base size: 11
+RstrLag. Cut iter: 3, scenario: 215, violation: 0.01181239626773082, total time: 733.2231020927429, base size: 11
+RstrLag. Cut iter: 4, scenario: 216, violation: 0.011599569159314649, total time: 733.5053460597992, base size: 10
+RstrLag. Cut iter: 2, scenario: 217, violation: 0.007812211755571231, total time: 733.678966999054, base size: 11
+RstrLag. Cut iter: 1, scenario: 218, violation: 0.013776797809719145, total time: 733.7399981021881, base size: 11
+RstrLag. Cut iter: 3, scenario: 219, violation: 0.0016851191431737442, total time: 733.9457261562347, base size: 9
+RstrLag. Cut iter: 3, scenario: 220, violation: 0.00854432258680119, total time: 734.1688759326935, base size: 11
+RstrLag. Cut iter: 4, scenario: 221, violation: 0.012668187819559473, total time: 734.4211850166321, base size: 11
+RstrLag. Cut iter: 1, scenario: 222, violation: 0.013003444288469342, total time: 734.4833900928497, base size: 11
+RstrLag. Cut iter: 3, scenario: 223, violation: 0.007496774430203696, total time: 734.6778919696808, base size: 11
+RstrLag. Cut iter: 5, scenario: 224, violation: 0.0016898829231348582, total time: 734.9616711139679, base size: 9
+RstrLag. Cut iter: 3, scenario 229: UB = -0.0 < tol, base size: 9
+RstrLag. Cut iter: 2, scenario 232: UB = -0.0 < tol, base size: 9
+RstrLag. Cut iter: 3, scenario 233: UB = -0.0 < tol, base size: 9
+RstrLag. Cut iter: 3, scenario 242: UB = -0.0 < tol, base size: 8
+RstrLag. Cut iter: 3, scenario 246: UB = -0.0 < tol, base size: 9
+RstrLag. Cut iter: 2, scenario 252: UB = -0.0 < tol, base size: 7
+RstrLag. Cut iter: 12, scenario: 304, violation: 0.012658157498956513, total time: 740.9374859333038, base size: 14
+RstrLag. Cut iter: 9, scenario: 305, violation: 0.06784692814793744, total time: 742.8316562175751, base size: 16
+RstrLag. Cut iter: 11, scenario: 306, violation: 0.03228714739291504, total time: 746.5056021213531, base size: 14
+RstrLag. Cut iter: 2, scenario: 307, violation: 0.006898994059799916, total time: 747.0493919849396, base size: 5
+RstrLag. Cut iter: 3, scenario: 308, violation: 0.06826482099561666, total time: 747.5869369506836, base size: 16
+RstrLag. Cut iter: 5, scenario: 309, violation: 0.02098213724654961, total time: 749.6775550842285, base size: 15
+RstrLag. Cut iter: 4, scenario: 310, violation: 0.012823817155956957, total time: 751.1184899806976, base size: 15
+RstrLag. Cut iter: 5, scenario: 311, violation: 0.032104997841352255, total time: 752.2910051345825, base size: 10
+RstrLag. Cut iter: 1, scenario: 312, violation: 0.04371225282420601, total time: 752.7429020404816, base size: 15
+RstrLag. Cut iter: 9, scenario: 313, violation: 0.02884686109398491, total time: 754.218043088913, base size: 14
+RstrLag. Cut iter: 5, scenario: 314, violation: 0.0088395229190006, total time: 755.310574054718, base size: 10
+RstrLag. Cut iter: 1, scenario: 315, violation: 0.0008430782803693235, total time: 755.7034220695496, base size: 10
+RstrLag. Cut iter: 6, scenario: 316, violation: 0.021576598208777685, total time: 756.6187791824341, base size: 15
+RstrLag. Cut iter: 8, scenario: 317, violation: 0.012841379723047818, total time: 759.5401132106781, base size: 13
+RstrLag. Cut iter: 7, scenario: 318, violation: 0.04125027680425535, total time: 760.8969151973724, base size: 12
+RstrLag. Cut iter: 3, scenario: 319, violation: 0.03168625492644169, total time: 761.884250164032, base size: 13
+RstrLag. Cut iter: 5, scenario: 320, violation: 0.05430630114721906, total time: 763.5889120101929, base size: 17
+RstrLag. Cut iter: 2, scenario: 321, violation: 0.007278863381978624, total time: 764.2177121639252, base size: 5
+RstrLag. Cut iter: 9, scenario: 322, violation: 0.03945917603990611, total time: 765.6259610652924, base size: 14
+RstrLag. Cut iter: 13, scenario: 323, violation: 0.015318806597428656, total time: 771.0343661308289, base size: 14
+RstrLag. Cut iter: 1, scenario: 324, violation: 0.041746195294220974, total time: 771.8704490661621, base size: 15
+RstrLag. Cut iter: 3, scenario: 325, violation: 0.011156289225748827, total time: 773.2101349830627, base size: 11
+RstrLag. Cut iter: 6, scenario: 326, violation: 0.031110066757498077, total time: 774.2353980541229, base size: 14
+RstrLag. Cut iter: 3, scenario: 327, violation: 0.004891718618546295, total time: 775.2652940750122, base size: 12
+RstrLag. Cut iter: 3, scenario: 328, violation: 0.02772034495237258, total time: 775.8141491413116, base size: 15
+RstrLag. Cut iter: 7, scenario: 329, violation: 0.018323979426548207, total time: 777.6437082290649, base size: 15
+RstrLag. Cut iter: 1, scenario: 330, violation: 0.04070647316649377, total time: 778.1151878833771, base size: 16
+RstrLag. Cut iter: 3, scenario: 331, violation: 0.02349227114732704, total time: 778.7859189510345, base size: 13
+RstrLag. Cut iter: 8, scenario: 332, violation: 0.028539729861091104, total time: 780.9205911159515, base size: 14
+RstrLag. Cut iter: 1, scenario: 333, violation: 0.037485573332623916, total time: 781.3572731018066, base size: 15
+RstrLag. Cut iter: 5, scenario: 334, violation: 0.028693114613967535, total time: 782.1456491947174, base size: 15
+RstrLag. Cut iter: 7, scenario: 335, violation: 0.01149380475821328, total time: 783.007159948349, base size: 9
+RstrLag. Cut iter: 3, scenario: 336, violation: 0.025840095061703455, total time: 784.1689200401306, base size: 11
+RstrLag. Cut iter: 1, scenario: 337, violation: 0.03707037092210953, total time: 784.9502189159393, base size: 15
+RstrLag. Cut iter: 1, scenario: 338, violation: 0.03325238408539861, total time: 785.3185141086578, base size: 14
+RstrLag. Cut iter: 4, scenario: 342, violation: 0.03403750513706286, total time: 785.7292070388794, base size: 13
+RstrLag. Cut iter: 3, scenario: 343, violation: 0.04998029497500089, total time: 786.0064182281494, base size: 14
+RstrLag. Cut iter: 5, scenario: 344, violation: 0.0691602854754646, total time: 786.503604888916, base size: 14
+RstrLag. Cut iter: 5, scenario: 346, violation: 0.08475387375777306, total time: 786.9389290809631, base size: 15
+RstrLag. Cut iter: 4, scenario: 347, violation: 0.04308910441442598, total time: 787.2579979896545, base size: 11
+RstrLag. Cut iter: 6, scenario: 348, violation: 0.030481700243251354, total time: 787.8020660877228, base size: 11
+RstrLag. Cut iter: 7, scenario: 349, violation: 0.08877832332886287, total time: 788.5506439208984, base size: 16
+RstrLag. Cut iter: 4, scenario: 350, violation: 0.02059676141444081, total time: 788.8767521381378, base size: 11
+RstrLag. Cut iter: 1, scenario: 351, violation: 0.07046408239678222, total time: 789.1341969966888, base size: 13
+RstrLag. Cut iter: 5, scenario: 352, violation: 0.019787147913212698, total time: 789.5746490955353, base size: 10
+RstrLag. Cut iter: 2, scenario: 353, violation: 0.082683390613267, total time: 789.7845840454102, base size: 12
+RstrLag. Cut iter: 5, scenario: 354, violation: 0.03440572577465493, total time: 790.2245240211487, base size: 13
+RstrLag. Cut iter: 4, scenario: 355, violation: 0.054499907980537644, total time: 790.6958620548248, base size: 13
+RstrLag. Cut iter: 3, scenario: 356, violation: 0.05970784929910886, total time: 790.9912848472595, base size: 11
+RstrLag. Cut iter: 3, scenario: 357, violation: 0.025517391595128648, total time: 791.228707075119, base size: 10
+RstrLag. Cut iter: 4, scenario: 358, violation: 0.06445601645927644, total time: 791.5309760570526, base size: 13
+RstrLag. Cut iter: 4, scenario: 360, violation: 0.024859480493811616, total time: 791.9537110328674, base size: 11
+RstrLag. Cut iter: 2, scenario: 361, violation: 0.03217211113149506, total time: 792.186774969101, base size: 13
+RstrLag. Cut iter: 5, scenario: 362, violation: 0.030372138257255432, total time: 792.6437759399414, base size: 11
+RstrLag. Cut iter: 9, scenario: 363, violation: 0.009261821501106403, total time: 793.5925459861755, base size: 11
+RstrLag. Cut iter: 2, scenario: 364, violation: 0.08404424832500186, total time: 793.802707195282, base size: 14
+RstrLag. Cut iter: 3, scenario: 365, violation: 0.016531571128096115, total time: 794.0673351287842, base size: 6
+RstrLag. Cut iter: 6, scenario: 366, violation: 0.018815292890929144, total time: 794.8543450832367, base size: 11
+RstrLag. Cut iter: 5, scenario: 367, violation: 0.027214963450567134, total time: 795.4039490222931, base size: 9
+RstrLag. Cut iter: 4, scenario: 368, violation: 0.06077043675651649, total time: 795.746878862381, base size: 11
+RstrLag. Cut iter: 3, scenario: 369, violation: 0.010150011785098187, total time: 796.2366390228271, base size: 11
+RstrLag. Cut iter: 5, scenario: 370, violation: 0.05763629068627344, total time: 796.6815650463104, base size: 16
+RstrLag. Cut iter: 4, scenario: 371, violation: 0.051622317101418486, total time: 797.1676740646362, base size: 12
+RstrLag. Cut iter: 6, scenario: 372, violation: 0.026947392677211957, total time: 797.8581779003143, base size: 11
+RstrLag. Cut iter: 4, scenario: 373, violation: 0.03846875330180148, total time: 798.197713136673, base size: 12
+RstrLag. Cut iter: 4, scenario: 374, violation: 0.05523173312751147, total time: 798.6144309043884, base size: 13
+RstrLag. Cut iter: 4, scenario: 375, violation: 0.02139275065870397, total time: 798.9770910739899, base size: 11
+RstrLag. Cut iter: 6, scenario: 376, violation: 0.027414103007048135, total time: 799.5008502006531, base size: 12
+RstrLag. Cut iter: 2, scenario: 377, violation: 0.010447155299713337, total time: 799.8633511066437, base size: 6
+RstrLag. Cut iter: 5, scenario: 379, violation: 0.04925303222551195, total time: 800.3180038928986, base size: 14
+RstrLag. Cut iter: 1, scenario: 381, violation: 0.03910077296710612, total time: 800.5276789665222, base size: 14
+RstrLag. Cut iter: 1, scenario: 382, violation: 0.036348763215907146, total time: 800.7524111270905, base size: 12
+RstrLag. Cut iter: 3, scenario: 383, violation: 0.007751646462767459, total time: 801.0368082523346, base size: 10
+RstrLag. Cut iter: 1, scenario: 384, violation: 0.03521540435176141, total time: 801.2426400184631, base size: 14
+RstrLag. Cut iter: 1, scenario: 385, violation: 0.02766167930597174, total time: 801.4446361064911, base size: 11
+RstrLag. Cut iter: 1, scenario: 386, violation: 0.03818384046363823, total time: 801.5526969432831, base size: 13
+RstrLag. Cut iter: 1, scenario: 387, violation: 0.0070497270518184475, total time: 801.6635971069336, base size: 9
+RstrLag. Cut iter: 1, scenario: 388, violation: 0.037295363154540746, total time: 801.7528879642487, base size: 13
+RstrLag. Cut iter: 1, scenario: 389, violation: 0.02639935277281066, total time: 801.8486199378967, base size: 12
+RstrLag. Cut iter: 2, scenario: 390, violation: 0.0011388642809971694, total time: 802.0001111030579, base size: 10
+RstrLag. Cut iter: 1, scenario: 391, violation: 0.03566158856152179, total time: 802.0979759693146, base size: 12
+RstrLag. Cut iter: 1, scenario: 392, violation: 0.009136905632536167, total time: 802.3259630203247, base size: 13
+RstrLag. Cut iter: 1, scenario: 393, violation: 0.03545653822990979, total time: 802.4366011619568, base size: 12
+RstrLag. Cut iter: 1, scenario: 394, violation: 0.03715517118921309, total time: 802.5643398761749, base size: 11
+RstrLag. Cut iter: 2, scenario: 395, violation: 0.00646369364584536, total time: 802.7243690490723, base size: 9
+RstrLag. Cut iter: 2, scenario: 396, violation: 0.03180678481285795, total time: 802.8875980377197, base size: 14
+RstrLag. Cut iter: 4, scenario: 397, violation: 0.008178464149820909, total time: 803.2386479377747, base size: 10
+RstrLag. Cut iter: 6, scenario 398: UB = 1.1084883011491797e-15 < tol, base size: 11
+RstrLag. Cut iter: 1, scenario: 399, violation: 0.03954354679985497, total time: 803.6845550537109, base size: 12
+RstrLag. Cut iter: 1, scenario: 400, violation: 0.030665112589918067, total time: 803.785129070282, base size: 14
+RstrLag. Cut iter: 1, scenario: 401, violation: 0.03333391409387097, total time: 803.9625902175903, base size: 13
+RstrLag. Cut iter: 1, scenario: 402, violation: 0.03965138743425514, total time: 804.0581521987915, base size: 12
+RstrLag. Cut iter: 1, scenario: 404, violation: 0.027957983047237383, total time: 804.2831962108612, base size: 14
+RstrLag. Cut iter: 1, scenario: 405, violation: 0.028438706775484084, total time: 804.4046561717987, base size: 12
+RstrLag. Cut iter: 1, scenario: 406, violation: 0.03809647583665663, total time: 804.4985320568085, base size: 13
+RstrLag. Cut iter: 1, scenario: 407, violation: 0.014606388964261485, total time: 804.7046570777893, base size: 12
+RstrLag. Cut iter: 2, scenario: 408, violation: 0.026665576183456965, total time: 804.97634100914, base size: 12
+RstrLag. Cut iter: 2, scenario: 409, violation: 0.021694940370721214, total time: 805.1226868629456, base size: 11
+RstrLag. Cut iter: 1, scenario: 410, violation: 0.016917982206931227, total time: 805.2266240119934, base size: 9
+RstrLag. Cut iter: 3, scenario: 411, violation: 0.008621108473102917, total time: 805.5108120441437, base size: 11
+RstrLag. Cut iter: 2, scenario: 412, violation: 0.030717488254287828, total time: 805.7397041320801, base size: 12
+RstrLag. Cut iter: 1, scenario: 413, violation: 0.025521353598823366, total time: 805.8563771247864, base size: 12
+RstrLag. Cut iter: 2, scenario: 414, violation: 0.021964235966189766, total time: 806.0135819911957, base size: 11
+RstrLag. Cut iter: 4, scenario: 418, violation: 0.049271122049369835, total time: 806.4599411487579, base size: 11
+RstrLag. Cut iter: 1, scenario: 419, violation: 0.04658087721460988, total time: 806.6361000537872, base size: 11
+RstrLag. Cut iter: 1, scenario: 420, violation: 0.022685538326578894, total time: 806.7574880123138, base size: 11
+RstrLag. Cut iter: 1, scenario: 421, violation: 0.04662302550482837, total time: 806.8461470603943, base size: 15
+RstrLag. Cut iter: 5, scenario: 422, violation: 0.05211305518973835, total time: 807.3381490707397, base size: 13
+RstrLag. Cut iter: 1, scenario: 423, violation: 0.022917656940792053, total time: 807.4634921550751, base size: 12
+RstrLag. Cut iter: 1, scenario: 424, violation: 0.0628726282990376, total time: 807.5713589191437, base size: 16
+RstrLag. Cut iter: 4, scenario: 425, violation: 0.08164884740852262, total time: 808.0097930431366, base size: 15
+RstrLag. Cut iter: 1, scenario: 426, violation: 0.03933308112756798, total time: 808.1398470401764, base size: 9
+RstrLag. Cut iter: 1, scenario: 427, violation: 0.04055556684956018, total time: 808.2636301517487, base size: 10
+RstrLag. Cut iter: 2, scenario: 428, violation: 0.07627940623002305, total time: 808.493467092514, base size: 7
+RstrLag. Cut iter: 2, scenario: 429, violation: 0.09347575997007303, total time: 808.7490651607513, base size: 11
+RstrLag. Cut iter: 1, scenario: 430, violation: 0.06277014301471791, total time: 808.9202680587769, base size: 13
+RstrLag. Cut iter: 2, scenario: 431, violation: 0.08803760513531793, total time: 809.1575679779053, base size: 11
+RstrLag. Cut iter: 3, scenario: 432, violation: 0.04839526671504261, total time: 809.5479762554169, base size: 10
+RstrLag. Cut iter: 1, scenario: 433, violation: 0.03924206437783864, total time: 809.6930630207062, base size: 9
+RstrLag. Cut iter: 2, scenario: 434, violation: 0.058970725086400104, total time: 809.9135122299194, base size: 17
+RstrLag. Cut iter: 1, scenario: 435, violation: 0.05909205747398709, total time: 810.023665189743, base size: 15
+RstrLag. Cut iter: 2, scenario: 436, violation: 0.055114490747988854, total time: 810.1863951683044, base size: 12
+RstrLag. Cut iter: 2, scenario: 437, violation: 0.09396606751397071, total time: 810.5141379833221, base size: 11
+RstrLag. Cut iter: 1, scenario: 438, violation: 0.057123388241281846, total time: 810.657968044281, base size: 16
+RstrLag. Cut iter: 1, scenario: 439, violation: 0.08435262510321878, total time: 810.8236529827118, base size: 14
+RstrLag. Cut iter: 1, scenario: 440, violation: 0.07713807456106203, total time: 810.9237868785858, base size: 12
+RstrLag. Cut iter: 1, scenario: 441, violation: 0.03901181675271967, total time: 811.0679242610931, base size: 14
+RstrLag. Cut iter: 6, scenario: 442, violation: 0.07433137147165202, total time: 811.7678949832916, base size: 13
+RstrLag. Cut iter: 3, scenario: 443, violation: 0.06175675357134513, total time: 812.0185830593109, base size: 15
+RstrLag. Cut iter: 8, scenario: 444, violation: 0.08884031779746275, total time: 812.7956252098083, base size: 16
+RstrLag. Cut iter: 1, scenario: 445, violation: 0.03849123244765034, total time: 812.9340851306915, base size: 16
+RstrLag. Cut iter: 1, scenario: 446, violation: 0.07201194942992122, total time: 813.035322189331, base size: 12
+RstrLag. Cut iter: 1, scenario: 447, violation: 0.06918004233733659, total time: 813.1257331371307, base size: 12
+RstrLag. Cut iter: 1, scenario: 448, violation: 0.08331241490372417, total time: 813.2447929382324, base size: 14
+RstrLag. Cut iter: 5, scenario: 449, violation: 0.018438008345012528, total time: 813.7727839946747, base size: 13
+RstrLag. Cut iter: 1, scenario: 450, violation: 0.036328379005696895, total time: 813.9003891944885, base size: 10
+RstrLag. Cut iter: 3, scenario: 451, violation: 0.018646550271052005, total time: 814.3860058784485, base size: 13
+RstrLag. Cut iter: 1, scenario: 452, violation: 0.07139432181213144, total time: 814.4813780784607, base size: 12
+Same Solution!
+RstrLag. Cut iter: 2, scenario: 455, violation: -1.8298561939165326e-11, total time: 814.7051939964294, base size: 3
+Benders Iter 1, PrimalMaster LB: 0.17311873212429318, UB: 0.1642677101676267, Cuts Added: 12
+Benders Iter 2, PrimalMaster LB: 0.17312012526110201, UB: 0.1642677101676267, Cuts Added: 7
+Benders Iter 3, PrimalMaster LB: 0.17312012526110201, UB: 0.16375229840680064, Cuts Added: 0
+RstrLag. Iter 5, PrimalMaster LB: 0.17312012526110201, Total Time: 817.074826002121, Ncuts: 4709
+Scen 0 predicted value <= tol
+Scen 1 predicted value <= tol
+Scen 2 predicted value <= tol
+Scen 3 predicted value <= tol
+Scen 4 predicted value <= tol
+Scen 5 predicted value <= tol
+Scen 6 predicted value <= tol
+Scen 7 predicted value <= tol
+Scen 8 predicted value <= tol
+Scen 9 predicted value <= tol
+Scen 10 predicted value <= tol
+Scen 11 predicted value <= tol
+Scen 12 predicted value <= tol
+Scen 13 predicted value <= tol
+Scen 14 predicted value <= tol
+Scen 15 predicted value <= tol
+Scen 16 predicted value <= tol
+Scen 17 predicted value <= tol
+Scen 18 predicted value <= tol
+Scen 19 predicted value <= tol
+Scen 20 predicted value <= tol
+Scen 21 predicted value <= tol
+Scen 22 predicted value <= tol
+Scen 23 predicted value <= tol
+Scen 24 predicted value <= tol
+Scen 25 predicted value <= tol
+Scen 26 predicted value <= tol
+Scen 27 predicted value <= tol
+Scen 28 predicted value <= tol
+Scen 29 predicted value <= tol
+Scen 30 predicted value <= tol
+Scen 31 predicted value <= tol
+Scen 32 predicted value <= tol
+Scen 33 predicted value <= tol
+Scen 34 predicted value <= tol
+Scen 35 predicted value <= tol
+Scen 36 predicted value <= tol
+Scen 37 predicted value <= tol
+Scen 38 predicted value <= tol
+Scen 39 predicted value <= tol
+Scen 40 predicted value <= tol
+Scen 41 predicted value <= tol
+Scen 42 predicted value <= tol
+Scen 43 predicted value <= tol
+Scen 44 predicted value <= tol
+Scen 45 predicted value <= tol
+Scen 46 predicted value <= tol
+Scen 47 predicted value <= tol
+Scen 48 predicted value <= tol
+Scen 49 predicted value <= tol
+Scen 50 predicted value <= tol
+Scen 51 predicted value <= tol
+Scen 52 predicted value <= tol
+Scen 53 predicted value <= tol
+Scen 54 predicted value <= tol
+Scen 55 predicted value <= tol
+Scen 56 predicted value <= tol
+Scen 57 predicted value <= tol
+Scen 58 predicted value <= tol
+Scen 59 predicted value <= tol
+Scen 61 predicted value <= tol
+Scen 62 predicted value <= tol
+Scen 63 predicted value <= tol
+Scen 64 predicted value <= tol
+Scen 65 predicted value <= tol
+Scen 66 predicted value <= tol
+Scen 67 predicted value <= tol
+Scen 68 predicted value <= tol
+Scen 69 predicted value <= tol
+Scen 70 predicted value <= tol
+Scen 71 predicted value <= tol
+Scen 73 predicted value <= tol
+Scen 74 predicted value <= tol
+Scen 75 predicted value <= tol
+Scen 76 predicted value <= tol
+Scen 77 predicted value <= tol
+Scen 78 predicted value <= tol
+Scen 79 predicted value <= tol
+Scen 80 predicted value <= tol
+Scen 81 predicted value <= tol
+Scen 82 predicted value <= tol
+Scen 83 predicted value <= tol
+Scen 84 predicted value <= tol
+Scen 85 predicted value <= tol
+Scen 86 predicted value <= tol
+Scen 87 predicted value <= tol
+Scen 88 predicted value <= tol
+Scen 89 predicted value <= tol
+Scen 90 predicted value <= tol
+Scen 91 predicted value <= tol
+Scen 92 predicted value <= tol
+Scen 93 predicted value <= tol
+Scen 94 predicted value <= tol
+Scen 95 predicted value <= tol
+Scen 96 predicted value <= tol
+Scen 97 predicted value <= tol
+Scen 98 predicted value <= tol
+Scen 99 predicted value <= tol
+Scen 100 predicted value <= tol
+Scen 101 predicted value <= tol
+Scen 102 predicted value <= tol
+Scen 103 predicted value <= tol
+Scen 104 predicted value <= tol
+Scen 105 predicted value <= tol
+Scen 106 predicted value <= tol
+Scen 107 predicted value <= tol
+Scen 108 predicted value <= tol
+Scen 109 predicted value <= tol
+Scen 110 predicted value <= tol
+Scen 111 predicted value <= tol
+Scen 112 predicted value <= tol
+Scen 113 predicted value <= tol
+Scen 114 predicted value <= tol
+Scen 116 predicted value <= tol
+Scen 119 predicted value <= tol
+Scen 126 predicted value <= tol
+Scen 129 predicted value <= tol
+Scen 134 predicted value <= tol
+Scen 137 predicted value <= tol
+Scen 139 predicted value <= tol
+Scen 141 predicted value <= tol
+Scen 144 predicted value <= tol
+Scen 145 predicted value <= tol
+Scen 147 predicted value <= tol
+Scen 149 predicted value <= tol
+Scen 150 predicted value <= tol
+Scen 152 predicted value <= tol
+Scen 153 predicted value <= tol
+Scen 154 predicted value <= tol
+Scen 155 predicted value <= tol
+Scen 156 predicted value <= tol
+Scen 157 predicted value <= tol
+Scen 158 predicted value <= tol
+Scen 159 predicted value <= tol
+Scen 160 predicted value <= tol
+Scen 161 predicted value <= tol
+Scen 162 predicted value <= tol
+Scen 163 predicted value <= tol
+Scen 164 predicted value <= tol
+Scen 165 predicted value <= tol
+Scen 166 predicted value <= tol
+Scen 167 predicted value <= tol
+Scen 168 predicted value <= tol
+Scen 169 predicted value <= tol
+Scen 170 predicted value <= tol
+Scen 171 predicted value <= tol
+Scen 172 predicted value <= tol
+Scen 173 predicted value <= tol
+Scen 174 predicted value <= tol
+Scen 175 predicted value <= tol
+Scen 176 predicted value <= tol
+Scen 177 predicted value <= tol
+Scen 178 predicted value <= tol
+Scen 179 predicted value <= tol
+Scen 180 predicted value <= tol
+Scen 181 predicted value <= tol
+Scen 182 predicted value <= tol
+Scen 183 predicted value <= tol
+Scen 184 predicted value <= tol
+Scen 185 predicted value <= tol
+Scen 186 predicted value <= tol
+Scen 187 predicted value <= tol
+Scen 188 predicted value <= tol
+Scen 189 predicted value <= tol
+Scen 225 predicted value <= tol
+Scen 226 predicted value <= tol
+Scen 227 predicted value <= tol
+Scen 228 predicted value <= tol
+Scen 230 predicted value <= tol
+Scen 231 predicted value <= tol
+Scen 234 predicted value <= tol
+Scen 235 predicted value <= tol
+Scen 236 predicted value <= tol
+Scen 237 predicted value <= tol
+Scen 239 predicted value <= tol
+Scen 242 predicted value <= tol
+Scen 243 predicted value <= tol
+Scen 245 predicted value <= tol
+Scen 246 predicted value <= tol
+Scen 248 predicted value <= tol
+Scen 249 predicted value <= tol
+Scen 250 predicted value <= tol
+Scen 252 predicted value <= tol
+Scen 254 predicted value <= tol
+Scen 255 predicted value <= tol
+Scen 256 predicted value <= tol
+Scen 257 predicted value <= tol
+Scen 258 predicted value <= tol
+Scen 259 predicted value <= tol
+Scen 260 predicted value <= tol
+Scen 262 predicted value <= tol
+Scen 263 predicted value <= tol
+Scen 264 predicted value <= tol
+Scen 266 predicted value <= tol
+Scen 267 predicted value <= tol
+Scen 268 predicted value <= tol
+Scen 269 predicted value <= tol
+Scen 270 predicted value <= tol
+Scen 271 predicted value <= tol
+Scen 272 predicted value <= tol
+Scen 273 predicted value <= tol
+Scen 274 predicted value <= tol
+Scen 275 predicted value <= tol
+Scen 276 predicted value <= tol
+Scen 277 predicted value <= tol
+Scen 278 predicted value <= tol
+Scen 279 predicted value <= tol
+Scen 280 predicted value <= tol
+Scen 281 predicted value <= tol
+Scen 282 predicted value <= tol
+Scen 283 predicted value <= tol
+Scen 284 predicted value <= tol
+Scen 285 predicted value <= tol
+Scen 286 predicted value <= tol
+Scen 287 predicted value <= tol
+Scen 288 predicted value <= tol
+Scen 289 predicted value <= tol
+Scen 290 predicted value <= tol
+Scen 291 predicted value <= tol
+Scen 292 predicted value <= tol
+Scen 293 predicted value <= tol
+Scen 294 predicted value <= tol
+Scen 295 predicted value <= tol
+Scen 296 predicted value <= tol
+Scen 297 predicted value <= tol
+Scen 298 predicted value <= tol
+Scen 299 predicted value <= tol
+Scen 300 predicted value <= tol
+Scen 301 predicted value <= tol
+Scen 302 predicted value <= tol
+Scen 303 predicted value <= tol
+Scen 307 predicted value <= tol
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Scen 321 predicted value <= tol
+Scen 339 predicted value <= tol
+Scen 340 predicted value <= tol
+Scen 341 predicted value <= tol
+Scen 378 predicted value <= tol
+Scen 380 predicted value <= tol
+Scen 403 predicted value <= tol
+Scen 415 predicted value <= tol
+Scen 416 predicted value <= tol
+Scen 417 predicted value <= tol
+Scen 453 predicted value <= tol
+Scen 454 predicted value <= tol
+RstrLag. Cut iter: 1, scenario: 60, violation: 0.0041342489049380725, total time: 821.7647049427032, base size: 7
+RstrLag. Cut iter: 1, scenario: 72, violation: 0.003498226403993177, total time: 821.8508882522583, base size: 7
+RstrLag. Cut iter: 1, scenario: 115, violation: 0.0018570806997961432, total time: 822.7527401447296, base size: 15
+RstrLag. Cut iter: 2, scenario 117: UB = -0.0 < tol, base size: 5
+RstrLag. Cut iter: 7, scenario: 118, violation: 0.0018938263318551364, total time: 825.8860762119293, base size: 15
+RstrLag. Cut iter: 11, scenario: 120, violation: 0.0009667071500099224, total time: 829.6732540130615, base size: 13
+RstrLag. Cut iter: 1, scenario: 121, violation: 0.009192775991750961, total time: 830.2558879852295, base size: 9
+RstrLag. Cut iter: 1, scenario: 122, violation: 0.0005110415622904283, total time: 830.7001299858093, base size: 12
+RstrLag. Cut iter: 2, scenario 123: UB = -0.0 < tol, base size: 12
+RstrLag. Cut iter: 2, scenario 124: UB = -0.0 < tol, base size: 10
+RstrLag. Cut iter: 2, scenario 125: UB = -0.0 < tol, base size: 12
+RstrLag. Cut iter: 2, scenario: 127, violation: 0.005591783769083937, total time: 832.1973092556, base size: 14
+RstrLag. Cut iter: 10, scenario: 128, violation: 0.013292654969039468, total time: 835.8924241065979, base size: 11
+RstrLag. Cut iter: 1, scenario: 130, violation: 0.001660483279197455, total time: 836.8763129711151, base size: 13
+RstrLag. Cut iter: 2, scenario 131: UB = -0.0 < tol, base size: 5
+RstrLag. Cut iter: 1, scenario: 132, violation: 0.002434828420687822, total time: 837.8473691940308, base size: 10
+RstrLag. Cut iter: 6, scenario: 133, violation: 0.0057654760297635435, total time: 841.0794191360474, base size: 14
+RstrLag. Cut iter: 1, scenario: 135, violation: 0.0002675475822555901, total time: 841.7878849506378, base size: 11
+RstrLag. Cut iter: 2, scenario: 136, violation: 0.001073825074335784, total time: 842.4977140426636, base size: 12
+RstrLag. Cut iter: 2, scenario 138: UB = -0.0 < tol, base size: 13
+RstrLag. Cut iter: 1, scenario: 140, violation: 1.4395613544965626e-06, total time: 843.211786031723, base size: 12
+RstrLag. Cut iter: 2, scenario: 142, violation: 0.0010019658808991178, total time: 843.9680931568146, base size: 12
+RstrLag. Cut iter: 1, scenario: 143, violation: 0.007470288688174487, total time: 844.3631370067596, base size: 11
+RstrLag. Cut iter: 1, scenario: 146, violation: 0.0004588314743794327, total time: 844.9584031105042, base size: 10
+Same Solution!
+RstrLag. Cut iter: 10, scenario: 148, violation: 3.1745661824154336e-07, total time: 849.3646590709686, base size: 12
+RstrLag. Cut iter: 1, scenario: 151, violation: 0.0046516256808351265, total time: 849.8415112495422, base size: 8
+RstrLag. Cut iter: 6, scenario: 190, violation: 0.012741695890749976, total time: 850.181479215622, base size: 8
+RstrLag. Cut iter: 2, scenario: 191, violation: 0.02084786472420069, total time: 850.3458988666534, base size: 12
+RstrLag. Cut iter: 2, scenario: 192, violation: 0.01903063966581557, total time: 850.5123119354248, base size: 12
+RstrLag. Cut iter: 1, scenario: 193, violation: 0.009381665831479922, total time: 850.6095850467682, base size: 11
+RstrLag. Cut iter: 2, scenario: 194, violation: 0.021260379032233868, total time: 850.7682139873505, base size: 12
+RstrLag. Cut iter: 1, scenario: 195, violation: 0.01567574888742877, total time: 850.882611989975, base size: 11
+RstrLag. Cut iter: 2, scenario: 196, violation: 0.019743452534634828, total time: 851.0724141597748, base size: 11
+RstrLag. Cut iter: 5, scenario: 197, violation: 0.00940926749157936, total time: 851.3691639900208, base size: 13
+RstrLag. Cut iter: 1, scenario: 198, violation: 0.01977174646135562, total time: 851.5024650096893, base size: 12
+RstrLag. Cut iter: 2, scenario: 199, violation: 0.0172620173213112, total time: 851.6594560146332, base size: 11
+RstrLag. Cut iter: 6, scenario: 200, violation: 0.009108176403113939, total time: 852.0196158885956, base size: 12
+RstrLag. Cut iter: 1, scenario: 201, violation: 0.023539666733134918, total time: 852.1047940254211, base size: 11
+RstrLag. Cut iter: 3, scenario: 202, violation: 0.003615599488006868, total time: 852.401782989502, base size: 9
+RstrLag. Cut iter: 1, scenario: 203, violation: 0.01332990020609143, total time: 852.5305919647217, base size: 11
+RstrLag. Cut iter: 1, scenario: 204, violation: 0.013260282486403858, total time: 852.6019260883331, base size: 12
+RstrLag. Cut iter: 2, scenario: 205, violation: 0.024474469172966223, total time: 852.7696099281311, base size: 12
+RstrLag. Cut iter: 1, scenario: 206, violation: 0.019539907466331555, total time: 852.861298084259, base size: 11
+RstrLag. Cut iter: 1, scenario: 207, violation: 0.009898234915231436, total time: 852.9570829868317, base size: 11
+RstrLag. Cut iter: 5, scenario: 208, violation: 0.023773990468383813, total time: 853.2293241024017, base size: 12
+RstrLag. Cut iter: 1, scenario: 209, violation: 0.013249160206268665, total time: 853.3522610664368, base size: 11
+RstrLag. Cut iter: 1, scenario: 210, violation: 0.012049996481678954, total time: 853.4373018741608, base size: 11
+RstrLag. Cut iter: 4, scenario: 211, violation: 0.013478187648390084, total time: 853.7757890224457, base size: 11
+RstrLag. Cut iter: 2, scenario: 212, violation: 0.02389384520053934, total time: 853.9101989269257, base size: 11
+RstrLag. Cut iter: 2, scenario: 213, violation: 0.014227709488555658, total time: 854.1330590248108, base size: 11
+RstrLag. Cut iter: 1, scenario: 214, violation: 0.016708358520077696, total time: 854.2805891036987, base size: 11
+RstrLag. Cut iter: 2, scenario: 215, violation: 0.01825339458331899, total time: 854.4668431282043, base size: 11
+RstrLag. Cut iter: 2, scenario: 216, violation: 0.012010672763943204, total time: 854.6419341564178, base size: 10
+RstrLag. Cut iter: 1, scenario: 217, violation: 0.009557672635989523, total time: 854.7648439407349, base size: 11
+RstrLag. Cut iter: 2, scenario: 218, violation: 0.022294892973564462, total time: 854.9088640213013, base size: 11
+RstrLag. Cut iter: 1, scenario: 219, violation: 0.01602963257476976, total time: 855.0224380493164, base size: 9
+RstrLag. Cut iter: 1, scenario: 220, violation: 0.01321366183444539, total time: 855.1384191513062, base size: 11
+RstrLag. Cut iter: 1, scenario: 221, violation: 0.011274838585632982, total time: 855.2723231315613, base size: 11
+RstrLag. Cut iter: 2, scenario: 222, violation: 0.02104338052305732, total time: 855.4108679294586, base size: 11
+RstrLag. Cut iter: 2, scenario: 223, violation: 0.016380890365700028, total time: 855.5912330150604, base size: 11
+RstrLag. Cut iter: 1, scenario: 224, violation: 0.017564564162162632, total time: 855.710047006607, base size: 9
+RstrLag. Cut iter: 2, scenario: 229, violation: 0.0012414449833448706, total time: 855.8716819286346, base size: 9
+RstrLag. Cut iter: 2, scenario: 232, violation: 0.0012660093630160552, total time: 856.0834431648254, base size: 9
+RstrLag. Cut iter: 2, scenario: 233, violation: 0.001687952347712768, total time: 856.2421500682831, base size: 9
+RstrLag. Cut iter: 2, scenario: 238, violation: 0.001673618830111465, total time: 856.392028093338, base size: 8
+RstrLag. Cut iter: 2, scenario: 240, violation: 0.0016191552000848208, total time: 856.5498340129852, base size: 9
+RstrLag. Cut iter: 3, scenario: 241, violation: 0.0019608418533086204, total time: 856.7538778781891, base size: 8
+RstrLag. Cut iter: 2, scenario: 244, violation: 0.001967419149925163, total time: 856.9153089523315, base size: 9
+RstrLag. Cut iter: 3, scenario: 247, violation: 0.0020925266477792633, total time: 857.117733001709, base size: 8
+RstrLag. Cut iter: 3, scenario: 251, violation: 0.0012870327492294866, total time: 857.2955000400543, base size: 8
+RstrLag. Cut iter: 3, scenario: 253, violation: 0.001965511198248908, total time: 857.5009052753448, base size: 8
+RstrLag. Cut iter: 2, scenario: 261, violation: 0.0006911641831910494, total time: 857.6444070339203, base size: 7
+RstrLag. Cut iter: 2, scenario: 265, violation: 0.0016837816698355556, total time: 857.8040890693665, base size: 9
+RstrLag. Cut iter: 3, scenario: 304, violation: 0.014330301241491289, total time: 858.989853143692, base size: 14
+RstrLag. Cut iter: 9, scenario: 305, violation: 0.014865958421640535, total time: 860.9041361808777, base size: 16
+RstrLag. Cut iter: 5, scenario: 306, violation: 0.039468687065768844, total time: 863.1105241775513, base size: 14
+RstrLag. Cut iter: 8, scenario: 308, violation: 0.0350910929761536, total time: 866.7750482559204, base size: 16
+RstrLag. Cut iter: 3, scenario: 309, violation: 0.01615177073860647, total time: 867.9884030818939, base size: 15
+RstrLag. Cut iter: 9, scenario: 310, violation: 0.0011552211525193484, total time: 871.4097390174866, base size: 15
+RstrLag. Cut iter: 3, scenario: 311, violation: 0.013730173414100435, total time: 872.7464730739594, base size: 10
+RstrLag. Cut iter: 1, scenario: 312, violation: 0.02214293949115721, total time: 873.183794260025, base size: 15
+RstrLag. Cut iter: 3, scenario: 313, violation: 0.0024637721632821967, total time: 874.0134840011597, base size: 14
+RstrLag. Cut iter: 3, scenario: 314, violation: 0.008398569580966568, total time: 874.305732011795, base size: 10
+RstrLag. Cut iter: 2, scenario: 315, violation: 0.0001858106588090394, total time: 874.5331981182098, base size: 10
+RstrLag. Cut iter: 5, scenario: 316, violation: 0.02095863689247253, total time: 877.079124212265, base size: 15
+RstrLag. Cut iter: 5, scenario: 317, violation: 0.006852776956882184, total time: 879.282124042511, base size: 13
+RstrLag. Cut iter: 1, scenario: 318, violation: 0.03888806404300467, total time: 879.700376033783, base size: 12
+RstrLag. Cut iter: 1, scenario: 319, violation: 0.0223150512246729, total time: 879.8722281455994, base size: 13
+RstrLag. Cut iter: 1, scenario: 320, violation: 0.019400898061642007, total time: 880.647490978241, base size: 17
+RstrLag. Cut iter: 8, scenario: 322, violation: 0.0177339626714344, total time: 885.3874101638794, base size: 14
+RstrLag. Cut iter: 6, scenario: 323, violation: 0.017330709892709878, total time: 888.795027256012, base size: 14
+RstrLag. Cut iter: 1, scenario: 324, violation: 0.020856417978625724, total time: 889.2818379402161, base size: 15
+RstrLag. Cut iter: 3, scenario: 325, violation: 0.015580260955277621, total time: 889.9436509609222, base size: 11
+RstrLag. Cut iter: 1, scenario: 326, violation: 0.024947837413175796, total time: 890.3869071006775, base size: 14
+RstrLag. Cut iter: 2, scenario: 327, violation: 0.005423965234550573, total time: 890.9085350036621, base size: 12
+RstrLag. Cut iter: 3, scenario: 328, violation: 0.013759553771265197, total time: 891.8913209438324, base size: 15
+RstrLag. Cut iter: 5, scenario: 329, violation: 0.03173752372255703, total time: 894.8726840019226, base size: 15
+RstrLag. Cut iter: 1, scenario: 330, violation: 0.02387695929023031, total time: 895.4816749095917, base size: 16
+RstrLag. Cut iter: 1, scenario: 331, violation: 0.013584331421626666, total time: 896.0065488815308, base size: 13
+RstrLag. Cut iter: 5, scenario: 332, violation: 0.0037600794230971003, total time: 897.4729471206665, base size: 14
+RstrLag. Cut iter: 3, scenario: 333, violation: 0.014297596087072942, total time: 898.8869080543518, base size: 15
+IP Status: 9

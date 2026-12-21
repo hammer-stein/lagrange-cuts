@@ -221,13 +221,6 @@
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp2_50_40_200.txt
 !/BDD3/SSLP/daten/chen_luedtke/Instances/sslp/sslp3_50_40_200.txt
 
-# C&L-Originalcode (Freigabe 20.12.2026 fürs private Repo)
-!/BDD3/SSLP/daten/chen_luedtke/master.py
-!/BDD3/SSLP/daten/chen_luedtke/snipMaster.py
-!/BDD3/SSLP/daten/chen_luedtke/runTest.py
-!/BDD3/SSLP/daten/chen_luedtke/sslpMaster.py
-!/BDD3/SSLP/daten/chen_luedtke/sslpvMaster.py
-
 # Referenzpläne für das SMRCSP-Gesamtpaket auf der WS08
 !/today/
 /today/*
@@ -235,6 +228,13 @@
 !/today/prompts-pakete-ws08.md
 !/today/smrcsp-pruefung.md
 !/today/plan-smrcsp-dx-rls-nlrb.md
+
+# C&L-Originalcode (Freigabe 20.12.2026 fürs private Repo)
+!/BDD3/SSLP/daten/chen_luedtke/master.py
+!/BDD3/SSLP/daten/chen_luedtke/snipMaster.py
+!/BDD3/SSLP/daten/chen_luedtke/runTest.py
+!/BDD3/SSLP/daten/chen_luedtke/sslpMaster.py
+!/BDD3/SSLP/daten/chen_luedtke/sslpvMaster.py
 
 # SMRCSP-Paket Teil 1 (19.12.2026, BDD3/SMRCSP/AUFTRAG_PAKET.md): Code, Tests, Plan und Auftrag; von den Ergebnissen
 # nur die kleinen Dateien des Pakets (Stand, Protokoll, Urteile, je Auftrag ergebnis.json und status.json).
@@ -255,6 +255,71 @@
 /BDD3/SMRCSP/ergebnisse/paket/**/auftrag.json
 /BDD3/SMRCSP/ergebnisse/paket/**/gurobi.env
 /BDD3/SMRCSP/ergebnisse/paket/**/*.log
+
+# FMCND-Paket A (20.12.2026, BDD3/FMCND/AUFTRAG_PAKET_A.md): Code, Tests, SHA-Manifest und Auftrag.
+# BCompose-Rohdaten (ohne Lizenz) bleiben lokal und werden auf der WS08 per `python -m fmcnd.holen` geladen.
+!/today/plan-fmcnd-replikation.md
+!/today/fmcnd-pruefung.md
+!/BDD3/FMCND/
+/BDD3/FMCND/*
+!/BDD3/FMCND/README.md
+!/BDD3/FMCND/AUFTRAG_PAKET_A.md
+!/BDD3/FMCND/pytest.ini
+!/BDD3/FMCND/r1_lauf.py
+!/BDD3/FMCND/fmcnd/
+!/BDD3/FMCND/tests/
+!/BDD3/FMCND/daten/
+/BDD3/FMCND/daten/*
+!/BDD3/FMCND/daten/sha256.json
+!/BDD3/FMCND/ergebnisse/
+/BDD3/FMCND/ergebnisse/*
+!/BDD3/FMCND/ergebnisse/*_paket_a*/
+!/BDD3/FMCND/ergebnisse/*_speicher*/
+/BDD3/FMCND/ergebnisse/**/stdout.log
+/BDD3/FMCND/ergebnisse/**/cuts.npz
+/BDD3/FMCND/ergebnisse/**/lauf/
+
+# CFL-S-Paket A (20.12.2026, BDD3/CFLS/AUFTRAG_PAKET_A.md): BDD3-Code mit den 16 Bodur-Rohdateien (bitgleich via .gitattributes)
+!/today/plan-cfls-replikation.md
+!/BDD3/PROX/
+/BDD3/PROX/*
+!/BDD3/PROX/bdd3_cfls/
+!/BDD3/PROX/daten/
+!/BDD3/PROX/tests/
+!/BDD3/PROX/pytest.ini
+!/BDD3/PROX/README.md
+!/BDD3/PROX/requirements-lock.txt
+!/BDD3/CFLS/
+/BDD3/CFLS/ergebnisse/
+
+# SNIP-Paket A (20.12.2026, BDD3/SNIP/AUFTRAG_PAKET_A.md): C&L-Replikation (Originalcode + bitgleiche SNIP-Daten)
+!/today/plan-snip-replikation.md
+!/BDD3/SNIP/
+/BDD3/SNIP/*
+!/BDD3/SNIP/README.md
+!/BDD3/SNIP/AUFTRAG_CL_REPLIKATION.md
+!/BDD3/SNIP/AUFTRAG_PAKET_A.md
+!/BDD3/SNIP/AUFTRAG_WS08.md
+!/BDD3/SNIP/repro_cl/
+!/BDD3/SNIP/snip_wirt/
+!/BDD3/SNIP/daten/
+/BDD3/SNIP/daten/*
+!/BDD3/SNIP/daten/manifest.json
+!/BDD3/SNIP/daten/chen_luedtke/
+/BDD3/SNIP/daten/chen_luedtke/*
+!/BDD3/SNIP/daten/chen_luedtke/Instances_SNIP/
+/BDD3/SNIP/daten/chen_luedtke/Instances_SNIP/psi_by_sink.txt
+!/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/
+/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/*
+!/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/*_BendersBnC.txt
+!/BDD3/SNIP/daten/chen_luedtke/Results_in_the_paper/*_IterRstrLag_0.5_20_True_0.1_0.01_True.txt
+!/BDD3/SNIP/ergebnisse/
+/BDD3/SNIP/ergebnisse/*
+!/BDD3/SNIP/ergebnisse/*_cl_*/
+/BDD3/SNIP/ergebnisse/*_cl_*/*/Instances/
+!/BDD3/SNIP/ergebnisse/STAND_CL.md
+!/BDD3/SNIP/ergebnisse/KORREKTUREN_CL.md
+!/BDD3/SNIP/ergebnisse/BERICHT_CL.md
 
 # überall
 __pycache__/

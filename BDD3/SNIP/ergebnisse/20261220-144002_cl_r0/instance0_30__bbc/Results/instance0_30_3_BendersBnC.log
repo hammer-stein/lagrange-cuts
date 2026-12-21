@@ -1,0 +1,69 @@
+
+Gurobi 10.0.3 (mac64[arm]) logging started Sun Dec 20 14:40:28 2026
+
+Set parameter LogFile to value "Results/instance0_30_3_BendersBnC.log"
+Set parameter Heuristics to value 0
+Set parameter LazyConstraints to value 1
+Set parameter TimeLimit to value 7.1845881040096283e+03
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (mac64[arm])
+
+CPU model: Apple M1
+Thread count: 8 physical cores, 8 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 2608 rows, 776 columns and 5774 nonzeros
+Model fingerprint: 0x75a96777
+Variable types: 456 continuous, 320 integer (320 binary)
+Coefficient statistics:
+  Matrix range     [3e-02, 1e+00]
+  Objective range  [3e-05, 1e-02]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e-02, 3e+01]
+Presolve time: 0.01s
+Presolved: 2608 rows, 776 columns, 7910 nonzeros
+Variable types: 456 continuous, 320 integer (320 binary)
+
+Root relaxation: objective 1.811319e-01, 1663 iterations, 0.03 seconds (0.07 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.18113    0   63          -    0.18113      -     -    0s
+     0     0    0.20103    0   65          -    0.20103      -     -    0s
+     0     0    0.20142    0   66          -    0.20142      -     -    0s
+     0     0    0.20798    0   67          -    0.20798      -     -    0s
+     0     0    0.20875    0   69          -    0.20875      -     -    0s
+     0     0    0.21013    0   62          -    0.21013      -     -    0s
+     0     0    0.21047    0   63          -    0.21047      -     -    0s
+     0     0    0.21088    0   64          -    0.21088      -     -    0s
+     0     0    0.21123    0   58          -    0.21123      -     -    0s
+     0     0    0.21139    0   55          -    0.21139      -     -    0s
+     0     0    0.21145    0   62          -    0.21145      -     -    0s
+     0     0    0.21155    0   67          -    0.21155      -     -    0s
+     0     0    0.21155    0   67          -    0.21155      -     -    0s
+     0     2    0.21155    0   67          -    0.21155      -     -    0s
+*   58    55              44       0.2297435    0.21155  7.92%  38.4    4s
+   103    92    0.22833   32    9    0.22974    0.21158  7.91%  41.7    5s
+*  161   133              40       0.2296801    0.21227  7.58%  43.2   10s
+*  205   142              32       0.2216691    0.21228  4.23%  42.3   12s
+*  292   194              33       0.2195647    0.21251  3.21%  42.1   14s
+*  333   209              39       0.2194544    0.21256  3.14%  40.4   15s
+*  396   225              26       0.2190014    0.21325  2.62%  42.1   16s
+*  554   279              29       0.2166740    0.21396  1.25%  46.1   20s
+*  689   214              31       0.2164292    0.21607  0.16%  46.2   22s
+
+Cutting planes:
+  Gomory: 3
+  MIR: 247
+  Flow cover: 255
+  Relax-and-lift: 21
+
+Explored 704 nodes (35578 simplex iterations) in 22.20 seconds (4.82 work units)
+Thread count was 1 (of 8 available processors)
+
+Solution count 8: 0.216429 0.216674 0.219001 ... 0.229744
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 2.164291557265e-01, best bound 2.164291557265e-01, gap 0.0000%
+
+User-callback calls 2468, time in user-callback 19.32 sec

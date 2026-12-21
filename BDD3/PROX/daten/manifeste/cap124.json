@@ -1,0 +1,22 @@
+{
+  "instance_id": "cap124",
+  "source_archive_sha256": "122c06d84086ff726290fb4729e44e00ffce020a47e4701e1f473b9ef1a4e1f4",
+  "raw_sha256": "69415322b27bce86d9ca27b10b16f9e05fff5cde2a778b8d7e82efd04eeef9eb",
+  "format": "bodur_stochipcuts_7_arrays",
+  "scenario_indices": "0..249",
+  "probability": "1/250",
+  "demand_transform": "positive_part",
+  "capacity_rhs": "effective_max",
+  "n": 50,
+  "m": 50,
+  "S": 250,
+  "D_raw": 71257.43016630362,
+  "D_eff": 71289.87348745251,
+  "D_max": 71289.87348745251,
+  "negative_selected_values": 164,
+  "data_source_status": "author_archive_verified",
+  "bdd_run_identity": "unconfirmed",
+  "method_source": "CIRRELT-2019-27 (Autorenpreprint, Juli 2019)",
+  "spec_sha256": "aa5273845311042bd77304923046d5abdd54a9368d6fe23be2dcd861af5fb250",
+  "model_sha256": "5bbac571962e8cc289c1b3b609c7db8a01f14cecee19a64bc860b7e927bf4425"
+}
