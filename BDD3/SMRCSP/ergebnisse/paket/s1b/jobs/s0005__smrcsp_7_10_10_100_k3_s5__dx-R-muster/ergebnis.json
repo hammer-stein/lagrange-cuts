@@ -1,0 +1,62 @@
+{
+ "verfahren": "dx_R",
+ "lesart": {
+  "multi": false,
+  "cut_var": "x",
+  "L": "analytisch",
+  "zielschnitt": true,
+  "r_benders": false,
+  "feste": true,
+  "L_R": "stern"
+ },
+ "status": 11,
+ "ObjVal": 218.75,
+ "ObjBnd": 199.05999985947795,
+ "Luecke": 0.09891490080589656,
+ "TotalTime": 3600.1606690883636,
+ "Wurzelzeit": 3.8902668952941895,
+ "WurzelLB": 191.68784887390063,
+ "Wurzelrunden": 1,
+ "Nodes": 2504.0,
+ "x": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   6,
+   1
+  ]
+ ],
+ "stren_opt": 204000,
+ "stren_box": 0,
+ "stren_ls": 0,
+ "mipsol": 2040,
+ "cuts": 2037,
+ "t_rekurs": 2874.9064185619354,
+ "t_lp": 0.2861340045928955,
+ "t_sb": 3.588022470474243,
+ "t_stren": 685.2822830677032,
+ "sha256_instanz": "c8ef174d575835acd6c651923e9e3619b62949adb429a63eb79c7d0ea1b9f2ca",
+ "instanz": "smrcsp_7_10_10_100_k3_s5"
+}

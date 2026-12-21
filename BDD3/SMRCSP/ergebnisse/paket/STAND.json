@@ -1,0 +1,127 @@
+{
+ "s0": {
+  "urteil": "ok",
+  "kurz": "P = 56, Gurobi 10.0.3, 61 passed in 92.50s (0:01:32)",
+  "zeile": {
+   "P": 56
+  },
+  "parallel": 56,
+  "zeit": "2026-12-20T13:46:35+01:00",
+  "auftraege": {
+   "angelegt": 0,
+   "fertig": 0,
+   "fehler": 0
+  }
+ },
+ "s1a": {
+  "urteil": "ok",
+  "K": 3,
+  "d": {
+   "1": 1.775036969162415,
+   "2": 1.7809612148536274,
+   "3": 1.366852636285591,
+   "4": 1.267528427820313,
+   "5": Infinity
+  },
+  "kurz": "K = 3",
+  "zeile": {
+   "K": 3
+  },
+  "zeit": "2026-12-20T14:51:05+01:00",
+  "auftraege": {
+   "angelegt": 400,
+   "fertig": 400,
+   "fehler": 0
+  }
+ },
+ "s1b": {
+  "urteil": "halt_fehler",
+  "muster": "unvollstaendig",
+  "a": 8,
+  "a_n": 8,
+  "b": {
+   "5/10/10/10": 0.4,
+   "5/10/10/100": 0.45,
+   "7/10/10/10": 0.3,
+   "7/10/10/100": 0.3
+  },
+  "c": 1.3319038655496467,
+  "fehler": [
+   "smrcsp_5_10_10_10_k3_s18 dx-L-muster: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 dx-B-muster: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 dx-SB-muster: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 dx-R-muster: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 dx-L-stern: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 dx-B-stern: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 dx-SB-stern: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 lbc: 251.8000 statt 252.1000",
+   "smrcsp_5_10_10_10_k3_s18 bbc: 251.8000 statt 252.1000"
+  ],
+  "kurz": "9 abweichende Optima",
+  "zeile": {
+   "K": 3,
+   "muster": "unvollstaendig"
+  },
+  "zeit": "2026-12-21T03:54:07+01:00",
+  "auftraege": {
+   "angelegt": 1600,
+   "fertig": 1598,
+   "fehler": 2
+  }
+ },
+ "s1g": {
+  "urteil": "halt_fehler",
+  "klasse": [
+   10,
+   20,
+   10,
+   100
+  ],
+  "gate": "halt_fehler",
+  "rls_bbc": 0.07975721059729063,
+  "rls_ef": 0.34219773106646595,
+  "median_rls": {
+   "10/10/10/100": 3600.0,
+   "10/20/10/100": 233.60797441005707,
+   "10/20/20/100": 3600.0,
+   "15/20/20/200": 3600.0
+  },
+  "fehler": [
+   "smrcsp_10_20_20_100_k3_s2 lbc: 431.3300 statt 432.2300",
+   "smrcsp_10_20_20_100_k3_s2 dx-SB-muster: 431.3300 statt 432.2300"
+  ],
+  "kurz": "Klasse 10/20/10/100, Gate halt_fehler",
+  "zeile": {
+   "klasse": "10/20/10/100",
+   "gate": "halt_fehler"
+  },
+  "zeit": "2026-12-21T13:08:35+01:00",
+  "auftraege": {
+   "angelegt": 200,
+   "fertig": 200,
+   "fehler": 0
+  }
+ },
+ "s2": {
+  "urteil": "ok",
+  "rls": "lbc",
+  "sgm": {
+   "lbc": 382.2908589488671,
+   "lbc-K5-d0.5": 382.8696325783795,
+   "lbc-K20-d0.5": 382.6424428210561,
+   "lbc-K10-d0.2": 440.14499741510156
+  },
+  "zusatz": true,
+  "fehler": [],
+  "kurz": "RLS = lbc",
+  "zeile": {
+   "rls": "lbc"
+  },
+  "zeit": "2026-12-21T15:10:22+01:00",
+  "auftraege": {
+   "angelegt": 120,
+   "fertig": 120,
+   "fehler": 0
+  }
+ }
+}

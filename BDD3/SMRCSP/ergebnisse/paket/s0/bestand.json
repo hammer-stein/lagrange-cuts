@@ -1,0 +1,27 @@
+{
+ "code_sha256": {
+  "SMRCSP\\smrcsp\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "SMRCSP\\smrcsp\\auftrag.py": "d60ccf7e8ff69c74d21a6b98b3f94a6715a65ee98d952e437fcf923c48010911",
+  "SMRCSP\\smrcsp\\cl_klasse.py": "8a228456f2db4b729df1c96641998f6253417d23ec3566cf95e4098608d8019c",
+  "SMRCSP\\smrcsp\\daten.py": "fa3c52f48da0ccd43f1981a2cc7850b6ce538d3ac9183dab68ffc3954291c01d",
+  "SMRCSP\\smrcsp\\dx.py": "76d4395095a188aa844c67b0a2b3916f17d40ca2c670af30c842a57e70aaed5a",
+  "SMRCSP\\smrcsp\\ef.py": "306749755efba5ed875431a0bb88565604f3a54bef53d5fde885699751c06dcc",
+  "SMRCSP\\smrcsp\\lauf.py": "6556b019476e68e6b57eeb42d1d7618b14ecd8c1bde6abb968451d9809875cf2",
+  "SMRCSP\\smrcsp\\paket.py": "dba74cfb54413c1f06e9cae2636f11e4f0752df9b66d754e73f95164430539bc",
+  "SMRCSP\\smrcsp\\r1.py": "2314e4a5b2b5d7a70b2ad1c42c9d1ca2bd7677b073964497b7b7a11ba95061d3",
+  "SMRCSP\\tests\\test_dx.py": "f18c70b9e0d194c97ed23904acf7b363579180a679a4812a42d2c76f977d70ed",
+  "SMRCSP\\tests\\test_klein.py": "48aaa6817af4780999711e31fe3399df3cf09015eaefb7b02ae14cd640c8ef20",
+  "SMRCSP\\tests\\test_paket.py": "a211744c45b25a9e0528cbadf704645c5a8886bd38a08ca45c4765b420b542db"
+ },
+ "cl_master_sha256": "e38f27ca267818fd1227ad5d44c6fe0ea0877743e6466c44bc9c6ff89300c2d5",
+ "commit": "d1d3b476cac26bb284c0dd3146e0a99407a64812",
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "gurobi": "10.0.3",
+ "plattform": "Windows-10-10.0.26300-SP0",
+ "kerne": 128,
+ "pytest": "61 passed in 92.50s (0:01:32)",
+ "speicher_spitze_mb": 771.4375,
+ "speicher_frei_mb": 242875.73828125,
+ "parallel": 56
+}

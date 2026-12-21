@@ -1,0 +1,13 @@
+{
+ "verfahren": "lbc-K10-d0.2",
+ "ObjVal": 202.01999999324744,
+ "ObjBnd": 202.0199999932474,
+ "BnCTime": 1.6086094379425049,
+ "No. of MIP solns": 2.0,
+ "BendersTime": 0.3267850875854492,
+ "RecourseTime": 1.2651798725128174,
+ "TotalTime": 18.25682282447815,
+ "Nodes": 1.0,
+ "sha256_instanz": "7ac4d787257ac23ebe9a262bc41456f0ce9af8a60a6ea3d16791dda9cf7740e0",
+ "instanz": "smrcsp_10_20_10_100_k3_s2005"
+}

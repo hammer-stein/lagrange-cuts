@@ -1,0 +1,8 @@
+{
+ "start": "2026-12-20T14:40:44+0100",
+ "gurobi": "10.0.3",
+ "sha256_instanz": "05272c8aef587f0d0cbd0d02ff30719b25cd64c2835e72d040a1a8fde78a9916",
+ "ok": true,
+ "wandzeit_s": 0.06338095664978027,
+ "speicher_mb": 39.3359375
+}

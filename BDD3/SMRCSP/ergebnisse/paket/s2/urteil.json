@@ -1,0 +1,22 @@
+{
+ "urteil": "ok",
+ "rls": "lbc",
+ "sgm": {
+  "lbc": 382.2908589488671,
+  "lbc-K5-d0.5": 382.8696325783795,
+  "lbc-K20-d0.5": 382.6424428210561,
+  "lbc-K10-d0.2": 440.14499741510156
+ },
+ "zusatz": true,
+ "fehler": [],
+ "kurz": "RLS = lbc",
+ "zeile": {
+  "rls": "lbc"
+ },
+ "zeit": "2026-12-21T15:10:22+01:00",
+ "auftraege": {
+  "angelegt": 120,
+  "fertig": 120,
+  "fehler": 0
+ }
+}

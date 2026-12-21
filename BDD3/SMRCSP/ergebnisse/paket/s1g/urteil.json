@@ -1,0 +1,33 @@
+{
+ "urteil": "halt_fehler",
+ "klasse": [
+  10,
+  20,
+  10,
+  100
+ ],
+ "gate": "halt_fehler",
+ "rls_bbc": 0.07975721059729063,
+ "rls_ef": 0.34219773106646595,
+ "median_rls": {
+  "10/10/10/100": 3600.0,
+  "10/20/10/100": 233.60797441005707,
+  "10/20/20/100": 3600.0,
+  "15/20/20/200": 3600.0
+ },
+ "fehler": [
+  "smrcsp_10_20_20_100_k3_s2 lbc: 431.3300 statt 432.2300",
+  "smrcsp_10_20_20_100_k3_s2 dx-SB-muster: 431.3300 statt 432.2300"
+ ],
+ "kurz": "Klasse 10/20/10/100, Gate halt_fehler",
+ "zeile": {
+  "klasse": "10/20/10/100",
+  "gate": "halt_fehler"
+ },
+ "zeit": "2026-12-21T13:08:35+01:00",
+ "auftraege": {
+  "angelegt": 200,
+  "fertig": 200,
+  "fehler": 0
+ }
+}

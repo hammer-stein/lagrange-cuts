@@ -1,0 +1,13 @@
+{
+ "verfahren": "bbc",
+ "ObjVal": 214.49999999999795,
+ "ObjBnd": 110.01239615024691,
+ "BnCTime": 3600.034224510193,
+ "No. of MIP solns": 12844.0,
+ "BendersTime": 230.19690251350403,
+ "RecourseTime": 362.7632086277008,
+ "TotalTime": 3600.1292946338654,
+ "Nodes": 25649.0,
+ "sha256_instanz": "1119326d6735cf8946ae4dc5eac0c7280ab0382fa4e9ad646ffeeae74e9e08d6",
+ "instanz": "smrcsp_7_5_10_10_k3_s3"
+}

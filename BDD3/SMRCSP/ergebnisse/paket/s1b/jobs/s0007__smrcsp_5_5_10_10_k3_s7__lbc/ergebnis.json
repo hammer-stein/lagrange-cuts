@@ -1,0 +1,13 @@
+{
+ "verfahren": "lbc",
+ "ObjVal": 118.5,
+ "ObjBnd": 118.5,
+ "BnCTime": 0.0475924015045166,
+ "No. of MIP solns": 1.0,
+ "BendersTime": 0.031446218490600586,
+ "RecourseTime": 0.016146183013916016,
+ "TotalTime": 0.25588250160217285,
+ "Nodes": 1.0,
+ "sha256_instanz": "841adda4fb506fc69260cafb1841297fa31079bd50758898deb721c7b9d2f179",
+ "instanz": "smrcsp_5_5_10_10_k3_s7"
+}

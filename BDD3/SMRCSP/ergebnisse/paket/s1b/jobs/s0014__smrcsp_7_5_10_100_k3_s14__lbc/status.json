@@ -1,0 +1,9 @@
+{
+ "start": "2026-12-20T22:23:20+0100",
+ "gurobi": "10.0.3",
+ "sha256_instanz": "cfdedc7d95325676f78034a2e2b223b69f77fd5c8facad627b29643ad6b5b866",
+ "ok": false,
+ "fehler": "AttributeError(\"Unable to retrieve attribute 'x'\")",
+ "wandzeit_s": 0.7520499229431152,
+ "speicher_mb": 60.2578125
+}

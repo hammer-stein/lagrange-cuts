@@ -1,0 +1,35 @@
+{
+ "urteil": "halt_fehler",
+ "muster": "unvollstaendig",
+ "a": 8,
+ "a_n": 8,
+ "b": {
+  "5/10/10/10": 0.4,
+  "5/10/10/100": 0.45,
+  "7/10/10/10": 0.3,
+  "7/10/10/100": 0.3
+ },
+ "c": 1.3319038655496467,
+ "fehler": [
+  "smrcsp_5_10_10_10_k3_s18 dx-L-muster: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 dx-B-muster: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 dx-SB-muster: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 dx-R-muster: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 dx-L-stern: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 dx-B-stern: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 dx-SB-stern: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 lbc: 251.8000 statt 252.1000",
+  "smrcsp_5_10_10_10_k3_s18 bbc: 251.8000 statt 252.1000"
+ ],
+ "kurz": "9 abweichende Optima",
+ "zeile": {
+  "K": 3,
+  "muster": "unvollstaendig"
+ },
+ "zeit": "2026-12-21T03:54:07+01:00",
+ "auftraege": {
+  "angelegt": 1600,
+  "fertig": 1598,
+  "fehler": 2
+ }
+}

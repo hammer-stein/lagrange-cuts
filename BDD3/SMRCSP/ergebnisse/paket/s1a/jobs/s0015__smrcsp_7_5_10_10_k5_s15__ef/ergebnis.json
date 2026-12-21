@@ -1,0 +1,43 @@
+{
+ "verfahren": "ef",
+ "status": 2,
+ "ObjVal": 237.2,
+ "ObjBnd": 237.2,
+ "TotalTime": 21.980790615081787,
+ "Bauzeit": 0.03052544593811035,
+ "Nodes": 7175.0,
+ "NumBinVars": 858,
+ "NumConstrs": 572,
+ "x": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   4
+  ]
+ ],
+ "sha256_instanz": "244bccca5dbc4126163d40038c8de55834c6be6723196f2f23cdfe24ff517bef",
+ "instanz": "smrcsp_7_5_10_10_k5_s15"
+}
