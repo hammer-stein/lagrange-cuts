@@ -74,8 +74,9 @@ def jobs_b(suite: Path, meta: dict, wahl: str) -> list[Path]:
     """S1b (Tab. 2): BDD3 K* mit `paper_full` (10 h, Wurzel <= 5 h, Ziel 1 %), nur die erste Saat der Suite. RLS gehört
     nicht hierher (Eichung S2, 10-h-Läufe im Hauptlauf S4; Plan §8.2)."""
     s = meta["saaten"][0]
+    extra = {"gurobi_major": int(meta["gurobi_major"])} if meta.get("gurobi_major") is not None else {}
     return [_job(suite / "B" / f"{_n(i)}__bdd3_{wahl}__s{s}",
-                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=wahl, ressourcen="paper_full"))
+                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=wahl, ressourcen="paper_full", **extra))
             for i in meta["instanzen"]]
 
 
@@ -138,6 +139,24 @@ def starten(a) -> None:
     suite = Path(a.suite).resolve()
     meta = json.loads((suite / "meta.json").read_text(encoding="utf-8"))
     log = suite / "lauf.log"
+    if a.nur_b:
+        if not a.wahl:
+            sys.exit("--nur-b benötigt --wahl (z. B. --wahl K3)")
+        jb = jobs_b(suite, meta, a.wahl)
+        if not a.fortsetzen and any(fertig(j) for j in jb):
+            sys.exit("Suite enthält fertige B-Aufträge: mit --fortsetzen starten")
+        print(f"S1b (Gesamtlauf BDD3 {a.wahl}, Tab. 2, ohne Stufe A)", flush=True)
+        ausfuehren(jb, a.parallel, log)
+        bericht(suite)
+        if not all(fertig(j) for j in jb):
+            urteil(suite, "S1b", "halt unvollständige Tab.-2-Aufträge")
+            return
+        eb = lesen(suite / "B")
+        n_gel = sum(1 for e in eb if e.get("geloest"))
+        urteil(suite, "S1b", f"K*={a.wahl} tab2={n_gel}/{len(jb)}"
+               + ("" if n_gel >= len(jb) - 2 else " (unter Ziel 14/16, kein Halt)"))
+        print(f"fertig: {suite / 'ERGEBNIS.md'}", flush=True)
+        return
     ja = jobs_a(suite, meta)
     if not a.fortsetzen and any(fertig(j) for j in ja + list((suite / "B").glob("*"))):
         sys.exit("Suite enthält fertige Aufträge: mit --fortsetzen starten")
@@ -280,7 +299,8 @@ def _sgm(werte: list[float], shift: float = 10.0) -> float:
 
 def bericht(suite: Path) -> None:
     meta = json.loads((suite / "meta.json").read_text(encoding="utf-8"))
-    ea, eb = lesen(suite / "A"), lesen(suite / "B") if (suite / "B").exists() else []
+    ea = lesen(suite / "A") if (suite / "A").exists() else []
+    eb = lesen(suite / "B") if (suite / "B").exists() else []
     teil = set(meta.get("instanzen") or INSTANZEN) != set(INSTANZEN)
     z = [f"# CFL-S-Paket {suite.name}", "",
          f"Gurobi {meta['gurobi']}, Python {meta['python']}, Rechner {meta['rechner']['system']} "
@@ -354,6 +374,14 @@ def bericht(suite: Path) -> None:
             wl = [w for w in wl if w is not None]
             zeile.append(_f(statistics.mean(wl) if wl else None))
             z.append("| " + " | ".join(zeile) + " |")
+        z += ["", "### Einzelinstanzen (Stufe B)", "",
+              "| Instanz | Verfahren | Konfig | Status | Zeit (s) | Endlücke % | LB-Orakel % | UB-Orakel % | gelöst |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for e in sorted(eb, key=lambda x: (x["instanz"], x["verfahren"], x["seed"])):
+            l_pct = 100 * e["luecke"] if e.get("luecke") is not None else None
+            z.append(f"| {e['instanz']} | {e['verfahren']} | {e.get('konfig', '–')} | {e.get('status', '–')} | "
+                     f"{_f(e.get('zeit'), 0)} | {_f(l_pct)} | {_f(e.get('gap_lb_orakel'))} | "
+                     f"{_f(e.get('gap_ub_orakel'))} | {'ja' if e.get('geloest') else 'nein'} |")
         z += ["", "### RLS gegen BDD3 (Gesamtzeit, ungelöst = 36.000 s)", "",
               "| Seed | Paare | SGM RLS / BDD3 (Shift 10 s) | RLS schneller |", "|---|---|---|---|"]
         for s in meta["saaten"]:
@@ -386,7 +414,8 @@ def main() -> None:
     q.add_argument("--parallel", type=int, default=48)
     q.add_argument("--fortsetzen", action="store_true")
     q.add_argument("--nur-a", action="store_true", help="nur Stufe A rechnen, dann HALT (Diagnose/Vergleich)")
-    q.add_argument("--wahl", choices=["K1", "K2", "K3"], default=None, help="nur Rauchtest: Regel übergehen")
+    q.add_argument("--nur-b", action="store_true", help="nur Stufe B (Tab. 2) mit --wahl K* rechnen, ohne Stufe A")
+    q.add_argument("--wahl", choices=["K1", "K2", "K3"], default=None, help="Konfiguration K* festlegen")
     q = sub.add_parser("auswerten")
     q.add_argument("suite")
     q = sub.add_parser("rauch")

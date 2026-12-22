@@ -70,3 +70,7 @@ def test_jobs_a_teilmenge_und_gurobi_major(tmp_path):
     gm = P._gruppenmittel({"cap101": 1.0, "cap103": 2.0}, teilmenge=True)
     assert gm["101–104"] == 1.5
     assert gm["111–114"] is None
+    jb = P.jobs_b(tmp_path, meta, "K3")
+    assert len(jb) == 2
+    b = json.loads((jb[0] / "auftrag.json").read_text(encoding="utf-8"))
+    assert b["gurobi_major"] == 13 and b["konfig"] == "K3" and b["ressourcen"] == "paper_full"
