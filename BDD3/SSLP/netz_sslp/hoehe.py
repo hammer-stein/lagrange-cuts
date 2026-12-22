@@ -54,7 +54,7 @@ def npz(p) -> dict:
 
 @lru_cache(maxsize=2)
 def zustaende(name: str) -> dict:
-    return npz(Path(os.environ.get("CFLS_TRAIN_DATA", DATEN)) / name / "zustaende.npz")
+    return npz(Path(os.environ.get("NLRB_TRAIN_DATA", DATEN)) / name / "zustaende.npz")
 
 
 @lru_cache(maxsize=4)
@@ -87,7 +87,7 @@ def szenario(name: str, s: int):
 
 @lru_cache(maxsize=16)
 def ystern(name: str) -> tuple[np.ndarray, dict]:
-    d = npz(Path(os.environ.get("CFLS_TRAIN_OPT", YSTERN)) / f"{name}.npz")
+    d = npz(Path(os.environ.get("NLRB_TRAIN_OPT", YSTERN)) / f"{name}.npz")
     x = np.unique(np.rint(d["x"]), axis=0)
     if len(x) != 1:
         raise RuntimeError(f"{name}: y* nicht eindeutig")

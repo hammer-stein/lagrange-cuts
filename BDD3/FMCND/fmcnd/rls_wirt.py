@@ -54,7 +54,7 @@ class InstanzF:
     c: np.ndarray
     p: np.ndarray
 
-    def zustand_bauen(self, threads: int = 1, f32: bool = False):
+    def zustand_bauen(self, _cls=None, threads: int = 1, f32: bool = False):   # Aufruf aus benders.Zustand.aufbauen
         if f32:
             raise ValueError("FMCND verwendet float64")
         return zustand(self, threads)

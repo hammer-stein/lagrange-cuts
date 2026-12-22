@@ -240,8 +240,8 @@ def trainieren(lauf: Path, zelle: str, falte: int, runde: int, epochen: int, net
     nf = D_.F.shape[2]
     alle = np.arange(len(D_.U))
     if falte in (-1, -2):
-        pruef = tuple(os.environ["CFLS_TRAIN_VALID"].split(",")) if "CFLS_TRAIN_VALID" in os.environ else PRUEF4
-        pruef_inst = [i for i, n in enumerate(D_.namen) if str(n).split("_")[0] in pruef]
+        pruef = tuple(os.environ["NLRB_TRAIN_VALID"].split(",")) if "NLRB_TRAIN_VALID" in os.environ else PRUEF4
+        pruef_inst = [i for i, n in enumerate(D_.namen) if str(n) in pruef or str(n).split("_")[0] in pruef]
         assert len(pruef_inst) == len(pruef), D_.namen
         lern_inst = [i for i in range(len(D_.namen)) if falte == -2 or i not in pruef_inst]
         lern = alle[np.isin(D_.inst, lern_inst)]

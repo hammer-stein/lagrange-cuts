@@ -27,6 +27,7 @@
 !/BDD3/SSLP/netz_sslp/
 /BDD3/SSLP/netz_sslp/*
 !/BDD3/SSLP/netz_sslp/__init__.py
+!/BDD3/SSLP/netz_sslp/kette.py
 !/BDD3/SSLP/netz_sslp/orakel_labels.py
 !/BDD3/SSLP/netz_sslp/spann_tests.py
 !/BDD3/SSLP/netz_sslp/start_orakel.py
