@@ -1,0 +1,382 @@
+{
+ "start": "2026-12-21T18:10:28+01:00",
+ "befehl": "repro_cl\\lauf.py --stufe r2 --parallel 60",
+ "stufe": "r2",
+ "c_l_commit": "f68d740fc32e96cdd67b736ecb23328593076449",
+ "python": "3.11.18",
+ "gurobi": "10.0.3",
+ "numpy": "2.4.6",
+ "rechner": {
+  "system": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 8 Stepping 2, AuthenticAMD",
+  "kerne": 128
+ },
+ "threads_je_lauf": 1,
+ "parallel": 60,
+ "auftraege": [
+  {
+   "verfahren": "bbc",
+   "instanz": "instance0_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance1_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance2_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance3_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance4_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance0_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance1_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance2_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance3_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance4_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance0_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance1_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance2_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance3_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance4_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance0_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance1_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance2_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance3_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "bbc",
+   "instanz": "instance4_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance0_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance1_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance2_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance3_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance4_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance0_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance1_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance2_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance3_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance4_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance0_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance1_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance2_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance3_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance4_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance0_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance1_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance2_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance3_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "rstrmip20",
+   "instanz": "instance4_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance0_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance1_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance2_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance3_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance4_30",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance0_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance1_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance2_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance3_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance4_50",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance0_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance1_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance2_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance3_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance4_70",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance0_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance1_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance2_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance3_90",
+   "zeit": null
+  },
+  {
+   "verfahren": "lbc",
+   "instanz": "instance4_90",
+   "zeit": null
+  }
+ ],
+ "c_l_original": "Python 3.6.5, Gurobi 8.1.1, Intel Core i7-7660U (2 Kerne), 16 GB, Windows; Gurobi-Threads Standard",
+ "ende": "2026-12-21T19:11:37+01:00",
+ "rueckgaben": {
+  "instance0_30__bbc": 0,
+  "instance1_30__bbc": 0,
+  "instance2_30__bbc": 0,
+  "instance3_30__bbc": 0,
+  "instance4_30__bbc": 0,
+  "instance0_50__bbc": 0,
+  "instance1_50__bbc": 0,
+  "instance2_50__bbc": 0,
+  "instance3_50__bbc": 0,
+  "instance4_50__bbc": 0,
+  "instance0_70__bbc": 0,
+  "instance1_70__bbc": 0,
+  "instance2_70__bbc": 0,
+  "instance3_70__bbc": 0,
+  "instance4_70__bbc": 0,
+  "instance0_90__bbc": 0,
+  "instance1_90__bbc": 0,
+  "instance2_90__bbc": 0,
+  "instance3_90__bbc": 0,
+  "instance4_90__bbc": 0,
+  "instance0_30__rstrmip20": 0,
+  "instance1_30__rstrmip20": 0,
+  "instance2_30__rstrmip20": 0,
+  "instance3_30__rstrmip20": 0,
+  "instance4_30__rstrmip20": 0,
+  "instance0_50__rstrmip20": 0,
+  "instance1_50__rstrmip20": 0,
+  "instance2_50__rstrmip20": 0,
+  "instance3_50__rstrmip20": 0,
+  "instance4_50__rstrmip20": 0,
+  "instance0_70__rstrmip20": 0,
+  "instance1_70__rstrmip20": 0,
+  "instance2_70__rstrmip20": 0,
+  "instance3_70__rstrmip20": 0,
+  "instance4_70__rstrmip20": 0,
+  "instance0_90__rstrmip20": 0,
+  "instance1_90__rstrmip20": 0,
+  "instance2_90__rstrmip20": 0,
+  "instance3_90__rstrmip20": 0,
+  "instance4_90__rstrmip20": 0,
+  "instance0_30__lbc": 0,
+  "instance1_30__lbc": 0,
+  "instance2_30__lbc": 0,
+  "instance3_30__lbc": 0,
+  "instance4_30__lbc": 0,
+  "instance0_50__lbc": 0,
+  "instance1_50__lbc": 0,
+  "instance2_50__lbc": 0,
+  "instance3_50__lbc": 0,
+  "instance4_50__lbc": 0,
+  "instance0_70__lbc": 0,
+  "instance1_70__lbc": 0,
+  "instance2_70__lbc": 0,
+  "instance3_70__lbc": 0,
+  "instance4_70__lbc": 0,
+  "instance0_90__lbc": 0,
+  "instance1_90__lbc": 0,
+  "instance2_90__lbc": 0,
+  "instance3_90__lbc": 0,
+  "instance4_90__lbc": 0
+ }
+}

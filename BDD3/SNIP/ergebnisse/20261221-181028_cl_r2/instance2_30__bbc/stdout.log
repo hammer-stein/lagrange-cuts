@@ -1,0 +1,98 @@
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2880010
+Set parameter Threads to value 1
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Build scenario subproblems: 23.879658460617065
+Build recourse subproblems: 0.03180408477783203
+Benders Iter 1, PrimalMaster LB: 0.0393602124749723, UB: 0.3856994320749232, Cuts Added: 456
+Benders Iter 1, PrimalMaster LB: 0.0629979537746254, UB: 0.2727955324478668, Cuts Added: 373
+Benders Iter 2, PrimalMaster LB: 0.10830238067353917, UB: 0.24873830693206492, Cuts Added: 286
+Benders Iter 3, PrimalMaster LB: 0.13060145620486613, UB: 0.24873830693206492, Cuts Added: 244
+Benders Iter 4, PrimalMaster LB: 0.14904563896798786, UB: 0.2240395090670782, Cuts Added: 166
+Benders Iter 5, PrimalMaster LB: 0.16334293894293164, UB: 0.20299357595227363, Cuts Added: 153
+Benders Iter 6, PrimalMaster LB: 0.16831241092396992, UB: 0.18683229929223066, Cuts Added: 193
+Benders Iter 7, PrimalMaster LB: 0.1700410900185587, UB: 0.1807681015020211, Cuts Added: 145
+Benders Iter 8, PrimalMaster LB: 0.17026010646475834, UB: 0.173254828286228, Cuts Added: 68
+Benders Iter 9, PrimalMaster LB: 0.17035308491903822, UB: 0.17084213842217807, Cuts Added: 17
+Benders Iter 10, PrimalMaster LB: 0.17036203023420154, UB: 0.17050625544956308, Cuts Added: 11
+Benders Iter 11, PrimalMaster LB: 0.17036224247982007, UB: 0.17036743655191136, Cuts Added: 2
+Benders Iter 12, PrimalMaster LB: 0.17036224247982007, UB: 0.17036224247982007, Cuts Added: 0
+Set parameter OutputFlag to value 1
+Set parameter LogFile to value "Results/instance2_30_3_BendersBnC.log"
+Set parameter Heuristics to value 0
+Set parameter LazyConstraints to value 1
+Set parameter TimeLimit to value 7.1583257684707642e+03
+Time_Limit: 7158.325768470764
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 2115 rows, 776 columns and 4701 nonzeros
+Model fingerprint: 0x8594a9f1
+Variable types: 456 continuous, 320 integer (320 binary)
+Coefficient statistics:
+  Matrix range     [4e-02, 1e+00]
+  Objective range  [3e-05, 1e-02]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [4e-02, 3e+01]
+Presolve time: 0.00s
+Presolved: 2115 rows, 776 columns, 6337 nonzeros
+Variable types: 456 continuous, 320 integer (320 binary)
+
+Root relaxation: objective 1.830428e-01, 953 iterations, 0.03 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.18304    0   70          -    0.18304      -     -    0s
+     0     0    0.20258    0   62          -    0.20258      -     -    0s
+     0     0    0.20265    0   64          -    0.20265      -     -    0s
+     0     0    0.20641    0   53          -    0.20641      -     -    0s
+     0     0    0.20661    0   33          -    0.20661      -     -    0s
+     0     0    0.20751    0   50          -    0.20751      -     -    0s
+     0     0    0.20760    0   28          -    0.20760      -     -    0s
+     0     0    0.20763    0   23          -    0.20763      -     -    0s
+     0     0    0.20767    0   47          -    0.20767      -     -    0s
+     0     0    0.20768    0   29          -    0.20768      -     -    0s
+     0     0    0.20768    0   29          -    0.20768      -     -    0s
+     0     2    0.20768    0   29          -    0.20768      -     -    0s
+    83    85    0.23861   69    4          -    0.20776      -  28.0    6s
+*   89    83              73       0.2386369    0.20776  12.9%  28.1   16s
+   179   168     cutoff   75         0.23864    0.20780  12.9%  30.3   22s
+   202   185    0.21718   15   35    0.23864    0.20798  12.8%  34.8   25s
+   226   209    0.23686   32   22    0.23864    0.20798  12.8%  36.8   30s
+*  230   208              36       0.2369273    0.20798  12.2%  36.5   32s
+   261   232    0.23216   20   31    0.23693    0.20898  11.8%  40.7   35s
+   290   246    0.21161    5   22    0.23693    0.20900  11.8%  41.1   43s
+   315   271    0.22814   19   31    0.23693    0.20900  11.8%  43.6   46s
+   366   298    0.21768    5   66    0.23693    0.20931  11.7%  47.2   51s
+   430   343     cutoff   33         0.23693    0.20935  11.6%  45.4   56s
+   506   401     cutoff   46         0.23693    0.21106  10.9%  44.8   61s
+   540   426    0.21814   21   30    0.23693    0.21417  9.61%  52.2   65s
+*  575   405              40       0.2325232    0.21417  7.89%  54.4   71s
+*  622   379              40       0.2222636    0.21419  3.63%  56.5   76s
+*  782   331              38       0.2205758    0.21772  1.29%  56.5   79s
+   842   330    0.21845   22   18    0.22058    0.21787  1.23%  55.3   81s
+*  881   301              36       0.2202649    0.21806  1.00%  55.1   84s
+*  899   259              35       0.2197532    0.21811  0.75%  54.6   86s
+
+Cutting planes:
+  Gomory: 5
+  MIR: 306
+  Flow cover: 206
+  Relax-and-lift: 101
+  Lazy constraints: 97
+
+Explored 1014 nodes (56488 simplex iterations) in 86.73 seconds (5.89 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 7: 0.219753 0.220265 0.220576 ... 0.238637
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 2.197532331530e-01, best bound 2.197392018001e-01, gap 0.0064%
+
+User-callback calls 2615, time in user-callback 80.77 sec
+Optimal Value: 0.21975323315304954, time: 86.73454308509827

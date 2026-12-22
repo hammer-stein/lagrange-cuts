@@ -78,7 +78,7 @@ def anchor_files(chain: list[Path]) -> list[Path]:
 
 def suite_runs(suite_dir: Path) -> dict[str, Path]:
     runs = {}
-    for summ in sorted(suite_dir.glob("*/summary.json")):
+    for summ in sorted(suite_dir.glob("*/summary.json"), key=lambda s: (len(run_chain(s.parent)), s.parent.name)):
         runs[json.loads(summ.read_text(encoding="utf-8"))["instance"]] = summ.parent
     return runs
 

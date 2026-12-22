@@ -1,0 +1,2 @@
+2026-12-21T21:51:13+01:00 URTEIL S0: halt Speicherprobe: Rückgaben {'cap134-b3__bdd3_K2': 0, 'cap134-b3__rls': 0, 'cap134-b3__nlrb_orakel': 1}
+2026-12-22T00:52:47+01:00 URTEIL S1: halt keine gültige Konfiguration (wahl.json, ERGEBNIS.md)

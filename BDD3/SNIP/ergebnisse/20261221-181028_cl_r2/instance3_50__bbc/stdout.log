@@ -1,0 +1,105 @@
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2880010
+Set parameter Threads to value 1
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Build scenario subproblems: 24.524604558944702
+Build recourse subproblems: 0.032053232192993164
+Benders Iter 1, PrimalMaster LB: 0.03620703275410974, UB: 0.37596501009238187, Cuts Added: 456
+Benders Iter 1, PrimalMaster LB: 0.04373243166346105, UB: 0.2744163477011636, Cuts Added: 383
+Benders Iter 2, PrimalMaster LB: 0.05200854930965968, UB: 0.2322443510125638, Cuts Added: 315
+Benders Iter 3, PrimalMaster LB: 0.06266670958894686, UB: 0.22888947667733184, Cuts Added: 296
+Benders Iter 4, PrimalMaster LB: 0.0773499731221295, UB: 0.22214530278230654, Cuts Added: 287
+Benders Iter 5, PrimalMaster LB: 0.09244107231470908, UB: 0.19385694079157306, Cuts Added: 216
+Benders Iter 6, PrimalMaster LB: 0.10473484832050585, UB: 0.17993402799098762, Cuts Added: 212
+Benders Iter 7, PrimalMaster LB: 0.11473645177890968, UB: 0.17993402799098762, Cuts Added: 162
+Benders Iter 8, PrimalMaster LB: 0.12229424641101314, UB: 0.1645646212124182, Cuts Added: 109
+Benders Iter 9, PrimalMaster LB: 0.1259084210454535, UB: 0.15680112879766006, Cuts Added: 158
+Benders Iter 10, PrimalMaster LB: 0.12797230222012754, UB: 0.14808730903193335, Cuts Added: 134
+Benders Iter 11, PrimalMaster LB: 0.13019888439155206, UB: 0.14465283490061281, Cuts Added: 114
+Benders Iter 12, PrimalMaster LB: 0.13081016628059716, UB: 0.13669440229870933, Cuts Added: 60
+Benders Iter 13, PrimalMaster LB: 0.13092538281499078, UB: 0.13316912290456442, Cuts Added: 87
+Benders Iter 14, PrimalMaster LB: 0.13098870555160488, UB: 0.13150303255989249, Cuts Added: 18
+Benders Iter 15, PrimalMaster LB: 0.13102392402972896, UB: 0.13127056996862518, Cuts Added: 11
+Benders Iter 16, PrimalMaster LB: 0.13102392402972896, UB: 0.13102392402972898, Cuts Added: 0
+Set parameter OutputFlag to value 1
+Set parameter LogFile to value "Results/instance3_50_3_BendersBnC.log"
+Set parameter Heuristics to value 0
+Set parameter LazyConstraints to value 1
+Set parameter TimeLimit to value 7.1408492703437805e+03
+Time_Limit: 7140.8492703437805
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 3019 rows, 776 columns and 6639 nonzeros
+Model fingerprint: 0x0c800889
+Variable types: 456 continuous, 320 integer (320 binary)
+Coefficient statistics:
+  Matrix range     [3e-02, 1e+00]
+  Objective range  [3e-05, 1e-02]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [6e-03, 5e+01]
+Presolve removed 4 rows and 0 columns
+Presolve time: 0.02s
+Presolved: 3015 rows, 776 columns, 9171 nonzeros
+Variable types: 456 continuous, 320 integer (320 binary)
+
+Root relaxation: objective 1.415257e-01, 1756 iterations, 0.08 seconds (0.08 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.14153    0   97          -    0.14153      -     -    0s
+     0     0    0.15953    0   93          -    0.15953      -     -    0s
+     0     0    0.16027    0   93          -    0.16027      -     -    0s
+     0     0    0.16707    0   95          -    0.16707      -     -    0s
+     0     0    0.16810    0   93          -    0.16810      -     -    0s
+     0     0    0.17036    0   88          -    0.17036      -     -    0s
+     0     0    0.17106    0   94          -    0.17106      -     -    0s
+     0     0    0.17175    0   95          -    0.17175      -     -    0s
+     0     0    0.17207    0   95          -    0.17207      -     -    0s
+     0     0    0.17243    0   89          -    0.17243      -     -    0s
+     0     0    0.17248    0   87          -    0.17248      -     -    0s
+     0     0    0.17253    0   88          -    0.17253      -     -    0s
+     0     0    0.17253    0   88          -    0.17253      -     -    0s
+     0     2    0.17253    0   88          -    0.17253      -     -    0s
+    58    60    0.18497   46    8          -    0.17272      -  44.5    7s
+*   73    65              56       0.1885149    0.17272  8.38%  42.3    9s
+    77    65    0.17434    3   64    0.18851    0.17277  8.35%  45.9   10s
+   149   119    0.17943   22   28    0.18851    0.17278  8.35%  56.2   16s
+   187   149    0.17730    9   62    0.18851    0.17280  8.34%  55.1   20s
+   228   187    0.18225   37   14    0.18851    0.17280  8.34%  52.7   25s
+   234   191    0.18512   41   11    0.18851    0.17280  8.34%  52.1   30s
+   244   194    0.17417    4   95    0.18851    0.17300  8.23%  51.9   40s
+*  305   223              47       0.1836908    0.17300  5.82%  53.4   47s
+   310   228    0.18274   51   10    0.18369    0.17300  5.82%  53.3   50s
+*  344   193              32       0.1812984    0.17308  4.53%  53.2   53s
+   501   274    0.18111   55    3    0.18130    0.17321  4.46%  58.0   56s
+   505   272     cutoff   18         0.18130    0.17322  4.46%  58.0   61s
+   543   300    0.17742   17   62    0.18130    0.17617  2.83%  66.1   65s
+*  601   283              49       0.1809582    0.17617  2.65%  68.5   71s
+   707   278    0.17664   17   61    0.18096    0.17628  2.59%  72.7   75s
+*  735   208              45       0.1767115    0.17628  0.25%  71.1   77s
+
+Cutting planes:
+  Gomory: 5
+  Implied bound: 1
+  MIR: 195
+  Flow cover: 215
+  RLT: 1
+  Relax-and-lift: 36
+  Lazy constraints: 62
+
+Explored 744 nodes (57028 simplex iterations) in 77.41 seconds (12.19 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 5: 0.176712 0.180958 0.181298 ... 0.188515
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.767115408710e-01, best bound 1.767042770062e-01, gap 0.0041%
+
+User-callback calls 2267, time in user-callback 66.81 sec
+Optimal Value: 0.17671154087098576, time: 77.41153812408447

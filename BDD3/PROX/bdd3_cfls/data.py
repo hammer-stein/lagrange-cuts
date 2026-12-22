@@ -340,7 +340,8 @@ def build_manifest(inst: Instance, n_negative: int | None = None) -> dict:
         "data_source_status": "author_archive_verified" if prov.get("raw_sha256") else "synthetic",
         "bdd_run_identity": "unconfirmed",
         "method_source": METHOD_SOURCE,
-        "spec_sha256": file_sha256(SPEC_FILE) if SPEC_FILE.exists() else None,
+        "spec_sha256": (hashlib.sha256(SPEC_FILE.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+                        if SPEC_FILE.exists() else None),
         "model_sha256": model_fingerprint(inst),
     }
 

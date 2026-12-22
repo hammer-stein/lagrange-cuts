@@ -1,0 +1,151 @@
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2880010
+Set parameter Threads to value 1
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Build scenario subproblems: 26.892630577087402
+Build recourse subproblems: 0.04831361770629883
+Benders Iter 1, PrimalMaster LB: 0.03620703275410974, UB: 0.37596501009238187, Cuts Added: 456
+Benders Iter 1, PrimalMaster LB: 0.03724573898752858, UB: 0.2744163477011636, Cuts Added: 383
+Benders Iter 2, PrimalMaster LB: 0.039385298017975544, UB: 0.19303585836097925, Cuts Added: 345
+Benders Iter 3, PrimalMaster LB: 0.04231539274725519, UB: 0.16518732371174707, Cuts Added: 291
+Benders Iter 4, PrimalMaster LB: 0.044751771085097286, UB: 0.16518732371174707, Cuts Added: 280
+Benders Iter 5, PrimalMaster LB: 0.04878172382365882, UB: 0.16518732371174707, Cuts Added: 272
+Benders Iter 6, PrimalMaster LB: 0.05066372834657099, UB: 0.16518732371174707, Cuts Added: 311
+Benders Iter 7, PrimalMaster LB: 0.05237286351185255, UB: 0.16518732371174707, Cuts Added: 229
+Benders Iter 8, PrimalMaster LB: 0.05619554345251422, UB: 0.15248795782550711, Cuts Added: 192
+Benders Iter 9, PrimalMaster LB: 0.0648346055831414, UB: 0.15248795782550711, Cuts Added: 207
+Benders Iter 10, PrimalMaster LB: 0.0679877546793881, UB: 0.15248795782550711, Cuts Added: 182
+Benders Iter 11, PrimalMaster LB: 0.07181481886683024, UB: 0.12975684600878434, Cuts Added: 154
+Benders Iter 12, PrimalMaster LB: 0.07729291922409988, UB: 0.11916508284397688, Cuts Added: 149
+Benders Iter 13, PrimalMaster LB: 0.07920492230635164, UB: 0.10250665774217635, Cuts Added: 155
+Benders Iter 14, PrimalMaster LB: 0.08005943859073263, UB: 0.09884402094333931, Cuts Added: 201
+Benders Iter 15, PrimalMaster LB: 0.08018916807995165, UB: 0.08332033854208126, Cuts Added: 76
+Benders Iter 16, PrimalMaster LB: 0.08024488846127845, UB: 0.08099551321320264, Cuts Added: 49
+Benders Iter 17, PrimalMaster LB: 0.08026375603419805, UB: 0.08060963953281398, Cuts Added: 43
+Benders Iter 18, PrimalMaster LB: 0.08026375603419805, UB: 0.08026375603419804, Cuts Added: 0
+Set parameter OutputFlag to value 1
+Set parameter LogFile to value "Results/instance3_90_3_BendersBnC.log"
+Set parameter Heuristics to value 0
+Set parameter LazyConstraints to value 1
+Set parameter TimeLimit to value 7.1291669747829437e+03
+Time_Limit: 7129.166974782944
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 3976 rows, 776 columns and 8766 nonzeros
+Model fingerprint: 0x7ef0ee56
+Variable types: 456 continuous, 320 integer (320 binary)
+Coefficient statistics:
+  Matrix range     [3e-02, 1e+00]
+  Objective range  [3e-05, 1e-02]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [4e-03, 9e+01]
+Presolve removed 2 rows and 0 columns
+Presolve time: 0.02s
+Presolved: 3974 rows, 776 columns, 12261 nonzeros
+Variable types: 456 continuous, 320 integer (320 binary)
+Root relaxation presolved: 3974 rows, 776 columns, 12261 nonzeros
+
+
+Root relaxation: objective 9.101784e-02, 1767 iterations, 0.10 seconds (0.12 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.09102    0  102          -    0.09102      -     -    0s
+     0     0    0.10090    0  102          -    0.10090      -     -    0s
+     0     0    0.10118    0   97          -    0.10118      -     -    0s
+     0     0    0.10494    0  111          -    0.10494      -     -    0s
+     0     0    0.10562    0  117          -    0.10562      -     -    0s
+     0     0    0.10791    0  120          -    0.10791      -     -    0s
+     0     0    0.10854    0  124          -    0.10854      -     -    0s
+     0     0    0.10943    0   94          -    0.10943      -     -    0s
+     0     0    0.10970    0   96          -    0.10970      -     -    0s
+     0     0    0.11003    0   95          -    0.11003      -     -    0s
+     0     0    0.11020    0   95          -    0.11020      -     -    0s
+     0     0    0.11045    0  102          -    0.11045      -     -    1s
+     0     0    0.11053    0   97          -    0.11053      -     -    1s
+     0     0    0.11067    0   96          -    0.11067      -     -    1s
+     0     0    0.11078    0   97          -    0.11078      -     -    1s
+     0     0    0.11088    0   97          -    0.11088      -     -    1s
+     0     0    0.11090    0   96          -    0.11090      -     -    1s
+     0     0    0.11097    0   96          -    0.11097      -     -    1s
+     0     0    0.11101    0   96          -    0.11101      -     -    1s
+     0     0    0.11102    0   93          -    0.11102      -     -    1s
+     0     0    0.11102    0   93          -    0.11102      -     -    1s
+     0     2    0.11103    0   93          -    0.11103      -     -    1s
+    49    51    0.11987   36   56          -    0.11103      -  48.1    7s
+   138   140    0.16046   98   12          -    0.11103      -  51.5   11s
+*  154   154             113       0.1801238    0.11103  38.4%  47.3   19s
+*  155   151             112       0.1801049    0.11103  38.4%  47.0   21s
+   206   202    0.12460   39   20    0.18010    0.11115  38.3%  66.9   25s
+   236   232    0.14046   62   31    0.18010    0.11115  38.3%  66.2   31s
+   260   256    0.15456   78    7    0.18010    0.11115  38.3%  64.9   36s
+*  287   267             101       0.1552517    0.11115  28.4%  59.5   48s
+   288   268    0.11406    2  120    0.15525    0.11116  28.4%  62.0   50s
+   362   342    0.13201   58   19    0.15525    0.11116  28.4%  65.9   57s
+   378   358    0.13336   72   28    0.15525    0.11116  28.4%  66.6   62s
+   399   379    0.13629   91   15    0.15525    0.11116  28.4%  65.7   67s
+   411   391    0.11277    3  111    0.15525    0.11117  28.4%  66.2   78s
+   489   469    0.13150   60   19    0.15525    0.11117  28.4%  68.4   81s
+   520   496    0.11429   29  109    0.15525    0.11414  26.5%  66.0   85s
+   548   516    0.12519   29  108    0.15525    0.11437  26.3%  76.4   90s
+   587   544    0.11653   38   62    0.15525    0.11468  26.1%  89.0   95s
+   698   615    0.13084   94   22    0.15525    0.11468  26.1%  94.2  100s
+*  763   605             127       0.1489424    0.11468  23.0%  90.5  103s
+   766   603    0.11625   29   85    0.14894    0.11468  23.0%  91.0  105s
+   891   676    0.13247   92    7    0.14894    0.11468  23.0%  97.7  110s
+*  907   598             101       0.1374623    0.11468  16.6%  97.0  114s
+   911   595    0.11506   29  108    0.13746    0.11506  16.3%  97.0  115s
+  1028   651    0.13383   88   26    0.13746    0.11564  15.9%   105  120s
+  1067   651    0.11991   43   53    0.13746    0.11565  15.9%   103  125s
+* 1122   562              81       0.1266214    0.11565  8.67%   101  130s
+  1190   600    0.12425   91   11    0.12662    0.11611  8.30%  98.7  135s
+* 1207   565             102       0.1260698    0.11611  7.90%  97.9  137s
+  1388   634     cutoff   67         0.12607    0.11633  7.73%  96.5  142s
+  1523   704     cutoff   63         0.12607    0.11692  7.25%  93.6  145s
+  1614   746    0.12246   37   64    0.12607    0.11698  7.21%  91.5  150s
+* 1672   732              64       0.1259228    0.11700  7.08%  90.7  154s
+  1677   731    0.12584   66    6    0.12592    0.11700  7.08%  90.7  155s
+* 1740   676              93       0.1247097    0.11706  6.14%  89.8  159s
+  1799   708    0.12352   59   33    0.12471    0.11727  5.97%  89.4  160s
+* 1970   773              67       0.1244660    0.11739  5.69%  87.2  165s
+  2209   909     cutoff   83         0.12447    0.11747  5.62%  87.0  172s
+  2281   956    0.11907   35   60    0.12447    0.11759  5.53%  87.0  175s
+  2358  1020    0.11975   38   51    0.12447    0.11763  5.49%  86.2  180s
+  2590  1136     cutoff   91         0.12447    0.11767  5.46%  86.9  186s
+  2833  1271    0.12282   35   83    0.12447    0.11793  5.25%  88.2  190s
+  2965  1376    0.12216   65    9    0.12447    0.11806  5.15%  86.7  195s
+* 2978  1384              78       0.1244392    0.11806  5.13%  86.7  197s
+  3083  1441    0.12213   69   46    0.12444    0.11822  5.00%  86.3  200s
+* 3483  1095              68       0.1226111    0.11848  3.37%  84.7  206s
+* 3703  1064              84       0.1221856    0.11863  2.91%  83.8  210s
+  3884  1141    0.12188   56   42    0.12219    0.11879  2.78%  84.1  215s
+* 4011  1084              84       0.1218488    0.11882  2.49%  84.6  218s
+  4183  1142    0.12104   61   11    0.12185    0.11899  2.34%  85.2  220s
+* 4194   814              72       0.1212278    0.11899  1.84%  85.1  222s
+* 4369   446              61       0.1205234    0.11917  1.12%  86.1  226s
+  4667   363     cutoff   51         0.12052    0.11961  0.76%  88.1  230s
+
+Cutting planes:
+  Gomory: 4
+  Implied bound: 2
+  MIR: 293
+  Flow cover: 778
+  Relax-and-lift: 91
+  Lazy constraints: 906
+
+Explored 5178 nodes (463988 simplex iterations) in 234.78 seconds (95.17 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 10: 0.120523 0.121228 0.121849 ... 0.12607
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.205233528055e-01, best bound 1.205113417966e-01, gap 0.0100%
+
+User-callback calls 13836, time in user-callback 170.97 sec
+Optimal Value: 0.1205233528054521, time: 234.7970609664917

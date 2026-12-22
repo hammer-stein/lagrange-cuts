@@ -1,0 +1,46 @@
+
+Gurobi 10.0.3 (win64) logging started Mon Dec 21 18:49:00 2026
+
+Set parameter LogFile to value "Results/instance3_50_3_BnC_basic.log"
+Set parameter Presolve to value 0
+Set parameter Cuts to value 0
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 6300 rows, 776 columns and 22884 nonzeros
+Model fingerprint: 0xa6615c46
+Variable types: 456 continuous, 320 integer (320 binary)
+Coefficient statistics:
+  Matrix range     [1e-13, 1e+01]
+  Objective range  [3e-05, 1e-02]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [6e-03, 5e+01]
+Variable types: 456 continuous, 320 integer (320 binary)
+
+Root relaxation: objective 1.754818e-01, 2634 iterations, 0.22 seconds (0.56 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.17548    0   50          -    0.17548      -     -    0s
+     0     0    0.17548    0   50          -    0.17548      -     -    0s
+     0     2    0.17548    0   50          -    0.17548      -     -    0s
+*   52    43              51       0.1790766    0.17549  2.00%  36.1    3s
+    83    62    0.17805   12   43    0.17908    0.17599  1.72%  75.1    5s
+*  124    19              15       0.1767130    0.17616  0.31%  79.0    8s
+
+Cutting planes:
+  Lazy constraints: 117
+
+Explored 148 nodes (14349 simplex iterations) in 8.46 seconds (3.17 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 2: 0.176713 0.179077 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.767129755134e-01, best bound 1.767129755134e-01, gap 0.0000%
+
+User-callback calls 452, time in user-callback 7.15 sec

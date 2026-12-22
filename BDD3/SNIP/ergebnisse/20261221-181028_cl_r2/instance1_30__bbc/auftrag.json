@@ -1,0 +1,20 @@
+{
+ "instanz": "instance1",
+ "budget": 30,
+ "snipno": 3,
+ "verfahren": "bbc",
+ "kwargs": {
+  "BendersMethod": "cutpl",
+  "pi0Coefficient": 0.1,
+  "tolerance": 1e-06,
+  "LevelParam": 0.01,
+  "method": 1,
+  "ifBnC": true,
+  "doubleRun": false,
+  "tTotalLimit": 7200
+ },
+ "ergebnisdateien": [
+  "instance1_30_3_BendersBnC.txt",
+  "instance1_30_3_BendersBnC.log"
+ ]
+}

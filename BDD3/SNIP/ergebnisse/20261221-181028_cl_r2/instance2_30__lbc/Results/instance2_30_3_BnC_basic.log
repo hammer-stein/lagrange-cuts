@@ -1,0 +1,50 @@
+
+Gurobi 10.0.3 (win64) logging started Mon Dec 21 18:37:39 2026
+
+Set parameter LogFile to value "Results/instance2_30_3_BnC_basic.log"
+Set parameter Presolve to value 0
+Set parameter Cuts to value 0
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 4106 rows, 776 columns and 13654 nonzeros
+Model fingerprint: 0x913ea0fe
+Variable types: 456 continuous, 320 integer (320 binary)
+Coefficient statistics:
+  Matrix range     [1e-13, 4e+00]
+  Objective range  [3e-05, 1e-02]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [4e-02, 3e+01]
+Variable types: 456 continuous, 320 integer (320 binary)
+
+Root relaxation: objective 2.171813e-01, 1537 iterations, 0.10 seconds (0.18 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.21718    0   32          -    0.21718      -     -    0s
+     0     0    0.21718    0   32          -    0.21718      -     -    0s
+     0     2    0.21718    0   32          -    0.21718      -     -    0s
+*   64    61              63       0.2240896    0.21719  3.08%  21.3    4s
+    80    73     cutoff   14         0.22409    0.21719  3.08%  29.2    6s
+*  146    75              20       0.2210109    0.21722  1.72%  51.4    9s
+   229    92    0.21957    6   29    0.22101    0.21849  1.14%  63.2   11s
+   378   113    0.22090   15    7    0.22101    0.21907  0.88%  63.2   16s
+*  529    84              21       0.2202649    0.21936  0.41%  65.8   20s
+*  557    25              17       0.2197532    0.21952  0.10%  64.7   22s
+
+Cutting planes:
+  Lazy constraints: 294
+
+Explored 588 nodes (38241 simplex iterations) in 22.27 seconds (4.02 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 4: 0.219753 0.220265 0.221011 0.22409 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 2.197532331479e-01, best bound 2.197420401015e-01, gap 0.0051%
+
+User-callback calls 1544, time in user-callback 20.07 sec

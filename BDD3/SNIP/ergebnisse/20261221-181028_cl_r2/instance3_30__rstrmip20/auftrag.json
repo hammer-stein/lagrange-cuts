@@ -1,0 +1,21 @@
+{
+ "instanz": "instance3",
+ "budget": 30,
+ "snipno": 3,
+ "verfahren": "rstrmip20",
+ "kwargs": {
+  "BendersMethod": "cutpl",
+  "pi0Coefficient": 0.1,
+  "tolerance": 1e-06,
+  "LevelParam": 0.01,
+  "method": 4,
+  "gapTolCoef": 0.5,
+  "newn": true,
+  "mip": true,
+  "maxNum": 20,
+  "tTotalLimit": 3600
+ },
+ "ergebnisdateien": [
+  "instance3_30_3_IterRstrLag_0.5_20_True_0.1_0.01_True.txt"
+ ]
+}
