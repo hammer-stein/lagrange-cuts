@@ -67,8 +67,9 @@ class Mitschreiber:
         self.n_anker, self.master_wert = len(ms.cuts), float(ms.md.ObjVal)
 
     def __call__(self, aufgaben: list) -> dict:
-        from sslp_wirte.modell import Szenario
-        from netz_sslp.ridge_merkmale import lp_bei, merkmale, szenario_merkmale
+        from sslp_wirte.problem import merkmale_modul, szenario
+        mm = merkmale_modul(self.inst)                # SSLP: ridge_merkmale; CFL-S: cfls.merkmale (19.12.)
+        lp_bei, merkmale, szenario_merkmale = mm.lp_bei, mm.merkmale, mm.szenario_merkmale
         aus = self.orakel(aufgaben)
         S, m = self.inst.S, self.inst.m
         if len(aufgaben) == S:
@@ -90,7 +91,7 @@ class Mitschreiber:
             mit = np.mean(andere, 0) if andere else None
             sz = self.szen.get(s)
             if sz is None:
-                sz = self.szen[s] = Szenario(self.inst, s, self.env)
+                sz = self.szen[s] = szenario(self.inst, s, self.env)
                 self.szm[s] = szenario_merkmale(self.inst, s)
             lp = lp_bei(sz, x)
             X = merkmale(self.inst, s, x, float(th), self.runde, lp, prev, mit, len(andere), self.szm[s])
@@ -126,11 +127,13 @@ def pfad_job(job: Path) -> None:
     from reihung.orakel_r import OrakelR
     from reihung.wirt import KonfigR, reihung_lag
     from sslp_wirte import benders
-    from vorversuch_netz.erfassung import instanz
+    from sslp_wirte.problem import laden as instanz     # SSLP wie bisher, CFL-S cap… (19.12.)
     a = json.loads((job / "auftrag.json").read_text(encoding="utf-8"))
     inst = instanz(a["instanz"])
     k = konfig(ARM, a["zeit"])
     k.update(wand_max=WAND_MAX, orakel_pool=a["orakel_pool"])
+    if hasattr(inst, "orakel_alpha"):
+        k["alpha"] = inst.orakel_alpha
     k = KonfigR(**k)
     orakel = OrakelR(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma, cache=job / "orakel_cache.jsonl")
     if orakel.alt:

@@ -217,8 +217,10 @@ class RidgeVorschlag:
         benders.Zustand.aufbauen = classmethod(aufbauen)
 
     def merkmale(self, s: int, x: np.ndarray, th: float, lag: list) -> np.ndarray:
-        from sslp_wirte.modell import Szenario
-        from netz_sslp.ridge_merkmale import lp_bei, merkmale, skala, szenario_merkmale
+        from sslp_wirte.problem import merkmale_modul, szenario
+        from netz_sslp.ridge_merkmale import skala
+        mm = merkmale_modul(self.inst)                # SSLP: ridge_merkmale; CFL-S: cfls.merkmale (19.12.)
+        lp_bei, merkmale, szenario_merkmale = mm.lp_bei, mm.merkmale, mm.szenario_merkmale
         prev = None
         for _, c in reversed(lag):
             if c[0] == s:
@@ -228,7 +230,7 @@ class RidgeVorschlag:
         mit = np.mean(andere, 0) if andere else None
         sz = self.szen.get(s)
         if sz is None:
-            sz = self.szen[s] = Szenario(self.inst, s, self.env)
+            sz = self.szen[s] = szenario(self.inst, s, self.env)
             self.szm[s] = szenario_merkmale(self.inst, s)
         lp = lp_bei(sz, x)
         X = [merkmale(self.inst, s, x, th, self.runde, lp, prev, mit, len(andere), self.szm[s])]

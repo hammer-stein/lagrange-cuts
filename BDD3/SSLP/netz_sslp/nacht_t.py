@@ -157,7 +157,7 @@ def zeitprobe(lauf: Path, prozesse: int, je: int = 30) -> dict:
 # ---------------------------------------------------------------- 3. Runden
 def _start(lauf: Path, zelle: str, f: int, netz: str) -> Path:
     st = _meta(lauf).get("start")                 # Nachtlauf 2: Startmodelle je Durchgang (Faltung −1 / −2) aus meta
-    if st:
+    if isinstance(st, dict):
         return SSLP / st[str(f)]
     ebene = _teile(zelle)[0]
     if ebene == "SPU":
@@ -174,8 +174,9 @@ def _torch(py: str, lauf: Path, zelle: str, f: int, runde: int, threads: int, ns
     ebene = _teile(zelle)[0]
     cmd = [py, "-m", "netz_sslp.hoehe_torch", str(lauf), zelle, str(f), "--runde", str(runde), "--epochen",
            str(EPOCHEN[ebene] if epochen is None else epochen), "--netz", netz, "--threads", str(threads), "--tau",
-           str(TAU), "--kappa", str(KAPPA), "--scharf", str(nsch), "--saat", str(saat), "--start",
-           str(_start(lauf, zelle, f, netz))]
+           str(TAU), "--kappa", str(KAPPA), "--scharf", str(nsch), "--saat", str(saat)]
+    if not _meta(lauf).get("zufallsstart_ohne_startdatei"):
+        cmd += ["--start", str(_start(lauf, zelle, f, netz))]
     with open(lauf / "modelle" / f"{_kenn(zelle, netz, f, saat)}.log", "a", encoding="utf-8") as log:
         return subprocess.call(cmd, cwd=SSLP, stdout=log, stderr=subprocess.STDOUT,
                                env=dict(os.environ, PYTHONUNBUFFERED="1"))

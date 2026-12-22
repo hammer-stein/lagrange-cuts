@@ -54,12 +54,12 @@ def npz(p) -> dict:
 
 @lru_cache(maxsize=2)
 def zustaende(name: str) -> dict:
-    return npz(DATEN / name / "zustaende.npz")
+    return npz(Path(os.environ.get("CFLS_TRAIN_DATA", DATEN)) / name / "zustaende.npz")
 
 
 @lru_cache(maxsize=4)
 def instanz(name: str):
-    from sslp_wirte.daten import laden
+    from sslp_wirte.problem import laden
     return laden(name)
 
 
@@ -74,14 +74,20 @@ def umgebung():
 
 @lru_cache(maxsize=64)
 def szenario(name: str, s: int):
-    from sslp_wirte.modell import Szenario
+    from sslp_wirte.problem import szenario
     from netz_sslp.analyse_funktion_dual import genau
-    return genau(Szenario(instanz(name), s, umgebung()))
+    inst = instanz(name)
+    sz = szenario(inst, s, umgebung())
+    if hasattr(inst, "roh"):
+        sz.lagr.Params.MIPGap = 0
+        sz.lagr.Params.MIPGapAbs = 1e-7
+        return sz
+    return genau(sz)
 
 
 @lru_cache(maxsize=16)
 def ystern(name: str) -> tuple[np.ndarray, dict]:
-    d = npz(YSTERN / f"{name}.npz")
+    d = npz(Path(os.environ.get("CFLS_TRAIN_OPT", YSTERN)) / f"{name}.npz")
     x = np.unique(np.rint(d["x"]), axis=0)
     if len(x) != 1:
         raise RuntimeError(f"{name}: y* nicht eindeutig")
@@ -105,7 +111,7 @@ def binaer(x: np.ndarray) -> bool:
 def theta_dach(b: dict, s: int, n_master: int, q: np.ndarray, untergrenze: float) -> float:
     """Masterschätzung θ̂_s(q) aus den ersten n_master Zeilen (a·θ_s + bᵀx ≥ rhs)."""
     cs = np.asarray(b["cut_s"][:n_master], int)
-    k = np.flatnonzero(cs == s)
+    k = np.flatnonzero((cs == s) & (b["cut_a"][:n_master] > 0))
     w = untergrenze
     if len(k):
         w = max(w, float(np.max((b["cut_rhs"][k] - b["cut_b"][k] @ q) / b["cut_a"][k])))

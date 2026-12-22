@@ -124,6 +124,16 @@ def zentrierte_separation(z, s: int, basis, vorschlag: np.ndarray, historie: lis
         md.update()
         tl = time.time()
         md.optimize()
+        if md.Status != GRB.OPTIMAL and hasattr(z.inst, "roh"):
+            md.Params.NumericFocus = 3
+            md.Params.DualReductions = 0
+            md.Params.Method = 1
+            md.reset()
+            md.optimize()
+        if md.Status != GRB.OPTIMAL:
+            status = md.Status
+            md.dispose()
+            raise RuntimeError(f"Zentriertes LP s={s}: Status {status}, |lambda|_1={S:.6g}, Schritt {schritte}")
         zeiten["cut_lp"] = zeiten.get("cut_lp", 0.0) + time.time() - tl
         ub = md.ObjVal
         if ub - lb < k.delta * ub or ub - lb < 1e-6 or schritte > 1000:

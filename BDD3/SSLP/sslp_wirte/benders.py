@@ -32,6 +32,8 @@ class Zustand:
 
     @classmethod
     def aufbauen(cls, inst: Instanz, threads: int = 1, f32: bool = False) -> "Zustand":
+        if hasattr(inst, "zustand_bauen"):        # anderes Problem (`sslp_wirte.problem`, z. B. CFL-S)
+            return inst.zustand_bauen(cls, threads=threads, f32=f32)
         t0 = time.time()
         env = umgebung(threads)
         z = cls(inst=inst, env=env, master=Master(inst, env),

@@ -91,7 +91,7 @@ class NetzVorschlag(RidgeVorschlag):
             self.a, self.b, self.u0_max = np.asarray(M["a"], float), float(M["b"]), float(M["u_max"])
             assert self.mit_e3
         self.inst, self.env = inst, umgebung(1)
-        self.kanten = N.kanten(inst)
+        self.kanten = N.kanten(inst) if art == "gnn" else None     # Graph nur für gnn (SSLP-Daten q, u)
         self.szen, self.szm, self.zw = {}, {}, {}
         self.z = None
         self.n_anker, self.master_wert = 0, float("nan")
@@ -169,7 +169,7 @@ class NetzVorschlag(RidgeVorschlag):
 def lauf_nlrb(ordner: Path, a: dict) -> dict:
     """Ein NLrb-Lauf mit Netz-Vorschlag (für `gesamtzeit.lauf`, Arm `reih_zent_b0.05_netz_<art>`)."""
     from reihung.wirt import KonfigR, reihung_lag
-    from sslp_wirte.daten import laden
+    from sslp_wirte.problem import laden     # SSLP wie bisher, CFL-S cap… (19.12.)
     inst = laden(a["instanz"])
     k = KonfigR(**a["konfig"])
     assert k.vorschlag_uhr and k.orakel_sigma == 0.0

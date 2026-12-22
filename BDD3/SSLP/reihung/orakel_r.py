@@ -36,11 +36,13 @@ _ENV, _INST = None, {}
 
 def suche(inst, env, s: int, x, th: float, hist: list, start, budget: float) -> dict:
     from netz_sslp.orakel_labels import iterlag_separation
-    from sslp_wirte.modell import Szenario
-    alpha = ALPHA_C * float(np.abs(inst.c).sum())
+    from sslp_wirte.problem import szenario
+    alpha = getattr(inst, "orakel_alpha", None)
+    if alpha is None:
+        alpha = ALPHA_C * float(np.abs(inst.c).sum())
     x = np.asarray(x, float)
     t0 = time.time()
-    e = iterlag_separation(env, Szenario(inst, s, env), inst.m, hist, x, float(th), alpha, DELTA,
+    e = iterlag_separation(env, szenario(inst, s, env), inst.m, hist, x, float(th), alpha, DELTA,
                            1e-6 / max(alpha, 1.0), lambda: max(budget - (time.time() - t0), 0.0),
                            start=None if start is None else np.asarray(start, float))
     pi, pi0 = np.asarray(e["pi"], float), float(e["pi0"])
@@ -51,7 +53,7 @@ def suche(inst, env, s: int, x, th: float, hist: list, start, budget: float) -> 
 
 def _im_pool(name: str, s: int, x, th: float, hist: list, start, budget: float) -> dict:
     global _ENV
-    from vorversuch_netz.erfassung import instanz as laden     # C&L-Instanzen wie bisher, dazu gen<seed>_… (10.12.)
+    from sslp_wirte.problem import laden     # C&L-Instanzen, gen<seed>_… (10.12.), CFL-S cap… (19.12.)
     from sslp_wirte.modell import umgebung
     if _ENV is None:
         _ENV = umgebung(1)
