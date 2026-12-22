@@ -74,3 +74,34 @@ def test_jobs_a_teilmenge_und_gurobi_major(tmp_path):
     assert len(jb) == 2
     b = json.loads((jb[0] / "auftrag.json").read_text(encoding="utf-8"))
     assert b["gurobi_major"] == 13 and b["konfig"] == "K3" and b["ressourcen"] == "paper_full"
+
+
+def _erg_pair(inst: str, lb10: float, lb13: float, ub10: float = 1.0, ub13: float = 1.0, t10: float = 3600.0, t13: float = 3600.0):
+    return [
+        dict(instanz=inst, _job=f"{inst}__bdd3_K3__g10__s0", wurzel={"BDD3": {"gap_lb_prozent": lb10, "gap_ub_prozent": ub10, "zeit_s": t10}}),
+        dict(instanz=inst, _job=f"{inst}__bdd3_K3__g13__s0", wurzel={"BDD3": {"gap_lb_prozent": lb13, "gap_ub_prozent": ub13, "zeit_s": t13}}),
+    ]
+
+
+def test_entscheide_g10_vs_g13_waehlt_g13_nur_bei_klarem_vorteil():
+    from cfls.s1b_g10_g13 import CHECK8, entscheide_g10_g13
+    # G13 auf 7/8 klar besser (Delta LB = 0.50 pp, UB gleich) -> G13
+    erg = []
+    for idx, i in enumerate(CHECK8):
+        erg += _erg_pair(i, lb10=2.5, lb13=2.0 if idx < 7 else 2.5, ub10=1.0, ub13=0.8)
+    r = entscheide_g10_g13(erg, CHECK8)
+    assert r["wahl"] == "G13" and r["major"] == 13 and r["siege_g13"] == 7
+
+    # Kleiner Vorteil (Delta LB = 0.15 pp < 0.25) -> Standard G10
+    erg_klein = []
+    for i in CHECK8:
+        erg_klein += _erg_pair(i, lb10=2.5, lb13=2.35, ub10=1.0, ub13=1.0)
+    r2 = entscheide_g10_g13(erg_klein, CHECK8)
+    assert r2["wahl"] == "G10" and r2["major"] == 10
+
+    # UB deutlich schlechter -> Standard G10
+    erg_ub = []
+    for i in CHECK8:
+        erg_ub += _erg_pair(i, lb10=2.5, lb13=2.0, ub10=0.5, ub13=1.5)
+    r3 = entscheide_g10_g13(erg_ub, CHECK8)
+    assert r3["wahl"] == "G10" and r3["major"] == 10
