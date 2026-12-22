@@ -71,6 +71,9 @@ class InstanzCFLS:
     def szenario(self, s: int, env: gp.Env, f32: bool = False) -> "Szenario":
         return Szenario(self, s, env)
 
+    def master_bauen(self, env: gp.Env) -> "Master":
+        return Master(self, env)
+
     @property
     def merkmale_modul(self):
         from cfls import merkmale

@@ -201,7 +201,7 @@ def _master(name: str, n_master: int):
     import gurobipy as gp
     from sslp_wirte.modell import Master
     b, inst = zustaende(name), instanz(name)
-    ma = Master(inst, umgebung())
+    ma = inst.master_bauen(umgebung()) if hasattr(inst, "master_bauen") else Master(inst, umgebung())
     ma.md.Params.OutputFlag = 0
     for j in range(n_master):
         ma.cut_einfuegen(int(b["cut_s"][j]), float(b["cut_a"][j]), b["cut_b"][j], float(b["cut_rhs"][j]))

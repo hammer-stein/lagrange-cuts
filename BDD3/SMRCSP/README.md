@@ -16,6 +16,11 @@ SMRCSP Stand der Technik, also besser als Benders mit Integer-L-Shaped **und** a
 | `smrcsp/r1.py` | Lauf R1: Lesarten (muster, muster_m, stern, stern_m) × Arme auf den Klassen mit \|J\| = 5, K-Schätzung über die EF, Auswertung nach der vorab festgelegten Regel (`R1.md`, `r1.json`) |
 | `smrcsp/paket.py` | **WS08-Gesamtpaket Teil 1** (S0 Bestand, S1a K-Wahl, S1b Arme auf Tab. 2, S1G Größenwahl und Gate, S2 Eichung RLS): Aufträge, Regeln, Urteile, Stand und Protokoll (`PAKET_PLAN.md`, `AUFTRAG_PAKET.md`) |
 | `tests/test_paket.py` | jede Zeile der Entscheidungstabellen des Pakets auf künstlichen Ergebnissen |
+| `smrcsp/wirt.py` | **Paket C:** SMRCSP als Wirt im Nachbau-Kern `sslp_wirte` (Kopie und Master mit den Nebenbedingungen der ersten Stufe, Rekurs-MILP/-LP, B&C wie `BendersBnC`); RLS\* und NLrb im selben Wirt |
+| `smrcsp/merkmale.py` | Paket C: 26 Merkmalsspalten wie SSLP (A/B problemeigen, C/D wörtlich) |
+| `smrcsp/k4.py` | Paket C: Prüfung [K4], Nachbau-RLS\* gegen C&L-Original `lbc` bitgleich je Runde |
+| `smrcsp/training.py`, `smrcsp/paket_c.py` | Paket C: y\*, Lernpfade und Netze über `netz_sslp.kette`; S3 Freigabe, S4 Einfrieren, Hauptlauf (`AUFTRAG_PAKET_C.md`) |
+| `tests/test_wirt.py` | Paket C: Lagrange exakt, Benders gültig, alle Masterzeilen von RLS\* und NLrb gültig (Aufzählung), Optimum = EF, Merkmale |
 | `tests/test_dx.py` | R0: Stren-LP an Beispiel 3.5 exakt, Gültigkeit aller L-, B-, SB- und R-Cuts in 8 Lesarten auf 3 Kleininstanzen, Optimum aller Arme = EF |
 | `tests/test_klein.py` | Gültigkeit aller Masterzeilen nach RstrMIP (alle zulässigen x aufgezählt, z im ungünstigsten Fall) und gleiches Optimum von LBC, BBC und erweiterter Form |
 
@@ -126,3 +131,37 @@ getroffen, 2 Saaten), S1G, S2 ok (Zusatzrunde ausgelöst und gerechnet). Befund:
 eine Klasse, in der RLS nicht löst (zensierter Median nahe am Band). Behoben vor jedem echten Lauf: Es zählen nur
 Klassen, in denen RLS mindestens die Hälfte löst (Test `test_s1g_zensierte_klasse_nicht_gewaehlt`); nachgerechnet wählt
 S1G im Rauchtest 10/20/10/100 (RLS 23 s, BBC und EF am Limit von 120 s).
+
+## Paket C (22.12.2026): Wirt im Kern, NLrb, S3/S4
+
+Auftrag für die WS08: `AUFTRAG_PAKET_C.md`. Neu: `smrcsp/wirt.py`, `merkmale.py`, `k4.py`, `training.py`,
+`paket_c.py`, `tests/test_wirt.py`; im Kern nur der Name `smrcsp_…` im Problem-Adapter und der Haken `master_bauen`
+(Master mit Nebenbedingungen der ersten Stufe auch beim Wiederaufbau in `netz_sslp/hoehe.py`; CFL-S nutzt ihn mit).
+
+Geprüft auf dem Mac:
+- `pytest`: `tests/test_wirt.py` 5/5 (Lagrange exakt gegen Aufzählung, Benders gültig, alle Masterzeilen von RLS\*
+  und NLrb gültig, B&C = EF, Merkmale/Adapter).
+- [K4] lokal (`python -m smrcsp.k4 --lokal`): 3/3 Kleinstinstanzen bitgleich (LB, Cuts, Unterprobleme je Runde;
+  B&C-Wert gleich).
+- Orakel-Normierung: Mit α = 10·‖c‖₁ (SSLP-Wert, ≈ 5.000) entartet das Orakel: Die Kopie enthält die Nebenbedingungen
+  der ersten Stufe, der Masteranker liegt meist nicht in conv(X₁), das volle Lagrange-Dual ist dann unbeschränkt und
+  die Suche läuft auf π0 → 0 (‖λ‖₁ ≈ 10¹¹, zentriertes LP unbeschränkt). Mit α = 1 (wie RLS\*, Plan) läuft alles.
+  Vermutlich dieselbe Ursache wie beim offenen CFL-S-Fehler (`cap134-b3__nlrb_orakel`).
+- Skalen- und Label-Check auf Probepfaden (10/20/10/100, s1001/s1004/s1007, je ≤ 15 min Wand): zwei Regime. In
+  Durchlauf 1–2 ist λ\* = 0 (flacher Cut L\*_s = min Q_s, die Lücke wird ganz aus L\* geschlossen); ab Durchlauf 3 auf
+  schweren Instanzen echte λ\* (85–99 % der Zustände, ‖λ‖₁ Median 12–32, U ≈ 1 wie bei SSLP). Entartete Labels
+  (‖λ‖₁ > 10⁴, π0 → 0) < 1 % der Zustände, von u-Kappe (8) und Klemmen abgefangen; keine NaN, keine konstanten
+  Merkmalsspalten außer Familie D zu Beginn. Leichte Instanzen (s1001: RLS\* 20 s) liefern fast nur λ\* = 0.
+- Datenumfang: 12 Lerninstanzen wie geplant (1001–1012, Prüfmenge 1009–1012 = 2 leichte + 2 schwere). Screening mit
+  RLS\* 300 s: 6 leicht (≤ 63 s), 6 schwer (ungelöst). Leichte Pfade enden selbst nach wenigen Minuten (~700
+  Zustände), schwere laufen bis an die Wandgrenze (Orakel 10–50× teurer als die Wirtsuhr; 489–879 Zustände in
+  15 min). Erwartet: deutlich mehr als bei SSLP (22.797), Engpass ist die Wandzeit der Aufnahme (bis 12 h), nicht die
+  Menge. Keine Änderung der Kettenregeln.
+- y\*: EF weist auf dieser Klasse in 3600 s nur 5/24 Optima nach (S2), RLS\* 14/24 → y\* = bester Punkt von RLS\* +
+  B&C (7200 s) mit exakter Gegenprobe, Lücke protokolliert.
+- Rauchtest aller Stufen (`SMRCSP_RAUCH=1`, 5/5/10/10, Mac): Training (3 Pfade, 917 Zustände, Zwilling, T2/T7 ok),
+  S3 (Faktor 3,5 mit Ein-Epochen-Netz → `halt`, erwartet; gleiche B&C-Werte), S4 (Freigabe nur im Rauchordner künstlich
+  gesetzt: Einfrieren, Orakel-Wechsel an allen Phasenenden, `bereit … HALT`), Hauptlauf-Auswertung.
+- Laufzeit Orakel-Wechsel: je Phasenende ein B&C mit Kappe (eingefrorene Regel wie SNIP/SSLP). Im Rauchtest des
+  Hauptlaufs (120 s Limit) brauchte ein NLrb-Auftrag 14 min Wand. Für den Hauptlauf (3600 s, schwere T-Instanzen)
+  vorher abschätzen; S3 rechnet nur die Paper-Regel und ist davon nicht betroffen.
