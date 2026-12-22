@@ -32,4 +32,4 @@ def test_ef_klein_starke_ungleichungen_gleiches_optimum():
     assert abs(a["ObjVal"] - b["ObjVal"]) <= 1e-3 * a["ObjVal"]
     lp_s = loese_ef(I, stark=True, relax=True)["ObjVal"]
     lp_o = loese_ef(I, stark=False, relax=True)["ObjVal"]
-    assert lp_o <= lp_s + 1e-6 <= a["ObjVal"] + 1e-6
+    assert lp_o <= lp_s + 1e-6 and lp_s <= a["ObjVal"] + 1e-6

@@ -55,8 +55,14 @@ def _rss_mib() -> float | None:
                                                    "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
             c = PMC()
             c.cb = ctypes.sizeof(PMC)
-            h = ctypes.windll.kernel32.GetCurrentProcess()
-            ctypes.windll.psapi.GetProcessMemoryInfo(h, ctypes.byref(c), c.cb)
+            k32 = ctypes.windll.kernel32
+            k32.GetCurrentProcess.restype = wintypes.HANDLE
+            psapi = ctypes.windll.psapi
+            psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(PMC), wintypes.DWORD]
+            psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+            h = k32.GetCurrentProcess()
+            if not psapi.GetProcessMemoryInfo(h, ctypes.byref(c), c.cb):
+                return None
             return c.PeakWorkingSetSize / (1024 * 1024)
         except Exception:
             return None

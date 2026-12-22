@@ -1,0 +1,1 @@
+URTEIL S1: K*=K3 d=2.286 tab2=15/15 (Hinweis: 3 offene BD-Laeufe r05.1/r05.3/r05.5 nach 5h47m auf Nutzerwunsch beendet; alle 15/15 BDD3-K3-Laeufe geloest)
