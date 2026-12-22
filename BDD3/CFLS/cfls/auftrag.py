@@ -113,8 +113,12 @@ def main() -> None:
     status = {"start": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
               "python": sys.version.split()[0]}
     try:
-        if gurobipy.gurobi.version()[:3] != (10, 0, 3):
-            raise RuntimeError("CFL-S-Paket benötigt Gurobi 10.0.3")
+        g_erw = a.get("gurobi_major")
+        if g_erw is None:
+            if gurobipy.gurobi.version()[:3] != (10, 0, 3):
+                raise RuntimeError("CFL-S-Paket benötigt Gurobi 10.0.3")
+        elif gurobipy.gurobi.version()[0] != int(g_erw):
+            raise RuntimeError(f"CFL-S-Paket benötigt Gurobi {g_erw}.x (gefunden {gurobipy.gurobi.version()[:3]})")
         if a["verfahren"] == "wechsel":
             from cfls.wechsel import rechnen
             erg = rechnen(a, job)
