@@ -302,6 +302,7 @@
 !/BDD3/SNIP/README.md
 !/BDD3/SNIP/AUFTRAG_CL_REPLIKATION.md
 !/BDD3/SNIP/AUFTRAG_PAKET_A.md
+!/BDD3/SNIP/AUFTRAG_PAKET_B.md
 !/BDD3/SNIP/AUFTRAG_WS08.md
 !/BDD3/SNIP/repro_cl/
 !/BDD3/SNIP/snip_wirt/
@@ -319,6 +320,9 @@
 !/BDD3/SNIP/ergebnisse/
 /BDD3/SNIP/ergebnisse/*
 !/BDD3/SNIP/ergebnisse/*_cl_*/
+!/BDD3/SNIP/ergebnisse/*_paket_b_k4*/
+/BDD3/SNIP/ergebnisse/*_paket_b_k4*/*/bnc.log
+/BDD3/SNIP/ergebnisse/*_paket_b_k4*/*/cuts.npz
 /BDD3/SNIP/ergebnisse/*_cl_*/*/Instances/
 !/BDD3/SNIP/ergebnisse/STAND_CL.md
 !/BDD3/SNIP/ergebnisse/KORREKTUREN_CL.md
