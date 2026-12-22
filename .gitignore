@@ -264,6 +264,7 @@
 /BDD3/FMCND/*
 !/BDD3/FMCND/README.md
 !/BDD3/FMCND/AUFTRAG_PAKET_A.md
+!/BDD3/FMCND/AUFTRAG_PAKET_B.md
 !/BDD3/FMCND/pytest.ini
 !/BDD3/FMCND/r1_lauf.py
 !/BDD3/FMCND/fmcnd/
@@ -274,8 +275,10 @@
 !/BDD3/FMCND/ergebnisse/
 /BDD3/FMCND/ergebnisse/*
 !/BDD3/FMCND/ergebnisse/*_paket_a*/
+!/BDD3/FMCND/ergebnisse/*_paket_b*/
 !/BDD3/FMCND/ergebnisse/*_speicher*/
 /BDD3/FMCND/ergebnisse/**/stdout.log
+/BDD3/FMCND/ergebnisse/**/bnc.log
 /BDD3/FMCND/ergebnisse/**/cuts.npz
 /BDD3/FMCND/ergebnisse/**/lauf/
 

@@ -320,6 +320,27 @@ def starten(a) -> None:
     suite = Path(a.suite).resolve()
     meta = json.loads((suite / "meta.json").read_text(encoding="utf-8"))
     log = suite / "lauf.log"
+    if getattr(a, "nur_s2", False):
+        print("S2: RLS R1/R2 auf E (2 h, Seed 0) – nur Paket B", flush=True)
+        s2 = jobs_s2(suite, meta)
+        if not a.fortsetzen and any(fertig(j) for j in s2):
+            sys.exit("Suite enthält fertige S2-Aufträge: mit --fortsetzen starten")
+        ausfuehren(s2, a.parallel, log)
+        if not all(map(fertig, s2)):
+            _urteil(suite, "URTEIL S2: halt mindestens ein S2-Auftrag fehlgeschlagen")
+            return
+        ef_quelle = Path(a.ef_suite).resolve() if getattr(a, "ef_suite", None) else suite
+        opt = optima(ef_quelle)
+        r2 = regel_s2(lesen(suite / "S2"), opt, meta["zeit_rls"])
+        (suite / "wahl_s2.json").write_text(json.dumps(r2, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
+        bericht(suite, opt=opt)
+        if r2["wahl"] is None:
+            _urteil(suite, f"URTEIL S2: halt {r2['begruendung']}")
+            return
+        _urteil(suite, f"URTEIL S2: RLS={r2['wahl']} sgm_R1={r2['sgm']['R1']:.1f} sgm_R2={r2['sgm']['R2']:.1f}")
+        print("HALT: Ende Paket B (RLS-Eichung S2). Paket C (NLrb) folgt gesondert.", flush=True)
+        return
+
     ef, s1a = jobs_ef(suite, meta), jobs_s1a(suite, meta)
     if not a.fortsetzen and any(fertig(j) for j in ef + s1a):
         sys.exit("Suite enthält fertige Aufträge: mit --fortsetzen starten")
@@ -434,9 +455,9 @@ def _f(v, nk=2):
     return "–" if v is None else f"{v:,.{nk}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def bericht(suite: Path) -> None:
+def bericht(suite: Path, opt: dict | None = None) -> None:
     meta = json.loads((suite / "meta.json").read_text(encoding="utf-8"))
-    opt = optima(suite)
+    opt = opt if opt is not None else optima(suite)
     ea, eb, es = lesen(suite / "S1a"), lesen(suite / "S1b"), lesen(suite / "S2")
     ne = sum(1 for e in lesen(suite / "EF"))
     nopt = sum(1 for v in opt.values() if v["optimal"])
@@ -510,6 +531,18 @@ def bericht(suite: Path) -> None:
         if (suite / "wahl_s2.json").exists():
             r2 = json.loads((suite / "wahl_s2.json").read_text(encoding="utf-8"))
             z += ["", f"**Regel S2: {r2.get('wahl')}** ({r2.get('begruendung')})"]
+        z += ["", "### Einzelinstanzen S2", "",
+              "| Instanz | R1 Zeit (s) | R1 gel. | R1 Wurzel-LB % | R2 Zeit (s) | R2 gel. | R2 Wurzel-LB % |",
+              "|---|---:|---|---:|---:|---|---:|"]
+        je_r = {(e["instanz"], e["konfig"]): e for e in es}
+        for i in sorted({e["instanz"] for e in es}):
+            e1, e2 = je_r.get((i, "R1")), je_r.get((i, "R2"))
+            z.append(
+                f"| {i} | {_f(e1['zeit'], 1) if e1 else '–'} | {('ja' if e1['geloest'] else 'nein') if e1 else '–'} | "
+                f"{_f(_gap(opt.get(i), e1['wurzel']['lb'])) if e1 else '–'} | "
+                f"{_f(e2['zeit'], 1) if e2 else '–'} | {('ja' if e2['geloest'] else 'nein') if e2 else '–'} | "
+                f"{_f(_gap(opt.get(i), e2['wurzel']['lb'])) if e2 else '–'} |"
+            )
         z.append("")
     if (suite / "URTEIL.txt").exists():
         z += ["## Urteile", "", "```", (suite / "URTEIL.txt").read_text(encoding="utf-8").strip(), "```", ""]
@@ -540,6 +573,8 @@ def main() -> None:
     q.add_argument("--parallel", type=int, default=48)
     q.add_argument("--fortsetzen", action="store_true")
     q.add_argument("--nur-s1", action="store_true", help="Paket A: nur S1 (EF, S1a, Gate, S1b/Tab. 2), dann HALT")
+    q.add_argument("--nur-s2", action="store_true", help="Paket B: nur S2 (RLS-Eichung R1/R2 auf E), dann HALT")
+    q.add_argument("--ef-suite", default=None, help="Paket A Suite-Ordner mit fertigen EF-Optima für S2-Prüfung")
     q = sub.add_parser("auswerten")
     q.add_argument("suite")
     q = sub.add_parser("rauch")
