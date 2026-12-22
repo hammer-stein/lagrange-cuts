@@ -64,9 +64,8 @@ def _n(i: str) -> str:
 
 def jobs_a(suite: Path, meta: dict) -> list[Path]:
     konfigs = meta.get("konfigs") or ["K1", "K2", "K3"]
-    extra = {"gurobi_major": int(meta["gurobi_major"])} if meta.get("gurobi_major") is not None else {}
     return [_job(suite / "A" / f"{_n(i)}__bdd3_{k}__s{s}",
-                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=k, ressourcen="paper_root", **extra))
+                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=k, ressourcen="paper_root"))
             for s in meta["saaten"] for i in meta["instanzen"] for k in konfigs]
 
 
@@ -74,9 +73,8 @@ def jobs_b(suite: Path, meta: dict, wahl: str) -> list[Path]:
     """S1b (Tab. 2): BDD3 K* mit `paper_full` (10 h, Wurzel <= 5 h, Ziel 1 %), nur die erste Saat der Suite. RLS gehört
     nicht hierher (Eichung S2, 10-h-Läufe im Hauptlauf S4; Plan §8.2)."""
     s = meta["saaten"][0]
-    extra = {"gurobi_major": int(meta["gurobi_major"])} if meta.get("gurobi_major") is not None else {}
     return [_job(suite / "B" / f"{_n(i)}__bdd3_{wahl}__s{s}",
-                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=wahl, ressourcen="paper_full", **extra))
+                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=wahl, ressourcen="paper_full"))
             for i in meta["instanzen"]]
 
 
@@ -87,7 +85,7 @@ def anlegen(a) -> Path:
     suite = ERGEBNISSE / f"{jetzt:%Y%m%d-%H%M%S}_{a.label}"
     meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv),
                 instanzen=INSTANZEN if a.instanzen == ["alle"] else a.instanzen, saaten=a.saaten,
-                konfigs=a.konfigs, gurobi_major=a.gurobi_major, zeit_b=a.zeit_b,
+                konfigs=a.konfigs, zeit_b=a.zeit_b,
                 python=platform.python_version(), numpy=numpy.__version__,
                 gurobi=".".join(map(str, gurobipy.gurobi.version())),
                 rechner=dict(system=platform.platform(), cpu=platform.machine(), kerne=os.cpu_count()))
@@ -407,7 +405,6 @@ def main() -> None:
     q.add_argument("--saaten", type=int, nargs="+", default=[0, 1, 2])
     q.add_argument("--instanzen", nargs="+", default=["alle"])
     q.add_argument("--konfigs", nargs="+", choices=["K1", "K2", "K3"], default=["K1", "K2", "K3"])
-    q.add_argument("--gurobi-major", type=int, default=None, help="erwartete Gurobi-Hauptversion (Standard: 10.0.3)")
     q.add_argument("--zeit-b", type=float, default=ZEIT_B)
     q = sub.add_parser("starten")
     q.add_argument("suite")
