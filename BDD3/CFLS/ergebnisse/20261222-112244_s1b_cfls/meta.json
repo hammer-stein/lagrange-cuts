@@ -1,0 +1,46 @@
+{
+ "start": "2026-12-22T11:22:44+01:00",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\CFLS\\cfls\\s1b_g10_g13.py anlegen --label s1b_cfls --python-g10 ..\\SSLP\\.venv-g10\\Scripts\\python.exe --python-g13 ..\\PROX\\.venv-g13\\Scripts\\python.exe",
+ "instanzen": [
+  "cap101",
+  "cap102",
+  "cap103",
+  "cap104",
+  "cap111",
+  "cap112",
+  "cap113",
+  "cap114",
+  "cap121",
+  "cap122",
+  "cap123",
+  "cap124",
+  "cap131",
+  "cap132",
+  "cap133",
+  "cap134"
+ ],
+ "instanzen_check": [
+  "cap101",
+  "cap103",
+  "cap112",
+  "cap113",
+  "cap122",
+  "cap123",
+  "cap132",
+  "cap134"
+ ],
+ "saaten": [
+  0
+ ],
+ "konfig": "K3",
+ "zeit_b": 36000.0,
+ "python_g10": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\.venv-g10\\Scripts\\python.exe",
+ "python_g13": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\PROX\\.venv-g13\\Scripts\\python.exe",
+ "python": "3.11.18",
+ "gurobi": "10.0.3 vs 13.x",
+ "rechner": {
+  "system": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64",
+  "kerne": 128
+ }
+}
