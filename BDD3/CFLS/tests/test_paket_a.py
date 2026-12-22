@@ -57,3 +57,16 @@ def test_regel_halt_wenn_keine_gueltig():
     bad = {g: (b1, b1 + 0.5, 2.0) for g, (b1, _, _) in p.items()}
     r = P.regel(_ea_fuellen({"K1": bad, "K2": bad, "K3": bad}))
     assert r["wahl"] is None
+
+
+def test_jobs_a_teilmenge_und_gurobi_major(tmp_path):
+    meta = dict(instanzen=["cap101", "cap103"], saaten=[0], konfigs=["K1", "K3"], gurobi_major=13)
+    jobs = P.jobs_a(tmp_path, meta)
+    assert len(jobs) == 4
+    import json
+    a = json.loads((jobs[0] / "auftrag.json").read_text(encoding="utf-8"))
+    assert a["gurobi_major"] == 13
+    assert a["konfig"] == "K1"
+    gm = P._gruppenmittel({"cap101": 1.0, "cap103": 2.0}, teilmenge=True)
+    assert gm["101–104"] == 1.5
+    assert gm["111–114"] is None

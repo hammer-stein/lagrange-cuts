@@ -63,9 +63,11 @@ def _n(i: str) -> str:
 
 
 def jobs_a(suite: Path, meta: dict) -> list[Path]:
+    konfigs = meta.get("konfigs") or ["K1", "K2", "K3"]
+    extra = {"gurobi_major": int(meta["gurobi_major"])} if meta.get("gurobi_major") is not None else {}
     return [_job(suite / "A" / f"{_n(i)}__bdd3_{k}__s{s}",
-                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=k, ressourcen="paper_root"))
-            for s in meta["saaten"] for i in meta["instanzen"] for k in ("K1", "K2", "K3")]
+                 dict(verfahren="bdd3", instanz=i, seed=s, konfig=k, ressourcen="paper_root", **extra))
+            for s in meta["saaten"] for i in meta["instanzen"] for k in konfigs]
 
 
 def jobs_b(suite: Path, meta: dict, wahl: str) -> list[Path]:
@@ -83,7 +85,8 @@ def anlegen(a) -> Path:
     jetzt = dt.datetime.now().astimezone()
     suite = ERGEBNISSE / f"{jetzt:%Y%m%d-%H%M%S}_{a.label}"
     meta = dict(start=jetzt.isoformat(timespec="seconds"), befehl=" ".join(sys.argv),
-                instanzen=INSTANZEN if a.instanzen == ["alle"] else a.instanzen, saaten=a.saaten, zeit_b=a.zeit_b,
+                instanzen=INSTANZEN if a.instanzen == ["alle"] else a.instanzen, saaten=a.saaten,
+                konfigs=a.konfigs, gurobi_major=a.gurobi_major, zeit_b=a.zeit_b,
                 python=platform.python_version(), numpy=numpy.__version__,
                 gurobi=".".join(map(str, gurobipy.gurobi.version())),
                 rechner=dict(system=platform.platform(), cpu=platform.machine(), kerne=os.cpu_count()))
@@ -145,6 +148,10 @@ def starten(a) -> None:
         r.update(wahl=a.wahl, begruendung="erzwungen (Rauchtest)")
     (suite / "wahl.json").write_text(json.dumps(r, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     bericht(suite)
+    if a.nur_a:
+        n_ok = sum(1 for j in ja if fertig(j))
+        urteil(suite, "S1a", f"fertig {n_ok}/{len(ja)} (nur Stufe A, ERGEBNIS.md)")
+        return
     if r["wahl"] is None:
         urteil(suite, "S1", "halt keine gültige Konfiguration (wahl.json, ERGEBNIS.md)")
         return
@@ -211,9 +218,13 @@ def _median_je_instanz(erg: list[dict], wert) -> dict[str, float]:
     return {i: statistics.median(v) for i, v in je.items()}
 
 
-def _gruppenmittel(je: dict[str, float]) -> dict[str, float | None]:
-    return {g: (statistics.mean([je[i] for i in inst if i in je]) if all(i in je for i in inst) else None)
-            for g, inst in GRUPPEN.items()}
+def _gruppenmittel(je: dict[str, float], teilmenge: bool = False) -> dict[str, float | None]:
+    out = {}
+    for g, inst in GRUPPEN.items():
+        vals = [je[i] for i in inst if i in je]
+        ok = bool(vals) if teilmenge else (len(vals) == len(inst))
+        out[g] = statistics.mean(vals) if ok else None
+    return out
 
 
 def _wv(e, variante, feld):
@@ -270,30 +281,48 @@ def _sgm(werte: list[float], shift: float = 10.0) -> float:
 def bericht(suite: Path) -> None:
     meta = json.loads((suite / "meta.json").read_text(encoding="utf-8"))
     ea, eb = lesen(suite / "A"), lesen(suite / "B") if (suite / "B").exists() else []
+    teil = set(meta.get("instanzen") or INSTANZEN) != set(INSTANZEN)
     z = [f"# CFL-S-Paket {suite.name}", "",
          f"Gurobi {meta['gurobi']}, Python {meta['python']}, Rechner {meta['rechner']['system']} "
          f"({meta['rechner']['kerne']} logische Kerne). Seeds {meta['saaten']}. Lücken zum Orakel in %, Zeiten in s. "
          "In Klammern Rahmaniani et al. (2020).", "",
          f"## Stufe A: Wurzel (Tab. 1 und 4), {len(ea)} fertige Aufträge", "",
-         "Je Instanz Median über die Seeds, je Gruppe Mittel über 4 Instanzen.", ""]
+         "Je Instanz Median über die Seeds, je Gruppe Mittel über "
+         + ("vorhandene Instanzen (Teilmenge)." if teil else "4 Instanzen."), ""]
     for k in ("K1", "K2", "K3"):
         ek = [e for e in ea if e.get("konfig") == k]
         if not ek:
             continue
         z += [f"### {k} (δ₀ {ek[0].get('delta0')}, Profil {ek[0].get('profil')})", "",
-              "| Gruppe | BD | BDD1 | BDD3 | Zeit BDD3 | UB BDD3 | Ende BDD3 |", "|---|---|---|---|---|---|---|"]
-        spalten = {v: _gruppenmittel(_median_je_instanz(ek, lambda e, v=v: _wv(e, v, "gap_lb_prozent")))
+              "| Gruppe | n | BD | BDD1 | BDD3 | Zeit BDD3 | UB BDD3 | Ende BDD3 |", "|---|---|---|---|---|---|---|---|"]
+        spalten = {v: _gruppenmittel(_median_je_instanz(ek, lambda e, v=v: _wv(e, v, "gap_lb_prozent")), teilmenge=teil)
                    for v in ("BD", "BDD1", "BDD3")}
-        zt = _gruppenmittel(_median_je_instanz(ek, lambda e: _wv(e, "BDD3", "zeit_s")))
-        ub = _gruppenmittel(_median_je_instanz(ek, lambda e: _wv(e, "BDD3", "gap_ub_prozent")))
+        zt = _gruppenmittel(_median_je_instanz(ek, lambda e: _wv(e, "BDD3", "zeit_s")), teilmenge=teil)
+        ub = _gruppenmittel(_median_je_instanz(ek, lambda e: _wv(e, "BDD3", "gap_ub_prozent")), teilmenge=teil)
         for g in GRUPPEN:
+            vorh = sorted({e["instanz"] for e in ek if e["instanz"] in GRUPPEN[g]})
             enden = [_wv(e, "BDD3", "ende") for e in ek if e["instanz"] in GRUPPEN[g]]
             ende = ", ".join(f"{x} {enden.count(x)}" for x in sorted(set(enden), key=str))
             p = PAPER_T1[g]
-            z.append(f"| {g} | {_f(spalten['BD'][g])} ({_f(p['BD'])}) | {_f(spalten['BDD1'][g])} ({_f(p['BDD1'])}) | "
-                     f"{_f(spalten['BDD3'][g])} ({_f(p['BDD3'])}) | {_f(zt[g], 0)} ({_f(p['t_BDD3'], 0)}) | "
-                     f"{_f(ub[g])} ({_f(PAPER_T4[g])}) | {ende} |")
+            z.append(f"| {g} | {len(vorh)}/4 | {_f(spalten['BD'][g])} ({_f(p['BD'])}) | "
+                     f"{_f(spalten['BDD1'][g])} ({_f(p['BDD1'])}) | {_f(spalten['BDD3'][g])} ({_f(p['BDD3'])}) | "
+                     f"{_f(zt[g], 0)} ({_f(p['t_BDD3'], 0)}) | {_f(ub[g])} ({_f(PAPER_T4[g])}) | {ende} |")
         z.append("")
+        if teil:
+            z += ["| Instanz | BD | BDD1 | BDD3 LB | Zeit | UB BDD3 | Ende |", "|---|---|---|---|---|---|---|"]
+            for i in meta["instanzen"]:
+                ei = [e for e in ek if e["instanz"] == i]
+                if not ei:
+                    continue
+                med = lambda fn: statistics.median(v for v in (fn(e) for e in ei) if v is not None) if any(fn(e) is not None for e in ei) else None
+                enden = [_wv(e, "BDD3", "ende") for e in ei]
+                ende = ", ".join(f"{x} {enden.count(x)}" for x in sorted(set(enden), key=str))
+                z.append(f"| {i} | {_f(med(lambda e: _wv(e, 'BD', 'gap_lb_prozent')))} | "
+                         f"{_f(med(lambda e: _wv(e, 'BDD1', 'gap_lb_prozent')))} | "
+                         f"{_f(med(lambda e: _wv(e, 'BDD3', 'gap_lb_prozent')))} | "
+                         f"{_f(med(lambda e: _wv(e, 'BDD3', 'zeit_s')), 0)} | "
+                         f"{_f(med(lambda e: _wv(e, 'BDD3', 'gap_ub_prozent')))} | {ende} |")
+            z.append("")
     if (suite / "wahl.json").exists():
         r = json.loads((suite / "wahl.json").read_text(encoding="utf-8"))
         z += ["### Regel", "", f"- d(K): " + ", ".join(f"{k} {_f(v, 3)}" for k, v in r["d"].items()),
@@ -349,11 +378,14 @@ def main() -> None:
     q.add_argument("--label", default="cfls")
     q.add_argument("--saaten", type=int, nargs="+", default=[0, 1, 2])
     q.add_argument("--instanzen", nargs="+", default=["alle"])
+    q.add_argument("--konfigs", nargs="+", choices=["K1", "K2", "K3"], default=["K1", "K2", "K3"])
+    q.add_argument("--gurobi-major", type=int, default=None, help="erwartete Gurobi-Hauptversion (Standard: 10.0.3)")
     q.add_argument("--zeit-b", type=float, default=ZEIT_B)
     q = sub.add_parser("starten")
     q.add_argument("suite")
     q.add_argument("--parallel", type=int, default=48)
     q.add_argument("--fortsetzen", action="store_true")
+    q.add_argument("--nur-a", action="store_true", help="nur Stufe A rechnen, dann HALT (Diagnose/Vergleich)")
     q.add_argument("--wahl", choices=["K1", "K2", "K3"], default=None, help="nur Rauchtest: Regel übergehen")
     q = sub.add_parser("auswerten")
     q.add_argument("suite")
