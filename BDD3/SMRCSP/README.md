@@ -162,6 +162,32 @@ Geprüft auf dem Mac:
 - Rauchtest aller Stufen (`SMRCSP_RAUCH=1`, 5/5/10/10, Mac): Training (3 Pfade, 917 Zustände, Zwilling, T2/T7 ok),
   S3 (Faktor 3,5 mit Ein-Epochen-Netz → `halt`, erwartet; gleiche B&C-Werte), S4 (Freigabe nur im Rauchordner künstlich
   gesetzt: Einfrieren, Orakel-Wechsel an allen Phasenenden, `bereit … HALT`), Hauptlauf-Auswertung.
-- Laufzeit Orakel-Wechsel: je Phasenende ein B&C mit Kappe (eingefrorene Regel wie SNIP/SSLP). Im Rauchtest des
-  Hauptlaufs (120 s Limit) brauchte ein NLrb-Auftrag 14 min Wand. Für den Hauptlauf (3600 s, schwere T-Instanzen)
-  vorher abschätzen; S3 rechnet nur die Paper-Regel und ist davon nicht betroffen.
+
+### Umbau 23.12.2026 (Nutzerentscheid): Kette ohne Halt, Orakel vorbereitet, Rückfall
+
+- **Kette:** `paket_c kette` = S3 → (frei) S4 → Hauptlauf auf T ohne Halt (Zustimmung des Nutzers vorab unter der
+  Bedingung S3 frei und S4 bestanden). **Kein Orakel-Wechsel in Paket C**, auch nicht im Hauptlauf.
+- **Orakel vorbereitet (Variante a):** Im Hauptlauf läuft die Wurzel bis zum eigenen Ende (RLS\* ohne Frühabbruch,
+  NLrb ohne Paper-Stopp); der Paper-Stand wird nachträglich mit derselben Regel bestimmt (bis dorthin bitgleich mit
+  einem Lauf mit Stopp) und nur dort ein B&C gerechnet. Je Auftrag bleiben `cuts.npz` und `wurzel.json` (alle
+  Phasenenden mit Uhr, Zeilenzahl, LB). `paket_c orakel` (nur auf Nutzerwort) rechnet daran die übrigen B&C mit der
+  Paper-Gesamtzeit als erster Kappe. Variante b (Wurzel ab Paper-Stand fortsetzen) verworfen: Reihungsgedächtnis,
+  Netzvorschläge und RstrMIP-Zustand stecken nicht in den Masterzeilen.
+- **Rückfall `ersatz`** (vorbereitet, Standard aus): Weiche der zentrierten Suche (`sslp_wirte/zentriert.py`,
+  Schlüsselwort `null_ersatzskala` von `reihung_lag`; bewusst kein Feld von `KonfigR`, damit gespeicherte Aufträge
+  laufender Pakete gleich bleiben). Bei ‖λ'‖₁ = 0 werden die Richtungen mit S_ref = Mittel der ‖d_b‖₁ der Basis statt
+  mit 0 skaliert. Probe im Seitenchat: SSLP gen1_10_30_20 bitgleich; SMRCSP mit Null-Vorschlag (600 s) s1004 LB
+  302,45 → 304,455 (= RLS\*-Wurzel, aber 430 s statt 113 s), s1007 381,76 → 382,685 (43 s statt 26 s). Offen:
+  Schwelle 1e-12 fängt nur exakte Nullen; wo λ\* = 0 richtig ist (Durchlauf 1–2), kann die Weiche Zeit kosten.
+  Nach `URTEIL S3 halt`: `paket_c probe --variante ersatz` (4 schwächste E-Instanzen), bei überzeugender Probe
+  `paket_c kette --variante ersatz` (höchstens ein erneutes S3, Regeln unverändert; Ablauf `AUFTRAG_PAKET_C.md`
+  Block 4).
+- Rauchtest 23.12. (`SMRCSP_RAUCH=1`, Mac): Training (14 min) → `kette` (S3 frei – Tor im Rauch nur mechanisch –,
+  S4 bereit, Hauptlauf Paper-Regel, gleiche B&C-Werte) → `orakel` ab gespeichertem Stand (6 min) → Kopie mit
+  `probe --variante ersatz` und `kette --variante ersatz` (S3, S4, Hauptlauf mit eingefrorener Variante). Abgleich des
+  Orakel-Schritts gegen einen durchgehenden Orakel-Lauf (alter Treiber): Wurzelpfad, Stände und Paper-Index gleich,
+  jeder B&C, der innerhalb der Kappe fertig wird, bitgleich (Wert, Knoten); Unterschiede nur bei B&C, die an der
+  Uhr abbrechen. Die Weiche feuerte im Rauchtest nie (Netzvorschläge nie exakt 0, Pfade mit und ohne Weiche gleich):
+  Bestätigt den offenen Punkt Schwelle; im Rückfall erst prüfen, wie oft ‖λ'‖₁ ≈ 0 auf E vorkommt.
+- Tests 23.12.: SMRCSP 67 (neu: Gültigkeit und Optimum mit eingeschalteter Weiche), SSLP 28, CFL-S 19; SSLP-Abgleich
+  gen1_10_30_20 (NLrb C1 und RLS mit Orakel) mit Weiche aus bitgleich bis auf Zeitfelder, NLrb mit Weiche an ebenso.

@@ -105,10 +105,11 @@ def _cuts_gueltig(ic, env, datei: Path) -> int:
     return verletzt
 
 
-@pytest.mark.parametrize("verfahren", ["rls", "nlrb"])
+@pytest.mark.parametrize("verfahren", ["rls", "nlrb", "nlrb_ersatz"])
 def test_cuts_gueltig_und_optimum(ic, env, tmp_path, verfahren):
     ef = loese_ef(ic.roh, 60)
-    r = wirt.rls(ic, 60, ordner=tmp_path) if verfahren == "rls" else wirt.nlrb(ic, 60, ordner=tmp_path)
+    r = wirt.rls(ic, 60, ordner=tmp_path) if verfahren == "rls" else wirt.nlrb(
+        ic, 60, ordner=tmp_path, null_ersatzskala=verfahren == "nlrb_ersatz")      # Weiche an: Rückfall-Variante
     assert r["n_cuts"] > 0
     assert _cuts_gueltig(ic, env, tmp_path / "cuts.npz") == 0
     assert r["wurzel_lb"] <= ef["ObjVal"] + 1e-6 * abs(ef["ObjVal"])

@@ -337,10 +337,11 @@ def rls(ic: InstanzSMR, zeit: float, ziel: float = 1e-4, threads: int = 1, ordne
 
 
 def nlrb(ic: InstanzSMR, zeit: float, ziel: float = 1e-4, ordner: Path | None = None, seed: int = 0,
-         modell: dict | None = None) -> dict:
+         modell: dict | None = None, null_ersatzskala: bool = False) -> dict:
     """NLrb (Bauform C, `reihung/wirt.py`) bis zur Paper-Regel, dann B&C mit dem Rest der Zeit (Wandzeit).
     modell = {"netz_art", "modell"} → Netz-Vorschlag auf der Wirtsuhr; None → Orakel-Vorschlag (λ*, σ = 0, Uhr ohne
-    Orakel; nur Rauchtest und Speicherprobe, kein Verfahren)."""
+    Orakel; nur Rauchtest und Speicherprobe, kein Verfahren).
+    `null_ersatzskala`: Weiche der zentrierten Suche bei λ' = 0 (Rückfall-Variante `ersatz`, Standard aus)."""
     from reihung.lauf import WAND_MAX, konfig
     from reihung.wirt import KonfigR, reihung_lag
     from sslp_wirte import benders
@@ -375,7 +376,8 @@ def nlrb(ic: InstanzSMR, zeit: float, ziel: float = 1e-4, ordner: Path | None = 
         return z
     benders.Zustand.aufbauen = classmethod(mitschreiben)
     try:
-        w = reihung_lag(ic, k, v, ausgabe=None if ordner is None else ordner / "wurzel")
+        w = reihung_lag(ic, k, v, ausgabe=None if ordner is None else ordner / "wurzel",
+                        null_ersatzskala=null_ersatzskala)
     finally:
         benders.Zustand.aufbauen = classmethod(alt)
         if hasattr(v, "ex"):

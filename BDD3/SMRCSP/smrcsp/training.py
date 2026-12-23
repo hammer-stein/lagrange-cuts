@@ -11,7 +11,7 @@ Höhen hängt nicht an der Optimalität); die Restlücke steht in `L_bnc/<name>.
 
 Aufruf (aus BDD3/SMRCSP, Python aus ../SSLP/.venv-g10):
   python -m smrcsp.training <suite> --torch-python <python mit torch> [--parallel 12]
-Ergebnis: <suite>/modelle.json ({"1": {"modell": …, …}, "2": …, "3": …}) für `paket_c s3`.
+Ergebnis: <suite>/modelle.json ({"1": {"modell": …, …}, "2": …, "3": …}) für `paket_c kette` (S3 → S4 → Hauptlauf).
 """
 from __future__ import annotations
 

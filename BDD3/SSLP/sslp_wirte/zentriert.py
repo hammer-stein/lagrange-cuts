@@ -42,13 +42,21 @@ VARIANTEN = ("Z1", "Z2", "Z3")
 
 
 def zentrierte_separation(z, s: int, basis, vorschlag: np.ndarray, historie: list, xl, theta_s: float, k: KonfigCL,
-                          zeit_rest, zeiten: dict, variante: str) -> dict:
-    """Wie `_separation`, aber zentriert (siehe Modulkopf). `historie` wird wie dort ergänzt (Kopie übergeben)."""
+                          zeit_rest, zeiten: dict, variante: str, null_ersatzskala: bool = False) -> dict:
+    """Wie `_separation`, aber zentriert (siehe Modulkopf). `historie` wird wie dort ergänzt (Kopie übergeben).
+
+    `null_ersatzskala` (Weiche, 23.12.2026, Standard aus; aus ist bitgleich zum Stand davor): Bei λ' = 0 (‖λ'‖₁ ≤ 1e-12)
+    fielen alle Richtungen d̃ = d·S/‖d‖₁ auf 0 und die Suche fände nur den flachen Cut; mit Weiche werden sie dann mit
+    S_ref = Mittel der ‖d_b‖₁ der Basis skaliert."""
     assert variante in VARIANTEN
     umz = variante in ("Z2", "Z3")
     m = z.inst.m
     lam1 = np.asarray(vorschlag, float)
     S = float(np.abs(lam1).sum())
+    if null_ersatzskala and S <= 1e-12:
+        groessen = [float(np.abs(d).sum()) for d in basis if np.abs(d).sum() > 0]
+        if groessen:
+            S = sum(groessen) / len(groessen)
     richt = [np.asarray(d, float) * S / float(np.abs(d).sum()) for d in basis if np.abs(d).sum() > 0]
     if variante == "Z3":
         richt.append(lam1.copy())

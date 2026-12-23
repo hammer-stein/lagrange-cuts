@@ -65,9 +65,12 @@ class KonfigR(KonfigCL):
                 f"_s{self.orakel_sigma:g}_{self.orakel_start}_" + super().name())
 
 
-def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = None) -> dict:
+def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = None,
+                null_ersatzskala: bool = False) -> dict:
     """Wurzel nach dem Reihungsverfahren; Rückgabe und Ausgabe im Format von `lg.lg_lag` (eine Verlaufszeile je
-    Iteration). Mit `ausgabe` zusätzlich `reihung.jsonl` (je Iteration: Separationen und Orakelsuchen)."""
+    Iteration). Mit `ausgabe` zusätzlich `reihung.jsonl` (je Iteration: Separationen und Orakelsuchen).
+    `null_ersatzskala`: Weiche der zentrierten Suche bei λ' = 0 (`sslp_wirte.zentriert`, Standard aus). Bewusst kein
+    Feld von `KonfigR`: ein neues Feld änderte `asdict` und damit gespeicherte Aufträge laufender Pakete."""
     k = konfig
     assert k.suche in ("zentriert", "rls") and k.orakel_start in ("cache", "lp")
     assert k.reihung or k.suche == "zentriert", "reihum + RLS ist Lbb selbst (Arm lg)"
@@ -209,7 +212,7 @@ def reihung_lag(inst: Instanz, konfig: KonfigR, orakel, ausgabe: Path | None = N
                     h_start = None
                 else:
                     erg = zentrierte_separation(z, s, richtungen, -lam, historie[s], xl, thl[s], k, zeit_rest, zeiten,
-                                                "Z3")
+                                                "Z3", null_ersatzskala=null_ersatzskala)
                     h_start = erg["h_start"]
                 basisgroessen.append(len(richtungen))
                 zaehler["n_sep"] += 1
