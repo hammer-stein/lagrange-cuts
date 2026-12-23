@@ -1,0 +1,24 @@
+{
+ "smrcsp_10_20_10_100_k3_s2001": {
+  "ok": false,
+  "gemeinsam": 5,
+  "n_original": 5,
+  "n_nachbau": 5,
+  "erste_abweichung": null,
+  "bnc": {
+   "original": 218.58999999767272,
+   "nachbau": 216.80820321126743
+  }
+ },
+ "smrcsp_10_20_10_100_k3_s2002": {
+  "ok": true,
+  "gemeinsam": 5,
+  "n_original": 5,
+  "n_nachbau": 5,
+  "erste_abweichung": null,
+  "bnc": {
+   "original": 357.87999999548003,
+   "nachbau": 357.87999999548003
+  }
+ }
+}

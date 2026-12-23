@@ -1,0 +1,35 @@
+{
+ "smrcsp_5_5_10_10_k3_s1": {
+  "ok": true,
+  "gemeinsam": 6,
+  "n_original": 6,
+  "n_nachbau": 6,
+  "erste_abweichung": null,
+  "bnc": {
+   "original": 224.5,
+   "nachbau": 224.5
+  }
+ },
+ "smrcsp_5_5_10_10_k3_s2": {
+  "ok": true,
+  "gemeinsam": 3,
+  "n_original": 3,
+  "n_nachbau": 3,
+  "erste_abweichung": null,
+  "bnc": {
+   "original": 228.9,
+   "nachbau": 228.9
+  }
+ },
+ "smrcsp_4_6_8_8_k3_s3": {
+  "ok": true,
+  "gemeinsam": 2,
+  "n_original": 2,
+  "n_nachbau": 2,
+  "erste_abweichung": null,
+  "bnc": {
+   "original": 102.625,
+   "nachbau": 102.625
+  }
+ }
+}
