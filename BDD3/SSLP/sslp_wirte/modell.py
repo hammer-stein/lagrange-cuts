@@ -262,11 +262,22 @@ class Master:
         for j, v in enumerate(self.x):
             qe.add((v - float(x_mitte[j])) * (v - float(x_mitte[j])))
         md.setObjective(qe, GRB.MINIMIZE)
-        md.optimize()
-        if md.Status != GRB.OPTIMAL:
-            raise RuntimeError(f"Level-Projektion: Status {md.Status}")
-        x_neu = np.asarray(md.getAttr("X", self.x), dtype=float)
-        md.remove(zeile)
-        self.ziel_setzen()
-        md.update()
+        try:
+            md.optimize()
+            if md.Status in (GRB.NUMERIC, GRB.SUBOPTIMAL):
+                md.Params.NumericFocus = 3
+                md.Params.BarHomogeneous = 1
+                md.optimize()
+                md.Params.NumericFocus = 0
+                md.Params.BarHomogeneous = -1
+            if md.Status == GRB.OPTIMAL or (md.Status == GRB.SUBOPTIMAL and md.SolCount > 0):
+                x_neu = np.asarray(md.getAttr("X", self.x), dtype=float)
+            elif md.Status == GRB.NUMERIC and md.SolCount > 0:
+                x_neu = np.asarray(md.getAttr("X", self.x), dtype=float)
+            else:
+                raise RuntimeError(f"Level-Projektion: Status {md.Status}")
+        finally:
+            md.remove(zeile)
+            self.ziel_setzen()
+            md.update()
         return x_neu

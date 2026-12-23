@@ -1,0 +1,2 @@
+URTEIL S2: halt mindestens ein S2-Auftrag fehlgeschlagen
+URTEIL S2: RLS=R2 sgm_R1=2070.7 sgm_R2=1289.1
