@@ -32,3 +32,26 @@ so nicht bestehen.
 Nach Auftrag (Block 1: „sonst Halt“; Zeitgrenzen nicht ändern) halte ich hier an. Entscheid des Nutzers nötig, z. B.
 [K4] auf s2001 mit längerer B&C-Zeit wiederholen oder den Befund (Runden bitgleich, B&C am Zeitlimit) als bestanden
 werten. Block 2 ist nicht gestartet.
+
+## Block 1 nach korrigierter [K4]-Regel (3202acae): bestanden
+
+Nutzerentscheid 23.12.2026: Block 1 nicht neu rechnen, sondern die vorhandenen `k4\*\k4.json` nach der korrigierten
+Regel auswerten. Die Regel stammt aus 3202acae, `k4.vergleichen`: B&C-Werte werden nur verglichen, wenn beide Bäume
+gelöst sind, und ist der Nachbau in der letzten gemeinsamen Runde mehr als 1,5× langsamer als das Original, folgt Halt.
+Die Original-Seite wurde neu aus `original\Results\*_BnC.txt` gelesen (`k4.lesen` mit `bnc_optimal`). Die
+Nachbau-Seite stammt aus dem gespeicherten `k4.json`. Ergebnis in `k4\k4_auswertung_regel_3202acae.json`.
+
+```
+URTEIL k4 bestanden=ja smrcsp_10_20_10_100_k3_s2001=ja(5) smrcsp_10_20_10_100_k3_s2002=ja(5)
+```
+
+| Instanz | Runden | B&C | Uhr letzte gemeinsame Runde (Orig → Nachbau) | Faktor je Runde |
+|---|---|---|---|---|
+| s2001 | 5/5 bitgleich | nicht verglichen, weil das Original am Zeitlimit endete (Lücke 3,07 %) | 39,61 s → 38,12 s (0,962×) | 0,956–0,964 |
+| s2002 | 5/5 bitgleich | verglichen, beide gelöst (Original-Lücke 0,0096 %, Nachbau nach 424 s), gleich 357,88 | 16,28 s → 15,53 s (0,954×) | 0,910–0,954 |
+
+Begründung: Auf s2001 ist der B&C-Wert des Originals am Zeitlimit nur der beste gefundene Punkt, der des Nachbaus der
+Masterwert. Diese Werte lassen sich nicht vergleichen. Daher stammte das alte „nein“ aus der Regel, nicht aus dem
+Nachbau. Die Wurzel ist auf beiden Instanzen bitgleich. Der Nachbau braucht 0,95–0,96× der Zeit des Originals und liegt
+damit unter der Grenze von 1,5×, sodass der Zeitbezug zu RLS\* nicht verzerrt ist. Block 1 bestanden → Block 2.
+Automatischer Fluss ab hier auf Nutzerwort.
