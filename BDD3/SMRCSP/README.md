@@ -191,3 +191,9 @@ Geprüft auf dem Mac:
   Bestätigt den offenen Punkt Schwelle; im Rückfall erst prüfen, wie oft ‖λ'‖₁ ≈ 0 auf E vorkommt.
 - Tests 23.12.: SMRCSP 67 (neu: Gültigkeit und Optimum mit eingeschalteter Weiche), SSLP 28, CFL-S 19; SSLP-Abgleich
   gen1_10_30_20 (NLrb C1 und RLS mit Orakel) mit Weiche aus bitgleich bis auf Zeitfelder, NLrb mit Weiche an ebenso.
+- Zeitvergleich Nachbau-RLS\* gegen C&L-Original `lbc` (23.12., Mac, 10/20/10/100, s1001/s1004/s1007, je 600 s, drei
+  Instanzen gleichzeitig): Pfade bitgleich (je 4 Runden); Uhr der letzten gemeinsamen Runde Original/Nachbau
+  12,2/11,7 s, 71,1/66,6 s, 13,6/13,8 s (Nachbau 0,93–1,03×); Gesamtzeit gelöster Läufe 23,3/22,7 s und 268,5/265,0 s
+  mit gleichem B&C-Wert. Anders als auf SNIP (dort Nachbau ≈ 3× langsamer) ist der Zeitbezug RLS\* hier nicht
+  verzerrt. Dabei gefunden: [K4] verglich B&C-Werte auch ungelöster Bäume (am Limit ist ObjVal beim Original der
+  beste Punkt, beim Nachbau der Masterwert) und meldete auf s1004 grundlos „nein“; jetzt nur, wenn beide gelöst sind.

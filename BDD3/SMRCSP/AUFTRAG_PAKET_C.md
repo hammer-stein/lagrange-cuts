@@ -71,7 +71,10 @@ erlaubte Änderung nötig wäre.
 & $G -m smrcsp.k4 --aus $S\k4 --saaten 2001 2002 --zeit 600
 ```
 Nachbau-RLS\* gegen C&L-Original `lbc` auf zwei E-Instanzen: LB, Cuts und Unterprobleme je Runde bitgleich, B&C-Wert
-gleich (1e-6). `URTEIL k4 bestanden=ja` → Block 2, sonst Halt.
+gleich (1e-6), wenn beide Bäume gelöst sind (am Zeitlimit nicht vergleichbar). `URTEIL k4 bestanden=ja` → Block 2,
+sonst Halt. **Zeit:** Uhr der letzten gemeinsamen Runde aus `k4\<name>\k4.json` (`zeit_original`, `zeit_nachbau`) in
+`PROTOKOLL.md`; ist der Nachbau dort mehr als 1,5× langsamer als das Original, Halt mit Bericht (Zeitbezug RLS\*
+wäre verzerrt; auf SNIP war der Nachbau etwa 3× langsamer, auf SMRCSP am Mac 0,93–1,03×).
 
 ## Block 2: S3a/b Lernpfade, y\*, Training (≤ 15 h)
 

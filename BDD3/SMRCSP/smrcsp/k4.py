@@ -7,6 +7,10 @@ der Baum selbst ist nicht Teil von [K4]). LB als float gleich (C&L schreibt `str
 
 Urteil (vorab festgelegt): bestanden, wenn je Instanz mindestens eine gemeinsame Runde besteht, alle gemeinsamen
 bitgleich sind und die B&C-Werte passen. Zeile `URTEIL k4 bestanden=… …` am Ende.
+B&C-Werte werden nur verglichen, wenn beide Bäume gelöst sind (MIPGap 1e-4; Original: (ObjVal − ObjBnd)/|ObjVal|
+aus `*_BnC.txt`). Am Zeitlimit ist ObjVal beim Original der beste Punkt, beim Nachbau der Masterwert: nicht
+vergleichbar (Korrektur 23.12.2026 nach dem Zeitvergleich auf s1004, wo das alte Urteil grundlos „nein“ ergab).
+Je Runde wird zusätzlich die Uhr beider Seiten mitgeschrieben (`zeit_original`, `zeit_nachbau`).
 
 Aufrufe (aus BDD3/SMRCSP, Python aus ../SSLP/.venv-g10):
   python -m smrcsp.k4 --aus <ordner> [--klasse 10 20 10 100] [--saaten 2001 2002] [--zeit 600]
@@ -54,8 +58,9 @@ def lesen(job: Path) -> dict:
     for d in (job / "Results").glob("*_BnC.txt"):
         zeilen = _zeilen(d)
         erg["runden"] = [(float(z[2]), int(z[15]), int(z[16]), float(z[1])) for z in zeilen if z[0].isdigit()]
-        w = [float(z[0].split(":")[1]) for z in zeilen if z[0].startswith("ObjVal")]
-        erg["bnc_wert"] = w[-1] if w else None
+        w = [(float(z[0].split(":")[1]), float(z[1].split(":")[1])) for z in zeilen if z[0].startswith("ObjVal")]
+        erg["bnc_wert"] = w[-1][0] if w else None
+        erg["bnc_optimal"] = bool(w) and w[-1][0] - w[-1][1] <= 1e-4 * max(abs(w[-1][0]), 1e-10) + 1e-9
     return erg
 
 
@@ -63,7 +68,8 @@ def nachbau(I, aus: Path, zeit: float) -> dict:
     aus.mkdir(parents=True, exist_ok=True)
     r = wirt.rls(wirt.InstanzSMR.aus(I), zeit=zeit)
     return dict(runden=[(v["lb"], v["n_cuts"], v["n_unter"], v["zeit"]) for v in r["verlauf"]], abbruch=r["abbruch"],
-                bnc_wert=r["bnc"]["wert"], ub_exakt=r["bnc"]["ub_exakt"], zeit=r["gesamtzeit"])
+                bnc_wert=r["bnc"]["wert"], bnc_optimal=bool(r["bnc"]["optimal"]), ub_exakt=r["bnc"]["ub_exakt"],
+                zeit=r["gesamtzeit"])
 
 
 def vergleichen(orig: dict, nach: dict, zeit: float) -> dict:
@@ -80,9 +86,12 @@ def vergleichen(orig: dict, nach: dict, zeit: float) -> dict:
             out["ok"] = False
             out["erste_abweichung"] = dict(runde=i + 1, original=a[i], nachbau=b[i])
             break
+    out["zeit_original"] = [r[3] for r in orig.get("runden", [])[:n]]
+    out["zeit_nachbau"] = [r[3] for r in nach["runden"][:n]]
     w_o, w_n = orig.get("bnc_wert"), nach.get("bnc_wert")
-    out["bnc"] = dict(original=w_o, nachbau=w_n)
-    if w_o is None or w_n is None or abs(w_o - w_n) > 1e-6 * max(abs(w_o), 1e-10):
+    beide = bool(orig.get("bnc_optimal")) and bool(nach.get("bnc_optimal"))
+    out["bnc"] = dict(original=w_o, nachbau=w_n, verglichen=beide)
+    if beide and abs(w_o - w_n) > 1e-6 * max(abs(w_o), 1e-10):
         out["ok"] = False
     return out
 
