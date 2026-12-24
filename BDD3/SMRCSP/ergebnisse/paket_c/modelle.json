@@ -1,0 +1,29 @@
+{
+ "1": {
+  "modell": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SMRCSP\\ergebnisse\\paket_c\\20261224-012734_SMRCSP_C\\modelle\\U-B05_szen0_F-1_s1.npz",
+  "netz_art": "szen0",
+  "durchgang": 1,
+  "T1": true,
+  "T2": false,
+  "T3": true,
+  "T7": true
+ },
+ "2": {
+  "modell": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SMRCSP\\ergebnisse\\paket_c\\20261224-012734_SMRCSP_C\\modelle\\U-B05_szen0_F-2_s2.npz",
+  "netz_art": "szen0",
+  "durchgang": 2,
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T7": true
+ },
+ "3": {
+  "modell": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SMRCSP\\ergebnisse\\paket_c\\20261224-012734_SMRCSP_C\\modelle\\U-B05_szen0_F-1_s3.npz",
+  "netz_art": "szen0",
+  "durchgang": 1,
+  "T1": true,
+  "T2": false,
+  "T3": true,
+  "T7": true
+ }
+}

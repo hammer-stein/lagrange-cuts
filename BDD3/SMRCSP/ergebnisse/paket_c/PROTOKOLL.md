@@ -55,3 +55,46 @@ Masterwert. Diese Werte lassen sich nicht vergleichen. Daher stammte das alte �
 Nachbau. Die Wurzel ist auf beiden Instanzen bitgleich. Der Nachbau braucht 0,95–0,96× der Zeit des Originals und liegt
 damit unter der Grenze von 1,5×, sodass der Zeitbezug zu RLS\* nicht verzerrt ist. Block 1 bestanden → Block 2.
 Automatischer Fluss ab hier auf Nutzerwort.
+
+## Block 2: S3a/b Lernpfade, y\*, Training: `URTEIL S3b ok`
+
+Gestartet 23.12. 12:39 über `fluss.ps1` (eigenes Fenster, Lizenz vor Start-Process gesetzt), `smrcsp.training
+--parallel 12`, Ende 24.12. 02:34 (13:55 h), rc 0. Danach startet `fluss.ps1` Block 3 selbst (automatischer Fluss auf
+Nutzerwort). Konsole `konsole_block2.log`, Trainingsordner `20261224-012734_SMRCSP_C`.
+
+```
+URTEIL S3b ok …\ergebnisse\paket_c\modelle.json (1, 2, 3)
+```
+
+Lernpfade (NLrb mit Orakel σ 0,1), y\* (RLS\* + B&C, 7200 s) und Zustände je Instanz (`L_daten\packen.json`,
+`L_pfade\*\fertig.json`, `L_bnc\*.json`):
+
+| Inst. | Zustände | max\|u\| | Anteil u=0 | Pfad-LB | Iter. | Pfadende | Wirtszeit s | Wand s | y\*-Wert | y\*-Lücke | optimal | B&C s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| s1001 | 690 | 0.32 | 1.00 | 205.6440 | 49 | kein_cut | 48 | 106 | 205.6500 | -1.4e-16 | ja | 27 |
+| s1002 | 8903 | 22.23 | 0.51 | 337.9502 | 494 | kein_cut | 610 | 13550 | 338.8600 | 1.0e-04 | ja | 2298 |
+| s1003 | 1105 | 0.53 | 0.98 | 236.0133 | 63 | kein_cut | 81 | 194 | 236.0200 | -1.2e-16 | ja | 29 |
+| s1004 | 1855 | 17.96 | 0.68 | 324.6413 | 181 | wand | 1632 | 45235 | 333.1900 | 7.9e-02 | nein | 7208 |
+| s1005 | 1775 | 0.48 | 0.91 | 250.1200 | 97 | kein_cut | 83 | 221 | 250.1200 | 1.1e-10 | ja | 23 |
+| s1006 | 10072 | 23.89 | 0.50 | 283.9227 | 693 | wand | 1387 | 43736 | 284.3900 | 2.7e-02 | nein | 7201 |
+| s1007 | 5142 | 21.94 | 0.60 | 386.1327 | 325 | kein_cut | 344 | 11959 | 386.7400 | 8.1e-06 | ja | 421 |
+| s1008 | 3190 | 19.80 | 0.74 | 264.9563 | 232 | kein_cut | 189 | 1878 | 265.1200 | -4.3e-11 | ja | 45 |
+| s1009 | 1290 | 0.89 | 0.96 | 269.7600 | 68 | kein_cut | 99 | 230 | 269.7600 | -1.5e-10 | ja | 22 |
+| s1010 | 1040 | 0.87 | 0.98 | 330.5000 | 54 | kein_cut | 94 | 225 | 330.5000 | 3.4e-16 | ja | 29 |
+| s1011 | 2050 | 21.50 | 0.65 | 259.2146 | 201 | wand | 1225 | 46099 | 263.3200 | 6.3e-02 | nein | 7208 |
+| s1012 | 12439 | 24.00 | 0.62 | 279.6933 | 704 | kein_cut | 1751 | 24447 | 280.0600 | 1.2e-02 | nein | 7204 |
+
+Gesamt 49 551 Zustände, 0 verworfen, M = 85. Drei Pfade (s1004, s1006, s1011) enden an der Wandgrenze. Bei vier y\*
+schließt das B&C in 7200 s nicht (s1004 7,9 %, s1006 2,7 %, s1011 6,3 %, s1012 1,2 %), dort gilt der beste
+ganzzahlige Punkt mit Gegenprobe (wie im Auftrag vorgesehen). Zwilling (4000 Zustände): größte Abweichung 9,4e-07 →
+ok. Training 6 Runden je Saat (Plateau), Nachschärfen 913.
+
+Modellwahl je Saat (`modelle.json`, Bauform C, U-B05 szen0):
+
+| Saat | Modell | Durchgang | T1 | T2 | T3 | T7 | Kopf m\* |
+|---|---|---|---|---|---|---|---|
+| 1 | `U-B05_szen0_F-1_s1.npz` | 1 | ja | nein | ja | ja | -2.003 |
+| 2 | `U-B05_szen0_F-2_s2.npz` | 2 | ja | ja | ja | ja | -1.788 |
+| 3 | `U-B05_szen0_F-1_s3.npz` | 1 | ja | nein | ja | ja | -2.008 |
+
+Saaten 1 und 3 nehmen Durchgang 1, weil T2 nicht hält (Regel der Kette). Weiter mit Block 3 (läuft seit 24.12. 02:34).
