@@ -98,3 +98,67 @@ Modellwahl je Saat (`modelle.json`, Bauform C, U-B05 szen0):
 | 3 | `U-B05_szen0_F-1_s3.npz` | 1 | ja | nein | ja | ja | -2.008 |
 
 Saaten 1 und 3 nehmen Durchgang 1, weil T2 nicht hält (Regel der Kette). Weiter mit Block 3 (läuft seit 24.12. 02:34).
+
+## Block 3: S3c Freigabe auf E: `URTEIL S3 halt`
+
+`smrcsp.paket_c kette $S --parallel 24` (über `fluss.ps1`), 24.12. 02:34–03:34, rc 1 (`RuntimeError: S3 nicht frei`,
+gewollt).
+
+```
+URTEIL S3 halt faktor=3.917 siege=0/12 p=0.016 werte_ungleich=0
+URTEIL KETTE halt
+```
+
+`s3.json`: SGM(NLrb Saat 1) = 1410,1 s, SGM(RLS\*) = 360,0 s, Faktor 3,917 (Regel ≤ 0,90), Siege 0/12 (Regel ≥ 7),
+Niederlagen 7, 5 Gleichstände (beide am Limit 3600 s), p = 0,0156, B&C-Werte nirgends ungleich. S4 und Hauptlauf nicht
+gerechnet, T unberührt.
+
+## Block 4: Rückfall: kein Kandidat → HALT
+
+### 4.1 Ursache
+
+Paper-Stand je Instanz (`S3_E\*\ergebnis.json`; * = B&C am Zeitlimit):
+
+| Inst. | Wurzel RLS\* s | Wurzel NLrb s | × | LB RLS\* | LB NLrb | B&C RLS\* s | B&C NLrb s | gesamt RLS\* | gesamt NLrb |
+|---|---|---|---|---|---|---|---|---|---|
+| s2001 | 61 | 555 | 9.1 | 208.91 | 212.85 | 3543* | 3050* | 3604 | 3604 |
+| s2002 | 25 | 48 | 1.9 | 354.64 | 296.99 | 632 | 3553* | 657 | 3601 |
+| s2003 | 20 | 182 | 9.2 | 369.34 | 344.16 | 3583* | 3418* | 3603 | 3601 |
+| s2004 | 18 | 353 | 19.4 | 247.89 | 246.64 | 8 | 14 | 26 | 367 |
+| s2005 | 19 | 93 | 4.9 | 202.01 | 201.96 | 2 | 7 | 21 | 99 |
+| s2006 | 9 | 189 | 20.7 | 215.30 | 214.45 | 2 | 10 | 11 | 198 |
+| s2007 | 131 | 303 | 2.3 | 333.27 | 311.29 | 3471* | 3301* | 3602 | 3604 |
+| s2008 | 15 | 212 | 14.0 | 295.04 | 291.92 | 5 | 1822 | 20 | 2034 |
+| s2009 | 17 | 338 | 19.9 | 267.60 | 264.47 | 3584* | 3263* | 3601 | 3601 |
+| s2010 | 52 | 580 | 11.2 | 298.64 | 293.81 | 3548* | 3022* | 3600 | 3602 |
+| s2011 | 43 | 453 | 10.6 | 235.96 | 235.96 | 34 | 18 | 77 | 471 |
+| s2012 | 31 | 305 | 9.8 | 252.68 | 248.89 | 228 | 3296* | 259 | 3601 |
+
+- **Wurzelzeit:** NLrb braucht in der Wurzel 1,9–20,7× (Median ≈ 10×) so lange wie RLS\*. RLS\* schließt die Lücke
+  fast ganz in der ersten RstrMIP-Runde über alle 100 Szenarien (s2004: LP 195,89 → 247,67 in 15 s, Paper-Stand nach
+  3 Runden/18 s). NLrb braucht ≈ 100–160 Runden mit Batches von κ = 5 Szenarien und erreicht am Paper-Stand auf 10/12
+  eine schwächere Schranke (gleich auf s2011, stärker nur auf s2001, wo RLS\* früh abbricht).
+- **B&C:** Wegen der schwächeren Wurzel ist das B&C auf s2002, s2008 und s2012 deutlich länger (gelöst bei RLS\*, bei
+  NLrb 1822 s bzw. am Limit). Auf den 5 Instanzen, die bei beiden am Limit enden, gibt es keinen Sieg.
+- **Separationen und ‖λ'‖₁ = 0:** Die NLrb-Wurzel habe ich auf s2004, s2005, s2006 und s2008 mit Zähler nachgerechnet
+  (`block4_diagnose\diag_null.py`, nur lesend, Kern unverändert; Verlauf identisch zu S3, z. B. s2004 LB 246,6372,
+  525 Cuts). Je Instanz 900–1400 zentrierte Separationen, gesamt 4460, davon mit ‖λ'‖₁ = 0: **0** (auch ≤ 1e-3: 0).
+  Nur 23–46 % der Separationen liefern einen Cut. Die Wurzelzeit liegt fast ganz in den Unterproblemen (s2004: 243
+  von 267 s, 2496 Unterprobleme; Vorschlag des Netzes 5,3 s, Reihung 1,3 s). Zusammenfassungen in
+  `block4_diagnose\s*_zusammenfassung.json`.
+
+### 4.2/4.3 Variante `ersatz`: kein Kandidat, Probe nicht gerechnet
+
+Die Weiche greift nur bei ‖λ'‖₁ ≤ 1e-12. Das kommt auf E in 0 von 4460 Suchen vor, also wäre der Lauf mit `ersatz`
+bitgleich zum Lauf ohne Weiche. Nach Auftrag (4.1: „Ist ‖λ'‖₁ = 0 auf E selten, ist `ersatz` kein Kandidat“) habe ich
+die Probe deshalb nicht gerechnet.
+
+### 4.4/4.5 Entscheid: Halt
+
+Die Lücke ist strukturell: Bei gleicher Wechselregel (Paper-Regel, β = 0,05, beide eingefroren) braucht NLrb pro
+Schrankengewinn ein Vielfaches an Unterproblemen von RLS\*. Die Vorschläge des Netzes treffen zu selten (Cut-Anteil
+23–46 %), um eine RstrMIP-Runde über alle Szenarien einzuholen. Um den Faktor 3,9 auf ≤ 0,90 zu bringen, müsste die
+Wurzel etwa 4–5× schneller werden. Mit einer Anpassung nur der Online-Suche, die Netz, Training, Batchgröße und
+Wechselregel unverändert lässt, sehe ich keine begründete Aussicht darauf. Deshalb gibt es keine Variante und kein
+erneutes S3. Halt mit Bericht an den Nutzer. T (3001–3024) bleibt unberührt, nichts gelöscht (`cuts.npz` der
+S3-Aufträge liegen auf der WS08).

@@ -1,0 +1,39 @@
+{
+ "frei": false,
+ "variante": "",
+ "statistik": {
+  "sgm": 1410.1195252800228,
+  "sgm_rls": 359.99052843120216,
+  "faktor": 3.917101739940669,
+  "siege": 0,
+  "niederlagen": 7,
+  "n": 12,
+  "p": 0.015625
+ },
+ "werte_ungleich": [],
+ "modelle": {
+  "1": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SMRCSP\\ergebnisse\\paket_c\\20261224-012734_SMRCSP_C\\modelle\\U-B05_szen0_F-1_s1.npz",
+  "2": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SMRCSP\\ergebnisse\\paket_c\\20261224-012734_SMRCSP_C\\modelle\\U-B05_szen0_F-2_s2.npz",
+  "3": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SMRCSP\\ergebnisse\\paket_c\\20261224-012734_SMRCSP_C\\modelle\\U-B05_szen0_F-1_s3.npz"
+ },
+ "hashes": {
+  "1": "bd1c209484d837052dcd430b57e5b42b5d61a8f17d2e592f9a6cde3f5a3fddb0",
+  "2": "dfb9d955b97d98f51332972be4d821aee566523ff552b122b09e88490afb5818",
+  "3": "12577cff79d3a8c8f34de62fa670b90d6a994976ada8f7450d831110152d260c"
+ },
+ "verhaeltnis": {
+  "smrcsp_10_20_10_100_k3_s2001": 1.0,
+  "smrcsp_10_20_10_100_k3_s2002": 5.479018768846859,
+  "smrcsp_10_20_10_100_k3_s2003": 1.0,
+  "smrcsp_10_20_10_100_k3_s2004": 14.275740078463649,
+  "smrcsp_10_20_10_100_k3_s2005": 4.766578636944178,
+  "smrcsp_10_20_10_100_k3_s2006": 18.369170282306854,
+  "smrcsp_10_20_10_100_k3_s2007": 1.0,
+  "smrcsp_10_20_10_100_k3_s2008": 101.2181043287099,
+  "smrcsp_10_20_10_100_k3_s2009": 1.0,
+  "smrcsp_10_20_10_100_k3_s2010": 1.0,
+  "smrcsp_10_20_10_100_k3_s2011": 6.129633153216811,
+  "smrcsp_10_20_10_100_k3_s2012": 13.876780734447037
+ },
+ "regel": "Paper-Regel, NLrb Saat 1: Faktor <= 0.9 und Siege >= 7/12, B&C-Werte gleich"
+}
