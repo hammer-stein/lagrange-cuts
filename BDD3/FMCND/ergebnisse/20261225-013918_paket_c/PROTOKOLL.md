@@ -18,3 +18,14 @@
 
 - `fmcnd.paket_c gesamt` über `fluss.ps1` im eigenen Fenster; Konsole `konsole_gesamt.log`, Rückgabe in
   `konsole_gesamt.log.rc`, Ablauf in `fluss.log`.
+- 25.12. 10:20: überarbeitetes Paket abcbd4af gepullt (nur `..\SSLP\netz_sslp\hoehe.py`: entartete Nenner bei
+  max|U*| > 8 ungültig, + README). `hoehe` wird erst im Netztraining geladen (`kette.trainieren` → `bauform`/`nacht_t`),
+  der laufende `gesamt` stand noch in den Lernpfaden (EF 60/60 fertig, Pfade etwa 28/60 fertig). Lauf daher **nicht neu
+  gestartet**: das Training nimmt die neue Fassung beim Import. Tests nicht erneut gerechnet (Zeitmessung läuft).
+- **Potenzialprobe gestört:** Orakel-Arm `r04.5-c0.2-s16__orakel` und `r07.7-c0.2-s16__orakel` in beiden Versuchen
+  abgestürzt: im Orakel-Unterprozess `gurobipy.GurobiError: Element 0 of a double array is Nan or Inf`, beim
+  Zurückgeben dann `TypeError: cannot pickle 'PyCapsule' object` (`reihung\orakel_r.py:112` ← `reihung\wirt.py:136`).
+  `r05.3`, `r08.3`, `r08.7` (orakel): leeres `stdout.log`, kein Prozess, kein `ergebnis.json`. `r07.5` (orakel) läuft
+  seit 01:39. RLS\*-Arm 6/6 fertig. Folge: `potenzial()` wirft nach dem letzten Auftrag, das Tor vor dem Netztraining
+  meldet „Potenzialprobe fehlgeschlagen“ → `URTEIL GESAMT halt`. Korrektur liegt in `reihung\` (nicht erlaubt) →
+  gemeldet, Nutzer entscheidet.
