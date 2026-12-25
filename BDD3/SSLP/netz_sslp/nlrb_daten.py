@@ -132,6 +132,7 @@ def pfad_job(job: Path) -> None:
     inst = instanz(a["instanz"])
     k = konfig(ARM, a["zeit"])
     k.update(wand_max=WAND_MAX, orakel_pool=a["orakel_pool"])
+    k.update(a.get("konfig", {}))           # Wirtsparameter wie RLS* des Problems (K, δ; FMCND 24.12.), sonst Standard
     if hasattr(inst, "orakel_alpha"):
         k["alpha"] = inst.orakel_alpha
     k = KonfigR(**k)

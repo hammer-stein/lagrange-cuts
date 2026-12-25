@@ -1,0 +1,531 @@
+"""Problemneutraler Treiber für Paket C (S3 Freigabe NLrb → S4 Einfrieren + Rauchtest → Hauptlauf), 24.12.2026.
+
+Verallgemeinert den SMRCSP-Treiber `BDD3/SMRCSP/smrcsp/paket_c.py` (22./23.12.) hinter einem Wirts-Adapter (`Wirt`,
+je Problem eine Unterklasse, erste Nutzerin FMCND). SMRCSP behält vorerst seine eigene Kopie (abgeschlossen mit Befund
+24.12.); deren Regeln gelten hier unverändert:
+
+- Arme: `rls` (RLS* = C&L RstrMIP mit der Eichung aus Paket B), `1`–`3` (NLrb Bauform C, Netz der Saat auf der
+  Wirtsuhr), dazu je Problem weitere fest eingestellte Arme (FMCND: `bdd3`). Neu: `orakel` (NLrb mit λ* aus dem Orakel,
+  Störung σ 0,1, Orakelzeit nicht auf der Wirtsuhr) für die Potenzialprobe.
+- S3 (Freigabe): Paper-Regel, NLrb Saat 1 gegen RLS* auf E: SGM-Faktor ≤ FREI_Q, Siege ≥ FREI_SIEGE, Schranken aller
+  gelösten Arme verträglich. Sonst HALT.
+- S4: Hauptlauf-Konfiguration einfrieren (SHA-256), Rauchtest im Hauptlauf-Modus auf der ersten E-Instanz.
+- Hauptlauf: alle Arme verschränkt, nur Paper-Regel. Orakel-Wechsel vorbereitet (Variante a): Die Wurzel läuft bis zum
+  eigenen Ende, der Paper-Stand wird nachträglich bestimmt (`gesamtzeit.lauf.paper_index`, liest nur), B&C nur dort;
+  je Auftrag bleiben `cuts.npz` und `wurzel.json` (alle Phasenenden) liegen; `orakel` rechnet die übrigen Stände später
+  (nur auf Wort des Nutzers).
+- Rückfall nach `URTEIL S3 halt`: `probe --variante <v>` auf den schwächsten E-Instanzen, `kette --variante <v>`.
+
+Potenzialprobe (FMCND 24.12., Nutzerentscheid): `orakel` gegen RLS* auf wenigen vorab festgelegten E-Instanzen, Paper-
+Regel, gleiche Aufträge wie S3 (die RLS*-Aufträge zählen in S3 mit). Tor: SGM-Faktor Orakel/RLS* ≤ POT_Q, sonst HALT
+vor dem Netztraining (wenn NLrb selbst mit λ* nicht deutlich schneller ist, kann das Netz es nicht werden).
+
+Jeder Auftrag ist ein eigener Prozess (`python -m <Wirt.MODUL> job <ordner>`); alle Stufen sind fortsetzbar.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+SSLP = Path(__file__).resolve().parents[1]
+if str(SSLP) not in sys.path:
+    sys.path.insert(0, str(SSLP))
+
+SAATEN = ("1", "2", "3")
+SHIFT = 10.0
+TOL = 1e-6
+# Varianten der NLrb-Wurzel (Schlüsselwörter für `reihung_lag`, im Kern Standard aus; "" = eingefrorene Bauform C).
+VARIANTEN = {"": {}, "ersatz": dict(null_ersatzskala=True)}
+
+
+def lesen(pfad: Path):
+    return json.loads(Path(pfad).read_text(encoding="utf-8"))
+
+
+def schreiben(pfad: Path, wert) -> None:
+    tmp = Path(pfad).with_suffix(".tmp")
+    tmp.write_text(json.dumps(wert, indent=1, default=float), encoding="utf-8")
+    tmp.replace(pfad)
+
+
+def sha(pfad) -> str:
+    return hashlib.sha256(Path(pfad).read_bytes()).hexdigest()
+
+
+class Wirt:
+    """Adapter je Problem. Pflicht: MODUL, WURZEL, E, HAUPT, ZEIT, ZEIT_HAUPT, laden, rls_konfig, nlrb_konfig, baum,
+    cuts_speichern, fingerabdruck. Die übrigen Haken haben Standardwerte."""
+    MODUL: str                      # python -m MODUL job <ordner>
+    WURZEL: Path                    # Arbeitsordner der Auftragsprozesse
+    RAUCH: bool = False
+    E: list[str]                    # Entwicklung (S3, Probe, Potenzial, S4-Rauch)
+    HAUPT: dict[str, list[str]]     # Testmengen des Hauptlaufs, z. B. {"P": [...], "T": [...]}
+    ARME_HAUPT: tuple = ("rls", *SAATEN)
+    ZEIT: float                     # Zeitgrenze S3/Probe/Potenzial (wie S2)
+    ZEIT_HAUPT: float
+    RAUCHZEIT: float = 300.0
+    FREI_Q, FREI_SIEGE = 0.90, 7
+    PROBE_N = 4
+    POTENZIAL: list[str] = []
+    POT_Q = 0.90
+    SIGMA_ORAKEL = 0.1
+    ORAKEL_POOL = 4
+    ORAKEL_WAND = 12 * 3600.0
+
+    # ---- Haken je Problem
+    def laden(self, name: str):
+        raise NotImplementedError
+
+    def rls_konfig(self, zeit: float, voll: bool) -> dict:
+        """asdict(KonfigCL) von RLS* (voll: ohne Frühabbruch, die Paper-Regel wird nachträglich angewandt)."""
+        raise NotImplementedError
+
+    def nlrb_konfig(self, zeit: float, voll: bool, sigma: float | None = None) -> dict:
+        """asdict(KonfigR) der Bauform C; sigma = None: Netz auf der Wirtsuhr, sonst Orakel mit Störung sigma."""
+        raise NotImplementedError
+
+    def zustand(self, ic):
+        from sslp_wirte.benders import Zustand
+        return Zustand.aufbauen(ic, threads=1)
+
+    def frist_setzen(self, z, frist: float | None) -> None:
+        """Wandfrist für Wirte, deren Benders-Level sie liest (FMCND); Standard: nichts."""
+
+    def cuts_speichern(self, z, datei: Path) -> None:
+        raise NotImplementedError
+
+    def baum(self, ic, cuts: list, anzahl: int, budget: float, log: Path, lb: float) -> dict:
+        """B&C auf dem Master aus den ersten `anzahl` Zeilen: dict(optimal, zeit, wert (UB), schranke (LB), …)."""
+        raise NotImplementedError
+
+    def fingerabdruck(self, name: str) -> str:
+        raise NotImplementedError
+
+    def anderer_arm(self, job: dict, ordner: Path) -> dict | None:
+        """Ergebnis eines problemeigenen Arms (z. B. BDD3) im gemeinsamen Format, sonst None."""
+        return None
+
+    def anderer_auftrag(self, arm: str, n: str, zeit: float) -> dict:
+        raise ValueError(f"unbekannter Arm {arm}")
+
+    def code(self) -> dict:
+        """Hashes des problemeigenen Codes für das Einfrieren."""
+        return {}
+
+    def modelle_lesen(self, suite: Path) -> dict:
+        m = lesen(suite / "modelle.json")
+        if self.RAUCH:                                     # Rauchtraining hat nur Saat 1
+            m = {s: m.get(s, m["1"]) for s in SAATEN}
+        return {s: str(Path(m[s]["modell"] if isinstance(m[s], dict) else m[s]).resolve()) for s in SAATEN}
+
+
+# ---------------------------------------------------------------------------------------------------- ein Auftrag
+def cuts_laden(datei: Path) -> list:
+    import numpy as np
+    with np.load(datei) as d:
+        return [(int(d["s"][k]), int(d["art"][k]), float(d["a"][k]), d["b"][k].copy(), float(d["rhs"][k]))
+                for k in range(len(d["s"]))]
+
+
+def kandidat(w: Wirt, ic, cuts: list, st: dict, kappe: float, ordner: Path, i) -> dict | None:
+    """B&C an Stand i (Eintrag aus `wurzel.json`) mit Budget Kappe − Wurzeluhr; None, wenn der Stand nicht gewinnen kann."""
+    if st["zeit"] >= kappe:
+        return None
+    b = w.baum(ic, cuts, st["n_cuts"], kappe - st["zeit"], ordner / f"baum_{i}.log", st["lb"])
+    return dict(gesamt=st["zeit"] + b["zeit"], wurzel=st["zeit"], n_cuts=st["n_cuts"], lb_wurzel=st["lb"], **b)
+
+
+class _Abfangen:
+    """Hängt sich in `benders.Zustand.aufbauen`: merkt den Zustand und setzt die Wandfrist (über einem schon
+    eingehängten Vorschlag, z. B. `NetzVorschlag.einhaengen`)."""
+
+    def __init__(self, w: Wirt, frist: float | None):
+        from sslp_wirte.benders import Zustand
+        self.w, self.frist, self.z = w, frist, None
+        self.original = Zustand.__dict__["aufbauen"]
+
+    def __enter__(self):
+        from sslp_wirte.benders import Zustand
+        vorher = Zustand.aufbauen.__func__
+        selbst = self
+
+        def aufbauen(cls, *ar, **kw):
+            z = vorher(cls, *ar, **kw)
+            selbst.w.frist_setzen(z, selbst.frist)
+            selbst.z = z
+            return z
+        Zustand.aufbauen = classmethod(aufbauen)
+        return self
+
+    def __exit__(self, *_):
+        from sslp_wirte.benders import Zustand
+        Zustand.aufbauen = self.original
+
+
+def einzel(w: Wirt, ordner: Path) -> None:
+    """Ein Arm auf einer Instanz: Wurzel, Cut-Protokoll, Stände für den Orakel-Wechsel, B&C am Paper-Stand."""
+    from gesamtzeit.lauf import paper_index, phasen
+    job = lesen(ordner / "auftrag.json")
+    t0 = time.time()
+    anders = w.anderer_arm(job, ordner)
+    if anders is not None:
+        schreiben(ordner / "ergebnis.json", dict(anders, wandzeit=time.time() - t0))
+        return
+    from reihung.wirt import KonfigR, reihung_lag
+    from sslp_wirte.cl import KonfigCL, rstr_lag
+    ic = w.laden(job["instanz"])
+    arm, limit = job["arm"], float(job["zeit"])
+    vorschlag = None
+    if arm == "rls":
+        z = w.zustand(ic)
+        w.frist_setzen(z, t0 + limit)
+        wurzel = rstr_lag(ic, KonfigCL(**job["konfig"]), zustand=z)
+        art = "cl"
+    else:
+        k = KonfigR(**job["konfig"])
+        if arm == "orakel":
+            from reihung.orakel_r import OrakelR
+            vorschlag = OrakelR(ic.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma,
+                                cache=ordner / "orakel_cache.jsonl")
+            frist = None                                  # Wirtsuhr ohne Orakel: keine Wandfrist
+        else:
+            from netz_sslp.netz13_online import NetzVorschlag
+            vorschlag = NetzVorschlag(ic, "szen0", Path(job["modell"]), None, None, None)
+            frist = t0 + limit
+        from sslp_wirte.benders import Zustand
+        original = Zustand.__dict__["aufbauen"]
+        try:
+            if arm != "orakel":
+                vorschlag.einhaengen()
+            with _Abfangen(w, frist) as fang:
+                wurzel = reihung_lag(ic, k, vorschlag, **VARIANTEN[job.get("variante", "")])
+        finally:
+            Zustand.aufbauen = original
+            if hasattr(vorschlag, "ex"):
+                vorschlag.ex.shutdown()
+        z, art = fang.z, "nlrb"
+    if z.n_cuts != len(z.master.cuts):
+        raise RuntimeError(f"Zählung der Masterzeilen weicht ab: n_cuts {z.n_cuts}, Zeilen {len(z.master.cuts)}")
+    w.cuts_speichern(z, ordner / "cuts.npz")
+    cuts = cuts_laden(ordner / "cuts.npz")                    # B&C aus dem Protokoll, wie später der Orakel-Schritt
+    lp_cuts = next((k for k, c in enumerate(cuts) if c[1] == 1), len(cuts))
+    verlauf = wurzel["verlauf"]
+    ende = len(verlauf) - 1
+    idx = paper_index(wurzel, art, ic.S) if verlauf else None
+    paper = ende if idx is None or not job["voll"] else idx
+    stand = {-1: dict(zeit=z.aufbauzeit + wurzel["schranken_zeit"][0], n_cuts=lp_cuts, lb=wurzel["lp_schranke"])}
+    for i in sorted({q["i"] for q in phasen(wurzel, art, ic.S)} | {paper, ende} - {-1}):
+        stand[i] = dict(zeit=z.aufbauzeit + verlauf[i]["zeit"], n_cuts=verlauf[i]["n_cuts"], lb=verlauf[i]["lb"])
+    schreiben(ordner / "wurzel.json", dict(art=art, paper=paper, ende=ende, abbruch=wurzel["abbruch"],
+                                           aufbauzeit=z.aufbauzeit, n_cuts=len(cuts),
+                                           staende={str(i): s for i, s in stand.items()}))
+    kp = kandidat(w, ic, cuts, stand[paper], limit, ordner, paper)
+    schreiben(ordner / "ergebnis.json", dict(
+        instanz=ic.name, arm=arm, paper=paper, kandidaten={} if kp is None else {str(paper): kp}, zeitlimit=limit,
+        abbruch=wurzel["abbruch"], lp_schranke=wurzel["lp_schranke"], wandzeit=time.time() - t0,
+        vorschlaege=None if vorschlag is None else int(getattr(vorschlag, "vorschlaege", 0)),
+        vorschlag_zeit=None if vorschlag is None else float(getattr(vorschlag, "zeit", 0.0)),
+        orakel_zeit=wurzel["wandzeit"] - wurzel["zeit"] if arm == "orakel" else None))   # Wand − Wirtsuhr
+
+
+def orakel_einzel(w: Wirt, ordner: Path) -> None:
+    """Orakel-Wechsel ab dem gespeicherten Stand eines Hauptlauf-Auftrags: B&C an allen übrigen Phasenenden (und LP-
+    Stand, Ende) in aufsteigender Reihenfolge, Kappe = beste optimale Gesamtzeit bisher, beginnend mit dem Paper-Stand."""
+    e, wz = lesen(ordner / "ergebnis.json"), lesen(ordner / "wurzel.json")
+    ic = w.laden(e["instanz"])
+    cuts = cuts_laden(ordner / "cuts.npz")
+    if len(cuts) != wz["n_cuts"]:
+        raise RuntimeError(f"cuts.npz passt nicht zu wurzel.json: {ordner}")
+    pk = e["kandidaten"].get(str(e["paper"]))
+    kappe = min(float(e["zeitlimit"]), pk["gesamt"] if pk and pk["optimal"] else math.inf)
+    aus = {}
+    for i in sorted(int(j) for j in wz["staende"] if int(j) != e["paper"]):
+        k = kandidat(w, ic, cuts, wz["staende"][str(i)], kappe, ordner, i)
+        if k is None:
+            continue
+        aus[str(i)] = k
+        if k["optimal"]:
+            kappe = min(kappe, k["gesamt"])
+    schreiben(ordner / "orakel.json", dict(instanz=e["instanz"], arm=e["arm"], kandidaten=aus))
+
+
+# ---------------------------------------------------------------------------------------------------- Aufträge
+def job_ordner(ordner: Path, n: str, arm: str, variante: str = "") -> Path:
+    return ordner / (f"{n}__{arm}" + (f"_{variante}" if variante and arm in SAATEN else ""))
+
+
+def auftrag(w: Wirt, n: str, arm: str, modelle: dict, limit: float, voll: bool, variante: str = "") -> dict:
+    if arm == "rls":
+        k = w.rls_konfig(limit, voll)
+    elif arm == "orakel":
+        k = w.nlrb_konfig(limit, voll, sigma=w.SIGMA_ORAKEL)
+    elif arm in SAATEN:
+        k = w.nlrb_konfig(limit, voll)
+    else:
+        return dict(instanz=n, arm=arm, zeit=limit, voll=voll, **w.anderer_auftrag(arm, n, limit))
+    a = dict(instanz=n, arm=arm, modell=modelle.get(arm), zeit=limit, voll=voll, konfig=k)
+    if variante and arm in SAATEN:
+        a["variante"] = variante
+    return a
+
+
+def messen(w: Wirt, ordner: Path, inst: list[str], arme: tuple, modelle: dict, parallel: int, limit: float,
+           voll: bool, auftraege: dict | None = None, variante: str = "") -> dict:
+    """Aufträge (Instanz × Arm) verschränkt anlegen und ausführen; vorhandene Ergebnisse bleiben (fortsetzbar)."""
+    if variante not in VARIANTEN:
+        raise ValueError(f"unbekannte Variante {variante!r}")
+    jobs = []
+    for n in inst:
+        for arm in arme:
+            ziel = job_ordner(ordner, n, arm, variante)
+            ziel.mkdir(parents=True, exist_ok=True)
+            a = (auftraege[n][arm] if auftraege else auftrag(w, n, arm, modelle, limit, voll, variante))
+            pfad = ziel / "auftrag.json"
+            if pfad.exists() and lesen(pfad) != json.loads(json.dumps(a, default=float)):
+                raise RuntimeError(f"Auftrag weicht ab: {ziel}")
+            schreiben(pfad, a)
+            jobs.append(ziel)
+    ausfuehren(w, jobs, "job", "ergebnis.json", parallel)
+    return {(n, arm): lesen(job_ordner(ordner, n, arm, variante) / "ergebnis.json") for n in inst for arm in arme}
+
+
+def ausfuehren(w: Wirt, jobs: list[Path], stufe: str, fertig: str, parallel: int) -> None:
+    """Je Auftrag ein Prozess (`<MODUL> <stufe> <ordner>`), höchstens `parallel` gleichzeitig; fertige übersprungen."""
+    def eins(job: Path) -> None:
+        if (job / fertig).exists():
+            return
+        env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONUTF8="1")
+        for versuch in (1, 2):                   # ein zweiter Versuch bei Absturz (z. B. Lizenz-Token, Netz)
+            with (job / ("stdout.log" if stufe == "job" else f"{stufe}.log")).open("a", encoding="utf-8") as log:
+                if versuch == 2:
+                    log.write("\n=== zweiter Versuch nach Absturz ===\n")
+                    log.flush()
+                r = subprocess.run([sys.executable, "-m", w.MODUL, stufe, str(job)], cwd=w.WURZEL, stdout=log,
+                                   stderr=subprocess.STDOUT, env=env)
+            if r.returncode == 0:
+                return
+        raise subprocess.CalledProcessError(r.returncode, f"{w.MODUL} {stufe} {job}")
+
+    with ThreadPoolExecutor(max(1, parallel)) as pool:
+        list(pool.map(eins, jobs))
+
+
+# ---------------------------------------------------------------------------------------------------- Auswertung
+def zeit(e: dict, regel: str) -> float:
+    werte = [e["kandidaten"].get(str(e["paper"]))] if regel == "paper" else list(e["kandidaten"].values())
+    return min([float(e["zeitlimit"])] + [k["gesamt"] for k in werte if k and k["optimal"]])
+
+
+def sgm(x) -> float:
+    return math.exp(sum(math.log(t + SHIFT) for t in x) / len(x)) - SHIFT
+
+
+def vergleich(erg: dict, inst: list[str], arm: str, bezug: str, regel: str) -> dict:
+    t = [zeit(erg[n, arm], regel) for n in inst]
+    b = [zeit(erg[n, bezug], regel) for n in inst]
+    siege, nied = sum(x < y for x, y in zip(t, b)), sum(x > y for x, y in zip(t, b))
+    m = siege + nied
+    p = min(1.0, 2 * sum(math.comb(m, i) for i in range(min(siege, nied) + 1)) / 2 ** m) if m else 1.0
+    return dict(sgm=sgm(t), sgm_bezug=sgm(b), faktor=sgm(t) / sgm(b), siege=siege, niederlagen=nied, n=len(inst),
+                p=p, geloest=sum(x < float(erg[n, arm]["zeitlimit"]) for n, x in zip(inst, t)),
+                geloest_bezug=sum(y < float(erg[n, bezug]["zeitlimit"]) for n, y in zip(inst, b)))
+
+
+def unvertraeglich(erg: dict, inst: list[str], arme: tuple) -> list[str]:
+    """Instanzen, auf denen die Schranken der gelösten Kandidaten sich widersprechen: max LB > min UB."""
+    falsch = []
+    for n in inst:
+        ks = [k for arm in arme for k in erg[n, arm]["kandidaten"].values() if k["optimal"]]
+        if ks:
+            lb, ub = max(k["schranke"] for k in ks), min(k["wert"] for k in ks)
+            if lb > ub + TOL * max(1.0, abs(ub)):
+                falsch.append(n)
+    return falsch
+
+
+# ---------------------------------------------------------------------------------------------------- Stufen
+def s3_datei(suite: Path, variante: str) -> Path:
+    return suite / (f"s3_{variante}.json" if variante else "s3.json")
+
+
+def potenzial(w: Wirt, suite: Path, parallel: int) -> dict:
+    """NLrb mit λ* (Orakel, σ) gegen RLS* auf w.POTENZIAL, Paper-Regel, Aufträge in S3_E (RLS* zählt in S3 mit)."""
+    inst, arme = list(w.POTENZIAL), ("rls", "orakel")
+    erg = messen(w, suite / "S3_E", inst, arme, {}, parallel, w.ZEIT, False)
+    st = vergleich(erg, inst, "orakel", "rls", "paper")
+    falsch = unvertraeglich(erg, inst, arme)
+    frei = not falsch and st["faktor"] <= w.POT_Q
+    aus = dict(frei=frei, statistik=st, unvertraeglich=falsch, sigma=w.SIGMA_ORAKEL,
+               instanzen={n: dict(rls=zeit(erg[n, "rls"], "paper"), orakel=zeit(erg[n, "orakel"], "paper"),
+                                  abbruch_orakel=erg[n, "orakel"]["abbruch"],
+                                  orakel_zeit=erg[n, "orakel"].get("orakel_zeit")) for n in inst},
+               regel=f"Paper-Regel, NLrb mit Orakel (sigma {w.SIGMA_ORAKEL}) gegen RLS*: SGM-Faktor <= {w.POT_Q}, "
+                     "Schranken verträglich")
+    schreiben(suite / "potenzial.json", aus)
+    print(f"URTEIL Potenzial {'frei' if frei else 'halt'} faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)} "
+          f"unvertraeglich={len(falsch)}", flush=True)
+    return aus
+
+
+def s3(w: Wirt, suite: Path, modelle: dict, parallel: int, variante: str = "") -> dict:
+    inst, arme = list(w.E), ("rls", "1")
+    erg = messen(w, suite / "S3_E", inst, arme, modelle, parallel, w.ZEIT, False, variante=variante)
+    falsch = unvertraeglich(erg, inst, arme)
+    st = vergleich(erg, inst, "1", "rls", "paper")
+    frei = not falsch and st["faktor"] <= w.FREI_Q and st["siege"] >= w.FREI_SIEGE
+    schreiben(s3_datei(suite, variante), dict(
+        frei=frei, variante=variante, statistik=st, unvertraeglich=falsch, modelle=modelle,
+        hashes={s: sha(p) for s, p in modelle.items()},
+        verhaeltnis={n: zeit(erg[n, "1"], "paper") / zeit(erg[n, "rls"], "paper") for n in inst},
+        regel=f"Paper-Regel, NLrb Saat 1: Faktor <= {w.FREI_Q} und Siege >= {w.FREI_SIEGE}/{len(inst)}, "
+              "Schranken verträglich"))
+    print(f"URTEIL S3 {'frei' if frei else 'halt'}{' variante=' + variante if variante else ''} "
+          f"faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)} p={st['p']:.3f} unvertraeglich={len(falsch)}",
+          flush=True)
+    return st
+
+
+def probe(w: Wirt, suite: Path, parallel: int, variante: str) -> None:
+    """Rückfall nach `URTEIL S3 halt`: Variante auf den PROBE_N E-Instanzen mit dem schlechtesten Verhältnis in S3."""
+    if not variante:
+        raise ValueError("probe braucht --variante")
+    s = lesen(suite / "s3.json")
+    v = s["verhaeltnis"]
+    inst = sorted(v, key=lambda n: -v[n])[:w.PROBE_N]
+    alt = messen(w, suite / "S3_E", inst, ("rls", "1"), s["modelle"], parallel, w.ZEIT, False)
+    neu = messen(w, suite / "S3_E", inst, ("rls", "1"), s["modelle"], parallel, w.ZEIT, False, variante=variante)
+    zeilen = {n: dict(rls=zeit(alt[n, "rls"], "paper"), nlrb=zeit(alt[n, "1"], "paper"),
+                      variante=zeit(neu[n, "1"], "paper")) for n in inst}
+    q_alt = sgm([z["nlrb"] for z in zeilen.values()]) / sgm([z["rls"] for z in zeilen.values()])
+    q_neu = sgm([z["variante"] for z in zeilen.values()]) / sgm([z["rls"] for z in zeilen.values()])
+    falsch = unvertraeglich(neu, inst, ("rls", "1"))
+    schreiben(suite / f"probe_{variante}.json", dict(variante=variante, instanzen=zeilen, faktor_nlrb=q_alt,
+                                                    faktor_variante=q_neu, unvertraeglich=falsch))
+    print(f"URTEIL probe {variante} auf {len(inst)} schwächsten E: faktor NLrb {q_alt:.3f} -> Variante {q_neu:.3f} "
+          f"(Freigabe-Schwelle {w.FREI_Q}) unvertraeglich={len(falsch)}", flush=True)
+
+
+def s4(w: Wirt, suite: Path, parallel: int, variante: str = "", extra: dict | None = None) -> None:
+    """Konfiguration des Hauptlaufs einfrieren und im Hauptlauf-Modus auf der ersten E-Instanz rauchtesten."""
+    s3j = lesen(s3_datei(suite, variante))
+    if not s3j["frei"]:
+        raise RuntimeError("Freigabe S3 fehlt")
+    modelle = s3j["modelle"]
+    if any(sha(p) != s3j["hashes"][s] for s, p in modelle.items()):
+        raise RuntimeError("Modell seit S3 verändert")
+    if (suite / "hauptlauf.sha256").exists():
+        raise RuntimeError("S4 ist bereits eingefroren")
+    git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=w.WURZEL, capture_output=True, text=True).stdout.strip()
+    inst = [n for menge in w.HAUPT.values() for n in menge]
+    arme = tuple(w.ARME_HAUPT)
+    konf = dict(mengen=w.HAUPT, daten={n: w.fingerabdruck(n) for n in inst}, modelle=modelle, hashes=s3j["hashes"],
+                arme=list(arme), zeit=w.ZEIT_HAUPT, regeln=["paper"],
+                auftraege={n: {a: auftrag(w, n, a, modelle, w.ZEIT_HAUPT, True, variante) for a in arme}
+                           for n in inst},
+                orakel="vorbereitet, nicht gerechnet: Wurzel bis zum eigenen Ende, cuts.npz + wurzel.json je Auftrag",
+                variante=variante, varianten_kw=VARIANTEN[variante], git=git, code=w.code(),
+                kern={f: sha(SSLP / f) for f in ("sslp_wirte/zentriert.py", "sslp_wirte/cl.py", "reihung/wirt.py",
+                                                 "netz_sslp/paket_c.py")},
+                **(extra or {}))
+    schreiben(suite / "HAUPTLAUF_KONFIG.json", konf)
+    e1 = w.E[:1]
+    rauch = messen(w, suite / "S4_rauch", e1, arme, modelle, parallel, w.RAUCHZEIT, True, variante=variante)
+    for (n, arm), e in rauch.items():
+        ordner = job_ordner(suite / "S4_rauch", n, arm, variante)
+        if not e["kandidaten"] or (arm in SAATEN and not e["vorschlaege"]):
+            raise RuntimeError(f"Rauchtest ohne Baumstand oder ohne Netzvorschläge: {ordner}")
+        if (ordner / "wurzel.json").exists():
+            wz = lesen(ordner / "wurzel.json")
+            if len(cuts_laden(ordner / "cuts.npz")) != wz["n_cuts"] or str(e["paper"]) not in wz["staende"]:
+                raise RuntimeError(f"Stand für den Orakel-Wechsel unvollständig: {ordner}")
+    (suite / "hauptlauf.sha256").write_text(sha(suite / "HAUPTLAUF_KONFIG.json") + "\n", encoding="utf-8")
+    print(f"URTEIL S4 bereit {sha(suite / 'HAUPTLAUF_KONFIG.json')[:16]}", flush=True)
+
+
+def pruefen(w: Wirt, suite: Path) -> dict:
+    pfad = suite / "HAUPTLAUF_KONFIG.json"
+    if sha(pfad) != (suite / "hauptlauf.sha256").read_text().strip():
+        raise RuntimeError("Hash des Hauptlaufs weicht ab")
+    k = lesen(pfad)
+    if any(sha(p) != k["hashes"][s] for s, p in k["modelle"].items()):
+        raise RuntimeError("Modellhash weicht ab")
+    if any(w.fingerabdruck(n) != h for n, h in k["daten"].items()):
+        raise RuntimeError("Instanzhash weicht ab")
+    return k
+
+
+def bericht(erg: dict, k: dict, regel: str, bezuege: tuple) -> dict:
+    arme = tuple(k["arme"])
+    aus = dict(regel=regel, mengen={})
+    for menge, inst in k["mengen"].items():
+        v = {f"{s}/{b}": vergleich(erg, inst, s, b, regel) for s in SAATEN for b in bezuege if b in arme}
+        schlecht = {b: max(SAATEN, key=lambda s: v[f"{s}/{b}"]["faktor"]) for b in bezuege if b in arme}
+        aus["mengen"][menge] = dict(vergleiche=v, schlechteste_saat=schlecht,
+                                    unvertraeglich=unvertraeglich(erg, inst, arme))
+    return aus
+
+
+def _zeile(b: dict) -> str:
+    teile = []
+    for menge, m in b["mengen"].items():
+        for bez, s in m["schlechteste_saat"].items():
+            v = m["vergleiche"][f"{s}/{bez}"]
+            teile.append(f"{menge} gegen {bez} (Saat {s}): faktor={v['faktor']:.3f} siege={v['siege']}/{v['n']} "
+                         f"p={v['p']:.3f}")
+        teile.append(f"{menge} unvertraeglich={len(m['unvertraeglich'])}")
+    return "; ".join(teile)
+
+
+def haupt(w: Wirt, suite: Path, parallel: int, bezuege: tuple = ("rls",)) -> None:
+    """Hauptlauf auf allen Testmengen, nur Paper-Regel; Stände für den Orakel-Wechsel bleiben je Auftrag liegen."""
+    k = pruefen(w, suite)
+    inst = [n for menge in k["mengen"].values() for n in menge]
+    erg = messen(w, suite / "H", inst, tuple(k["arme"]), k["modelle"], parallel, k["zeit"], True,
+                 auftraege=k["auftraege"], variante=k["variante"])
+    b = bericht(erg, k, "paper", bezuege)
+    schreiben(suite / "bericht.json", b)
+    print(f"URTEIL Hauptlauf ausgewertet paper: {_zeile(b)} (Orakel-Wechsel vorbereitet: orakel, nur auf Wort des "
+          "Nutzers)", flush=True)
+
+
+def orakel(w: Wirt, suite: Path, parallel: int, bezuege: tuple = ("rls",)) -> None:
+    """Orakel-Wechsel nach dem Hauptlauf ab den gespeicherten Ständen (nur auf Wort des Nutzers; nur Arme mit Wurzel-
+    ständen dieses Treibers, problemeigene Arme behalten ihr Ergebnis)."""
+    k = pruefen(w, suite)
+    if not (suite / "bericht.json").exists():
+        raise RuntimeError("Hauptlauf nicht abgeschlossen (bericht.json fehlt)")
+    if any(m["unvertraeglich"] for m in lesen(suite / "bericht.json")["mengen"].values()):
+        raise RuntimeError("Schranken im Hauptlauf unverträglich, kein Orakel-Wechsel")
+    inst = [n for menge in k["mengen"].values() for n in menge]
+    arme = tuple(k["arme"])
+    ordner = {(n, a): job_ordner(suite / "H", n, a, k["variante"]) for n in inst for a in arme}
+    mit = [o for (n, a), o in ordner.items() if a == "rls" or a in SAATEN]
+    ausfuehren(w, mit, "orakel_job", "orakel.json", parallel)
+    erg = {}
+    for key, o in ordner.items():
+        e = lesen(o / "ergebnis.json")
+        q = lesen(o / "orakel.json")["kandidaten"] if (o / "orakel.json").exists() else {}
+        erg[key] = dict(e, kandidaten={**e["kandidaten"], **q})
+    b = bericht(erg, k, "orakel", bezuege)
+    schreiben(suite / "bericht_orakel.json", b)
+    print(f"URTEIL Orakel ausgewertet: {_zeile(b)}", flush=True)
+
+
+def kette(w: Wirt, suite: Path, modelle: dict, parallel: int, variante: str = "", bezuege: tuple = ("rls",),
+          extra: dict | None = None) -> None:
+    """S3 → (frei) S4 → Hauptlauf ohne Halt; fortsetzbar (S4 wird bei gültigem Einfrieren übersprungen)."""
+    s3(w, suite, modelle, parallel, variante)
+    if not lesen(s3_datei(suite, variante))["frei"]:
+        raise RuntimeError("S3 nicht frei")
+    if not (suite / "hauptlauf.sha256").exists():
+        s4(w, suite, min(parallel, len(w.ARME_HAUPT)), variante, extra)
+    elif lesen(suite / "HAUPTLAUF_KONFIG.json")["variante"] != variante:
+        raise RuntimeError("Hauptlauf ist mit einer anderen Variante eingefroren")
+    haupt(w, suite, parallel, bezuege)

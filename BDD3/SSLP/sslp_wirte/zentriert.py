@@ -139,9 +139,17 @@ def zentrierte_separation(z, s: int, basis, vorschlag: np.ndarray, historie: lis
             md.reset()
             md.optimize()
         if md.Status != GRB.OPTIMAL:
-            status = md.Status
-            md.dispose()
-            raise RuntimeError(f"Zentriertes LP s={s}: Status {status}, |lambda|_1={S:.6g}, Schritt {schritte}")
+            # FMCND (24.12.2026): Liegt x̂ außerhalb der konvexen Hülle der zulässigen ganzzahligen Punkte von s, ist das
+            # Lagrange-Dual unbeschränkt; das Orakel liefert dann ‖λ*‖ bis 1e11 und das LP wird unbeschränkt. Statt
+            # abzustürzen endet die Suche (`lp_status`); der beste Punkt bisher bleibt ein gültiger Cut (L = MILP-
+            # Schranke). Vorher Absturz, daher ohne diesen Fall bitgleich.
+            if not hasattr(z.inst, "roh"):
+                status = md.Status
+                md.dispose()
+                raise RuntimeError(f"Zentriertes LP s={s}: Status {status}, |lambda|_1={S:.6g}, Schritt {schritte}")
+            zeiten["cut_lp"] = zeiten.get("cut_lp", 0.0) + time.time() - tl
+            grund = "lp_status"
+            break
         zeiten["cut_lp"] = zeiten.get("cut_lp", 0.0) + time.time() - tl
         ub = md.ObjVal
         if ub - lb < k.delta * ub or ub - lb < 1e-6 or schritte > 1000:
@@ -157,7 +165,7 @@ def zentrierte_separation(z, s: int, basis, vorschlag: np.ndarray, historie: lis
         lpi_alt = lpi.X
     md.dispose()
     ok = best is not None and best[2] > 1e-6 and best[0] * best[2] >= k.tol * (abs(theta_s) + 1) \
-        and grund in ("delta", "gleich")
+        and grund in ("delta", "gleich", "lp_status")
     return dict(cut=bool(ok), h=best[0] if best else None, pi=np.asarray(best[1]) if best else None,
                 pi0=best[2] if best else None, L=best[3] if best else None, schritte=schritte, grund=grund,
                 milp_zeit=milp_zeit, n_umz=n_umz, h_start=h_erst, protokoll=protokoll,

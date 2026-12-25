@@ -1,6 +1,8 @@
 """U-B-Training der Bauform C für FMCND über die gemeinsame Kette `netz_sslp.kette` (Regeln wie SSLP, 22.12.2026).
 
-Problemeigen sind nur die Lernmenge L, die Prüfinstanzen und der Bezugspunkt y* (EF-Optimum, Paket-Aufträge `ef`).
+Problemeigen sind nur die Lernmenge L, die Prüfinstanzen, der Bezugspunkt y* (EF-Optimum, Aufträge `ef`) und die
+Wirtsparameter der Lernpfade: K und δ von RLS* (Paket B: R2, K = 20), damit Lernpfad und NLrb online gleich rechnen
+(24.12.2026; vorher liefen die Lernpfade mit dem Standard K = 10). Aufruf aus `fmcnd.paket_c gesamt`.
 """
 from __future__ import annotations
 
@@ -24,15 +26,15 @@ def sammeln(a, job: Path) -> dict:
     return json.loads((job / "fertig.json").read_text(encoding="utf-8"))
 
 
-def trainieren(suite: Path, torch_python: str, parallel: int, rauch: bool = False) -> dict:
+def trainieren(suite: Path, torch_python: str, parallel: int, namen: list[str] | None = None,
+               valid: tuple[str, ...] = VALID, rauch: bool = False, konfig: dict | None = None,
+               vor_training=None, ef_zeit: float = 7200.0) -> dict:
+    """EF-Referenzen auf L (y*), dann die Kette. Gibt {Saat: Modellpfad} zurück (auch `suite/modelle.json`)."""
     from netz_sslp import kette
     from .paket import ausfuehren, fertig, _job, lesen
 
-    namen = list(L)
-    valid = VALID
-    if rauch:
-        namen, valid = namen[:2], (namen[0],)
-    referenzen = [_job(suite / "S3_ef" / n, dict(verfahren="ef", instanz=n, zeit=7200)) for n in namen]
+    namen = list(L) if namen is None else list(namen)
+    referenzen = [_job(suite / "S3_ef" / n, dict(verfahren="ef", instanz=n, zeit=ef_zeit)) for n in namen]
     ausfuehren(referenzen, parallel, suite / "lauf.log")
     if not all(map(fertig, referenzen)):
         raise RuntimeError("S3: EF-Referenzen fehlen")
@@ -44,6 +46,7 @@ def trainieren(suite: Path, torch_python: str, parallel: int, rauch: bool = Fals
             raise RuntimeError(f"S3: EF-Referenz ohne nachgewiesene Lösung für {name}")
         return InstanzF.laden(name), e["y"]
 
-    modelle = kette.kette(suite / ("S3_training_rauch" if rauch else "S3_training"), namen, valid, optimum, "fmcnd",
-                          torch_python, parallel, zeit=60.0 if rauch else kette.ZEIT_PFAD, rauch=rauch)
+    modelle = kette.kette(suite / ("S3_training_rauch" if rauch else "S3_training"), namen, tuple(valid), optimum,
+                          "fmcnd", torch_python, parallel, zeit=60.0 if rauch else kette.ZEIT_PFAD, rauch=rauch,
+                          konfig=konfig, vor_training=vor_training)
     return {s: m["modell"] for s, m in modelle.items()}

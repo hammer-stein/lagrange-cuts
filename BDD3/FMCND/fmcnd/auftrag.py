@@ -127,23 +127,9 @@ def rls(a: dict, job: Path) -> dict:
                 knoten=b["knoten"], bnc_zeit=b["zeit"], n_cuts=e["n_cuts"], n_zul=e["n_zul"])
 
 
-def nlrb(a: dict, job: Path) -> dict:
-    from fmcnd.nlrb import lauf
-    from fmcnd.rls_wirt import InstanzF
-
-    k = KONFIG_RLS[a["konfig"]]
-    return lauf(InstanzF.laden(a["instanz"]), Path(a["modell"]), job, float(a["zeit"]),
-                K=k["K"], delta=k["delta"], seed=int(a["seed"]), orakel_staende=a.get("orakel_staende", False))
-
-
 def lernspur(a: dict, job: Path) -> dict:
     from fmcnd.training import sammeln
     return sammeln(a, job)
-
-
-def orakel_wechsel(a: dict, job: Path) -> dict:
-    from fmcnd.wechsel import replay
-    return replay(a, job)
 
 
 def main() -> None:
@@ -154,7 +140,7 @@ def main() -> None:
     status = {"start": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "gurobi": ".".join(map(str, gurobipy.gurobi.version())),
               "python": sys.version.split()[0]}
     try:
-        erg = {"ef": ef, "bdd3": bdd3, "rls": rls, "nlrb": nlrb, "lernspur": lernspur, "orakel_wechsel": orakel_wechsel}[a["verfahren"]](a, job)
+        erg = {"ef": ef, "bdd3": bdd3, "rls": rls, "lernspur": lernspur}[a["verfahren"]](a, job)
         erg.update(instanz=a["instanz"], seed=a.get("seed"))
         (job / "ergebnis.json").write_text(json.dumps(erg, indent=1, default=float), encoding="utf-8")
         status["ok"] = True

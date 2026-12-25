@@ -52,17 +52,30 @@ def umgebung_setzen(quelle: Path, optima: Path, valid: tuple[str, ...]) -> None:
 
 # ---------------------------------------------------------------- 1. Lernpfade
 def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_PFAD, python: str | None = None,
-             env: dict | None = None) -> None:
-    """Je Instanz `quelle/<name>/zustaende.npz` (fertig.json als Marke; vorhandene werden übersprungen)."""
+             env: dict | None = None, konfig: dict | None = None) -> None:
+    """Je Instanz `quelle/<name>/zustaende.npz` (fertig.json als Marke; vorhandene werden übersprungen).
+    `konfig`: Wirtsparameter des Lernpfads, die vom Standard abweichen (K, δ von RLS* des Problems); der Lernpfad
+    läuft mit denselben K und δ wie NLrb online (FMCND, CFL-S: RLS* = R2 mit K = 20; 24.12.2026)."""
     def einzeln(name: str) -> None:
         job = quelle / name
         job.mkdir(parents=True, exist_ok=True)
+        auftrag = dict(instanz=name, zeit=zeit, orakel_pool=1, **({"konfig": konfig} if konfig else {}))
         if (job / "fertig.json").exists() and (job / "zustaende.npz").exists():
+            alt = json.loads((job / "auftrag.json").read_text(encoding="utf-8"))
+            if alt != json.loads(json.dumps(auftrag)):
+                raise RuntimeError(f"{name}: fertiger Lernpfad mit anderem Auftrag ({alt})")
             return
-        _json(job / "auftrag.json", dict(instanz=name, zeit=zeit, orakel_pool=1))
-        with (job / "stdout.log").open("a", encoding="utf-8") as log:
-            r = subprocess.run([python or sys.executable, "-m", "netz_sslp.nlrb_daten", "job", str(job)], cwd=SSLP,
-                               stdout=log, stderr=subprocess.STDOUT, env=dict(env or os.environ, PYTHONUNBUFFERED="1"))
+        _json(job / "auftrag.json", auftrag)
+        for versuch in (1, 2):                   # ein zweiter Versuch bei Absturz (Orakel-Cache: setzt fort)
+            with (job / "stdout.log").open("a", encoding="utf-8") as log:
+                if versuch == 2:
+                    log.write("\n=== zweiter Versuch nach Absturz ===\n")
+                    log.flush()
+                r = subprocess.run([python or sys.executable, "-m", "netz_sslp.nlrb_daten", "job", str(job)],
+                                   cwd=SSLP, stdout=log, stderr=subprocess.STDOUT,
+                                   env=dict(env or os.environ, PYTHONUNBUFFERED="1"))
+            if r.returncode == 0:
+                break
         if r.returncode or not (job / "zustaende.npz").is_file():
             raise RuntimeError(f"{name}: Lernpfad ohne Zustände (Rückgabe {r.returncode}, {job / 'stdout.log'})")
 
@@ -200,17 +213,22 @@ def trainieren(suite: Path, daten: Path, valid: tuple[str, ...], label: str, tor
 
 
 def kette(suite: Path, namen: list[str], valid: tuple[str, ...], optimum, label: str, torch_python: str,
-          parallel: int, threads: int = 1, zeit: float = ZEIT_PFAD, rauch: bool = False) -> dict:
-    """Alles in einem: `optimum(name) -> (inst, y*)` liefert den Bezugspunkt je Lerninstanz (problemeigen)."""
+          parallel: int, threads: int = 1, zeit: float = ZEIT_PFAD, rauch: bool = False, konfig: dict | None = None,
+          vor_training=None) -> dict:
+    """Alles in einem: `optimum(name) -> (inst, y*)` liefert den Bezugspunkt je Lerninstanz (problemeigen).
+    `konfig` geht an `erfassen`; `vor_training()` läuft nach `packen` und vor dem Training (z. B. ein Tor, das mit
+    einer Ausnahme anhält)."""
     suite = Path(suite).resolve()
     quelle, optima, daten = suite / "L_pfade", suite / "L_optima", suite / "L_daten"
     if not set(valid) <= set(namen):
         raise ValueError(f"Prüfinstanzen {sorted(set(valid) - set(namen))} nicht in der Lernmenge")
     umgebung_setzen(quelle, optima, valid)
-    erfassen(quelle, namen, parallel, zeit)
+    erfassen(quelle, namen, parallel, zeit, konfig=konfig)
     for name in namen:
         if not (optima / f"{name}.npz").exists():
             inst, y = optimum(name)
             bezugspunkt(optima / f"{name}.npz", inst, y)
     packen(quelle, namen, daten)
+    if vor_training is not None:
+        vor_training()
     return trainieren(suite, daten, valid, label, torch_python, parallel, threads, rauch)

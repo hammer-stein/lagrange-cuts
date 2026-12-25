@@ -342,7 +342,14 @@ def _separation(z: Zustand, s: int, richtungen, historie, xl, theta_s, k: Konfig
             grund = "ub_klein"
             break
         tu = time.time()
-        e = sz.lagrange(np.asarray(pi_hat), pi0_hat, zeit_rest())
+        try:
+            e = sz.lagrange(np.asarray(pi_hat), pi0_hat, zeit_rest())
+        except RuntimeError:                      # wie `zentriert` (Nachtlauf 2): Wirtsuhr fast abgelaufen, MILP ohne
+            if zeit_rest() > 1.0:                 # Lösung → Zeitende statt Absturz (FMCND-Hauptlauf bis zum eigenen
+                raise                             # Ende, 24.12.); sonst Fehler wie bisher. Ohne Ausnahme bitgleich.
+            zeiten["unter"] += time.time() - tu
+            grund = "zeit"
+            break
         zeiten["unter"] += time.time() - tu
         milp_zeit += time.time() - tu
         z.n_unter += 1

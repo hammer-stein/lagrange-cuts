@@ -60,6 +60,28 @@ Paper r04 (Mittel über 5): BD 22,48 %, BDD1 19,52 %, BDD3 1,64 % in 901 s.
 
 ## WS08-Gesamtpaket
 
-`AUFTRAG_WS08.md` enthält die Befehle und Entscheidungen für S0–S4. `fmcnd.paket` führt S0–S2 aus. `fmcnd.stufen` verbindet die Lernspur mit der SSLP-Trainingsroutine, prüft die drei NLrb-Saaten und friert nach dem S4-Rauchtest den Hauptlauf ein. Er verwendet für die jüngere Testmenge neue Szenarien derselben Netze.
+`AUFTRAG_WS08.md` enthält die Befehle und Entscheidungen für S0–S4. `fmcnd.paket` führt S0–S2 aus. Teil 2 (S3, S4, Hauptlauf) läuft seit 24.12. über `fmcnd.paket_c` (Abschnitt „Paket C“).
 
 Beim RLS-Kurzcheck auf r04.5 führte das Ende der Benders-Level-Phase unmittelbar nach der Projektion zu einem fehlenden `ObjVal`. Der Wirt optimiert in diesem Fall den wiederhergestellten LP-Master. Der Regressionstest löst den Zeitablauf unmittelbar nach einer Projektion aus.
+
+## Paket C (24.12.2026): Potenzialprobe + Training → S3 → S4 → Hauptlauf, durchlaufend
+
+Auftrag `AUFTRAG_PAKET_C.md`, Pipeline `fmcnd/paket_c.py` auf dem gemeinsamen Treiber `../SSLP/netz_sslp/paket_c.py`
+(verallgemeinerter SMRCSP-Treiber: Arme, Stände, B&C aus dem Cut-Protokoll, Orakel-Wechsel vorbereitet, Rückfall mit
+Varianten). Ersetzt den alten Entwurf `fmcnd/stufen.py`, `fmcnd/nlrb.py` und `wechsel.replay` (entfernt), der den
+Orakel-Wechsel im Hauptlauf rechnete, NLrb am Paper-Stand stoppte (kein Orakel-Wechsel vorbereitbar) und je Saat 11/20
+verlangte.
+
+Neu gegenüber SMRCSP:
+- **Potenzialprobe** (Nutzerentscheid 24.12.): NLrb mit Orakel-λ\* (σ 0,1, Uhr ohne Orakel) gegen RLS\* auf 6 vorab
+  festgelegten E-Instanzen, parallel zur Lerndatenaufnahme; Tor vor dem Netztraining SGM-Faktor ≤ 0,90.
+- **Lernpfade mit K und δ von RLS\*** (`kette.erfassen(konfig=…)`): vorher lernten die Netze auf Pfaden mit K = 10,
+  liefen online aber mit K = 20 (R2).
+- **Schrankenprüfung statt Wertgleichheit:** Ziel 1 % (wie S2 und das Paper), daher größte LB ≤ kleinste exakt
+  bewertete UB über alle gelösten Arme.
+- **B&C aus dem Protokoll mit LP-Prüfung:** Der Master aus den ersten n Zeilen muss die LB des Stands treffen.
+- **Arm BDD3 K3** im Hauptlauf (eigener Ablauf und Baum, Stände wie Paket A abgelegt); Bericht je Menge P und T gegen
+  RLS\* und BDD3.
+- **Kern:** `sslp_wirte/cl.py` behandelt ein Lagrange-MILP ohne Lösung am Ende der Wirtsuhr als Zeitende (wie
+  `zentriert` seit Nachtlauf 2); ohne Ausnahme bitgleich. Grund: Die RLS\*-Wurzel läuft im Hauptlauf bis zum eigenen
+  Ende, der FMCND-Wirt wirft dann `OrakelZeitlimit`.

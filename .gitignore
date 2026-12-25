@@ -28,6 +28,7 @@
 /BDD3/SSLP/netz_sslp/*
 !/BDD3/SSLP/netz_sslp/__init__.py
 !/BDD3/SSLP/netz_sslp/kette.py
+!/BDD3/SSLP/netz_sslp/paket_c.py
 !/BDD3/SSLP/netz_sslp/orakel_labels.py
 !/BDD3/SSLP/netz_sslp/spann_tests.py
 !/BDD3/SSLP/netz_sslp/start_orakel.py
@@ -279,6 +280,8 @@
 !/BDD3/FMCND/README.md
 !/BDD3/FMCND/AUFTRAG_PAKET_A.md
 !/BDD3/FMCND/AUFTRAG_PAKET_B.md
+!/BDD3/FMCND/AUFTRAG_PAKET_C.md
+!/BDD3/FMCND/AUFTRAG_WS08.md
 !/BDD3/FMCND/pytest.ini
 !/BDD3/FMCND/r1_lauf.py
 !/BDD3/FMCND/fmcnd/
@@ -295,6 +298,16 @@
 /BDD3/FMCND/ergebnisse/**/bnc.log
 /BDD3/FMCND/ergebnisse/**/cuts.npz
 /BDD3/FMCND/ergebnisse/**/lauf/
+# FMCND-Paket C (24.12.2026): Suite ergebnisse/<zeit>_paket_c, nur kleine Dateien; Mac-Rauchtests bleiben lokal
+!/BDD3/FMCND/ergebnisse/*_paket_c/
+/BDD3/FMCND/ergebnisse/*rauch*/
+/BDD3/FMCND/ergebnisse/**/zustaende.npz
+/BDD3/FMCND/ergebnisse/**/orakel_cache.jsonl
+/BDD3/FMCND/ergebnisse/**/reihung.jsonl
+/BDD3/FMCND/ergebnisse/**/verlauf.jsonl
+/BDD3/FMCND/ergebnisse/**/baum_*.log
+/BDD3/FMCND/ergebnisse/**/L_daten/*
+!/BDD3/FMCND/ergebnisse/**/L_daten/packen.json
 
 # CFL-S-Paket A (20.12.2026, BDD3/CFLS/AUFTRAG_PAKET_A.md): BDD3-Code mit den 16 Bodur-Rohdateien (bitgleich via .gitattributes)
 !/today/plan-cfls-replikation.md
