@@ -1,0 +1,14 @@
+{
+ "bdd3": "K3",
+ "rls": "R2",
+ "rls_konfig": {
+  "K": 20,
+  "delta": 0.5,
+  "early": true
+ },
+ "paket_a": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\FMCND\\ergebnisse\\20261222-010548_paket_a",
+ "paket_b": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\FMCND\\ergebnisse\\20261223-042632_paket_b_s2",
+ "rauch": false,
+ "begruendung_a": "d(K3) = 2.286, min d = 2.286 (Vorrang K1, dann K2 innerhalb 10 %)",
+ "begruendung_b": "SGM R2/R1 = 0.623 (<= 0,95)"
+}
