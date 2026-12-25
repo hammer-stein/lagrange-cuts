@@ -64,3 +64,20 @@
   bis zum Paper-Stand 283–456 Runden gegen 29–39 bei RLS\*. Die Wurzel dominiert (z. B. r05.3 6238 von 6464 s).
 - Folge laut Auftrag: Das Tor vor dem Netztraining hält (nach dem Packen) → `URTEIL GESAMT halt`, Bericht an den
   Nutzer. Lernpfade beim Urteil 57/60; der Treiber läuft bis zum Tor selbst weiter und endet dort.
+
+## URTEIL GESAMT halt (26.12.2026 00:34, rc 1)
+
+Der Treiber endet **nicht am Tor**, sondern schon vorher in `kette.erfassen`: `RuntimeError: Lernpfad ohne Zustände`.
+Zwei Lernpfade liefern in beiden Läufen und in jedem der zwei Versuche keinen Zustand (zusammen je 4 Abbrüche):
+
+- `S3_training\L_pfade\r05.7-c0.4-s32` und `r08.7-c0.4-s32`: `fmcnd.rls_wirt.OrakelZeitlimit: Lagrange-Unterproblem
+  s=…: Zeitlimit ohne Lösung` (`rls_wirt.py:155` ← `reihung\wirt.py:113` `sz.lagrange(inst.c, 1.0, zeit_rest())`, die
+  erste Lagrange-Runde vor jedem Zustand). Jeder Versuch dauert etwa 1 h, die Wirtsuhr von 3600 s geht also schon in
+  der ersten Runde auf. Wechselnde Szenarien (s = 0, 1, 5, 7, 26, 29) halten das Zeitlimit.
+- Der Wirt wirft hier `OrakelZeitlimit`, `nlrb_daten.pfad_job` fängt das nicht ab. Die Korrektur läge in `reihung\`,
+  `fmcnd\rls_wirt.py` oder `netz_sslp\nlrb_daten.py`, alle außerhalb der erlaubten Selbstkorrektur.
+- Stand: EF 60/60, Lernpfade 58/60, Packen und Netztraining nicht gelaufen, kein `modelle.json`. S3, S4 und der
+  Hauptlauf sind nicht gestartet, P und T unberührt.
+- Auch ohne diesen Abbruch hätte das Tor gehalten (`URTEIL Potenzial halt`, Faktor 1,957).
+
+Kein Neustart ohne Nutzerentscheid. Nichts gelöscht.

@@ -1,0 +1,72 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 0 neu gerechnet
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 288, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 282, in main
+    pfad_job(Path(a.rest[0]))
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 168, in pfad_job
+    erg = reihung_lag(inst, k, orakel_mit_sichern, ausgabe=job / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 113, in reihung_lag
+    e = sz.lagrange(inst.c, 1.0, zeit_rest())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\FMCND\fmcnd\rls_wirt.py", line 155, in lagrange
+    raise OrakelZeitlimit(f"Lagrange-Unterproblem s={self.s}: Zeitlimit ohne Lösung")
+fmcnd.rls_wirt.OrakelZeitlimit: Lagrange-Unterproblem s=0: Zeitlimit ohne Lösung
+
+=== zweiter Versuch nach Absturz ===
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 0 neu gerechnet
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 288, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 282, in main
+    pfad_job(Path(a.rest[0]))
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 168, in pfad_job
+    erg = reihung_lag(inst, k, orakel_mit_sichern, ausgabe=job / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 113, in reihung_lag
+    e = sz.lagrange(inst.c, 1.0, zeit_rest())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\FMCND\fmcnd\rls_wirt.py", line 155, in lagrange
+    raise OrakelZeitlimit(f"Lagrange-Unterproblem s={self.s}: Zeitlimit ohne Lösung")
+fmcnd.rls_wirt.OrakelZeitlimit: Lagrange-Unterproblem s=0: Zeitlimit ohne Lösung
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 0 neu gerechnet
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 288, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 282, in main
+    pfad_job(Path(a.rest[0]))
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 168, in pfad_job
+    erg = reihung_lag(inst, k, orakel_mit_sichern, ausgabe=job / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 113, in reihung_lag
+    e = sz.lagrange(inst.c, 1.0, zeit_rest())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\FMCND\fmcnd\rls_wirt.py", line 155, in lagrange
+    raise OrakelZeitlimit(f"Lagrange-Unterproblem s={self.s}: Zeitlimit ohne Lösung")
+fmcnd.rls_wirt.OrakelZeitlimit: Lagrange-Unterproblem s=5: Zeitlimit ohne Lösung
+
+=== zweiter Versuch nach Absturz ===
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 0 neu gerechnet
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 288, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 282, in main
+    pfad_job(Path(a.rest[0]))
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 168, in pfad_job
+    erg = reihung_lag(inst, k, orakel_mit_sichern, ausgabe=job / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 113, in reihung_lag
+    e = sz.lagrange(inst.c, 1.0, zeit_rest())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\FMCND\fmcnd\rls_wirt.py", line 155, in lagrange
+    raise OrakelZeitlimit(f"Lagrange-Unterproblem s={self.s}: Zeitlimit ohne Lösung")
+fmcnd.rls_wirt.OrakelZeitlimit: Lagrange-Unterproblem s=7: Zeitlimit ohne Lösung
