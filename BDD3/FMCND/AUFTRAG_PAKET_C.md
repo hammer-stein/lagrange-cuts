@@ -101,6 +101,28 @@ Fortsetzbar: derselbe `gesamt`-Befehl überspringt Fertiges. Ablauf und Urteile:
    liegen. Ergebnis `$S\bericht.json` (je Menge P und T: jede Saat gegen RLS\* und gegen BDD3; maßgeblich die
    langsamste Saat) → `URTEIL Hauptlauf ausgewertet …` → **Halt**, Bericht an den Nutzer.
 
+## Korrektur 25.12.2026: Orakel der Potenzialprobe (Nutzerauftrag „korrigieren“, Befund `PROBLEM_POTENZIAL.md`)
+
+Ursache: Auf FMCND liegt der Anker oft außerhalb der konvexen Hülle der zulässigen Entwürfe. Das Lagrange-Dual ist
+dann unbeschränkt, und die λ\*-Suche mit α = 10·‖c‖₁ endet mit π0 → 0 (kein λ\*) oder mit λ\* bis 1e11. Das erklärt
+die Antworten ohne π, die LB weit unter RLS\* und den Absturz (Start der nächsten Suche am riesigen λ\*, NaN/Inf).
+Korrektur in `..\SSLP\reihung\orakel_r.py`, nur im Orakel-Arm (`paket_c.einzel`, `ersatz=True`):
+- Ein λ\* jenseits der u-Kappe (max|slog(λ\*·sk)| > 8) zählt nicht. Das Orakel sucht dann im Restbudget noch einmal
+  mit α = 1 (Normierung von RLS\*).
+- Ein Gurobi-Fehler in einer Suche zählt wie „kein λ\*“ (Grund `fehler: …`), statt den Auftrag abstürzen zu lassen.
+- Pool-Fehler kommen jetzt mit Rückverfolgung an. `vorschlaege` in `ergebnis.json` zählt die gelieferten λ'
+  (vorher immer 0).
+Lernpfade (`nlrb_daten`, ohne Ersatz) und SSLP bleiben bitgleich. Laufende und fertige Lernpfade bleiben gültig.
+
+Vorgehen in der laufenden Suite `ergebnisse\20261225-013918_paket_c`:
+1. `gesamt` mit dem ganzen Prozessbaum beenden (Fenster von `fluss.ps1` und alle python.exe dieser Suite).
+2. Die alten Orakel-Aufträge **verschieben, nicht löschen**: `S3_E\<instanz>__orakel` (alle 6) nach
+   `S3_E_orakel_alt\` in derselben Suite. RLS\*-Aufträge bleiben liegen.
+3. `git pull --ff-only`, `pytest -q tests` (FMCND).
+4. `fluss.ps1` neu starten. Fertige EF, Lernpfade und RLS\*-Aufträge werden übersprungen, unterbrochene Lernpfade
+   antworten aus ihrem `orakel_cache.jsonl`. Die 6 Orakel-Aufträge rechnen neu.
+5. Im PROTOKOLL vermerken: Uhrzeit von Abbruch und Neustart, Commit, verschobene Ordner.
+
 ## Block 3 (nur nach dem ersten `URTEIL S3 halt`): Rückfall im kleinen Rahmen, dann S3 automatisch erneut
 
 Wie bei SMRCSP (Nutzerentscheid 23.12.): Kommst du zu der begründeten Vermutung, dass eine vorbereitete Anpassung das

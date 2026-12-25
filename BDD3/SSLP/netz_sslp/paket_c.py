@@ -193,7 +193,7 @@ def einzel(w: Wirt, ordner: Path) -> None:
         if arm == "orakel":
             from reihung.orakel_r import OrakelR
             vorschlag = OrakelR(ic.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma,
-                                cache=ordner / "orakel_cache.jsonl")
+                                cache=ordner / "orakel_cache.jsonl", ersatz=True)   # λ* ≤ u-Kappe (25.12.)
             frist = None                                  # Wirtsuhr ohne Orakel: keine Wandfrist
         else:
             from netz_sslp.netz13_online import NetzVorschlag
