@@ -85,3 +85,8 @@ Neu gegenüber SMRCSP:
 - **Kern:** `sslp_wirte/cl.py` behandelt ein Lagrange-MILP ohne Lösung am Ende der Wirtsuhr als Zeitende (wie
   `zentriert` seit Nachtlauf 2); ohne Ausnahme bitgleich. Grund: Die RLS\*-Wurzel läuft im Hauptlauf bis zum eigenen
   Ende, der FMCND-Wirt wirft dann `OrakelZeitlimit`.
+- **Entartete Nenner ungültig** (Nutzerentscheid 25.12., `netz_sslp/hoehe.py`): Bei unbeschränktem Lagrange-Dual
+  (fraktionaler Anker außerhalb der konvexen Hülle der zulässigen Entwürfe) liefert das Orakel h\* bis 1e11. Der Zustand
+  gab h̃ ≈ 0 bei Höchstgewicht ω = 5 und trug im Rauchtest 37 % bzw. 68 % des Gewichts. Ein Nenner aus h\* (Anker,
+  ŷ_next) gilt jetzt nur bei max|U\*| ≤ 8 (Obergrenze der u-Kappe). Die u-Kappe bleibt. Auf SSLP bitgleich
+  (0 von 22 797 Masken geändert).

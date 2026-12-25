@@ -15,6 +15,12 @@ als Nenner, an ŷ_next gilt Q̆_s(ŷ_next) ≈ θ̂_j + h*_j aus dem nächsten Z
 Maximum, siehe Funktionsanalyse L1). Ein Punkt gilt nur, wenn sein Nenner
 > 1e-4 · max(1, |Q|) ist (sonst ist dort nichts zu gewinnen; späte Zustände kleiner Instanzen sind oft so) und, für
 ŷ_next, wenn er existiert.
+Entartete Anker (25.12.2026, Nutzerentscheid nach dem FMCND-Rauchtest): Liegt x̂ außerhalb der konvexen Hülle der
+zulässigen ganzzahligen Punkte von s (unvollständiger Rekurs), ist das Lagrange-Dual unbeschränkt; das Orakel liefert
+dann ‖λ*‖ bis 1e12 und h* bis 1e11. Ein solcher Nenner gibt h̃ ≈ 0 (kein Gradient) bei Höchstgewicht ω = 5 und verdünnt
+das Signal. Ein Nenner aus h* (Anker, und ŷ_next über h*_j) gilt daher nur, wenn max|U*| = max|slog(λ*·sk)| ≤ U_DECKEL
+ist: Kein Netz kann ein λ jenseits der u-Kappe ausgeben. SSLP bitgleich: die wenigen Zustände über 8 sind schon nach
+NENNER_MIN ungültig (h* ≤ 0) oder binär (0 von 22 797 Masken geändert).
 
 Relative Höhe h̃(λ, q) = h(λ, q) / Nenner(q) ≤ 1; soft-min über die gültigen Punkte mit Temperatur τ.
 Mastergewinn G (concept.md §2, Validierung und Ziel C): Master zum Aufruf aus den ersten n_master Zeilen
@@ -43,6 +49,7 @@ YSTERN = NETZ / "analyse_funktion/ystern"
 BOXEN = NETZ / "analyse_funktion/boxen_exakt"
 MILP_LIMIT = 60.0
 NENNER_MIN = 1e-4          # Punkt gültig, wenn die größte mögliche Höhe > 1e-4 · |Q| (sonst nichts zu gewinnen)
+U_DECKEL = 8.0             # Obergrenze der u-Kappe (`kette`: min(8, max|U|)); Nenner aus h* nur bei max|U*| ≤ 8
 N_PKT = 3
 PUNKTE = ("anker", "ystern", "naechster")
 
@@ -132,6 +139,15 @@ def naechster_index(b: dict) -> np.ndarray:
     return aus
 
 
+def entartet(b: dict, i: int, m: int) -> bool:
+    """λ* des Zustands i jenseits der u-Kappe (unbeschränktes Lagrange-Dual, siehe Modulkopf)."""
+    from netz_sslp.ridge_merkmale import skala, slog
+    lam = np.asarray(b["lam_stern"][i], float)
+    if not np.all(np.isfinite(lam)):
+        return False                        # ohne Label: fällt beim Packen ohnehin weg
+    return float(np.abs(slog(lam * skala(m, float(b["theta"][i])))).max()) > U_DECKEL
+
+
 # ---------------------------------------------------------------- T0: Punkte je Zustand
 def punkte_job(job: tuple[str, list[int]]) -> dict:
     """Punkte, θ̂, Nenner und Gültigkeit für die Zustände idx einer Instanz."""
@@ -160,7 +176,7 @@ def punkte_job(job: tuple[str, list[int]]) -> dict:
         else:
             Q[a, 0] = np.nan
             den = float(b["h_stern"][i])
-        V[a, 0] = den > NENNER_MIN * max(1.0, abs(th))
+        V[a, 0] = den > NENNER_MIN * max(1.0, abs(th)) and (binaer(x) or not entartet(b, i, m))
         P[a, 1], T[a, 1], Q[a, 1] = ys, theta_dach(b, s, nm, ys, ug), qs_y[s]
         V[a, 1] = Q[a, 1] - T[a, 1] > NENNER_MIN * max(1.0, abs(Q[a, 1]))
         j = int(nach[i])
@@ -169,7 +185,7 @@ def punkte_job(job: tuple[str, list[int]]) -> dict:
             y = np.asarray(b["x"][j], float)
             P[a, 2], T[a, 2] = y, theta_dach(b, s, nm, y, ug)
             Q[a, 2] = q_s(s, y) if binaer(y) else float(b["theta"][j]) + float(b["h_stern"][j])
-            V[a, 2] = Q[a, 2] - T[a, 2] > NENNER_MIN * max(1.0, abs(Q[a, 2]))
+            V[a, 2] = Q[a, 2] - T[a, 2] > NENNER_MIN * max(1.0, abs(Q[a, 2])) and (binaer(y) or not entartet(b, j, m))
     D = np.where(np.isnan(Q), np.nan, Q - T)
     D[:, 0] = np.where(np.isnan(Q[:, 0]), b["h_stern"][idx], D[:, 0])
     return dict(name=name, idx=np.asarray(idx), P=P, T=T, Q=Q, D=D, V=V)
