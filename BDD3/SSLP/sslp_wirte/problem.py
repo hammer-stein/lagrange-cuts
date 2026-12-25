@@ -26,7 +26,7 @@ def ist_cfls(name: str) -> bool:
 def laden(name: str):
     """Instanz nach Namen; SSLP wie `vorversuch_netz.erfassung.instanz`."""
     import re
-    if re.fullmatch(r"(?:instance[0-4]|g[0-9]+)_[0-9]+", name):
+    if re.fullmatch(r"(?:instance[0-4]|g[0-9]+|k[0-9]+)_[0-9]+", name):      # k…: SNIP-Kleinstinstanz (Rauchtest)
         snip = CFLS.parent / "SNIP"
         if str(snip) not in sys.path:
             sys.path.insert(0, str(snip))

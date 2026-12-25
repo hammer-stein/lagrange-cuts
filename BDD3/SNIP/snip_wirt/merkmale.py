@@ -9,12 +9,10 @@ NAMEN = [n for n, _, _ in SPALTEN]
 
 
 def lp_bei(sz, x):
-    wert, _, g = sz.benders(x)
-    rlp = sz.rlp
+    wert, _, g = sz.rlp.loesen(sz.s, [float(v) for v in x], werte=True)    # wie `sz.benders`, dazu y und Schlupfe
+    pi, slack = sz.rlp.werte
     a = np.asarray(sz.inst.AD)
     i, j = a[:, 0].astype(int), a[:, 1].astype(int)
-    pi = np.asarray([v.X for v in rlp.y.values()])
-    slack = np.asarray([row.Slack for row in rlp.sub.values()])
     return LPInfo(wert, g, pi[j], np.abs(slack), np.abs(slack) <= 1e-7, pi[i])
 
 

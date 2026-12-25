@@ -68,8 +68,23 @@ python -m pytest                                           # Wirttests (Benders,
 - **RLS ist im Paper von Rahmaniani nicht enthalten.**
   - Bezug für RLS ist BDD3 auf denselben Instanzen und demselben Rechner (SGM mit Shift 10 s, Siege).
 
-## WS08-Gesamtpaket S0–S4
+## WS08-Gesamtpaket S0–S2
 
-Die aktuellen PowerShell-Befehle, Budgets, Freigaben und Wiederanläufe stehen im [WS08-Auftrag](AUFTRAG_WS08.md).
-`cfls.training` erzeugt Daten und Modelle für Bauform C. `cfls.stufen` führt Eichung, Freigabe, Hauptlauf und
-Orakel-Wechsel aus. Die ursprüngliche BDD3-Konfigurationswahl bleibt in `cfls.paket`.
+Die PowerShell-Befehle für S0–S2 stehen im [WS08-Auftrag](AUFTRAG_WS08.md). `cfls.stufen` führt S0 und S2 (Eichung
+RLS) aus, die BDD3-Konfigurationswahl (S1) steht in `cfls.paket`.
+
+## Paket C (25.12.2026): Potenzialprobe + Training → S3 → S4 → Hauptlauf, durchlaufend
+
+Auftrag `AUFTRAG_PAKET_C.md`, Pipeline `cfls/paket_c.py` auf dem gemeinsamen Treiber `../SSLP/netz_sslp/paket_c.py`
+(wie FMCND: Arme, Stände, B&C aus dem Cut-Protokoll mit LP-Prüfung, Orakel-Wechsel vorbereitet, Potenzialprobe mit
+Tor vor dem Netztraining, Rückfall mit Varianten), y\* aus `cfls/training.py`. Ersetzt S3, S4, Hauptlauf und
+Orakel-Wechsel des alten Entwurfs (`cfls.stufen`, `cfls/wechsel.py`, entfernt): Dieser rechnete den Orakel-Wechsel
+gesondert nach dem Hauptlauf aus Präfixen, ließ NLrb und die Lernpfade mit K = 10 gegen RLS\* mit K = 20 laufen und
+stoppte NLrb am Paper-Stand.
+
+- **Arme:** BDD3 K3 (`paper_full` im Hauptlauf), RLS\* = R2 aus `s2.json` (K = 20, δ = 0,5, α = 1, Frühabbruch),
+  NLrb Saaten 1–3 mit K und δ von RLS\*; Lernpfade ebenso.
+- **Mengen:** L = Block 2, E = Block 3 (S3 mit ≥ 9/16 und Faktor ≤ 0,90), P = Block 1, T = Block 4; Probe auf
+  cap101/104/111/121/122/123-b3 (R2 in S2 gelöst, 131–134 wegen der Orakelkosten draußen).
+- **Rauchtest** (`CFLS_RAUCH=1`, Mac, synthetische Instanzen): ganze Pipeline in etwa 6 min, alle Urteile, Orakel-Schritt
+  ab den gespeicherten Ständen, Schranken verträglich.

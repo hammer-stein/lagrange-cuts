@@ -331,6 +331,11 @@
 !/BDD3/SNIP/AUFTRAG_PAKET_A.md
 !/BDD3/SNIP/AUFTRAG_PAKET_B.md
 !/BDD3/SNIP/AUFTRAG_WS08.md
+!/BDD3/SNIP/AUFTRAG_PAKET_C.md
+!/BDD3/SNIP/pytest.ini
+!/BDD3/SNIP/tests/
+/BDD3/SNIP/tests/*
+!/BDD3/SNIP/tests/test_paket_c.py
 !/BDD3/SNIP/repro_cl/
 !/BDD3/SNIP/snip_wirt/
 !/BDD3/SNIP/daten/

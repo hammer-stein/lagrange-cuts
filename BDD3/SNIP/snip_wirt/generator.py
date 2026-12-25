@@ -123,8 +123,9 @@ def pruefen(ziel: Path = FRISCH) -> list[str]:
 
 
 def ordner_von(name_: str) -> Path | None:
-    """Instanzordner einer frischen Instanz (`g<saat>_<b>`), None für die C&L-Daten."""
-    return FRISCH / name_.rsplit("_", 1)[0] if name_.startswith("g") else None
+    """Instanzordner einer frischen Instanz (`g<saat>_<b>`, Kleinstinstanz `k<saat>_<b>` aus `klein`), None für die
+    C&L-Daten."""
+    return FRISCH / name_.rsplit("_", 1)[0] if name_.startswith(("g", "k")) else None
 
 
 def main():

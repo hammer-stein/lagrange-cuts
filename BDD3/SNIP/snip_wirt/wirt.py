@@ -191,8 +191,9 @@ class RekursLP:
         self.md, self.y, self.inst = md, y, inst
         self.aufrufe = 0
 
-    def loesen(self, s: int, x) -> tuple[float, float, np.ndarray]:
-        """Wie `SolveBendersSub`: (Q_s(x), const, g) mit Q_s(x') >= const + gᵀx'."""
+    def loesen(self, s: int, x, werte: bool = False) -> tuple[float, float, np.ndarray]:
+        """Wie `SolveBendersSub`: (Q_s(x), const, g) mit Q_s(x') >= const + gᵀx'. werte=True (nur Merkmale): y und die
+        Schlupfe der Kopplungszeilen vor dem Zurücksetzen in `self.werte` ablegen (danach verwirft Gurobi die Lösung)."""
         inst, md, sub = self.inst, self.md, self.sub
         AD, psi = inst.AD, inst.psi
         for i in range(inst.m):
@@ -206,6 +207,9 @@ class RekursLP:
         wert = md.objval
         subg = [-(AD[i][2] - AD[i][3]) * psi[s, AD[i][1]] * sub[i].pi for i in range(inst.m)]
         const = md.objval - sum(subg[i] * x[i] for i in range(inst.m))
+        if werte:
+            self.werte = (np.asarray(md.getAttr("X", [self.y[i] for i in range(inst.n_knoten)]), dtype=float),
+                          np.asarray(md.getAttr("Slack", [sub[i] for i in range(inst.m)]), dtype=float))
         self.y[int(inst.ziel[s])].lb = 0.0
         self.y[int(inst.start[s])].obj = 0.0
         md.update()

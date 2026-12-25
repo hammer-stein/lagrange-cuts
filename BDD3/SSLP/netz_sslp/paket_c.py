@@ -263,13 +263,17 @@ def job_ordner(ordner: Path, n: str, arm: str, variante: str = "") -> Path:
     return ordner / (f"{n}__{arm}" + (f"_{variante}" if variante and arm in SAATEN else ""))
 
 
-def auftrag(w: Wirt, n: str, arm: str, modelle: dict, limit: float, voll: bool, variante: str = "") -> dict:
+def auftrag(w: Wirt, n: str, arm: str, modelle: dict, limit: float, voll: bool, variante: str = "",
+            wurzel: float | None = None) -> dict:
+    """Auftrag eines Arms; `wurzel` (nur S4-Rauchtest): Grenze der Wurzel unter der Auftragsgrenze, damit auch auf
+    Problemen mit langer Wurzel (SNIP) ein B&C am Paper-Stand gerechnet und geprüft wird (25.12.2026)."""
+    tw = limit if wurzel is None else wurzel
     if arm == "rls":
-        k = w.rls_konfig(limit, voll)
+        k = w.rls_konfig(tw, voll)
     elif arm == "orakel":
-        k = w.nlrb_konfig(limit, voll, sigma=w.SIGMA_ORAKEL)
+        k = w.nlrb_konfig(tw, voll, sigma=w.SIGMA_ORAKEL)
     elif arm in SAATEN:
-        k = w.nlrb_konfig(limit, voll)
+        k = w.nlrb_konfig(tw, voll)
     else:
         return dict(instanz=n, arm=arm, zeit=limit, voll=voll, **w.anderer_auftrag(arm, n, limit))
     a = dict(instanz=n, arm=arm, modell=modelle.get(arm), zeit=limit, voll=voll, konfig=k)
@@ -279,7 +283,7 @@ def auftrag(w: Wirt, n: str, arm: str, modelle: dict, limit: float, voll: bool, 
 
 
 def messen(w: Wirt, ordner: Path, inst: list[str], arme: tuple, modelle: dict, parallel: int, limit: float,
-           voll: bool, auftraege: dict | None = None, variante: str = "") -> dict:
+           voll: bool, auftraege: dict | None = None, variante: str = "", wurzel: float | None = None) -> dict:
     """Aufträge (Instanz × Arm) verschränkt anlegen und ausführen; vorhandene Ergebnisse bleiben (fortsetzbar)."""
     if variante not in VARIANTEN:
         raise ValueError(f"unbekannte Variante {variante!r}")
@@ -288,7 +292,7 @@ def messen(w: Wirt, ordner: Path, inst: list[str], arme: tuple, modelle: dict, p
         for arm in arme:
             ziel = job_ordner(ordner, n, arm, variante)
             ziel.mkdir(parents=True, exist_ok=True)
-            a = (auftraege[n][arm] if auftraege else auftrag(w, n, arm, modelle, limit, voll, variante))
+            a = (auftraege[n][arm] if auftraege else auftrag(w, n, arm, modelle, limit, voll, variante, wurzel))
             pfad = ziel / "auftrag.json"
             if pfad.exists() and lesen(pfad) != json.loads(json.dumps(a, default=float)):
                 raise RuntimeError(f"Auftrag weicht ab: {ziel}")
@@ -474,7 +478,8 @@ def s4(w: Wirt, suite: Path, parallel: int, variante: str = "", extra: dict | No
                 **(extra or {}))
     schreiben(suite / "HAUPTLAUF_KONFIG.json", konf)
     e1 = w.E[:1]
-    rauch = messen(w, suite / "S4_rauch", e1, arme, modelle, parallel, w.RAUCHZEIT, True, variante=variante)
+    rauch = messen(w, suite / "S4_rauch", e1, arme, modelle, parallel, w.RAUCHZEIT, True, variante=variante,
+                   wurzel=w.RAUCHZEIT / 2)
     for (n, arm), e in rauch.items():
         ordner = job_ordner(suite / "S4_rauch", n, arm, variante)
         if not e["kandidaten"] or (arm in SAATEN and not e["vorschlaege"]):

@@ -198,4 +198,28 @@ Einordnung:
 
 ## NLrb-Gesamtpaket auf der WS08
 
-Der [WS08-Auftrag](AUFTRAG_WS08.md) enthält S0–S4 einschließlich der Replikation, K4, Bauform-C-Training, Online-Freigabe und einfrierbarer Hauptlaufkonfiguration. Der Hauptlauf hat einen separaten Einstieg.
+Der [WS08-Auftrag](AUFTRAG_WS08.md) enthält S0–S2 (Replikation und [K4]). S3, S4 und der Hauptlauf laufen seit
+25.12.2026 über Paket C (nächster Abschnitt).
+
+## Paket C (25.12.2026): Potenzialprobe + Training → S3 → S4 → Hauptlauf, durchlaufend
+
+Auftrag `AUFTRAG_PAKET_C.md`, Pipeline `snip_wirt/paket_c.py` auf dem gemeinsamen Treiber
+`../SSLP/netz_sslp/paket_c.py` (wie FMCND: Arme, Stände, B&C aus dem Cut-Protokoll mit LP-Prüfung, Orakel-Wechsel
+vorbereitet, Potenzialprobe mit Tor vor dem Netztraining, Rückfall mit Varianten). Ersetzt den alten Entwurf
+`snip_wirt/paket.py` und `snip_wirt/training.py` (entfernt): Dieser rechnete den Orakel-Wechsel im Hauptlauf, ließ
+NLrb ohne K, δ, α von RLS\* laufen, verlangte jede Saat mit Faktor ≤ 0,95 und führte die Prüfmenge des Trainings
+ohne Budget im Namen (`g109` statt `g109_50`; die Kette hätte sie nicht gefunden).
+
+- **RLS\* = LBC** (K = 10, δ = 0,5, α = 0,1, Frühabbruch, MIPGap 1e-4), NLrb und Lernpfade mit denselben K, δ, α.
+- **Mengen:** L = g101–g112 (Prüfmenge g109–g112), E = g201–g204 (Probe = E, S3 mit ≥ 3/4 und Faktor ≤ 0,90),
+  P = 20 Fokusinstanzen, T = g301–g308; 7200 s je Auftrag wie C&L.
+- **Merkmale:** `merkmale.lp_bei` las y und Schlupfe des Rekurs-LP, nachdem `RekursLP.loesen` das Modell
+  zurückgesetzt hatte (Gurobi verwirft dann die Lösung: `AttributeError` beim ersten Lernpfad). `loesen(werte=True)`
+  legt beide jetzt vor dem Zurücksetzen ab; der Wirt ruft ohne `werte`, seine Bahn bleibt bitgleich.
+- **Laufzeit des Nachbaus ([K4]):** etwa 3× langsamer als das Original. Profil (`instance0_50`, 240 s): 87 % in den
+  Lagrange-MILPs je Szenario im Gurobi-Löser, Modell wie im Original. Das Original rechnet in der Gurobi-Standard-
+  umgebung (alle Kerne), der Nachbau mit einem Thread; auf dem Mac (8 Kerne) ohne Unterschied, auf der WS08 offen.
+  Der Vergleich in Paket C ist Wirt gegen Wirt + Netz, beide Arme mit einem Thread.
+- **Rauchtest** (`SNIP_RAUCH=1`, Mac): Rauchinstanzen `k11_4` … `k16_4` aus `generator.klein` mit 40 Knoten, 130 von
+  160 Kanten mit Sensor, 30 Szenarien (die Standardgröße von `klein` hat keine LP-Lücke, die Lernpfade lieferten dort
+  keine Daten).

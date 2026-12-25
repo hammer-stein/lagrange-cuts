@@ -115,11 +115,7 @@ def main() -> None:
     try:
         if gurobipy.gurobi.version()[:3] != (10, 0, 3):
             raise RuntimeError("CFL-S-Paket benötigt Gurobi 10.0.3")
-        if a["verfahren"] == "wechsel":
-            from cfls.wechsel import rechnen
-            erg = rechnen(a, job)
-        else:
-            erg = {"bdd3": bdd3, "rls": kern, "nlrb": kern}[a["verfahren"]](a, job)
+        erg = {"bdd3": bdd3, "rls": kern, "nlrb": kern}[a["verfahren"]](a, job)
         erg.update(instanz=a["instanz"], seed=a["seed"])
         (job / "ergebnis.json").write_text(json.dumps(erg, indent=1, default=float), encoding="utf-8")
         status["ok"] = True
