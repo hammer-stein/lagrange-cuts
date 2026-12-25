@@ -45,3 +45,22 @@
 - 12:21:40 `fluss.ps1` neu gestartet (PID 29628), `--parallel 48`. EF übersprungen, Orakel-Aufträge rechnen neu.
 - 12:26 Zwischenstand Orakel-Cache: r04.5 48/56 Antworten mit λ\*, r05.3 27/27, r07.5 24/24, r07.7 18/22,
   r08.7 15/17 (fast alle über Ersatz); 2 abgefangene Gurobi-Fehler (r04.5), kein Absturz.
+
+## URTEIL Potenzial halt (25./26.12.2026)
+
+`URTEIL Potenzial halt faktor=1.957 siege=2/6 unvertraeglich=0` (`potenzial.json`). SGM Orakel 2512 s gegen RLS\*
+1283 s, Regel ≤ 0,90. Orakel löst 5/6 (RLS\* 6/6). Schranken verträglich.
+
+| Instanz | RLS\* (s) | Orakel (s) | Abbruch Orakel | Paper-Runde Orakel (RLS\*) | Vorschläge | Orakelzeit (s) | Wand (s) |
+|---|---:|---:|---|---:|---:|---:|---:|
+| r04.5 | 251 | 409 | paper | 411 (31) | 724 | 13 490 | 13 902 |
+| r05.3 | 2168 | 6464 | paper | 442 (36) | 860 | 6 781 | 13 254 |
+| r07.5 | 557 | 4862 | paper | 456 (29) | 881 | 20 605 | 25 476 |
+| r07.7 | 2616 | **1040** | wand | 420 (39) | 796 | 42 218 | 43 262 |
+| r08.3 | 1805 | 7200 | zeit | 283 (30) | 548 | 5 977 | 13 945 |
+| r08.7 | 3039 | **2563** | wand | 426 (35) | 787 | 41 087 | 43 657 |
+
+- Mit der Korrektur liefert das Orakel Vorschläge (548–881 je Auftrag, kein Absturz), aber der NLrb-Arm braucht
+  bis zum Paper-Stand 283–456 Runden gegen 29–39 bei RLS\*. Die Wurzel dominiert (z. B. r05.3 6238 von 6464 s).
+- Folge laut Auftrag: Das Tor vor dem Netztraining hält (nach dem Packen) → `URTEIL GESAMT halt`, Bericht an den
+  Nutzer. Lernpfade beim Urteil 57/60; der Treiber läuft bis zum Tor selbst weiter und endet dort.

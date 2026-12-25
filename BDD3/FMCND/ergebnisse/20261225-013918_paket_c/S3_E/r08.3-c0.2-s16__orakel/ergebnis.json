@@ -1,13 +1,13 @@
 {
  "instanz": "r08.3-c0.2-s16",
  "arm": "orakel",
- "paper": 86,
+ "paper": 283,
  "kandidaten": {},
  "zeitlimit": 7200.0,
  "abbruch": "zeit",
  "lp_schranke": 104456.3145722082,
- "wandzeit": 16682.805698871613,
- "vorschlaege": 0,
+ "wandzeit": 13945.000079631805,
+ "vorschlaege": 548,
  "vorschlag_zeit": 0.0,
- "orakel_zeit": 9476.800894498825
+ "orakel_zeit": 5977.245590209961
 }

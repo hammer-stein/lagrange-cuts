@@ -1,0 +1,30 @@
+{
+ "instanz": "r07.7-c0.2-s16",
+ "arm": "orakel",
+ "paper": 420,
+ "kandidaten": {
+  "420": {
+   "gesamt": 1039.6648201942444,
+   "wurzel": 1010.2399516105652,
+   "n_cuts": 1503,
+   "lb_wurzel": 41242.8070013781,
+   "optimal": true,
+   "zeit": 29.4248685836792,
+   "wert": 41581.92017499999,
+   "schranke": 41422.45423820166,
+   "status": 2,
+   "knoten": 5642,
+   "luecke": 0.00999901411586873,
+   "mipsol": 100,
+   "cuts": 968,
+   "zul_cuts": 63
+  }
+ },
+ "zeitlimit": 7200.0,
+ "abbruch": "wand",
+ "lp_schranke": 39602.014309247454,
+ "wandzeit": 43262.91165113449,
+ "vorschlaege": 796,
+ "vorschlag_zeit": 0.0,
+ "orakel_zeit": 42217.90856838226
+}

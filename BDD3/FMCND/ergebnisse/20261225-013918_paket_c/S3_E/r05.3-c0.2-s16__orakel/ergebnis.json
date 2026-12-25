@@ -1,13 +1,30 @@
 {
  "instanz": "r05.3-c0.2-s16",
  "arm": "orakel",
- "paper": 90,
- "kandidaten": {},
+ "paper": 442,
+ "kandidaten": {
+  "442": {
+   "gesamt": 6463.642293214798,
+   "wurzel": 6238.5893750190735,
+   "n_cuts": 2398,
+   "lb_wurzel": 185581.12315583733,
+   "optimal": true,
+   "zeit": 225.0529181957245,
+   "wert": 192874.45528187498,
+   "schranke": 190948.5591968599,
+   "status": 2,
+   "knoten": 10859,
+   "luecke": 0.009985231492685247,
+   "mipsol": 831,
+   "cuts": 11520,
+   "zul_cuts": 961
+  }
+ },
  "zeitlimit": 7200.0,
- "abbruch": "zeit",
+ "abbruch": "paper",
  "lp_schranke": 131997.67021660876,
- "wandzeit": 10385.950461149216,
- "vorschlaege": 0,
+ "wandzeit": 13254.895099401474,
+ "vorschlaege": 860,
  "vorschlag_zeit": 0.0,
- "orakel_zeit": 3039.2889552116394
+ "orakel_zeit": 6780.816800832748
 }
