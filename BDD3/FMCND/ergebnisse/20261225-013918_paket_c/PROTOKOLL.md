@@ -29,3 +29,6 @@
   seit 01:39. RLS\*-Arm 6/6 fertig. Folge: `potenzial()` wirft nach dem letzten Auftrag, das Tor vor dem Netztraining
   meldet „Potenzialprobe fehlgeschlagen“ → `URTEIL GESAMT halt`. Korrektur liegt in `reihung\` (nicht erlaubt) →
   gemeldet, Nutzer entscheidet.
+- **Berichtigung 11:40:** `r05.3`, `r08.3`, `r08.7` (orakel) sind fertig (`ergebnis.json` 04:32 bzw. später), nicht
+  ohne Ergebnis. Alle drei enden an der Wirtsuhr 7200 s ohne Paper-B&C, 0 Vorschläge. Einzelheiten in
+  `PROBLEM_POTENZIAL.md`.
