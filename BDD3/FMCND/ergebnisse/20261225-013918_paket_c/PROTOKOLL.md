@@ -32,3 +32,16 @@
 - **Berichtigung 11:40:** `r05.3`, `r08.3`, `r08.7` (orakel) sind fertig (`ergebnis.json` 04:32 bzw. später), nicht
   ohne Ergebnis. Alle drei enden an der Wirtsuhr 7200 s ohne Paper-B&C, 0 Vorschläge. Einzelheiten in
   `PROBLEM_POTENZIAL.md`.
+
+## Neustart nach Korrektur a229f116 (25.12.2026)
+
+- 12:20:36 Korrektur a229f116 gepullt (`reihung\orakel_r.py` Ersatzsuche α = 1 bei λ\* jenseits der u-Kappe,
+  Gurobi-Fehler = kein λ\*; `netz_sslp\paket_c.py` Orakel-Arm `ersatz=True`; Vorgehen in `AUFTRAG_PAKET_C.md`).
+- 12:20:51 `gesamt` mit ganzem Prozessbaum beendet (`taskkill /T` auf das `fluss.ps1`-Fenster, PID 30260); danach
+  kein python.exe der Suite mehr. Stand beim Abbruch: EF 60/60, Lernpfade 29/60 fertig.
+- Verschoben (nicht gelöscht): `S3_E\<instanz>__orakel` (alle 6) → `S3_E_orakel_alt\`. RLS\*-Aufträge bleiben.
+  Alte Konsole und Ablauf umbenannt: `konsole_gesamt_1.log`, `fluss_1.log` (`fluss.ps1` überschreibt sonst).
+- `git pull --ff-only` (a229f116), `pytest -q tests` (FMCND): 62 passed.
+- 12:21:40 `fluss.ps1` neu gestartet (PID 29628), `--parallel 48`. EF übersprungen, Orakel-Aufträge rechnen neu.
+- 12:26 Zwischenstand Orakel-Cache: r04.5 48/56 Antworten mit λ\*, r05.3 27/27, r07.5 24/24, r07.7 18/22,
+  r08.7 15/17 (fast alle über Ersatz); 2 abgefangene Gurobi-Fehler (r04.5), kein Absturz.
