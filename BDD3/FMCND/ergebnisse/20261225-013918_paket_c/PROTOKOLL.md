@@ -89,3 +89,11 @@ Kein Neustart ohne Nutzerentscheid. Nichts gelöscht.
 - 18:53:27 Start `fmcnd.paket_c potenzial_orakel ergebnisse\20261225-013918_paket_c --parallel 12` über
   `fluss_orakel.ps1` (Konsole `konsole_potenzial_orakel.log`). Alle 12 Aufträge in `S3_E` haben `cuts.npz`;
   `S3_E_orakel_alt` bleibt unberührt. Die Stände laufen absteigend (r04.5 RLS\*: baum_30, 29, … zuerst).
+
+## Teil 1 auf dieser Suite (Auftrag `BDD3/AUFTRAG_TEIL1_ALLE.md`, 26.12.2026)
+
+- 20:12:53 `teil1_alle.ps1` gestartet. Es wartet auf `ende potenzial_orakel` und rechnet dann `fmcnd.paket_c teil1`
+  auf dieser Suite (Konsole `konsole_teil1.log`).
+- **Berichtigung zum GESAMT halt:** Nur 30/60 Lernpfade haben `zustaende.npz`. 28 sind „fertig“ mit 0 Zuständen
+  (Wirtsuhr aufgebraucht), 2 ohne `fertig.json` (OrakelZeitlimit). Der Halt nannte zuerst `r05.3-c0.4-s32` (Rückgabe
+  0). Einzelheiten und Folgen in `BDD3/PROTOKOLL_TEIL1.md`.

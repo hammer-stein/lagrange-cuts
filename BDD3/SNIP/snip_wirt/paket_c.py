@@ -153,10 +153,14 @@ class SWirt(K.Wirt):
 
 # ---------------------------------------------------------------------------------------------------- Stufen
 def k4_pruefen(paket_b: Path) -> None:
-    """Paket B: vollständiger bestandener [K4]-Nachweis (BBC, RstrMIP K = 20, LBC je Budget auf instance0)."""
+    """Paket B: vollständiger bestandener [K4]-Nachweis (BBC, RstrMIP K = 20, LBC je Budget auf instance0).
+    Bestanden heißt laut AUFTRAG_PAKET_C.md: alle gemeinsamen Runden bitgleich (`erste_abweichung = None`) in allen 12
+    Paaren. `ok` ist bei lbc 50/70/90 falsch, weil der Nachbau in 7200 s weniger Runden schafft (Selbstkorrektur WS08
+    26.12.2026: vorher wurde `ok` geprüft, `anlegen` brach ab)."""
     erg = K.lesen(paket_b / "k4.json")
     erwartet = {f"instance0_{b}__{v}" for b in wirt.BUDGETS for v in ("bbc", "rstrmip20", "lbc")}
-    if not erwartet.issubset(erg) or not all(erg[n]["ok"] for n in erwartet):
+    if not erwartet.issubset(erg) or not all(erg[n].get("gemeinsam", 0) > 0 and erg[n]["erste_abweichung"] is None
+                                             for n in erwartet):
         raise RuntimeError("Vollständiger bestandener K4-Nachweis aus Paket B erforderlich")
 
 
