@@ -203,6 +203,11 @@ Der [WS08-Auftrag](AUFTRAG_WS08.md) enthält S0–S2 (Replikation und [K4]). S3,
 
 ## Paket C (25.12.2026): Potenzialprobe + Training → S3 → S4 → Hauptlauf, durchlaufend
 
+**Zweigeteilt ab 26.12.2026 (Nutzerentscheid):** `teil1` = Lerndatenaufnahme (bis zum Packen, leere Lernpfade mit
+`leer.json` vermerkt) parallel zur Potenzialprobe auf 12 Instanzen, ausgewertet mit Paper-Regel und Orakel-Wechsel →
+`teil1.json`, Halt. `teil2` (nur auf Wort des Nutzers) = Netztraining, S3 → S4 → Hauptlauf. `gesamt` entfällt.
+Zeitgrenze seit 26.12. 21 600 s je Auftrag (3 × C&L, Nachbau ≈ 3× langsamer), Lernpfade 10 800 s; Probe = g201–g204 + `probe` g205–g212.
+
 Auftrag `AUFTRAG_PAKET_C.md`, Pipeline `snip_wirt/paket_c.py` auf dem gemeinsamen Treiber
 `../SSLP/netz_sslp/paket_c.py` (wie FMCND: Arme, Stände, B&C aus dem Cut-Protokoll mit LP-Prüfung, Orakel-Wechsel
 vorbereitet, Potenzialprobe mit Tor vor dem Netztraining, Rückfall mit Varianten). Ersetzt den alten Entwurf

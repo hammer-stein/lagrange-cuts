@@ -66,6 +66,10 @@ Beim RLS-Kurzcheck auf r04.5 führte das Ende der Benders-Level-Phase unmittelba
 
 ## Paket C (24.12.2026): Potenzialprobe + Training → S3 → S4 → Hauptlauf, durchlaufend
 
+**Zweigeteilt ab 26.12.2026 (Nutzerentscheid):** `teil1` = Lerndatenaufnahme (bis zum Packen, leere Lernpfade mit
+`leer.json` vermerkt) parallel zur Potenzialprobe auf 12 Instanzen, ausgewertet mit Paper-Regel und Orakel-Wechsel →
+`teil1.json`, Halt. `teil2` (nur auf Wort des Nutzers) = Netztraining, S3 → S4 → Hauptlauf. `gesamt` entfällt.
+
 Auftrag `AUFTRAG_PAKET_C.md`, Pipeline `fmcnd/paket_c.py` auf dem gemeinsamen Treiber `../SSLP/netz_sslp/paket_c.py`
 (verallgemeinerter SMRCSP-Treiber: Arme, Stände, B&C aus dem Cut-Protokoll, Orakel-Wechsel vorbereitet, Rückfall mit
 Varianten). Ersetzt den alten Entwurf `fmcnd/stufen.py`, `fmcnd/nlrb.py` und `wechsel.replay` (entfernt), der den

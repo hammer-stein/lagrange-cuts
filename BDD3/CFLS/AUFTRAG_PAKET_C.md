@@ -6,6 +6,23 @@ Training parallel, dann S3, S4 und der Hauptlauf auf P und T **ohne Halt**, sola
 Orakel-Wechsel wird nicht gerechnet**; der Hauptlauf hinterlässt alles, damit er später anschließt
 (`cfls.paket_c orakel`, nur auf Wort des Nutzers).
 
+## Zweigeteilt ab 26.12.2026 (Nutzerentscheid; geht allem Folgenden vor)
+
+Paket C läuft ab jetzt immer in zwei Teilen. `gesamt` gibt es nicht mehr.
+
+- **Teil 1** (`cfls.paket_c teil1 $S --parallel $P`): Lerndatenaufnahme (EF/y\*, Lernpfade, Packen; kein Netztraining)
+  parallel zur Potenzialprobe auf 12 E-Instanzen (alle der Gruppen 101–124, die Gruppe 131–134 bleibt wegen der Orakelkosten draußen). Die Probe wird mit der Paper-Regel **und** dem Orakel-Wechsel ausgewertet
+  (`potenzial.json`, `potenzial_orakel.json`). Ein Lernpfad ohne Zustände wird mit `leer.json` vermerkt und
+  übersprungen, statt die Kette anzuhalten (Prüfinstanzen dürfen nicht leer sein). Ergebnis `teil1.json` und die
+  Zeile `URTEIL TEIL1 fertig: …` → **Halt**, Bericht an den Nutzer (je Instanz beide Zeiten beider Arme, beste
+  Stände, leere Lernpfade). Es gibt kein Tor: Der Nutzer entscheidet über Teil 2 und gegebenenfalls Anpassungen.
+- **Teil 2** (`cfls.paket_c teil2 $S --torch-python $Torch --parallel $P`, **nur auf Wort des Nutzers**): Netztraining
+  Saat 1–3 auf den Lerndaten aus Teil 1, dann S3 → S4 → Hauptlauf wie unten beschrieben (die Tore von S3 und S4
+  gelten weiter). Läuft nur, wenn `teil1.json` vorliegt.
+
+Wo unten `gesamt` steht, gilt: Teil 1 = alles bis einschließlich Packen und Potenzialprobe, Teil 2 = der Rest. Das
+alte Tor „Potenzial halt vor dem Training“ entfällt.
+
 ## Grundlagen
 
 - **Bestanden:** Paket A (`ergebnisse\20261221-211927_paket_a`, `ergebnisse\20261222-112244_s1b_cfls`: **K\* = K3**,
@@ -75,7 +92,9 @@ unverträglichen Schranken zwischen Armen oder wenn eine nicht erlaubte Änderun
 ```powershell
 & $G -m cfls.paket_c anlegen --paket-b ergebnisse\20261223-002712_paket_b_s2
 # $S auf den ausgegebenen Ordner setzen (ergebnisse\<zeit>_paket_c)
-& $G -m cfls.paket_c gesamt $S --torch-python $Torch --parallel $P
+& $G -m cfls.paket_c teil1 $S --parallel $P
+# Halt und Bericht; erst auf Wort des Nutzers:
+& $G -m cfls.paket_c teil2 $S --torch-python $Torch --parallel $P
 ```
 `anlegen` liest RLS\* (K, δ) aus `s2.json` nach `eingaben.json`. Fortsetzbar: derselbe `gesamt`-Befehl überspringt
 Fertiges. Ablauf und Urteile:

@@ -52,15 +52,19 @@ def umgebung_setzen(quelle: Path, optima: Path, valid: tuple[str, ...]) -> None:
 
 # ---------------------------------------------------------------- 1. Lernpfade
 def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_PFAD, python: str | None = None,
-             env: dict | None = None, konfig: dict | None = None) -> None:
+             env: dict | None = None, konfig: dict | None = None, leer_ok: bool = False) -> list[str]:
     """Je Instanz `quelle/<name>/zustaende.npz` (fertig.json als Marke; vorhandene werden übersprungen).
+    `leer_ok` (Paket C ab 26.12.2026): Ein Lernpfad, der auch im zweiten Versuch keinen Zustand liefert (FMCND: das
+    innere Modell braucht mehr als die Wirtsuhr), wird mit `leer.json` markiert und übersprungen statt die Kette
+    anzuhalten. Rückgabe: die leeren Lernpfade.
     `konfig`: Wirtsparameter des Lernpfads, die vom Standard abweichen (K, δ von RLS* des Problems); der Lernpfad
     läuft mit denselben K und δ wie NLrb online (FMCND, CFL-S: RLS* = R2 mit K = 20; 24.12.2026)."""
     def einzeln(name: str) -> None:
         job = quelle / name
         job.mkdir(parents=True, exist_ok=True)
         auftrag = dict(instanz=name, zeit=zeit, orakel_pool=1, **({"konfig": konfig} if konfig else {}))
-        if (job / "fertig.json").exists() and (job / "zustaende.npz").exists():
+        fertig = (job / "fertig.json").exists() and (job / "zustaende.npz").exists()
+        if fertig or (leer_ok and (job / "leer.json").exists()):
             alt = json.loads((job / "auftrag.json").read_text(encoding="utf-8"))
             if alt != json.loads(json.dumps(auftrag)):
                 raise RuntimeError(f"{name}: fertiger Lernpfad mit anderem Auftrag ({alt})")
@@ -77,11 +81,15 @@ def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_P
             if r.returncode == 0:
                 break
         if r.returncode or not (job / "zustaende.npz").is_file():
+            if leer_ok:
+                _json(job / "leer.json", dict(rueckgabe=r.returncode, log=str(job / "stdout.log")))
+                return
             raise RuntimeError(f"{name}: Lernpfad ohne Zustände (Rückgabe {r.returncode}, {job / 'stdout.log'})")
 
     quelle.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max(1, parallel)) as pool:
         list(pool.map(einzeln, namen))
+    return [n for n in namen if (quelle / n / "leer.json").exists() and not (quelle / n / "zustaende.npz").exists()]
 
 
 # ---------------------------------------------------------------- 2. Bezugspunkt
@@ -214,21 +222,28 @@ def trainieren(suite: Path, daten: Path, valid: tuple[str, ...], label: str, tor
 
 def kette(suite: Path, namen: list[str], valid: tuple[str, ...], optimum, label: str, torch_python: str,
           parallel: int, threads: int = 1, zeit: float = ZEIT_PFAD, rauch: bool = False, konfig: dict | None = None,
-          vor_training=None) -> dict:
+          vor_training=None, nur_daten: bool = False, leer_ok: bool = False) -> dict:
     """Alles in einem: `optimum(name) -> (inst, y*)` liefert den Bezugspunkt je Lerninstanz (problemeigen).
     `konfig` geht an `erfassen`; `vor_training()` läuft nach `packen` und vor dem Training (z. B. ein Tor, das mit
-    einer Ausnahme anhält)."""
+    einer Ausnahme anhält). Paket C ab 26.12.2026 zweigeteilt: `nur_daten` endet nach dem Packen (Teil 1) und gibt
+    dict(daten, namen, leer) zurück; `leer_ok` siehe `erfassen` (leere Lernpfade fallen aus der Lernmenge, Prüfinstanzen
+    dürfen nicht leer sein)."""
     suite = Path(suite).resolve()
     quelle, optima, daten = suite / "L_pfade", suite / "L_optima", suite / "L_daten"
     if not set(valid) <= set(namen):
         raise ValueError(f"Prüfinstanzen {sorted(set(valid) - set(namen))} nicht in der Lernmenge")
     umgebung_setzen(quelle, optima, valid)
-    erfassen(quelle, namen, parallel, zeit, konfig=konfig)
+    leer = erfassen(quelle, namen, parallel, zeit, konfig=konfig, leer_ok=leer_ok)
+    if set(leer) & set(valid):
+        raise RuntimeError(f"Prüfinstanzen ohne Lernpfad: {sorted(set(leer) & set(valid))}")
+    namen = [n for n in namen if n not in leer]
     for name in namen:
         if not (optima / f"{name}.npz").exists():
             inst, y = optimum(name)
             bezugspunkt(optima / f"{name}.npz", inst, y)
     packen(quelle, namen, daten)
+    if nur_daten:
+        return dict(daten=str(daten), namen=namen, leer=leer)
     if vor_training is not None:
         vor_training()
     return trainieren(suite, daten, valid, label, torch_python, parallel, threads, rauch)

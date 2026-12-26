@@ -10,6 +10,7 @@ Regel (vorab festgelegt, 19.12.2026):
 - π̄ je Instanz aus den eigenen r berechnet (zuverlässigster Weg ohne Sensoren) und als `psi_reformat.txt` im
   Instanzordner abgelegt; das ist das mathematisch korrekte SNIP (die Literaturdatei passt nur zu instance0).
 - Mengen getrennt nach Saat: Lernen 101–108, Prüfen 201–204, Test 301–308 (je Saat ein Budget, reihum 30/50/70/90).
+  Ergänzt 26.12.2026: Probe 205–212 (nur Potenzialprobe in Teil 1 von Paket C, zusammen mit Prüfen 12 Instanzen).
   Die Testinstanzen werden in S0 erzeugt und gehasht, aber vor S4 von keinem Verfahren gerechnet.
 
 Aufruf (aus BDD3/SNIP): python -m snip_wirt.generator [--pruefen]
@@ -25,7 +26,8 @@ import numpy as np
 
 from snip_wirt.wirt import BUDGETS, CL_DATEN, FRISCH, _datenzeilen, laden
 
-MENGEN = {"lernen": range(101, 113), "pruefen": range(201, 205), "test": range(301, 309)}
+MENGEN = {"lernen": range(101, 113), "pruefen": range(201, 205), "test": range(301, 309),
+          "probe": range(205, 213)}       # 26.12.2026: nur Potenzialprobe (Teil 1), mit E zusammen 12
 NL = "\r\r\n"                                     # Zeilenende wie die C&L-Dateien
 
 
@@ -109,6 +111,22 @@ def alle(ziel: Path = FRISCH) -> dict:
             man["dateien"][o.name] = sha(o)
     (ziel / "manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False), encoding="utf-8")
     return man
+
+
+def ergaenzen(ziel: Path = FRISCH) -> list[str]:
+    """Mengen aus MENGEN, die im Manifest fehlen, erzeugen und eintragen; vorhandene Instanzen und Hashes bleiben
+    unberührt (26.12.2026: Menge `probe`). Rückgabe: die ergänzten Mengen."""
+    pfad = ziel / "manifest.json"
+    man = json.loads(pfad.read_text(encoding="utf-8"))
+    neu = [m for m in MENGEN if m not in man["mengen"]]
+    for menge in neu:
+        man["mengen"][menge] = [name(g) for g in MENGEN[menge]]
+        for g in MENGEN[menge]:
+            o = erzeugen(g, ziel)
+            man["dateien"][o.name] = sha(o)
+    if neu:
+        pfad.write_text(json.dumps(man, indent=1, ensure_ascii=False), encoding="utf-8")
+    return neu
 
 
 def pruefen(ziel: Path = FRISCH) -> list[str]:

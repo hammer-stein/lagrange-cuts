@@ -1,4 +1,5 @@
-"""Paket C für SNIP (Potenzialprobe + Training → S3 → S4 → Hauptlauf), durchlaufend ohne Halt, 25.12.2026.
+"""Paket C für SNIP, zweigeteilt (Nutzerentscheid 26.12.2026): Teil 1 Lerndaten + Potenzialprobe, Teil 2 Training →
+S3 → S4 → Hauptlauf. Erstfassung 25.12.2026.
 
 Wie FMCND (`BDD3/FMCND/fmcnd/paket_c.py`) auf dem gemeinsamen Treiber `netz_sslp.paket_c`; hier nur der SNIP-Wirt
 (`snip_wirt.wirt`) und die Pipeline. Ersetzt den alten Entwurf `snip_wirt.paket` (S3/S4/Hauptlauf; dieser rechnete den
@@ -13,13 +14,19 @@ Festgelegt (Paket A/B, `codex_pakete/stand/SNIP.md`):
 - Zeitbezug ist der Nachbau-RLS* auf demselben Wirt (Wirt gegen Wirt + Netz). [K4]: Der Nachbau ist auf SNIP etwa 3×
   langsamer als das C&L-Original; das trifft RLS* und NLrb gleich (gleicher Wirt, gleiche Unterprobleme).
 - Mengen (Generator, vorab 19.12.): L = g101–g112 (12; Prüfmenge g109–g112), E = g201–g204 (4, Probe und Freigabe),
-  P = 20 Fokusinstanzen (C&L-Daten, archiviertes π̄), T = g301–g308 (8, frisch). Zeitgrenze 7200 s wie C&L.
-- Potenzialprobe auf allen 4 E-Instanzen (E hat nur 4), Tor SGM-Faktor ≤ 0,90.
+  P = 20 Fokusinstanzen (C&L-Daten, archiviertes π̄), T = g301–g308 (8, frisch).
+- Zeitgrenze 21 600 s je Auftrag (Nutzerauftrag 26.12.2026): C&L rechnen mit 7200 s, der Nachbau ist auf SNIP aber
+  etwa 3× langsamer ([K4]; das Original schafft lbc 50/70/90 in 2788–3437 s, der Nachbau in 7200 s nur 16–20 von
+  24–26 Runden). 3 × 7200 s gibt dem Nachbau dasselbe Budget wie C&L dem Original. Lernpfade ebenso 3 × 3600 s,
+  Wandgrenze des Orakel-Arms 24 h.
+- Potenzialprobe (Teil 1) auf 12 Instanzen: die 4 E-Instanzen und 8 frische `probe` g205–g212 (Generator, nur für
+  die Probe), ausgewertet mit Paper-Regel und Orakel-Wechsel; danach Halt, Teil 2 nur auf Wort des Nutzers.
 - S3: Paper-Regel, NLrb Saat 1 gegen RLS* auf E: Faktor ≤ 0,90 und mindestens 3/4 schneller (≈ 58 % wie SMRCSP 7/12,
   aufgerundet), Schranken verträglich.
 
   python -m snip_wirt.paket_c anlegen --paket-b <suite B>                          legt ergebnisse/<zeit>_paket_c an
-  python -m snip_wirt.paket_c gesamt <suite> --torch-python <py> --parallel P     alles bis zum Hauptlaufbericht
+  python -m snip_wirt.paket_c teil1 <suite> --parallel P                          Lerndaten + Potenzialprobe, Halt
+  python -m snip_wirt.paket_c teil2 <suite> --torch-python <py> --parallel P      nur auf Wort des Nutzers
   python -m snip_wirt.paket_c orakel <suite> --parallel P                         nur auf Wort des Nutzers
   Rückfall nach `URTEIL S3 halt`: probe/kette <suite> --variante ersatz; Einzelstufen potenzial, training, s3, s4,
   haupt, kette (fortsetzbar).
@@ -33,7 +40,6 @@ import datetime as dt
 import math
 import os
 import sys
-import threading
 from dataclasses import asdict
 from pathlib import Path
 
@@ -64,7 +70,7 @@ if RAUCH:
                   HAUPT={"P": [_rauch_name(15)], "T": [_rauch_name(16)]})
 else:
     MENGEN = dict(L=generator.instanzen("lernen"), VALID=("g109_50", "g110_70", "g111_90", "g112_30"),
-                  E=generator.instanzen("pruefen"), POT=generator.instanzen("pruefen"),
+                  E=generator.instanzen("pruefen"), POT=generator.instanzen("pruefen") + generator.instanzen("probe"),
                   HAUPT={"P": list(wirt.FOKUS), "T": generator.instanzen("test")})
 
 
@@ -84,12 +90,12 @@ class SWirt(K.Wirt):
     HAUPT = MENGEN["HAUPT"]
     POTENZIAL = MENGEN["POT"]
     ARME_HAUPT = ("rls", *K.SAATEN)
-    ZEIT = 120.0 if RAUCH else 7200.0
-    ZEIT_HAUPT = 120.0 if RAUCH else 7200.0
+    ZEIT = 120.0 if RAUCH else 3 * 7200.0              # Nachbau ≈ 3× langsamer als C&L (Modulkopf)
+    ZEIT_HAUPT = 120.0 if RAUCH else 3 * 7200.0
     RAUCHZEIT = 60.0 if RAUCH else 600.0
     FREI_Q, FREI_SIEGE = (math.inf, 0) if RAUCH else (0.90, 3)
     POT_Q = math.inf if RAUCH else 0.90
-    ORAKEL_WAND = 900.0 if RAUCH else 12 * 3600.0
+    ORAKEL_WAND = 900.0 if RAUCH else 24 * 3600.0
     RAUCH = RAUCH
 
     def rls_konfig(self, zeit: float, voll: bool) -> dict:
@@ -176,6 +182,8 @@ def instanzen_pruefen() -> None:
     manifest = wirt.FRISCH / "manifest.json"
     if not manifest.exists():
         generator.alle()
+    else:
+        generator.ergaenzen()                      # neue Mengen (26.12.: probe), Bestehendes unberührt
     soll = {m: generator.instanzen(m) for m in generator.MENGEN}
     if K.lesen(manifest)["mengen"] != soll:
         raise RuntimeError("Manifest enthält abweichende Lern-, Entwicklungs- oder Testmengen")
@@ -184,8 +192,9 @@ def instanzen_pruefen() -> None:
         raise RuntimeError(f"Generator-Manifest: {fehler}")
 
 
-def training(suite: Path, torch_python: str, parallel: int, vor_training=None) -> dict:
-    """y* (RLS* + B&C, zertifiziert; Rauch: bester Punkt nach kurzer Zeit), dann die gemeinsame Kette."""
+def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bool = False) -> dict:
+    """y* (RLS* + B&C, zertifiziert; Rauch: bester Punkt nach kurzer Zeit), dann die gemeinsame Kette; mit
+    `nur_daten` (Teil 1) bis zum Packen."""
     from netz_sslp import kette
     w = SWirt()
 
@@ -202,48 +211,18 @@ def training(suite: Path, torch_python: str, parallel: int, vor_training=None) -
         konfig.update(orakel_budget=10.0, wand_max=900.0)
     modelle = kette.kette(suite / ("S3_training_rauch" if RAUCH else "S3_training"), MENGEN["L"],
                           tuple(MENGEN["VALID"]), optimum, "SNIP", torch_python, parallel,
-                          zeit=60.0 if RAUCH else kette.ZEIT_PFAD, rauch=RAUCH, konfig=konfig,
-                          vor_training=vor_training)
+                          zeit=60.0 if RAUCH else 3 * kette.ZEIT_PFAD, rauch=RAUCH, konfig=konfig,
+                          nur_daten=nur_daten, leer_ok=True)
+    if nur_daten:
+        return modelle
     m = {s: v["modell"] for s, v in modelle.items()}
     K.schreiben(suite / "modelle.json", m)
     return m
 
 
-def gesamt(suite: Path, torch_python: str, parallel: int) -> None:
-    """Potenzialprobe parallel zur Lerndatenaufnahme; Tor vor dem Netztraining; dann S3 → S4 → Hauptlauf."""
-    instanzen_pruefen()
-    w = SWirt()
-    pot: dict = {}
-
-    def probe_lauf():
-        try:
-            pot["ergebnis"] = K.potenzial(w, suite, 2 * len(w.POTENZIAL))
-        except BaseException as exc:
-            pot["fehler"] = exc
-
-    faden = threading.Thread(target=probe_lauf, name="potenzial")
-    faden.start()
-
-    def tor():
-        faden.join()
-        if "fehler" in pot:
-            raise RuntimeError("Potenzialprobe fehlgeschlagen") from pot["fehler"]
-        if not pot["ergebnis"]["frei"]:
-            raise RuntimeError("Potenzial: NLrb mit Orakel nicht deutlich schneller als RLS*, HALT vor dem Training")
-
-    try:
-        if (suite / "modelle.json").exists():
-            tor()
-        else:
-            training(suite, torch_python, parallel, vor_training=tor)
-    finally:
-        faden.join()
-    K.kette(w, suite, w.modelle_lesen(suite), parallel)
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stufe", choices=("anlegen", "gesamt", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
+    ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
                                       "orakel", "probe", "job", "orakel_job"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-b", type=Path)
@@ -264,8 +243,12 @@ def main() -> None:
         K.orakel_einzel(w, suite)
         return
     try:
-        if a.stufe == "gesamt":
-            gesamt(suite, a.torch_python, a.parallel)
+        if a.stufe == "teil1":
+            instanzen_pruefen()
+            K.teil1(w, suite, a.parallel, lambda: training(suite, None, a.parallel, nur_daten=True))
+        elif a.stufe == "teil2":
+            instanzen_pruefen()
+            K.teil2(w, suite, a.parallel, lambda: training(suite, a.torch_python, a.parallel))
         elif a.stufe == "potenzial":
             instanzen_pruefen()
             K.potenzial(w, suite, a.parallel)

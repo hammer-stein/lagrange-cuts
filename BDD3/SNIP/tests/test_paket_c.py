@@ -73,7 +73,19 @@ def test_konfigurationen():
     s4 = K.auftrag(w, "g201_50", "1", {"1": "m.npz"}, 600.0, True, wurzel=300.0)
     assert s4["zeit"] == 600.0 and s4["konfig"]["zeitlimit"] == 300.0
     if not P.RAUCH:
-        assert P.MENGEN["POT"] == P.MENGEN["E"] and len(P.MENGEN["E"]) == 4
+        assert P.MENGEN["POT"][:4] == P.MENGEN["E"] and len(P.MENGEN["E"]) == 4 and len(P.MENGEN["POT"]) == 12
         assert set(P.MENGEN["VALID"]) <= set(P.MENGEN["L"]) and len(P.MENGEN["L"]) == 12
         assert len(P.MENGEN["HAUPT"]["P"]) == 20 and len(P.MENGEN["HAUPT"]["T"]) == 8
         assert not set(P.MENGEN["L"]) & set(P.MENGEN["E"]) and not set(P.MENGEN["E"]) & set(P.MENGEN["HAUPT"]["T"])
+
+
+def test_teil1_mengen_und_zeitgrenze():
+    """26.12.2026: Zeitgrenze 3 × 7200 s (Nachbau ≈ 3× langsamer), Probe auf E + 8 frischen Probe-Instanzen."""
+    from snip_wirt import generator, paket_c as S
+    if S.RAUCH:
+        return
+    assert S.SWirt.ZEIT == S.SWirt.ZEIT_HAUPT == 21600.0
+    probe = generator.instanzen("probe")
+    assert len(S.SWirt.POTENZIAL) == 12 and set(S.SWirt.E) < set(S.SWirt.POTENZIAL)
+    andere = {n for m in ("lernen", "pruefen", "test") for n in generator.instanzen(m)}
+    assert len(probe) == 8 and not set(probe) & andere

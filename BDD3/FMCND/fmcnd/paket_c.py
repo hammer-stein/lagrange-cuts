@@ -1,26 +1,29 @@
-"""Paket C für FMCND (Teil 2: Potenzialprobe + Training → S3 → S4 → Hauptlauf), durchlaufend ohne Halt, 24.12.2026.
+"""Paket C für FMCND, zweigeteilt (Nutzerentscheid 26.12.2026), auf dem Treiber `netz_sslp.paket_c`.
 
 Treiber: `netz_sslp.paket_c` (problemneutral, aus dem SMRCSP-Paket C). Hier nur der FMCND-Wirt und die Pipeline.
 Eingaben aus den fertigen Paketen: K* = K3 (Paket A, `wahl_s1.json`) für den Arm BDD3, RLS* = R2 (Paket B,
 `wahl_s2.json`: K = 20, δ = 0,5, α = 1, Frühabbruch) für RLS*, NLrb und die Lernpfade.
 
   python -m fmcnd.paket_c anlegen --paket-a <suite A> --paket-b <suite B>        legt ergebnisse/<zeit>_paket_c an
-  python -m fmcnd.paket_c gesamt <suite> --torch-python <py> --parallel P        alles bis zum Hauptlaufbericht
+  python -m fmcnd.paket_c teil1 <suite> --parallel P                             Lerndaten + Potenzialprobe, dann Halt
+  python -m fmcnd.paket_c teil2 <suite> --torch-python <py> --parallel P         nur auf Wort des Nutzers
   python -m fmcnd.paket_c orakel <suite> --parallel P                            Orakel-Wechsel, nur auf Wort des Nutzers
   Rückfall nach `URTEIL S3 halt`: probe/kette <suite> --variante ersatz (wie SMRCSP)
-  Einzelstufen: potenzial, training, s3, s4, haupt, kette (fortsetzbar; fertige Aufträge werden übersprungen)
+  Einzelstufen: potenzial, potenzial_orakel, training, s3, s4, haupt, kette (fortsetzbar)
 Rauchtest auf dem Mac: FMCND_RAUCH=1 (kleine Mengen, kurze Zeiten, Tore nur mechanisch; auf der WS08 nie setzen).
 
-`gesamt` (Nutzerentscheid 24.12.: Orakel-Potenzial mit der Lerndatenaufnahme verbinden, automatisch durchlaufend):
-1. Gleichzeitig: Potenzialprobe auf POTENZIAL (6 E-Instanzen, von R2 in S2 alle gelöst, leichte und schwere) und das
-   Training (EF-Referenzen auf L, Lernpfade mit K/δ von RLS*, y*, Packen, Netze Saat 1–3).
-2. Vor dem Netztraining wartet die Kette auf die Probe. Tor: SGM(NLrb mit Orakel σ 0,1)/SGM(RLS*) ≤ 0,90 und
-   Schranken verträglich, sonst HALT (`URTEIL Potenzial halt`).
-3. S3: Paper-Regel, NLrb Saat 1 gegen RLS* auf E (20): Faktor ≤ 0,90 und mindestens 12/20 schneller (≈ 58 % wie
+Teil 1 (`teil1`): Gleichzeitig die Lerndatenaufnahme (EF-Referenzen auf L, Lernpfade mit K/δ von RLS*, y*, Packen;
+leere Lernpfade werden vermerkt und übersprungen) und die Potenzialprobe auf POTENZIAL (12 E-Instanzen, je Netz 3).
+Probe: NLrb mit Orakel-λ* (σ 0,1, Ersatzsuche α = 1 bei λ* jenseits der u-Kappe) gegen RLS*, ausgewertet mit der
+Paper-Regel und mit dem Orakel-Wechsel (beste gelöste Gesamtzeit über alle Stände). Dann `teil1.json` und **Halt**:
+Der Nutzer entscheidet, ob Potenzial da ist; Anpassungen vor Teil 2 sind ausdrücklich vorgesehen.
+
+Teil 2 (`teil2`, nur auf Wort des Nutzers): Netze Saat 1–3 auf den Lerndaten aus Teil 1, dann
+1. S3: Paper-Regel, NLrb Saat 1 gegen RLS* auf E (20): Faktor ≤ 0,90 und mindestens 12/20 schneller (≈ 58 % wie
    SMRCSP 7/12), Schranken verträglich; die RLS*-Aufträge der Probe zählen mit. Sonst HALT.
-4. S4: Einfrieren (P und T, Arme BDD3 K3, RLS*, NLrb Saat 1–3, 10 h je Auftrag wie Plan §8 / Tab. 2), Rauchtest
+2. S4: Einfrieren (P und T, Arme BDD3 K3, RLS*, NLrb Saat 1–3, 10 h je Auftrag wie Plan §8 / Tab. 2), Rauchtest
    auf der ersten E-Instanz im Hauptlauf-Modus (600 s).
-5. Hauptlauf ohne Halt, nur Paper-Regel; Bericht je Menge gegen RLS* (Hauptbezug) und BDD3, maßgeblich die langsamste
+3. Hauptlauf ohne Halt, nur Paper-Regel; Bericht je Menge gegen RLS* (Hauptbezug) und BDD3, maßgeblich die langsamste
    Saat. Orakel-Wechsel vorbereitet (Wurzel bis zum eigenen Ende, `cuts.npz` + `wurzel.json` je Auftrag), nicht gerechnet.
 """
 from __future__ import annotations
@@ -32,7 +35,6 @@ import json
 import math
 import os
 import sys
-import threading
 from dataclasses import asdict
 from pathlib import Path
 
@@ -49,8 +51,10 @@ from .paket import E, ERGEBNISSE, L, P, T, ZEIT_RLS, ZEIT_TAB2, ZEIT_TAB2_WURZEL
 
 RAUCH = bool(os.environ.get("FMCND_RAUCH"))
 ZIEL = 0.01                                        # Ziel-Lücke B&C wie S2 und Rahmaniani et al.
+# Probe: die 6 Instanzen der ersten Probe (24.12.) und 6 weitere (26.12., für eine grobe Aussage), je Netz 3
 POTENZIAL = ["r04.5-c0.2-s16", "r05.3-c0.2-s16", "r07.5-c0.2-s16", "r07.7-c0.2-s16", "r08.3-c0.2-s16",
-             "r08.7-c0.2-s16"]
+             "r08.7-c0.2-s16", "r04.3-c0.2-s16", "r04.9-c0.2-s16", "r05.5-c0.2-s16", "r05.9-c0.2-s16",
+             "r07.1-c0.2-s16", "r08.9-c0.2-s16"]
 if RAUCH:
     MENGEN = dict(E=["r04.1-c0.2-s16", "r05.7-c0.2-s16"], POT=["r04.1-c0.2-s16"],
                   HAUPT={"P": ["r04.1-c0-s16"], "T": ["r04.1-c0.8-s16"]},
@@ -191,50 +195,21 @@ def anlegen(paket_a: Path, paket_b: Path, label: str) -> Path:
     return suite
 
 
-def training(suite: Path, torch_python: str, parallel: int, vor_training=None) -> dict:
+def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bool = False) -> dict:
+    """Lerndaten (EF-Referenzen, Lernpfade, y*, Packen) und, ohne `nur_daten`, die Netze Saat 1–3."""
     from .training import trainieren
     w = wirt(suite)
-    modelle = trainieren(suite, torch_python, parallel, MENGEN["L"], MENGEN["VALID"], rauch=RAUCH,
-                         konfig=dict(K=w.rk["K"], delta=w.rk["delta"]), vor_training=vor_training,
-                         ef_zeit=600.0 if RAUCH else 7200.0)
-    K.schreiben(suite / "modelle.json", modelle)
-    return modelle
-
-
-def gesamt(suite: Path, torch_python: str, parallel: int) -> None:
-    """Potenzialprobe parallel zur Lerndatenaufnahme; Tor vor dem Netztraining; dann S3 → S4 → Hauptlauf."""
-    w = wirt(suite)
-    pot: dict = {}
-
-    def probe_lauf():
-        try:
-            pot["ergebnis"] = K.potenzial(w, suite, 2 * len(w.POTENZIAL))
-        except BaseException as exc:              # im Tor weitergeben
-            pot["fehler"] = exc
-
-    faden = threading.Thread(target=probe_lauf, name="potenzial")
-    faden.start()
-
-    def tor():
-        faden.join()
-        if "fehler" in pot:
-            raise RuntimeError("Potenzialprobe fehlgeschlagen") from pot["fehler"]
-        if not pot["ergebnis"]["frei"]:
-            raise RuntimeError("Potenzial: NLrb mit Orakel nicht deutlich schneller als RLS*, HALT vor dem Training")
-
-    try:
-        if (suite / "modelle.json").exists():
-            tor()
-        else:
-            training(suite, torch_python, parallel, vor_training=tor)
-    finally:
-        faden.join()
-    K.kette(w, suite, w.modelle_lesen(suite), parallel, bezuege=("rls", "bdd3"))
+    aus = trainieren(suite, torch_python, parallel, MENGEN["L"], MENGEN["VALID"], rauch=RAUCH,
+                     konfig=dict(K=w.rk["K"], delta=w.rk["delta"]), ef_zeit=600.0 if RAUCH else 7200.0,
+                     nur_daten=nur_daten)
+    if not nur_daten:
+        K.schreiben(suite / "modelle.json", aus)
+    return aus
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stufe", choices=("anlegen", "gesamt", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
+    ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
                                       "orakel", "probe", "job", "orakel_job"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-a", type=Path)
@@ -257,8 +232,10 @@ def main() -> None:
     w = wirt(suite)
     bez = ("rls", "bdd3")
     try:
-        if a.stufe == "gesamt":
-            gesamt(suite, a.torch_python, a.parallel)
+        if a.stufe == "teil1":
+            K.teil1(w, suite, a.parallel, lambda: training(suite, None, a.parallel, nur_daten=True))
+        elif a.stufe == "teil2":
+            K.teil2(w, suite, a.parallel, lambda: training(suite, a.torch_python, a.parallel), bez)
         elif a.stufe == "potenzial":
             K.potenzial(w, suite, a.parallel)
         elif a.stufe == "potenzial_orakel":

@@ -6,6 +6,27 @@ Training parallel, dann S3, S4 und der Hauptlauf auf P und T **ohne Halt**, sola
 Orakel-Wechsel wird nicht gerechnet**; der Hauptlauf hinterlässt alles, damit er später anschließt
 (`snip_wirt.paket_c orakel`, nur auf Wort des Nutzers).
 
+## Zweigeteilt ab 26.12.2026 (Nutzerentscheid; geht allem Folgenden vor)
+
+Paket C läuft ab jetzt immer in zwei Teilen. `gesamt` gibt es nicht mehr.
+
+- **Teil 1** (`snip_wirt.paket_c teil1 $S --parallel $P`): Lerndatenaufnahme (EF/y\*, Lernpfade, Packen; kein Netztraining)
+  parallel zur Potenzialprobe auf 12 Instanzen (die 4 E-Instanzen g201–g204 und 8 frische `probe` g205–g212; `teil1` erzeugt sie und trägt sie ins Manifest ein, ohne Bestehendes zu ändern). Die Probe wird mit der Paper-Regel **und** dem Orakel-Wechsel ausgewertet
+  (`potenzial.json`, `potenzial_orakel.json`). Ein Lernpfad ohne Zustände wird mit `leer.json` vermerkt und
+  übersprungen, statt die Kette anzuhalten (Prüfinstanzen dürfen nicht leer sein). Ergebnis `teil1.json` und die
+  Zeile `URTEIL TEIL1 fertig: …` → **Halt**, Bericht an den Nutzer (je Instanz beide Zeiten beider Arme, beste
+  Stände, leere Lernpfade). Es gibt kein Tor: Der Nutzer entscheidet über Teil 2 und gegebenenfalls Anpassungen.
+- **Teil 2** (`snip_wirt.paket_c teil2 $S --torch-python $Torch --parallel $P`, **nur auf Wort des Nutzers**): Netztraining
+  Saat 1–3 auf den Lerndaten aus Teil 1, dann S3 → S4 → Hauptlauf wie unten beschrieben (die Tore von S3 und S4
+  gelten weiter). Läuft nur, wenn `teil1.json` vorliegt.
+
+Wo unten `gesamt` steht, gilt: Teil 1 = alles bis einschließlich Packen und Potenzialprobe, Teil 2 = der Rest. Das
+alte Tor „Potenzial halt vor dem Training“ entfällt.
+
+**Zeitgrenze ab 26.12.2026: 21 600 s** je Auftrag in Probe, S3 und Hauptlauf (3 × 7200 s, weil der Nachbau etwa
+3× langsamer ist als das C&L-Original; damit hat er dasselbe Budget wie C&L mit 7200 s), Lernpfade 10 800 s,
+Wandgrenze des Orakel-Arms 24 h. Wo unten 7200 s steht, gilt 21 600 s.
+
 ## Grundlagen
 
 - **Bestanden:** Paket A (S0 + S1, C&L-Replikation mit Originalcode, `ergebnisse\20261221-*_cl_*`) und Paket B
@@ -85,7 +106,9 @@ unverträglichen Schranken zwischen Armen oder wenn eine nicht erlaubte Änderun
 ```powershell
 & $G -m snip_wirt.paket_c anlegen --paket-b ergebnisse\20261222-222324_paket_b_k4
 # $S auf den ausgegebenen Ordner setzen (ergebnisse\<zeit>_paket_c)
-& $G -m snip_wirt.paket_c gesamt $S --torch-python $Torch --parallel $P
+& $G -m snip_wirt.paket_c teil1 $S --parallel $P
+# Halt und Bericht; erst auf Wort des Nutzers:
+& $G -m snip_wirt.paket_c teil2 $S --torch-python $Torch --parallel $P
 ```
 `anlegen` prüft den [K4]-Nachweis (alle gemeinsamen Runden bitgleich, `erste_abweichung = None` in allen 12 Paaren).
 `gesamt` prüft die frischen Instanzen gegen `daten\frisch\manifest.json` (erzeugt sie, falls sie fehlen).

@@ -1,4 +1,5 @@
-"""Paket C für CFL-S (Potenzialprobe + Training → S3 → S4 → Hauptlauf), durchlaufend ohne Halt, 25.12.2026.
+"""Paket C für CFL-S, zweigeteilt (Nutzerentscheid 26.12.2026): Teil 1 Lerndaten + Potenzialprobe, Teil 2 Training →
+S3 → S4 → Hauptlauf. Erstfassung 25.12.2026.
 
 Wie FMCND (`BDD3/FMCND/fmcnd/paket_c.py`) auf dem gemeinsamen Treiber `netz_sslp.paket_c`; hier nur der CFL-S-Wirt
 (`cfls.wirt`) und die Pipeline. Ersetzt S3, S4, Hauptlauf und Orakel-Wechsel aus `cfls.stufen`/`cfls.wechsel` (alter
@@ -10,14 +11,16 @@ Festgelegt:
 - NLrb Bauform C mit K, δ von RLS*; Lernpfade ebenso (`kette.erfassen(konfig=…)`).
 - Mengen (Plan §8.1): L = Block 2 (`-b2`, 16; Prüfmenge cap101/111/121/131-b2), E = Block 3 (`-b3`, 16), P = Block 1
   (16, Paper), T = Block 4 (`-b4`, 16, frisch). Zeitgrenze S3 und Probe 7200 s wie S2, Hauptlauf 10 h wie Tab. 2.
-- Potenzialprobe auf 6 vorab gewählten E-Instanzen (je Gruppe 101–124, leicht bis schwer nach der Wandzeit von R2 in
-  S2; die Gruppe 131–134 bleibt wegen der Orakelkosten der größten Instanzen draußen), Tor SGM-Faktor ≤ 0,90.
+- Potenzialprobe (Teil 1) auf 12 E-Instanzen: alle der Gruppen 101–124 (26.12.2026, vorher 6, für eine grobe
+  Aussage; die Gruppe 131–134 bleibt wegen der Orakelkosten der größten Instanzen draußen), ausgewertet mit
+  Paper-Regel und Orakel-Wechsel; danach Halt, Teil 2 nur auf Wort des Nutzers.
 - S3: Paper-Regel, NLrb Saat 1 gegen RLS* auf E: Faktor ≤ 0,90 und mindestens 9/16 schneller (vorab im CFL-S-Plan
   §8, Mehrheit), Schranken verträglich.
 - Hauptlauf: P und T × {BDD3 K3, RLS*, NLrb Saat 1–3}; Bericht je Menge gegen RLS* (Hauptbezug) und BDD3.
 
   python -m cfls.paket_c anlegen --paket-b <suite B>                              legt ergebnisse/<zeit>_paket_c an
-  python -m cfls.paket_c gesamt <suite> --torch-python <py> --parallel P         alles bis zum Hauptlaufbericht
+  python -m cfls.paket_c teil1 <suite> --parallel P                              Lerndaten + Potenzialprobe, Halt
+  python -m cfls.paket_c teil2 <suite> --torch-python <py> --parallel P          nur auf Wort des Nutzers
   python -m cfls.paket_c orakel <suite> --parallel P                             nur auf Wort des Nutzers
   Rückfall nach `URTEIL S3 halt`: probe/kette <suite> --variante ersatz; Einzelstufen potenzial, training, s3, s4,
   haupt, kette (fortsetzbar).
@@ -32,7 +35,6 @@ import hashlib
 import math
 import os
 import sys
-import threading
 from dataclasses import asdict
 from pathlib import Path
 
@@ -49,7 +51,7 @@ from cfls.paket import ERGEBNISSE, INSTANZEN  # noqa: E402
 RAUCH = bool(os.environ.get("CFLS_RAUCH"))
 ZIEL = 0.01
 BDD3_KONFIG = "K3"
-POTENZIAL = ["cap101-b3", "cap104-b3", "cap111-b3", "cap121-b3", "cap122-b3", "cap123-b3"]
+POTENZIAL = [f"{i}-b3" for i in INSTANZEN[:12]]       # Gruppen 101–124 (26.12.2026; vorher 6 davon)
 
 
 def _syn(seed: int, n: int = 6, m: int = 8, S: int = 4) -> str:
@@ -190,8 +192,9 @@ def anlegen(paket_b: Path, label: str) -> Path:
     return suite
 
 
-def training(suite: Path, torch_python: str, parallel: int, vor_training=None) -> dict:
-    """y* (Bodur-Orakel oder EF mit Transport-Gegenprobe, `cfls.training.optimum`), dann die gemeinsame Kette."""
+def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bool = False) -> dict:
+    """y* (Bodur-Orakel oder EF mit Transport-Gegenprobe, `cfls.training.optimum`), dann die gemeinsame Kette; mit
+    `nur_daten` (Teil 1) bis zum Packen."""
     from netz_sslp import kette
     from cfls.training import optimum
     w = wirt(suite)
@@ -201,49 +204,23 @@ def training(suite: Path, torch_python: str, parallel: int, vor_training=None) -
     ordner = suite / ("S3_training_rauch" if RAUCH else "S3_training")
     modelle = kette.kette(ordner, MENGEN["L"], tuple(MENGEN["VALID"]), lambda n: optimum(n, ordner / "L_ef"), "CFLS",
                           torch_python, parallel, 2, zeit=15.0 if RAUCH else kette.ZEIT_PFAD, rauch=RAUCH,
-                          konfig=konfig, vor_training=vor_training)
+                          konfig=konfig, nur_daten=nur_daten, leer_ok=True)
+    if nur_daten:
+        return modelle
     m = {s: v["modell"] for s, v in modelle.items()}
     K.schreiben(suite / "modelle.json", m)
     return m
 
 
-def gesamt(suite: Path, torch_python: str, parallel: int) -> None:
-    """Potenzialprobe parallel zur Lerndatenaufnahme; Tor vor dem Netztraining; dann S3 → S4 → Hauptlauf."""
+def gurobi_pruefen() -> None:
     import gurobipy as gp
     if gp.gurobi.version()[:3] != (10, 0, 3):
         raise RuntimeError("CFL-S-Paket benötigt Gurobi 10.0.3")
-    w = wirt(suite)
-    pot: dict = {}
-
-    def probe_lauf():
-        try:
-            pot["ergebnis"] = K.potenzial(w, suite, 2 * len(w.POTENZIAL))
-        except BaseException as exc:
-            pot["fehler"] = exc
-
-    faden = threading.Thread(target=probe_lauf, name="potenzial")
-    faden.start()
-
-    def tor():
-        faden.join()
-        if "fehler" in pot:
-            raise RuntimeError("Potenzialprobe fehlgeschlagen") from pot["fehler"]
-        if not pot["ergebnis"]["frei"]:
-            raise RuntimeError("Potenzial: NLrb mit Orakel nicht deutlich schneller als RLS*, HALT vor dem Training")
-
-    try:
-        if (suite / "modelle.json").exists():
-            tor()
-        else:
-            training(suite, torch_python, parallel, vor_training=tor)
-    finally:
-        faden.join()
-    K.kette(w, suite, w.modelle_lesen(suite), parallel, bezuege=("rls", "bdd3"))
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stufe", choices=("anlegen", "gesamt", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
+    ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
                                       "orakel", "probe", "job", "orakel_job"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-b", type=Path)
@@ -265,8 +242,12 @@ def main() -> None:
     w = wirt(suite)
     bez = ("rls", "bdd3")
     try:
-        if a.stufe == "gesamt":
-            gesamt(suite, a.torch_python, a.parallel)
+        if a.stufe == "teil1":
+            gurobi_pruefen()
+            K.teil1(w, suite, a.parallel, lambda: training(suite, None, a.parallel, nur_daten=True))
+        elif a.stufe == "teil2":
+            gurobi_pruefen()
+            K.teil2(w, suite, a.parallel, lambda: training(suite, a.torch_python, a.parallel), ("rls", "bdd3"))
         elif a.stufe == "potenzial":
             K.potenzial(w, suite, a.parallel)
         elif a.stufe == "potenzial_orakel":

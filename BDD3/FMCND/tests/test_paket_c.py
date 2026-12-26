@@ -70,4 +70,16 @@ def test_konfigurationen():
     assert (o["vorschlag_uhr"], o["orakel_sigma"], o["paper_stopp"]) == (False, 0.1, True)
     b = K.auftrag(w, "r04.1-c0-s16", "bdd3", {}, 36000.0, True)
     assert (b["konfig"], b["zeit_wurzel"], b["zeit_gesamt"]) == ("K3", 18000.0, 36000.0)
-    assert set(F.POTENZIAL) <= set(F.E) and len(F.POTENZIAL) == 6
+    assert set(F.POTENZIAL) <= set(F.E) and len(F.POTENZIAL) == 12
+    assert all(sum(n.startswith(r) for n in F.POTENZIAL) == 3 for r in ("r04", "r05", "r07", "r08"))
+
+
+def test_leerer_lernpfad_wird_vermerkt_und_uebersprungen(tmp_path):
+    """Teil 1 (26.12.2026): Ein Lernpfad ohne Zustände hält die Kette nur ohne `leer_ok` an."""
+    import pytest
+    from netz_sslp import kette
+    leer = kette.erfassen(tmp_path, ["a"], 1, 1.0, python="/usr/bin/false", leer_ok=True)
+    assert leer == ["a"] and (tmp_path / "a" / "leer.json").exists()
+    assert kette.erfassen(tmp_path, ["a"], 1, 1.0, python="/usr/bin/false", leer_ok=True) == ["a"]   # übersprungen
+    with pytest.raises(RuntimeError, match="ohne Zustände"):
+        kette.erfassen(tmp_path / "b", ["a"], 1, 1.0, python="/usr/bin/false")

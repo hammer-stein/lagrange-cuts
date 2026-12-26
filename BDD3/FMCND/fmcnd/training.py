@@ -28,8 +28,9 @@ def sammeln(a, job: Path) -> dict:
 
 def trainieren(suite: Path, torch_python: str, parallel: int, namen: list[str] | None = None,
                valid: tuple[str, ...] = VALID, rauch: bool = False, konfig: dict | None = None,
-               vor_training=None, ef_zeit: float = 7200.0) -> dict:
-    """EF-Referenzen auf L (y*), dann die Kette. Gibt {Saat: Modellpfad} zurück (auch `suite/modelle.json`)."""
+               vor_training=None, ef_zeit: float = 7200.0, nur_daten: bool = False) -> dict:
+    """EF-Referenzen auf L (y*), dann die Kette. Gibt {Saat: Modellpfad} zurück (auch `suite/modelle.json`); mit
+    `nur_daten` (Teil 1) die Lerndaten bis zum Packen. Leere Lernpfade werden vermerkt und übersprungen (26.12.)."""
     from netz_sslp import kette
     from .paket import ausfuehren, fertig, _job, lesen
 
@@ -48,5 +49,7 @@ def trainieren(suite: Path, torch_python: str, parallel: int, namen: list[str] |
 
     modelle = kette.kette(suite / ("S3_training_rauch" if rauch else "S3_training"), namen, tuple(valid), optimum,
                           "fmcnd", torch_python, parallel, zeit=60.0 if rauch else kette.ZEIT_PFAD, rauch=rauch,
-                          konfig=konfig, vor_training=vor_training)
+                          konfig=konfig, vor_training=vor_training, nur_daten=nur_daten, leer_ok=True)
+    if nur_daten:
+        return modelle                            # dict(daten, namen, leer): Teil 1 endet nach dem Packen
     return {s: m["modell"] for s, m in modelle.items()}

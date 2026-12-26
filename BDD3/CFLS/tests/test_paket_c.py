@@ -75,3 +75,11 @@ def test_bdd3_arm_rauch(tmp_path):
     K.einzel(w, ordner)
     e = K.lesen(ordner / "ergebnis.json")
     assert e["paper"] == "ende" and e["kandidaten"]["ende"]["schranke"] <= e["kandidaten"]["ende"]["wert"] + 1e-6
+
+
+def test_teil1_probe_zwoelf():
+    from cfls import paket_c as C
+    if C.RAUCH:
+        return
+    assert len(C.POTENZIAL) == 12 and set(C.POTENZIAL) <= set(C.MENGEN["E"])
+    assert not any(n.startswith("cap13") for n in C.POTENZIAL)

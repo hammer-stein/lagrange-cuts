@@ -6,6 +6,29 @@ dann S3, S4 und der Hauptlauf auf P und T **ohne Halt**, solange kein Tor hält.
 gerechnet**; der Hauptlauf hinterlässt alles, damit er später anschließt (`fmcnd.paket_c orakel`, nur auf Wort des
 Nutzers). Die Potenzialprobe (NLrb mit dem Orakel-λ\* statt Netz) ist Teil des Auftrags.
 
+## Zweigeteilt ab 26.12.2026 (Nutzerentscheid; geht allem Folgenden vor)
+
+Paket C läuft ab jetzt immer in zwei Teilen. `gesamt` gibt es nicht mehr.
+
+- **Teil 1** (`fmcnd.paket_c teil1 $S --parallel $P`): Lerndatenaufnahme (EF/y\*, Lernpfade, Packen; kein Netztraining)
+  parallel zur Potenzialprobe auf 12 E-Instanzen (je Netz 3: die 6 der ersten Probe und r04.3, r04.9, r05.5, r05.9, r07.1, r08.9). Die Probe wird mit der Paper-Regel **und** dem Orakel-Wechsel ausgewertet
+  (`potenzial.json`, `potenzial_orakel.json`). Ein Lernpfad ohne Zustände wird mit `leer.json` vermerkt und
+  übersprungen, statt die Kette anzuhalten (Prüfinstanzen dürfen nicht leer sein). Ergebnis `teil1.json` und die
+  Zeile `URTEIL TEIL1 fertig: …` → **Halt**, Bericht an den Nutzer (je Instanz beide Zeiten beider Arme, beste
+  Stände, leere Lernpfade). Es gibt kein Tor: Der Nutzer entscheidet über Teil 2 und gegebenenfalls Anpassungen.
+- **Teil 2** (`fmcnd.paket_c teil2 $S --torch-python $Torch --parallel $P`, **nur auf Wort des Nutzers**): Netztraining
+  Saat 1–3 auf den Lerndaten aus Teil 1, dann S3 → S4 → Hauptlauf wie unten beschrieben (die Tore von S3 und S4
+  gelten weiter). Läuft nur, wenn `teil1.json` vorliegt.
+
+Wo unten `gesamt` steht, gilt: Teil 1 = alles bis einschließlich Packen und Potenzialprobe, Teil 2 = der Rest. Das
+alte Tor „Potenzial halt vor dem Training“ entfällt.
+
+**Laufende Suite `ergebnisse\20261225-013918_paket_c`:** Nach `git pull --ff-only` und den Tests einfach
+`teil1` auf **derselben** Suite starten (falls `potenzial_orakel` aus dem Abschnitt unten noch läuft, erst zu Ende
+laufen lassen). Fertig sind EF 60/60, 58 Lernpfade und die 6 alten Probe-Instanzen samt Orakel-Wechsel. Neu gerechnet
+werden die 2 leeren Lernpfade (je ein letzter Versuch, dann `leer.json`) und die 6 neuen Probe-Instanzen (RLS\* und
+Orakel, bis 12 h Wand). Dauer etwa 14–16 h. Danach Halt und Bericht.
+
 ## Grundlagen
 
 - **Bestanden:** Paket A (`ergebnisse\20261222-010548_paket_a`: EF 50/50, **K\* = K3**, Gate G-FMCND, Tab. 2 BDD3
@@ -71,7 +94,9 @@ unverträglichen Schranken zwischen Armen oder wenn eine nicht erlaubte Änderun
 ```powershell
 & $G -m fmcnd.paket_c anlegen --paket-a ergebnisse\20261222-010548_paket_a --paket-b ergebnisse\20261223-042632_paket_b_s2
 # $S auf den ausgegebenen Ordner setzen (ergebnisse\<zeit>_paket_c)
-& $G -m fmcnd.paket_c gesamt $S --torch-python $Torch --parallel $P
+& $G -m fmcnd.paket_c teil1 $S --parallel $P
+# Halt und Bericht; erst auf Wort des Nutzers:
+& $G -m fmcnd.paket_c teil2 $S --torch-python $Torch --parallel $P
 ```
 Fortsetzbar: derselbe `gesamt`-Befehl überspringt Fertiges. Ablauf und Urteile:
 

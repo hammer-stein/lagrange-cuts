@@ -78,6 +78,7 @@ class Wirt:
     SIGMA_ORAKEL = 0.1
     ORAKEL_POOL = 4
     ORAKEL_WAND = 12 * 3600.0
+    POT_PARALLEL = 12           # Probe-Aufträge gleichzeitig in Teil 1 (Orakel-Arm: je 1 + ORAKEL_POOL Prozesse)
 
     # ---- Haken je Problem
     def laden(self, name: str):
@@ -572,3 +573,48 @@ def kette(w: Wirt, suite: Path, modelle: dict, parallel: int, variante: str = ""
     elif lesen(suite / "HAUPTLAUF_KONFIG.json")["variante"] != variante:
         raise RuntimeError("Hauptlauf ist mit einer anderen Variante eingefroren")
     haupt(w, suite, parallel, bezuege)
+
+
+# ---------------------------------------------------------------------------------------------------- Teil 1 / Teil 2
+def teil1(w: Wirt, suite: Path, parallel: int, daten) -> dict:
+    """Teil 1 (Nutzerentscheid 26.12.2026: Paket C immer zweigeteilt): Lerndatenaufnahme `daten()` (problemeigen, bis
+    zum Packen, ohne Training) parallel zur Potenzialprobe (Paper-Regel), danach der Orakel-Wechsel der Probe. Ergebnis
+    `teil1.json`, dann **Halt**: Der Nutzer sieht die Ergebnisse an, passt gegebenenfalls an und startet Teil 2 nur,
+    wenn Potenzial da ist. Fortsetzbar (fertige Pfade und Aufträge werden übersprungen)."""
+    import threading
+    pot: dict = {}
+
+    def probe_lauf():
+        try:
+            pot["paper"] = potenzial(w, suite, w.POT_PARALLEL)
+            pot["orakel"] = potenzial_orakel(w, suite, w.POT_PARALLEL)
+        except BaseException as exc:              # nach der Lerndatenaufnahme weitergeben
+            pot["fehler"] = exc
+
+    faden = threading.Thread(target=probe_lauf, name="potenzial")
+    faden.start()
+    try:
+        info = daten()
+    finally:
+        faden.join()
+    if "fehler" in pot:
+        raise RuntimeError("Potenzialprobe fehlgeschlagen") from pot["fehler"]
+    aus = dict(lerndaten=info, potenzial_paper=pot["paper"]["statistik"], potenzial_orakel=pot["orakel"]["statistik"],
+               instanzen={n: pot["orakel"]["instanzen"][n] for n in w.POTENZIAL}, zeit=w.ZEIT,
+               hinweis="Teil 1 abgeschlossen; Teil 2 (Training, S3, S4, Hauptlauf) nur auf Wort des Nutzers")
+    schreiben(suite / "teil1.json", aus)
+    sp, so = aus["potenzial_paper"], aus["potenzial_orakel"]
+    print(f"URTEIL TEIL1 fertig: Lernpfade {len(info['namen'])} (leer {len(info['leer'])}), Potenzial Paper "
+          f"faktor={sp['faktor']:.3f} siege={sp['siege']}/{sp['n']}, Orakel-Wechsel faktor={so['faktor']:.3f} "
+          f"siege={so['siege']}/{so['n']} p={so['p']:.3f}", flush=True)
+    return aus
+
+
+def teil2(w: Wirt, suite: Path, parallel: int, training, bezuege: tuple = ("rls",)) -> None:
+    """Teil 2 (nur auf Wort des Nutzers, nach `teil1.json`): Netztraining `training()` (setzt auf den Lerndaten von
+    Teil 1 auf), dann S3 → S4 → Hauptlauf wie `kette`."""
+    if not (suite / "teil1.json").exists():
+        raise RuntimeError("Teil 1 nicht abgeschlossen (teil1.json fehlt)")
+    if not (suite / "modelle.json").exists():
+        training()
+    kette(w, suite, w.modelle_lesen(suite), parallel, bezuege=bezuege)
