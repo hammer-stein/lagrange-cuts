@@ -1,0 +1,8 @@
+{
+ "verfahren": "rls",
+ "instanz": "r05.5-c0.2-s16",
+ "seed": 0,
+ "konfig": "R1",
+ "zeit": 7200.0,
+ "ziel": 0.01
+}

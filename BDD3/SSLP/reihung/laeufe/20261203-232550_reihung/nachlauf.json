@@ -1,0 +1,14 @@
+{
+ "start": "2026-12-04T11:04:54+01:00",
+ "grund": "Hauptlauf am 04.12.2026 gegen 10:36 abgebrochen (Konsolenfenster geschlossen, vermutlich); diese 8 Arme von vorn neu gerechnet, gleiche auftrag.json, alle 8 gleichzeitig, sonst nichts auf der WS08 (geringere Last als im Hauptlauf). Teilstände in <arm>/<instanz>/abgebrochen_20261204/.",
+ "jobs": [
+  "lg_sicher_v0.5_b0.2_oa_s0.1/sslp1_50_40_50",
+  "lg_sicher_v0.5_b0.2_oa_s0.1/sslp2_30_70_50",
+  "lg_sicher_v0.5_b0.2_oa_s0.3/sslp1_20_100_50",
+  "lg_sicher_v0.5_b0.2_oa_s0.3/sslp1_50_40_50",
+  "lg_sicher_v0.5_b0.2_oa_s0.3/sslp2_30_70_50",
+  "reih_rls_b0.05_s0.1/sslp1_50_40_50",
+  "reih_rls_b0.05_s0.1/sslp2_30_70_50",
+  "reih_zent_b0.05_s0.3/sslp1_50_40_50"
+ ]
+}

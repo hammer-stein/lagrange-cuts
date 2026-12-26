@@ -1,0 +1,77 @@
+{
+ "instanz": "r04.7-c0.2-s16",
+ "wirt": "C&L",
+ "verfahren": "RstrMIP_K10_d0.5_early",
+ "konfig": {
+  "K": 10,
+  "delta": 0.5,
+  "alpha": 1.0,
+  "tol": 1e-06,
+  "benders_tol": 0.0001,
+  "zeitlimit": 7199.825758695602,
+  "mip": true,
+  "newn": true,
+  "early": true,
+  "threads": 1,
+  "f32": false,
+  "basis_zeit": null,
+  "uhr_ohne_vorschlag": false,
+  "vorschlag_modus": "start",
+  "nachlauf": null
+ },
+ "lp_schranke": 44819.526250238305,
+ "lb": 46223.598533792865,
+ "zeit": 7200.401823043823,
+ "aufbauzeit": 0.174241304397583,
+ "runden": 2,
+ "abbruch": "zeit",
+ "verlauf": [
+  {
+   "runde": 1,
+   "zeit": 3610.8762776851654,
+   "lb": 45853.448146287796,
+   "cuts": 12,
+   "szenarien": 16,
+   "basis_mittel": 1.25,
+   "n_cuts": 42404,
+   "n_unter": 70,
+   "master": 0.0,
+   "benders": 3604.4143006801605,
+   "cut_lp": 0.0,
+   "basis_mip": 0.12665534019470215,
+   "unter": 6.272223711013794,
+   "basis_limit": 0
+  },
+  {
+   "runde": 2,
+   "zeit": 7200.401823043823,
+   "lb": 46223.598533792865,
+   "cuts": 14,
+   "szenarien": 16,
+   "basis_mittel": 2.3125,
+   "n_cuts": 74086,
+   "n_unter": 150,
+   "master": 0.0,
+   "benders": 7176.241225719452,
+   "cut_lp": 0.12741947174072266,
+   "basis_mip": 9.753378868103027,
+   "unter": 14.169214248657227,
+   "basis_limit": 0
+  }
+ ],
+ "schranken": [
+  44819.526250238305,
+  44819.526250238305,
+  45853.448146287796,
+  45853.448146287796,
+  46223.598533792865
+ ],
+ "schranken_zeit": [
+  4.278597831726074,
+  6.608464479446411,
+  3610.8762776851654,
+  3610.8762776851654,
+  7200.401823043823
+ ],
+ "regel_zeit": null
+}

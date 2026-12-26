@@ -1,0 +1,24 @@
+{
+ "verfahren": "rls",
+ "konfig": "R1",
+ "konfig_cl": "RstrMIP_K10_d0.5_early",
+ "status": "gurobi_9",
+ "zeit": 7678.674431324005,
+ "lb": 114917.66093581794,
+ "ub": null,
+ "luecke": null,
+ "geloest": false,
+ "wurzel": {
+  "lb": 114917.66093581794,
+  "zeit": 7678.626851558685,
+  "lp": 109238.35525742169,
+  "runden": 32,
+  "abbruch": "zeit"
+ },
+ "knoten": 0,
+ "bnc_zeit": 0.0,
+ "n_cuts": 1589,
+ "n_zul": 475,
+ "instanz": "r08.7-c0.2-s16",
+ "seed": 0
+}

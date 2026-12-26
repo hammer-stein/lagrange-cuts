@@ -1,0 +1,1 @@
+python -m gesamtzeit.lauf alle --stufe 5 --netz13 netz_sslp/nacht/20261215-205058_T/online --arme reih_zent_b0.05_netz_szen,reih_zent_b0.05_netz_szen_SU-A,reih_zent_b0.05_netz_szen_U-C,lg --label nacht_O --pool-wirt 48

@@ -1,0 +1,72 @@
+{
+ "verfahren": "bdd3",
+ "variante": "BDD3",
+ "konfig": "K3",
+ "konfig_voll": {
+  "variante": "BDD3",
+  "delta0": 0.01,
+  "kappa": 30,
+  "gamma": 0.001,
+  "stagnation": 3,
+  "mip_gap": 0.0,
+  "e1": true,
+  "e1_eps": 0.01,
+  "e1_upsilon": 100.0,
+  "e2": true,
+  "tau": 3,
+  "zeit_wurzel": 3600.0,
+  "zeit_gesamt": 3600.0,
+  "ziel_gap": 0.01,
+  "max_iterationen": 0,
+  "seed": 1,
+  "speicher_gb": 8.0
+ },
+ "status": "abgeschlossen",
+ "zeit": 203.54339408874512,
+ "lb": 24005.523543614356,
+ "ub": 24443.459536874994,
+ "luecke": 0.017916285237773957,
+ "geloest": 0.0,
+ "wurzel": {
+  "BD": {
+   "LB": 21678.839940124504,
+   "UB": 42958.459536875,
+   "zeit": 6.848172903060913,
+   "iterationen": 115,
+   "ende": "abgeschlossen",
+   "grund": "keine_cuts",
+   "n_cuts": 1734
+  },
+  "BDD1": {
+   "LB": 22097.645523204894,
+   "UB": 40840.459536875,
+   "zeit": 9.812966108322144,
+   "iterationen": 12,
+   "ende": "abgeschlossen",
+   "grund": "keine_cuts",
+   "n_cuts": 1849
+  },
+  "BDD3": {
+   "LB": 24005.523543614356,
+   "UB": 24443.459536874994,
+   "zeit": 203.54339408874512,
+   "iterationen": 14,
+   "ende": "abgeschlossen",
+   "grund": "keine_cuts",
+   "n_cuts": 2002
+  }
+ },
+ "ende_wurzel": "abgeschlossen",
+ "knoten": null,
+ "zaehler": {
+  "lp": 4719,
+  "feas_cuts": 1043,
+  "milp": 2635,
+  "master": 139,
+  "pool_bewertungen": 152,
+  "e1_fixiert": 0,
+  "cert_abw_max": 1.5279510989785194e-10
+ },
+ "instanz": "r04.1-c0-s16",
+ "seed": 1
+}

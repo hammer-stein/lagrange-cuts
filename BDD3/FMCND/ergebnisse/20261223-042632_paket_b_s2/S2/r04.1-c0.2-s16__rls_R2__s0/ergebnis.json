@@ -1,0 +1,24 @@
+{
+ "verfahren": "rls",
+ "konfig": "R2",
+ "konfig_cl": "RstrMIP_K20_d0.5_early",
+ "status": "gap_erreicht",
+ "zeit": 52.11895251274109,
+ "lb": 24557.651671874995,
+ "ub": 24557.651671875003,
+ "luecke": 2.9628067501732337e-16,
+ "geloest": true,
+ "wurzel": {
+  "lb": 24555.212949739263,
+  "zeit": 51.991862297058105,
+  "lp": 21754.757413490617,
+  "runden": 13,
+  "abbruch": "frueh"
+ },
+ "knoten": 1,
+ "bnc_zeit": 0.11117053031921387,
+ "n_cuts": 1204,
+ "n_zul": 528,
+ "instanz": "r04.1-c0.2-s16",
+ "seed": 0
+}

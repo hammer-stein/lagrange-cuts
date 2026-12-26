@@ -1,0 +1,9 @@
+{
+ "verfahren": "bdd3",
+ "instanz": "r08.9-c0.2-s16",
+ "seed": 0,
+ "konfig": "K3",
+ "variante": "BDD3",
+ "zeit_wurzel": 30.0,
+ "zeit_gesamt": 60.0
+}

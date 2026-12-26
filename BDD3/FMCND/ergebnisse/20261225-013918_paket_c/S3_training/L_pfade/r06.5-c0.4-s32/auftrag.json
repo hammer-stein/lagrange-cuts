@@ -1,0 +1,9 @@
+{
+ "instanz": "r06.5-c0.4-s32",
+ "zeit": 3600.0,
+ "orakel_pool": 1,
+ "konfig": {
+  "K": 20,
+  "delta": 0.5
+ }
+}

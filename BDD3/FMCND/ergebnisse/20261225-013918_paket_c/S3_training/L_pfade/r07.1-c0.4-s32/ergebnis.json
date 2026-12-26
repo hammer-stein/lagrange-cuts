@@ -1,0 +1,54 @@
+{
+ "instanz": "r07.1-c0.4-s32",
+ "wirt": "Reihung",
+ "verfahren": "R_reih_zentriert_b0.05_e0_s0.1_cache_RstrMIP_K20_d0.5",
+ "konfig": {
+  "K": 20,
+  "delta": 0.5,
+  "alpha": 1.0,
+  "tol": 1e-06,
+  "benders_tol": 0.0001,
+  "zeitlimit": 3600.0,
+  "mip": true,
+  "newn": true,
+  "early": false,
+  "threads": 1,
+  "f32": false,
+  "basis_zeit": null,
+  "uhr_ohne_vorschlag": false,
+  "vorschlag_modus": "start",
+  "nachlauf": null,
+  "beta": 0.05,
+  "eps": 0.0,
+  "reihung": true,
+  "suche": "zentriert",
+  "orakel_pool": 1,
+  "orakel_budget": 120.0,
+  "orakel_sigma": 0.1,
+  "orakel_start": "cache",
+  "vorschlag_uhr": false,
+  "z_stern": null,
+  "ziel_luecke": null,
+  "wand_max": 43200.0,
+  "paper_stopp": false
+ },
+ "lp_schranke": 23612.66578795904,
+ "lb": 23612.66578795904,
+ "zeit": 3600.1239235401154,
+ "wandzeit": 3600.1239235401154,
+ "aufbauzeit": 0.6003141403198242,
+ "runden": 0,
+ "abbruch": "zeit",
+ "batches": {
+  "kappa": 1,
+  "tau": 32
+ },
+ "verlauf": [],
+ "schranken": [
+  23612.66578795904
+ ],
+ "schranken_zeit": [
+  3600.060771226883
+ ],
+ "regel_zeit": null
+}
