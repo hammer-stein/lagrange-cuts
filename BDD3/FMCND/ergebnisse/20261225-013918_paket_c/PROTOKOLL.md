@@ -81,3 +81,11 @@ Zwei Lernpfade liefern in beiden Läufen und in jedem der zwei Versuche keinen Z
 - Auch ohne diesen Abbruch hätte das Tor gehalten (`URTEIL Potenzial halt`, Faktor 1,957).
 
 Kein Neustart ohne Nutzerentscheid. Nichts gelöscht.
+
+## Orakel-Wechsel der Potenzialprobe (Nutzerauftrag 26.12.2026, Commit 5dbcf1e6)
+
+- 18:50 `git pull` (fast-forward 7069a465 → 5dbcf1e6). `pytest -q tests` (FMCND): 62 bestanden. (Ohne
+  `GRB_LICENSE_FILE` in der Prüfshell scheitern 17 Tests an der Lizenz; mit gesetzter Variable alle grün.)
+- 18:53:27 Start `fmcnd.paket_c potenzial_orakel ergebnisse\20261225-013918_paket_c --parallel 12` über
+  `fluss_orakel.ps1` (Konsole `konsole_potenzial_orakel.log`). Alle 12 Aufträge in `S3_E` haben `cuts.npz`;
+  `S3_E_orakel_alt` bleibt unberührt. Die Stände laufen absteigend (r04.5 RLS\*: baum_30, 29, … zuerst).
