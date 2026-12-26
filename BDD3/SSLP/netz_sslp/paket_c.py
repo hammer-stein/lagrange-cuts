@@ -236,8 +236,10 @@ def einzel(w: Wirt, ordner: Path) -> None:
 
 
 def orakel_einzel(w: Wirt, ordner: Path) -> None:
-    """Orakel-Wechsel ab dem gespeicherten Stand eines Hauptlauf-Auftrags: B&C an allen übrigen Phasenenden (und LP-
-    Stand, Ende) in aufsteigender Reihenfolge, Kappe = beste optimale Gesamtzeit bisher, beginnend mit dem Paper-Stand."""
+    """Orakel-Wechsel ab dem gespeicherten Stand eines Auftrags: B&C an allen übrigen Phasenenden (und LP-Stand,
+    Ende), Kappe = beste optimale Gesamtzeit bisher, beginnend mit dem Paper-Stand. Reihenfolge absteigend (26.12.2026):
+    Späte Stände mit hoher LB lösen schnell und setzen die Kappe früh, frühe Stände bekommen dann nur noch wenig Budget.
+    Das Minimum hängt nicht von der Reihenfolge ab (ein Stand, der gewinnen kann, liegt stets unter der Kappe)."""
     e, wz = lesen(ordner / "ergebnis.json"), lesen(ordner / "wurzel.json")
     ic = w.laden(e["instanz"])
     cuts = cuts_laden(ordner / "cuts.npz")
@@ -246,7 +248,7 @@ def orakel_einzel(w: Wirt, ordner: Path) -> None:
     pk = e["kandidaten"].get(str(e["paper"]))
     kappe = min(float(e["zeitlimit"]), pk["gesamt"] if pk and pk["optimal"] else math.inf)
     aus = {}
-    for i in sorted(int(j) for j in wz["staende"] if int(j) != e["paper"]):
+    for i in sorted((int(j) for j in wz["staende"] if int(j) != e["paper"]), reverse=True):
         k = kandidat(w, ic, cuts, wz["staende"][str(i)], kappe, ordner, i)
         if k is None:
             continue
@@ -371,6 +373,42 @@ def potenzial(w: Wirt, suite: Path, parallel: int) -> dict:
     schreiben(suite / "potenzial.json", aus)
     print(f"URTEIL Potenzial {'frei' if frei else 'halt'} faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)} "
           f"unvertraeglich={len(falsch)}", flush=True)
+    return aus
+
+
+def potenzial_orakel(w: Wirt, suite: Path, parallel: int) -> dict:
+    """Potenzialprobe mit dem Orakel-Wechsel (Nutzerauftrag 26.12.2026, FMCND): B&C an allen gespeicherten Ständen
+    der Probe-Aufträge (RLS* und NLrb mit Orakel, `orakel_einzel`), je Arm die beste gelöste Gesamtzeit. Zeigt, was
+    NLrb mit dem richtigen Stoppzeitpunkt leistet; die Paper-Regel lief auf FMCND weit in den teuren Nachlauf. Nur
+    Auswertung, kein Tor (`frei` zur Information mit derselben Schwelle POT_Q)."""
+    inst, arme = list(w.POTENZIAL), ("rls", "orakel")
+    if not (suite / "potenzial.json").exists():
+        raise RuntimeError("Potenzialprobe nicht abgeschlossen (potenzial.json fehlt)")
+    ordner = {(n, a): job_ordner(suite / "S3_E", n, a) for n in inst for a in arme}
+    ausfuehren(w, list(ordner.values()), "orakel_job", "orakel.json", parallel)
+    erg = {}
+    for key, o in ordner.items():
+        e = lesen(o / "ergebnis.json")
+        erg[key] = dict(e, kandidaten={**e["kandidaten"], **lesen(o / "orakel.json")["kandidaten"]})
+    st = vergleich(erg, inst, "orakel", "rls", "orakel")
+    falsch = unvertraeglich(erg, inst, arme)
+
+    def bester(e):
+        ks = [(k["gesamt"], i, k) for i, k in e["kandidaten"].items() if k["optimal"]]
+        if not ks:
+            return None
+        g, i, k = min(ks)
+        return dict(stand=int(i), gesamt=g, wurzel=k["wurzel"], baum=k["zeit"], lb_wurzel=k["lb_wurzel"])
+
+    aus = dict(frei=not falsch and st["faktor"] <= w.POT_Q, statistik=st, unvertraeglich=falsch,
+               paper=lesen(suite / "potenzial.json")["statistik"],
+               instanzen={n: {a: dict(paper=zeit(erg[n, a], "paper"), orakel=zeit(erg[n, a], "orakel"),
+                                      bester=bester(erg[n, a])) for a in arme} for n in inst},
+               regel=f"Orakel-Wechsel (bester gelöster Stand je Arm), NLrb mit Orakel (sigma {w.SIGMA_ORAKEL}) gegen "
+                     f"RLS*: SGM-Faktor <= {w.POT_Q} zur Information")
+    schreiben(suite / "potenzial_orakel.json", aus)
+    print(f"URTEIL Potenzial-Orakel {'frei' if aus['frei'] else 'halt'} faktor={st['faktor']:.3f} "
+          f"siege={st['siege']}/{len(inst)} p={st['p']:.3f} unvertraeglich={len(falsch)}", flush=True)
     return aus
 
 

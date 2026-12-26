@@ -123,6 +123,25 @@ Vorgehen in der laufenden Suite `ergebnisse\20261225-013918_paket_c`:
    antworten aus ihrem `orakel_cache.jsonl`. Die 6 Orakel-Aufträge rechnen neu.
 5. Im PROTOKOLL vermerken: Uhrzeit von Abbruch und Neustart, Commit, verschobene Ordner.
 
+## Orakel-Wechsel der Potenzialprobe (Nutzerauftrag 26.12.2026)
+
+Anlass: `URTEIL Potenzial halt faktor=1.957` in `ergebnisse\20261225-013918_paket_c`. NLrb mit Orakel erreicht die
+Paper-Schranke von RLS\* auf 4/6 Instanzen 2–5× schneller, läuft nach der Paper-Regel aber weit in den teuren
+Nachlauf. Die neue Stufe rechnet B&C an allen gespeicherten Ständen beider Probe-Arme (RLS\* und Orakel) und nimmt je
+Arm die beste gelöste Gesamtzeit. Das ist dieselbe Regel wie beim Orakel-Wechsel nach dem Hauptlauf. Die Stände
+werden jetzt absteigend abgearbeitet; das ändert kein Ergebnis, spart aber viel Rechenzeit.
+
+1. `git pull --ff-only`, `pytest -q tests` (FMCND).
+2. In `BDD3\FMCND`:
+   `..\SSLP\.venv-g10\Scripts\python.exe -m fmcnd.paket_c potenzial_orakel ergebnisse\20261225-013918_paket_c --parallel 12`
+   (12 Aufträge, je einer pro Prozess; braucht die `cuts.npz` der 12 Aufträge in `S3_E`, die alten Ordner in
+   `S3_E_orakel_alt` bleiben unberührt). Dauer grob 1–6 h.
+3. Ergebnis `potenzial_orakel.json` und die Zeile `URTEIL Potenzial-Orakel …`. Im PROTOKOLL je Instanz eintragen:
+   beste Zeit und Stand je Arm, dazu der Faktor neben dem Paper-Faktor 1,957. Commit und Push von PROTOKOLL,
+   `potenzial_orakel.json` und je Auftrag `orakel.json` (keine `cuts.npz`, keine `baum_*.log`).
+4. Danach **Halt** und Bericht an den Nutzer. Kein Neustart von `gesamt`: Die beiden leeren Lernpfade (r05.7, r08.7
+   c0.4-s32) sind noch offen und werden getrennt entschieden.
+
 ## Block 3 (nur nach dem ersten `URTEIL S3 halt`): Rückfall im kleinen Rahmen, dann S3 automatisch erneut
 
 Wie bei SMRCSP (Nutzerentscheid 23.12.): Kommst du zu der begründeten Vermutung, dass eine vorbereitete Anpassung das

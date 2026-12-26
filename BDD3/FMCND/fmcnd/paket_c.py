@@ -234,7 +234,7 @@ def gesamt(suite: Path, torch_python: str, parallel: int) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stufe", choices=("anlegen", "gesamt", "potenzial", "training", "s3", "s4", "haupt", "kette",
+    ap.add_argument("stufe", choices=("anlegen", "gesamt", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
                                       "orakel", "probe", "job", "orakel_job"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-a", type=Path)
@@ -261,6 +261,8 @@ def main() -> None:
             gesamt(suite, a.torch_python, a.parallel)
         elif a.stufe == "potenzial":
             K.potenzial(w, suite, a.parallel)
+        elif a.stufe == "potenzial_orakel":
+            K.potenzial_orakel(w, suite, a.parallel)
         elif a.stufe == "training":
             training(suite, a.torch_python, a.parallel)
         elif a.stufe == "s3":
