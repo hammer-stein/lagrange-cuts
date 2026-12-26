@@ -1,8 +1,8 @@
 """Problemneutraler Treiber für Paket C (S3 Freigabe NLrb → S4 Einfrieren + Rauchtest → Hauptlauf), 24.12.2026.
 
 Verallgemeinert den SMRCSP-Treiber `BDD3/SMRCSP/smrcsp/paket_c.py` (22./23.12.) hinter einem Wirts-Adapter (`Wirt`,
-je Problem eine Unterklasse, erste Nutzerin FMCND). SMRCSP behält vorerst seine eigene Kopie (abgeschlossen mit Befund
-24.12.); deren Regeln gelten hier unverändert:
+je Problem eine Unterklasse, erste Nutzerin FMCND). SMRCSP behält für S3–Hauptlauf seine eigene Kopie (abgeschlossen
+mit Befund 24.12.), seine Orakelprobe (Teil 1, 26.12.) läuft hier (`smrcsp.teil1`); die Regeln gelten unverändert:
 
 - Arme: `rls` (RLS* = C&L RstrMIP mit der Eichung aus Paket B), `1`–`3` (NLrb Bauform C, Netz der Saat auf der
   Wirtsuhr), dazu je Problem weitere fest eingestellte Arme (FMCND: `bdd3`). Neu: `orakel` (NLrb mit λ* aus dem Orakel,

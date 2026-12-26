@@ -6,6 +6,15 @@ zum Hauptlauf vorab, unter der Bedingung S3 frei und S4 bestanden). **Paket C re
 in S3/S4 noch im Hauptlauf; der Hauptlauf hinterlässt alles, damit der Orakel-Wechsel später direkt anschließt
 (`paket_c orakel`, nur auf Wort des Nutzers).
 
+
+## Nachtrag 26.12.2026: Orakel-Potenzialprobe (Teil 1), Nutzerauftrag
+
+SMRCSP bleibt mit dem Befund „S3 halt“ abgeschlossen; offen ist nur, ob NLrb überhaupt Spielraum hat. Dafür misst
+`smrcsp.teil1` (gemeinsamer Treiber `netz_sslp.paket_c`, wie FMCND, SNIP, CFL-S) NLrb mit Orakel-λ\* (σ 0,1) gegen
+RLS\* auf allen 12 E-Instanzen, 3600 s, mit Paper-Regel und Orakel-Wechsel; Lerndaten werden nicht neu aufgenommen.
+Start nur über `BDD3/AUFTRAG_TEIL1_ALLE.md`. Vorab festgelegt: Orakel-Faktor unter beiden Regeln > 0,90 → Potenzial
+für Bauform C ausgeschlossen, SMRCSP endgültig geschlossen. Die Abschnitte unten (S3, S4, Hauptlauf) ruhen.
+
 ## Grundlagen
 
 - **Plan und Regeln:** `PAKET_PLAN.md` §3 (Teil 2) und §4, Struktur `codex_pakete/STRUKTUR.md` (Pakete A/B/C).

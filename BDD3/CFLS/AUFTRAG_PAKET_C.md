@@ -10,6 +10,8 @@ Orakel-Wechsel wird nicht gerechnet**; der Hauptlauf hinterlässt alles, damit e
 
 Paket C läuft ab jetzt immer in zwei Teilen. `gesamt` gibt es nicht mehr.
 
+**Start ab 26.12.2026:** Teil 1 läuft für alle vier Probleme nacheinander über `BDD3/AUFTRAG_TEIL1_ALLE.md` (Skript `BDD3/teil1_alle.ps1`); der Befehl unten ist nur der Einzelbefehl.
+
 - **Teil 1** (`cfls.paket_c teil1 $S --parallel $P`): Lerndatenaufnahme (EF/y\*, Lernpfade, Packen; kein Netztraining)
   parallel zur Potenzialprobe auf 12 E-Instanzen (alle der Gruppen 101–124, die Gruppe 131–134 bleibt wegen der Orakelkosten draußen). Die Probe wird mit der Paper-Regel **und** dem Orakel-Wechsel ausgewertet
   (`potenzial.json`, `potenzial_orakel.json`). Ein Lernpfad ohne Zustände wird mit `leer.json` vermerkt und
