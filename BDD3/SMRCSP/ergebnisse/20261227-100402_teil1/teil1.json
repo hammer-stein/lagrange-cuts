@@ -1,0 +1,188 @@
+{
+ "lerndaten": {
+  "zustand": "nicht gestartet"
+ },
+ "potenzial_paper": {
+  "sgm": 247.67518261974215,
+  "sgm_bezug": 344.40376311816954,
+  "faktor": 0.7191419175485648,
+  "siege": 2,
+  "niederlagen": 3,
+  "n": 6,
+  "p": 1.0,
+  "geloest": 3,
+  "geloest_bezug": 4
+ },
+ "potenzial_orakel": {
+  "sgm": 184.59095982379776,
+  "sgm_bezug": 220.65927335429257,
+  "faktor": 0.8365429515732014,
+  "siege": 2,
+  "niederlagen": 3,
+  "n": 6,
+  "p": 1.0,
+  "geloest": 5,
+  "geloest_bezug": 3
+ },
+ "zensur": "Orakel-Arm bis 2\u00d7 RLS*-Zeit (Paper), Orakel-Wechsel je Arm bis 3\u00d7 Bestzeit des anderen; dar\u00fcber zensiert",
+ "instanzen": {
+  "smrcsp_10_20_10_100_k3_s2004": {
+   "rls": {
+    "paper": 17.521108388900757,
+    "orakel": 17.521108388900757,
+    "kappe": 101.59880661964417,
+    "bester": {
+     "stand": 3,
+     "gesamt": 17.521108388900757,
+     "wurzel": 12.629802227020264,
+     "baum": 4.891306161880493,
+     "lb_wurzel": 247.88999999499998
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 35.042216777801514,
+    "orakel": 33.86626887321472,
+    "kappe": 52.56332516670227,
+    "bester": {
+     "stand": 39,
+     "gesamt": 33.86626887321472,
+     "wurzel": 23.8924560546875,
+     "baum": 9.973812818527222,
+     "lb_wurzel": 247.53648480873005
+    },
+    "zensiert": false
+   },
+   "wand_orakel": 50.52031373977661
+  },
+  "smrcsp_10_20_10_100_k3_s2011": {
+   "rls": {
+    "paper": 53.48262429237366,
+    "orakel": 50.253763914108276,
+    "kappe": 241.03547716140747,
+    "bester": {
+     "stand": 0,
+     "gesamt": 50.253763914108276,
+     "wurzel": 25.83168339729309,
+     "baum": 24.422080516815186,
+     "lb_wurzel": 235.86000000000004
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 106.96524858474731,
+    "orakel": 80.34515905380249,
+    "kappe": 160.44787287712097,
+    "bester": {
+     "stand": 39,
+     "gesamt": 80.34515905380249,
+     "wurzel": 55.71572399139404,
+     "baum": 24.629435062408447,
+     "lb_wurzel": 235.62234240587432
+    },
+    "zensiert": false
+   },
+   "wand_orakel": 148.57889103889465
+  },
+  "smrcsp_10_20_10_100_k3_s2012": {
+   "rls": {
+    "paper": 178.38639426231384,
+    "orakel": 82.56328201293945,
+    "kappe": 285.8977382183075,
+    "bester": {
+     "stand": 0,
+     "gesamt": 82.56328201293945,
+     "wurzel": 16.20734190940857,
+     "baum": 66.35594010353088,
+     "lb_wurzel": 251.91003118620677
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 198.83861112594604,
+    "orakel": 95.29924607276917,
+    "kappe": 535.1591827869415,
+    "bester": {
+     "stand": 79,
+     "gesamt": 95.29924607276917,
+     "wurzel": 83.63037705421448,
+     "baum": 11.668869018554688,
+     "lb_wurzel": 253.33405076286755
+    },
+    "zensiert": false
+   },
+   "wand_orakel": 675.2854957580566
+  },
+  "smrcsp_10_20_10_100_k3_s2002": {
+   "rls": {
+    "paper": 451.96089911460876,
+    "orakel": 98.74772000312805,
+    "kappe": 98.74772000312805,
+    "bester": {
+     "stand": 4,
+     "gesamt": 451.96089911460876,
+     "wurzel": 17.09210777282715,
+     "baum": 434.8687913417816,
+     "lb_wurzel": 354.63793040559057
+    },
+    "zensiert": true
+   },
+   "orakel": {
+    "paper": 64.94564580917358,
+    "orakel": 32.91590666770935,
+    "kappe": 1355.8826973438263,
+    "bester": {
+     "stand": 99,
+     "gesamt": 32.91590666770935,
+     "wurzel": 27.369436979293823,
+     "baum": 5.546469688415527,
+     "lb_wurzel": 356.8535169672752
+    },
+    "zensiert": false
+   },
+   "wand_orakel": 142.29319095611572
+  },
+  "smrcsp_10_20_10_100_k3_s2001": {
+   "rls": {
+    "paper": 3600.0,
+    "orakel": 2489.2477383613586,
+    "kappe": 2489.2477383613586,
+    "bester": null,
+    "zensiert": true
+   },
+   "orakel": {
+    "paper": 973.3192608356476,
+    "orakel": 829.7492461204529,
+    "kappe": 10800.0,
+    "bester": {
+     "stand": 297,
+     "gesamt": 829.7492461204529,
+     "wurzel": 570.1540331840515,
+     "baum": 259.59521293640137,
+     "lb_wurzel": 215.43874164458745
+    },
+    "zensiert": false
+   },
+   "wand_orakel": 9436.088121652603
+  },
+  "smrcsp_10_20_10_100_k3_s2007": {
+   "rls": {
+    "paper": 3600.0,
+    "orakel": 3600.0,
+    "kappe": 10800.0,
+    "bester": null,
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 3600.0,
+    "orakel": 3600.0,
+    "kappe": 10800.0,
+    "bester": null,
+    "zensiert": false
+   },
+   "wand_orakel": 9690.586659669876
+  }
+ },
+ "zeit": 3600.0,
+ "hinweis": "Teil 1 abgeschlossen; Teil 2 (Lerndaten fertig, Training, S3, S4, Hauptlauf) nur auf Wort des Nutzers"
+}

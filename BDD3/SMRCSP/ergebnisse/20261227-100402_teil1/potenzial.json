@@ -1,0 +1,74 @@
+{
+ "frei": true,
+ "statistik": {
+  "sgm": 247.67518261974215,
+  "sgm_bezug": 344.40376311816954,
+  "faktor": 0.7191419175485648,
+  "siege": 2,
+  "niederlagen": 3,
+  "n": 6,
+  "p": 1.0,
+  "geloest": 3,
+  "geloest_bezug": 4
+ },
+ "unvertraeglich": [],
+ "sigma": 0.1,
+ "zensur": "Orakel-Arm bis 2\u00d7 RLS*-Zeit (Paper), Orakel-Wechsel je Arm bis 3\u00d7 Bestzeit des anderen; dar\u00fcber zensiert",
+ "instanzen": {
+  "smrcsp_10_20_10_100_k3_s2004": {
+   "rls": 17.521108388900757,
+   "orakel": 35.042216777801514,
+   "grenze_orakel": 35.042216777801514,
+   "zensiert": true,
+   "abbruch_orakel": "zeit",
+   "orakel_zeit": 14.128456830978394,
+   "wand_orakel": 50.52031373977661
+  },
+  "smrcsp_10_20_10_100_k3_s2011": {
+   "rls": 53.48262429237366,
+   "orakel": 106.96524858474731,
+   "grenze_orakel": 106.96524858474731,
+   "zensiert": true,
+   "abbruch_orakel": "zeit",
+   "orakel_zeit": 40.22688817977905,
+   "wand_orakel": 148.57889103889465
+  },
+  "smrcsp_10_20_10_100_k3_s2012": {
+   "rls": 178.38639426231384,
+   "orakel": 198.83861112594604,
+   "grenze_orakel": 356.7727885246277,
+   "zensiert": false,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 474.3862657546997,
+   "wand_orakel": 675.2854957580566
+  },
+  "smrcsp_10_20_10_100_k3_s2002": {
+   "rls": 451.96089911460876,
+   "orakel": 64.94564580917358,
+   "grenze_orakel": 903.9217982292175,
+   "zensiert": false,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 75.34240746498108,
+   "wand_orakel": 142.29319095611572
+  },
+  "smrcsp_10_20_10_100_k3_s2001": {
+   "rls": 3600.0,
+   "orakel": 973.3192608356476,
+   "grenze_orakel": 3600.0,
+   "zensiert": false,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 8454.765606164932,
+   "wand_orakel": 9436.088121652603
+  },
+  "smrcsp_10_20_10_100_k3_s2007": {
+   "rls": 3600.0,
+   "orakel": 3600.0,
+   "grenze_orakel": 3600.0,
+   "zensiert": false,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 6078.907640218735,
+   "wand_orakel": 9690.586659669876
+  }
+ },
+ "regel": "Paper-Regel, NLrb mit Orakel (sigma 0.1) gegen RLS*: SGM-Faktor <= 0.9, Schranken vertr\u00e4glich"
+}

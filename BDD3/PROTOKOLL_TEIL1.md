@@ -73,3 +73,30 @@
   Instanzen ausgewertet. Die Tabelle je Instanz steht im FMCND-PROTOKOLL (Abschnitt „URTEIL Potenzial-Orakel frei“).
   Kein Wert ist zensiert, weil die Probe ohne Kappen lief.
 - **SMRCSP** gestartet 10:04:10.
+- **SMRCSP** fertig 19:28:39, rc 0, Laufzeit 9 h 24 min:
+  `URTEIL TEIL1 fertig: Lerndaten nicht gestartet, Potenzial Paper faktor=0.719 siege=2/6, Orakel-Wechsel
+  faktor=0.837 siege=2/6 p=1.000`
+  - Lerndaten „nicht gestartet“ ist so gewollt. `smrcsp/teil1.py` ruft `teil1(w, suite, None)` auf, die Lerndaten
+    liegen aus Paket C vor (S3b 24.12.: 49 551 Zustände aus 12 Lernpfaden).
+  - Statistik:
+    - Paper: SGM 247,7 gegen 344,4, 2 Siege, 3 Niederlagen, gelöst 3 gegen 4.
+    - Orakel-Wechsel: SGM 184,6 gegen 220,7, 2 Siege, 3 Niederlagen, gelöst 5 gegen 3.
+  - Keine unverträglichen Schranken.
+  - Lesart laut Auftrag: Der Orakel-Faktor liegt unter beiden Regeln **nicht** über 0,90 (0,719 bzw. 0,837). Damit
+    greift „kein Potenzial für Bauform C“ nicht. p = 1,000, die Siege sind nicht abgesichert.
+
+  | Instanz | RLS\* Paper | Orakel Paper | zens. | RLS\* Wechsel (bester Stand, Wurzel/Baum) | Orakel Wechsel (bester Stand, Wurzel/Baum) | zens. | Wand Orakel |
+  |---|---|---|---|---|---|---|---|
+  | s2004 | 18 | 35 (Grenze 2× = 35) | Orakel ja | 18 (Stand 3, 13/5) | 34 (Stand 39, 24/10) | nein | 51 |
+  | s2011 | 53 | 107 (Grenze 2× = 107) | Orakel ja | 50 (Stand 0, 26/24) | 80 (Stand 39, 56/25) | nein | 149 |
+  | s2012 | 178 | 199 | nein | 83 (Stand 0, 16/66) | 95 (Stand 79, 84/12) | nein | 675 |
+  | s2002 | 452 | 65 | nein | 99 (Kappe 3 × 33) | 33 (Stand 99, 27/6) | RLS\* ja | 142 |
+  | s2001 | 3600 (ungelöst, Lücke 1,9 %) | 973 | nein | 2489 (Kappe 3 × 830) | 830 (Stand 297, 570/260) | RLS\* ja | 9436 |
+  | s2007 | 3600 (ungelöst, Lücke 6,5 %) | 3600 (ungelöst, Lücke 0,8 %) | nein | 3600 (kein Stand gelöst) | 3600 (kein Stand gelöst) | nein | 9691 |
+
+  - Zensierte Zeiten: Paper 2 (Orakel s2004, s2011), Orakel-Wechsel 2 (RLS\* s2002, s2001).
+  - Auffälligkeiten:
+    - Bei den schweren Instanzen (s2001, s2002) gewinnt das Orakel deutlich. Bei den leichten verliert es knapp.
+    - s2007 bleibt in beiden Armen ungelöst. Der Orakel-Arm endet mit kleinerer Lücke (0,8 % gegen 6,5 %).
+    - Die Orakel-Wandzeit ist bei s2001 und s2007 rund 2,6 h, davon 8455 s bzw. 6079 s Orakelzeit.
+- **CFL-S** gestartet 19:28:39.

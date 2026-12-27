@@ -1,0 +1,13 @@
+{
+ "instanz": "smrcsp_10_20_10_100_k3_s2004",
+ "arm": "orakel",
+ "paper": 57,
+ "kandidaten": {},
+ "zeitlimit": 35.042216777801514,
+ "abbruch": "zeit",
+ "lp_schranke": 195.89496581345477,
+ "wandzeit": 50.52031373977661,
+ "vorschlaege": 750,
+ "vorschlag_zeit": 0.0,
+ "orakel_zeit": 14.128456830978394
+}
