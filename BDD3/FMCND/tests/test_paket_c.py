@@ -158,3 +158,10 @@ def test_daten_pause_beendet_prozessbaum(tmp_path):
         except ProcessLookupError:
             lebt = False
         assert not lebt
+
+
+def test_cuts_laden_ohne_art(tmp_path):
+    """BDD3-Arm bis 27.12.2026 schrieb cuts.npz ohne `art`; der Lader liest sie (2 = Zulässigkeit, sonst −1)."""
+    import numpy as np
+    np.savez_compressed(tmp_path / "c.npz", s=[0, 1], a=[1.0, 0.0], b=np.zeros((2, 3)), rhs=[1.0, 2.0])
+    assert [c[1] for c in K.cuts_laden(tmp_path / "c.npz")] == [-1, 2]

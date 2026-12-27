@@ -135,9 +135,12 @@ class Wirt:
 
 # ---------------------------------------------------------------------------------------------------- ein Auftrag
 def cuts_laden(datei: Path) -> list:
+    """Masterzeilen (s, art, a, b, rhs). `art` (0 Benders, 1 Lagrange, 2 Zulässigkeit) ist nur Auskunft, der B&C
+    braucht sie nicht. Dateien ohne `art` (BDD3-Arm bis 27.12.2026): 2 für Zulässigkeit (a = 0), sonst −1 (unbekannt)."""
     import numpy as np
     with np.load(datei) as d:
-        return [(int(d["s"][k]), int(d["art"][k]), float(d["a"][k]), d["b"][k].copy(), float(d["rhs"][k]))
+        art = d["art"] if "art" in d.files else np.where(np.asarray(d["a"]) == 0, 2, -1)
+        return [(int(d["s"][k]), int(art[k]), float(d["a"][k]), d["b"][k].copy(), float(d["rhs"][k]))
                 for k in range(len(d["s"]))]
 
 

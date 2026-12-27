@@ -90,7 +90,9 @@ def bdd3(a: dict, job: Path) -> dict:
         import numpy as np
 
         cuts = alg.master.cuts
+        art = {"LP": 0, "SB": 0, "LAGRANGE": 1, "FEAS": 2}      # Konvention wie rls_wirt.cuts_speichern
         np.savez_compressed(job / "cuts.npz", s=[c.s for c in cuts],
+                            art=np.array([art[c.art] for c in cuts], dtype=np.int8),
                             a=[float(not c.zulaessigkeit) for c in cuts],
                             b=np.asarray([-c.lam for c in cuts]).reshape(len(cuts), I.A),
                             rhs=[c.L for c in cuts])
