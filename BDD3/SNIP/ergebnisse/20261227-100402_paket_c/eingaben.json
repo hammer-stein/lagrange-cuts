@@ -1,0 +1,23 @@
+{
+ "rls": {
+  "K": 10,
+  "delta": 0.5,
+  "alpha": 0.1,
+  "tol": 1e-06,
+  "benders_tol": 0.0001,
+  "zeitlimit": 21600.0,
+  "mip": true,
+  "newn": true,
+  "early": true,
+  "threads": 1,
+  "f32": false,
+  "basis_zeit": null,
+  "uhr_ohne_vorschlag": false,
+  "vorschlag_modus": "start",
+  "nachlauf": null
+ },
+ "rls_name": "LBC (C&L Tab. 4/5)",
+ "paket_b": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SNIP\\ergebnisse\\20261222-222324_paket_b_k4",
+ "rauch": false,
+ "hinweis": "[K4] Paket B: Pfade bitgleich, Nachbau etwa 3x langsamer als das Original (gilt fuer RLS* und NLrb)"
+}

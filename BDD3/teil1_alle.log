@@ -1,1 +1,5 @@
 ﻿warte auf FMCND potenzial_orakel 2026-12-26T20:12:53
+start FMCND 2026-12-27T06:02:55 suite=ergebnisse\20261225-013918_paket_c parallel=48 lic=C:\Users\ufvsr\Documents\gurobi.lic
+start FMCND 2026-12-27T10:04:10 suite=ergebnisse\20261225-013918_paket_c daten=4 lic=C:\Users\ufvsr\Documents\gurobi.lic
+ende FMCND 2026-12-27T10:04:10 rc=0
+start SMRCSP 2026-12-27T10:04:10 suite=ergebnisse\20261227-100402_teil1 daten=4 lic=C:\Users\ufvsr\Documents\gurobi.lic

@@ -13,42 +13,61 @@
  },
  "unvertraeglich": [],
  "sigma": 0.1,
+ "zensur": "ohne Kappen",
  "instanzen": {
   "r04.5-c0.2-s16": {
    "rls": 250.64164972305298,
    "orakel": 408.60360956192017,
+   "grenze_orakel": 7200.0,
+   "zensiert": false,
    "abbruch_orakel": "paper",
-   "orakel_zeit": 13490.047802209854
+   "orakel_zeit": 13490.047802209854,
+   "wand_orakel": 13902.948945760727
   },
   "r05.3-c0.2-s16": {
    "rls": 2168.2590239048004,
    "orakel": 6463.642293214798,
+   "grenze_orakel": 7200.0,
+   "zensiert": false,
    "abbruch_orakel": "paper",
-   "orakel_zeit": 6780.816800832748
+   "orakel_zeit": 6780.816800832748,
+   "wand_orakel": 13254.895099401474
   },
   "r07.5-c0.2-s16": {
    "rls": 557.0963988304138,
    "orakel": 4862.098349809647,
+   "grenze_orakel": 7200.0,
+   "zensiert": false,
    "abbruch_orakel": "paper",
-   "orakel_zeit": 20604.866096258163
+   "orakel_zeit": 20604.866096258163,
+   "wand_orakel": 25476.180545568466
   },
   "r07.7-c0.2-s16": {
    "rls": 2615.859599351883,
    "orakel": 1039.6648201942444,
+   "grenze_orakel": 7200.0,
+   "zensiert": false,
    "abbruch_orakel": "wand",
-   "orakel_zeit": 42217.90856838226
+   "orakel_zeit": 42217.90856838226,
+   "wand_orakel": 43262.91165113449
   },
   "r08.3-c0.2-s16": {
    "rls": 1804.8841876983643,
    "orakel": 7200.0,
+   "grenze_orakel": 7200.0,
+   "zensiert": false,
    "abbruch_orakel": "zeit",
-   "orakel_zeit": 5977.245590209961
+   "orakel_zeit": 5977.245590209961,
+   "wand_orakel": 13945.000079631805
   },
   "r08.7-c0.2-s16": {
    "rls": 3039.431250333786,
    "orakel": 2562.519392967224,
+   "grenze_orakel": 7200.0,
+   "zensiert": false,
    "abbruch_orakel": "wand",
-   "orakel_zeit": 41086.95795917511
+   "orakel_zeit": 41086.95795917511,
+   "wand_orakel": 43657.46878242493
   }
  },
  "regel": "Paper-Regel, NLrb mit Orakel (sigma 0.1) gegen RLS*: SGM-Faktor <= 0.9, Schranken vertr\u00e4glich"

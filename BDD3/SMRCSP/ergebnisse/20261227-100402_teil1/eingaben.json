@@ -1,0 +1,28 @@
+{
+ "klasse": [
+  10,
+  20,
+  10,
+  100
+ ],
+ "K": 3,
+ "E": [
+  "smrcsp_10_20_10_100_k3_s2004",
+  "smrcsp_10_20_10_100_k3_s2011",
+  "smrcsp_10_20_10_100_k3_s2012",
+  "smrcsp_10_20_10_100_k3_s2002",
+  "smrcsp_10_20_10_100_k3_s2001",
+  "smrcsp_10_20_10_100_k3_s2007"
+ ],
+ "zeit": 3600.0,
+ "orakel_wand": 43200.0,
+ "fingerabdruecke": {
+  "smrcsp_10_20_10_100_k3_s2004": "27b7c33b3f3125da5431db16a6a72bb6a35fc475ee2c7f6ea51504037c6ed768",
+  "smrcsp_10_20_10_100_k3_s2011": "7456f571d18249aba7e18208dd18815b579f73125dfdeb337a7ef16deff2158e",
+  "smrcsp_10_20_10_100_k3_s2012": "ed39c774863baa0315ecfa3eaa02060f859ecdd35e9840eab3cc4e995f8df5d2",
+  "smrcsp_10_20_10_100_k3_s2002": "3f4cfc50b94cb5fb99f20998ed07e71d06081f742b5bd5f2f639f0c1e23a955b",
+  "smrcsp_10_20_10_100_k3_s2001": "6828e3407ed6ce5cd8e779260daac4792ee7af1a495132a7357ffd1ad0395a4e",
+  "smrcsp_10_20_10_100_k3_s2007": "e83065c14c47cb620d46de7c42367c3d0e833281d06da3fe74b6f845fa5ff808"
+ },
+ "lerndaten": "aus Paket C (ergebnisse/paket_c, S3b 24.12.2026), nicht neu aufgenommen"
+}

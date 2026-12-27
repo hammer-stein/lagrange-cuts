@@ -36,3 +36,40 @@
   (SNIP) definiert den Nachweis als `erste_abweichung = None` in allen 12 Paaren (lbc 50/70/90 sind nur kürzer). Die
   Prüfung folgt jetzt dem Auftrag (zusätzlich `gemeinsam > 0`). `tests\test_paket_c.py` 5 bestanden.
 - **Start:** 20:12:53 `teil1_alle.ps1` (PID 39168, eigenes Fenster), „warte auf FMCND potenzial_orakel“.
+
+## Neuer Gesamtplan (Auftrag vom 27.12.2026, Commits 99e7bddb, 687fed73)
+
+### Block 0 (27.12.2026)
+
+- **Pull** vor dem Anhalten (Nutzer: „pull update des gesamtplans“): fast-forward → 687fed73. Die laufenden Prozesse
+  hatten den alten Code geladen. Bis zum Anhalten startete kein neuer Unterprozess.
+- **Angehalten** 10:00:31: `taskkill /PID 39168 /T /F` (Fenster `teil1_alle.ps1` mit FMCND-`teil1`, PIDs 28952 und
+  40980 im Baum). Danach lief kein `python.exe` mehr.
+  - Abgebrochen wurden die Orakel-Aufträge r05.5 und r08.9 (`c0.2-s16__orakel`, ohne `ergebnis.json`). r04.9 Orakel
+    war kurz vorher fertig geworden. Die RLS\*-Aufträge der 6 gestrichenen Instanzen waren fertig. Für sie lief noch
+    kein Orakel-Wechsel. Alles bleibt liegen.
+  - FMCND-Lernpfade nach dem Abbruch: **30 mit `zustaende.npz`, 30 mit `leer.json`**. Alle 30 Nachläufe waren schon
+    beendet. Wieder 0 Zustände, auch bei regulärem Ende (`kein_cut`, z. B. r06.7-c0.4: 111 Runden, 1031
+    Orakel-Aufrufe). Die `leer.json` bleiben, die Klärung macht der Mac vor Teil 2.
+- **Tests** (mit `GRB_LICENSE_FILE`):
+  - FMCND 66 bestanden, SMRCSP 68 bestanden, CFLS alle bestanden.
+  - SNIP: 3 bestanden, 2 gescheitert. `test_rls_hauptlauf_auftrag_staende_und_orakel[k1_2, k2_3]`: Der neue
+    `stand_job` läuft als eigener Prozess und lädt die Instanz von der Platte (`daten\frisch\k1\nonint_k1.txt`). Der
+    Test erzeugt `k1`/`k2` aber nur in `tmp_path` und ersetzt `laden` per monkeypatch, und das sieht der Unterprozess
+    nicht.
+  - Das ist ein Fehler im Testaufbau, nicht im Lauf: Die echten Instanzen liegen auf der Platte. Gegenprobe mit
+    `WECHSEL_POOL = 1` (Stände im eigenen Prozess): 5/5 bestanden.
+- **Suiten:**
+  - SMRCSP `ergebnisse\20261227-100402_teil1`
+  - CFL-S `ergebnisse\20261227-100402_paket_c`
+  - SNIP `ergebnisse\20261227-100402_paket_c`
+  - Die Suiten vom 26.12. bleiben unbenutzt liegen.
+
+### Block 1
+
+- 10:04:09 `teil1_alle.ps1` gestartet (PID 39720).
+- **FMCND** 10:04:10, rc 0: `URTEIL TEIL1 fertig: Lerndaten nicht gestartet, Potenzial Paper faktor=1.957
+  siege=2/6, Orakel-Wechsel faktor=0.419 siege=5/6 p=0.219`. Es wurde nichts neu gerechnet, nur aus den 6 fertigen
+  Instanzen ausgewertet. Die Tabelle je Instanz steht im FMCND-PROTOKOLL (Abschnitt „URTEIL Potenzial-Orakel frei“).
+  Kein Wert ist zensiert, weil die Probe ohne Kappen lief.
+- **SMRCSP** gestartet 10:04:10.
