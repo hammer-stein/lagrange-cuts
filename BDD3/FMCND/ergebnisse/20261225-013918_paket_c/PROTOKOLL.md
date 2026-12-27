@@ -97,3 +97,24 @@ Kein Neustart ohne Nutzerentscheid. Nichts gelöscht.
 - **Berichtigung zum GESAMT halt:** Nur 30/60 Lernpfade haben `zustaende.npz`. 28 sind „fertig“ mit 0 Zuständen
   (Wirtsuhr aufgebraucht), 2 ohne `fertig.json` (OrakelZeitlimit). Der Halt nannte zuerst `r05.3-c0.4-s32` (Rückgabe
   0). Einzelheiten und Folgen in `BDD3/PROTOKOLL_TEIL1.md`.
+
+## URTEIL Potenzial-Orakel frei (27.12.2026 06:00, rc 0)
+
+`URTEIL Potenzial-Orakel frei faktor=0.419 siege=5/6 p=0.219 unvertraeglich=0`. Gelaufen von 26.12. 18:53 bis 27.12.
+06:00 (11,1 h, `--parallel 12`). Mit Orakel-Wechsel (bester gelöster Stand je Arm): SGM 156 s (NLrb mit Orakel) gegen
+372 s (RLS\*), **Faktor 0,419**. Unter der Paper-Regel war es 2512 s gegen 1283 s, Faktor 1,957, Siege 2/6.
+
+| Instanz | RLS\* Paper (s) | RLS\* bester: Zeit (Stand; Wurzel + Baum) | Orakel Paper (s) | Orakel bester: Zeit (Stand; Wurzel + Baum) |
+|---|---:|---|---:|---|
+| r04.5 | 251 | 62 (3; 26 + 36) | 409 | **22** (47; 12 + 10) |
+| r05.3 | 2168 | 1630 (22; 753 + 877) | 6464 | **435** (189; 338 + 97) |
+| r07.5 | 557 | 452 (25; 345 + 107) | 4862 | **87** (125; 58 + 29) |
+| r07.7 | 2616 | 144 (1; 96 + 48) | 1040 | **83** (31; 29 + 54) |
+| r08.3 | 1805 | 743 (15; 683 + 60) | 7200 (zeit) | **289** (94; 224 + 64) |
+| r08.7 | 3039 | **487** (−1; 28 + 460) | 2563 | 541 (−1; 22 + 520) |
+
+- Stand −1 = der LP-Stand vor der ersten Runde (bei r08.7 in beiden Armen am besten).
+- Die besten Orakel-Stände liegen weit vor dem Paper-Stand (31–189 Runden gegen 283–456). Der teure Nachlauf der
+  Paper-Regel war also die Ursache des Faktors 1,957.
+- Sicherung vor `teil1` (das `potenzial*.json` mit 12 Instanzen neu schreibt): `potenzial_6.json`,
+  `potenzial_orakel_6.json`.

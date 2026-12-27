@@ -1,0 +1,55 @@
+{
+ "frei": false,
+ "statistik": {
+  "sgm": 2511.556553563643,
+  "sgm_bezug": 1283.2770832470635,
+  "faktor": 1.9571428387146723,
+  "siege": 2,
+  "niederlagen": 4,
+  "n": 6,
+  "p": 0.6875,
+  "geloest": 5,
+  "geloest_bezug": 6
+ },
+ "unvertraeglich": [],
+ "sigma": 0.1,
+ "instanzen": {
+  "r04.5-c0.2-s16": {
+   "rls": 250.64164972305298,
+   "orakel": 408.60360956192017,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 13490.047802209854
+  },
+  "r05.3-c0.2-s16": {
+   "rls": 2168.2590239048004,
+   "orakel": 6463.642293214798,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 6780.816800832748
+  },
+  "r07.5-c0.2-s16": {
+   "rls": 557.0963988304138,
+   "orakel": 4862.098349809647,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 20604.866096258163
+  },
+  "r07.7-c0.2-s16": {
+   "rls": 2615.859599351883,
+   "orakel": 1039.6648201942444,
+   "abbruch_orakel": "wand",
+   "orakel_zeit": 42217.90856838226
+  },
+  "r08.3-c0.2-s16": {
+   "rls": 1804.8841876983643,
+   "orakel": 7200.0,
+   "abbruch_orakel": "zeit",
+   "orakel_zeit": 5977.245590209961
+  },
+  "r08.7-c0.2-s16": {
+   "rls": 3039.431250333786,
+   "orakel": 2562.519392967224,
+   "abbruch_orakel": "wand",
+   "orakel_zeit": 41086.95795917511
+  }
+ },
+ "regel": "Paper-Regel, NLrb mit Orakel (sigma 0.1) gegen RLS*: SGM-Faktor <= 0.9, Schranken vertr\u00e4glich"
+}
