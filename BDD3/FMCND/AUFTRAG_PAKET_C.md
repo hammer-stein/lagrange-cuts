@@ -10,6 +10,8 @@ Nutzers). Die Potenzialprobe (NLrb mit dem Orakel-λ\* statt Netz) ist Teil des 
 
 Paket C läuft ab jetzt immer in zwei Teilen. `gesamt` gibt es nicht mehr.
 
+**Fassung 27.12.2026 (geht vor):** Probe auf 6 Instanzen, je Instanz als Kette RLS\* → Orakel (bis 2× RLS\*-Zeit) → Orakel-Wechsel (bis 3× Bestzeit des anderen Arms, 4 Stände gleichzeitig), 8 Orakel-Prozesse; die Lerndaten laufen nebenbei und werden am Ende der Probe angehalten (Teil 2 setzt fort). Einzelheiten und Start: `BDD3/AUFTRAG_TEIL1_ALLE.md`. Der folgende Absatz beschreibt die Fassung vom 26.12.
+
 **Start ab 26.12.2026:** Teil 1 läuft für alle vier Probleme nacheinander über `BDD3/AUFTRAG_TEIL1_ALLE.md` (Skript `BDD3/teil1_alle.ps1`); der Befehl unten ist nur der Einzelbefehl.
 
 - **Teil 1** (`fmcnd.paket_c teil1 $S --parallel $P`): Lerndatenaufnahme (EF/y\*, Lernpfade, Packen; kein Netztraining)
@@ -25,10 +27,7 @@ Paket C läuft ab jetzt immer in zwei Teilen. `gesamt` gibt es nicht mehr.
 Wo unten `gesamt` steht, gilt: Teil 1 = alles bis einschließlich Packen und Potenzialprobe, Teil 2 = der Rest. Das
 alte Tor „Potenzial halt vor dem Training“ entfällt.
 
-**Laufende Suite `ergebnisse\20261225-013918_paket_c`:** Nach `git pull --ff-only` und den Tests einfach
-`teil1` auf **derselben** Suite rechnen; `teil1_alle.ps1` wartet dafür das laufende `potenzial_orakel` ab. Fertig sind EF 60/60, 58 Lernpfade und die 6 alten Probe-Instanzen samt Orakel-Wechsel. Neu gerechnet
-werden die 2 leeren Lernpfade (je ein letzter Versuch, dann `leer.json`) und die 6 neuen Probe-Instanzen (RLS\* und
-Orakel, bis 12 h Wand). Dauer etwa 14–16 h. Danach Halt und Bericht.
+**Laufende Suite `ergebnisse\20261225-013918_paket_c`:** Die Probe (6 Instanzen) ist fertig; `teil1` schreibt nur `teil1.json` (siehe `BDD3/AUFTRAG_TEIL1_ALLE.md`, Block 0: das laufende `teil1` vom 27.12. vorher mit dem Prozessbaum anhalten).
 
 ## Grundlagen
 

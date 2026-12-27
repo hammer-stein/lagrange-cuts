@@ -16,9 +16,12 @@ mit Befund 24.12.), seine Orakelprobe (Teil 1, 26.12.) läuft hier (`smrcsp.teil
   (nur auf Wort des Nutzers).
 - Rückfall nach `URTEIL S3 halt`: `probe --variante <v>` auf den schwächsten E-Instanzen, `kette --variante <v>`.
 
-Potenzialprobe (FMCND 24.12., Nutzerentscheid): `orakel` gegen RLS* auf wenigen vorab festgelegten E-Instanzen, Paper-
-Regel, gleiche Aufträge wie S3 (die RLS*-Aufträge zählen in S3 mit). Tor: SGM-Faktor Orakel/RLS* ≤ POT_Q, sonst HALT
-vor dem Netztraining (wenn NLrb selbst mit λ* nicht deutlich schneller ist, kann das Netz es nicht werden).
+Potenzialprobe (FMCND 24.12., Nutzerentscheid): `orakel` gegen RLS* auf wenigen vorab festgelegten E-Instanzen (seit
+27.12.: 6), Paper-Regel und Orakel-Wechsel, RLS*-Aufträge wie S3 (sie zählen dort mit). Seit 26.12. Teil 1 von Paket C
+(`teil1`, Halt, kein Tor; Teil 2 nur auf Wort des Nutzers). Laufzeit seit 27.12. (Nutzerauftrag): je Instanz als Kette
+RLS* → Orakel bis KAPPE_PAPER × RLS*-Zeit → Orakel-Wechsel bis KAPPE_WECHSEL × Bestzeit des anderen Arms (darüber
+zensiert), ORAKEL_POOL Orakel-Prozesse, WECHSEL_POOL Stände gleichzeitig; die Lerndaten laufen nebenbei und werden am
+Ende der Probe angehalten (`daten.pause`), Teil 2 setzt sie fort.
 
 Jeder Auftrag ist ein eigener Prozess (`python -m <Wirt.MODUL> job <ordner>`); alle Stufen sind fortsetzbar.
 """
@@ -76,9 +79,12 @@ class Wirt:
     POTENZIAL: list[str] = []
     POT_Q = 0.90
     SIGMA_ORAKEL = 0.1
-    ORAKEL_POOL = 4
+    # Laufzeit der Probe (Nutzerauftrag 27.12.2026, „auf das Nötigste“; FMCND lief vorher ohne diese Hebel):
+    ORAKEL_POOL = 8             # Hebel 2: Orakel-Prozesse je Orakel-Auftrag (Orakelzeit nicht auf der Wirtsuhr)
     ORAKEL_WAND = 12 * 3600.0
-    POT_PARALLEL = 12           # Probe-Aufträge gleichzeitig in Teil 1 (Orakel-Arm: je 1 + ORAKEL_POOL Prozesse)
+    KAPPE_PAPER: float | None = 2.0     # Hebel 1: Orakel-Arm bis KAPPE_PAPER × RLS*-Zeit (Paper-Regel), dann zensiert
+    KAPPE_WECHSEL: float | None = 3.0   # Hebel 3: B&C eines Arms im Orakel-Wechsel bis KAPPE_WECHSEL × andere Bestzeit
+    WECHSEL_POOL = 4            # Hebel 3: B&C-Stände eines Auftrags gleichzeitig (Minimum unabhängig davon)
 
     # ---- Haken je Problem
     def laden(self, name: str):
@@ -239,24 +245,69 @@ def einzel(w: Wirt, ordner: Path) -> None:
 def orakel_einzel(w: Wirt, ordner: Path) -> None:
     """Orakel-Wechsel ab dem gespeicherten Stand eines Auftrags: B&C an allen übrigen Phasenenden (und LP-Stand,
     Ende), Kappe = beste optimale Gesamtzeit bisher, beginnend mit dem Paper-Stand. Reihenfolge absteigend (26.12.2026):
-    Späte Stände mit hoher LB lösen schnell und setzen die Kappe früh, frühe Stände bekommen dann nur noch wenig Budget.
-    Das Minimum hängt nicht von der Reihenfolge ab (ein Stand, der gewinnen kann, liegt stets unter der Kappe)."""
+    Späte Stände mit hoher LB lösen schnell und setzen die Kappe früh. Seit 27.12.2026 rechnen bis zu WECHSEL_POOL
+    Stände gleichzeitig (je ein Prozess `stand_job`); jeder Stand bekommt die Kappe bei seinem Start. Das Minimum hängt
+    weder von Reihenfolge noch Gleichzeitigkeit ab: Ein Stand, der gewinnen kann, liegt stets unter der Kappe und löst
+    in seinem Budget. Optional `wechsel.json` (Probe, Hebel 3): zusätzliche Kappe; was darüber liegt, gilt als zensiert
+    (`kappe` in `orakel.json`, `zeit` zählt höchstens bis dorthin)."""
+    import threading
     e, wz = lesen(ordner / "ergebnis.json"), lesen(ordner / "wurzel.json")
-    ic = w.laden(e["instanz"])
-    cuts = cuts_laden(ordner / "cuts.npz")
-    if len(cuts) != wz["n_cuts"]:
-        raise RuntimeError(f"cuts.npz passt nicht zu wurzel.json: {ordner}")
+    if not (ordner / "cuts.npz").exists():
+        raise RuntimeError(f"cuts.npz fehlt: {ordner}")
+    extra = lesen(ordner / "wechsel.json")["kappe"] if (ordner / "wechsel.json").exists() else None
     pk = e["kandidaten"].get(str(e["paper"]))
-    kappe = min(float(e["zeitlimit"]), pk["gesamt"] if pk and pk["optimal"] else math.inf)
-    aus = {}
-    for i in sorted((int(j) for j in wz["staende"] if int(j) != e["paper"]), reverse=True):
-        k = kandidat(w, ic, cuts, wz["staende"][str(i)], kappe, ordner, i)
-        if k is None:
-            continue
-        aus[str(i)] = k
-        if k["optimal"]:
-            kappe = min(kappe, k["gesamt"])
-    schreiben(ordner / "orakel.json", dict(instanz=e["instanz"], arm=e["arm"], kandidaten=aus))
+    kappe = [min(float(e["zeitlimit"]), pk["gesamt"] if pk and pk["optimal"] else math.inf,
+                 math.inf if extra is None else float(extra))]
+    sperre, aus = threading.Lock(), {}
+    im_prozess = w.WECHSEL_POOL <= 1                  # nacheinander im eigenen Prozess (wie bis 26.12.)
+    if im_prozess:
+        ic, cuts = w.laden(e["instanz"]), cuts_laden(ordner / "cuts.npz")
+        if len(cuts) != wz["n_cuts"]:
+            raise RuntimeError(f"cuts.npz passt nicht zu wurzel.json: {ordner}")
+
+    def eins(i: int) -> None:
+        st = wz["staende"][str(i)]
+        with sperre:
+            kp = kappe[0]
+        if st["zeit"] >= kp:
+            return
+        if im_prozess:
+            k = kandidat(w, ic, cuts, st, kp, ordner, i)
+            if k is not None:
+                aus[str(i)] = k
+                if k["optimal"]:
+                    kappe[0] = min(kappe[0], k["gesamt"])
+            return
+        datei = ordner / f"stand_{i}.json"
+        schreiben(datei, dict(instanz=e["instanz"], n_cuts=wz["n_cuts"], i=i, stand=st, kappe=kp))
+        with (ordner / f"stand_{i}.log").open("a", encoding="utf-8") as log:
+            r = subprocess.run([sys.executable, "-m", w.MODUL, "stand_job", str(datei)], cwd=w.WURZEL, stdout=log,
+                               stderr=subprocess.STDOUT, env=dict(os.environ, PYTHONUNBUFFERED="1", PYTHONUTF8="1"))
+        if r.returncode:
+            raise subprocess.CalledProcessError(r.returncode, f"{w.MODUL} stand_job {datei}")
+        k = lesen(ordner / f"stand_{i}_ergebnis.json")["k"]
+        if k is not None:
+            with sperre:
+                aus[str(i)] = k
+                if k["optimal"]:
+                    kappe[0] = min(kappe[0], k["gesamt"])
+
+    staende = sorted((int(j) for j in wz["staende"] if int(j) != e["paper"]), reverse=True)
+    with ThreadPoolExecutor(max(1, w.WECHSEL_POOL)) as pool:
+        list(pool.map(eins, staende))
+    schreiben(ordner / "orakel.json", dict(instanz=e["instanz"], arm=e["arm"], kappe=extra,
+                                           kandidaten={i: aus[i] for i in sorted(aus, key=int)}))
+
+
+def stand_einzel(w: Wirt, datei: Path) -> None:
+    """Ein Stand des Orakel-Wechsels (Prozess von `orakel_einzel`): B&C mit Budget Kappe − Wurzeluhr."""
+    a = lesen(datei)
+    ordner = datei.parent
+    cuts = cuts_laden(ordner / "cuts.npz")
+    if len(cuts) != a["n_cuts"]:
+        raise RuntimeError(f"cuts.npz passt nicht zu wurzel.json: {ordner}")
+    k = kandidat(w, w.laden(a["instanz"]), cuts, a["stand"], float(a["kappe"]), ordner, a["i"])
+    schreiben(ordner / f"stand_{a['i']}_ergebnis.json", dict(k=k))
 
 
 # ---------------------------------------------------------------------------------------------------- Aufträge
@@ -326,8 +377,12 @@ def ausfuehren(w: Wirt, jobs: list[Path], stufe: str, fertig: str, parallel: int
 
 # ---------------------------------------------------------------------------------------------------- Auswertung
 def zeit(e: dict, regel: str) -> float:
+    """Gesamtzeit nach der Regel, höchstens Zeitgrenze des Auftrags und (Orakel-Wechsel) dessen Kappe."""
     werte = [e["kandidaten"].get(str(e["paper"]))] if regel == "paper" else list(e["kandidaten"].values())
-    return min([float(e["zeitlimit"])] + [k["gesamt"] for k in werte if k and k["optimal"]])
+    grenze = float(e["zeitlimit"])
+    if regel != "paper" and e.get("wechsel_kappe") is not None:
+        grenze = min(grenze, float(e["wechsel_kappe"]))
+    return min([grenze] + [k["gesamt"] for k in werte if k and k["optimal"]])
 
 
 def sgm(x) -> float:
@@ -341,8 +396,15 @@ def vergleich(erg: dict, inst: list[str], arm: str, bezug: str, regel: str) -> d
     m = siege + nied
     p = min(1.0, 2 * sum(math.comb(m, i) for i in range(min(siege, nied) + 1)) / 2 ** m) if m else 1.0
     return dict(sgm=sgm(t), sgm_bezug=sgm(b), faktor=sgm(t) / sgm(b), siege=siege, niederlagen=nied, n=len(inst),
-                p=p, geloest=sum(x < float(erg[n, arm]["zeitlimit"]) for n, x in zip(inst, t)),
-                geloest_bezug=sum(y < float(erg[n, bezug]["zeitlimit"]) for n, y in zip(inst, b)))
+                p=p, geloest=sum(_geloest(erg[n, arm], regel) for n in inst),
+                geloest_bezug=sum(_geloest(erg[n, bezug], regel) for n in inst))
+
+
+def _geloest(e: dict, regel: str) -> bool:
+    """Gelöst unter der Regel innerhalb der Grenze (eine zensierte Zeit zählt nicht als gelöst)."""
+    return any(k and k["optimal"] and k["gesamt"] <= zeit(e, regel) for k in
+               ([e["kandidaten"].get(str(e["paper"]))] if regel == "paper" else e["kandidaten"].values()))
+
 
 
 def unvertraeglich(erg: dict, inst: list[str], arme: tuple) -> list[str]:
@@ -362,17 +424,73 @@ def s3_datei(suite: Path, variante: str) -> Path:
     return suite / (f"s3_{variante}.json" if variante else "s3.json")
 
 
+def _ein_auftrag(w: Wirt, ziel: Path, a: dict) -> dict:
+    """Einen Auftrag anlegen (gleicher Auftrag oder Fehler) und rechnen; fertige werden übersprungen."""
+    ziel.mkdir(parents=True, exist_ok=True)
+    pfad = ziel / "auftrag.json"
+    if pfad.exists() and lesen(pfad) != json.loads(json.dumps(a, default=float)):
+        raise RuntimeError(f"Auftrag weicht ab: {ziel}")
+    schreiben(pfad, a)
+    ausfuehren(w, [ziel], "job", "ergebnis.json", 1)
+    return lesen(ziel / "ergebnis.json")
+
+
+def _wechsel(w: Wirt, ziel: Path, kappe: float | None) -> dict:
+    """Orakel-Wechsel eines Probe-Auftrags (mit Kappe, Hebel 3), Ergebnis mit allen Kandidaten."""
+    if kappe is not None:
+        if (ziel / "wechsel.json").exists() and lesen(ziel / "wechsel.json")["kappe"] != kappe:
+            raise RuntimeError(f"Wechsel-Kappe weicht ab: {ziel}")
+        schreiben(ziel / "wechsel.json", dict(kappe=kappe))
+    ausfuehren(w, [ziel], "orakel_job", "orakel.json", 1)
+    e, o = lesen(ziel / "ergebnis.json"), lesen(ziel / "orakel.json")
+    return dict(e, kandidaten={**e["kandidaten"], **o["kandidaten"]}, wechsel_kappe=o.get("kappe"))
+
+
+def probe_instanz(w: Wirt, suite: Path, n: str, wechsel: bool) -> None:
+    """Potenzialprobe einer Instanz als Kette (27.12.2026): RLS* (Paper-Regel) → NLrb mit Orakel bis
+    KAPPE_PAPER × RLS*-Zeit (Hebel 1; Verluste darüber zählen als KAPPE_PAPER×) → mit `wechsel` direkt danach der
+    Orakel-Wechsel, erst des Orakel-Arms (Kappe KAPPE_WECHSEL × RLS*-Paper-Zeit), dann von RLS* (Kappe
+    KAPPE_WECHSEL × beste Orakel-Zeit; Hebel 3)."""
+    o = suite / "S3_E"
+    er = _ein_auftrag(w, job_ordner(o, n, "rls"), auftrag(w, n, "rls", {}, w.ZEIT, False))
+    t_rls = zeit(er, "paper")
+    lim = w.ZEIT if w.KAPPE_PAPER is None else min(w.ZEIT, w.KAPPE_PAPER * t_rls)
+    _ein_auftrag(w, job_ordner(o, n, "orakel"), auftrag(w, n, "orakel", {}, lim, False))
+    if not wechsel:
+        return
+    q = w.KAPPE_WECHSEL
+    eo = _wechsel(w, job_ordner(o, n, "orakel"), None if q is None else q * t_rls)
+    _wechsel(w, job_ordner(o, n, "rls"), None if q is None else q * zeit(eo, "orakel"))
+
+
+def _probe_rechnen(w: Wirt, suite: Path, parallel: int, wechsel: bool) -> None:
+    with ThreadPoolExecutor(max(1, parallel)) as pool:
+        list(pool.map(lambda n: probe_instanz(w, suite, n, wechsel), w.POTENZIAL))
+
+
+def _zensur(w: Wirt) -> str:
+    if w.KAPPE_PAPER is None:
+        return "ohne Kappen"
+    return (f"Orakel-Arm bis {w.KAPPE_PAPER:g}× RLS*-Zeit (Paper), Orakel-Wechsel je Arm bis "
+            f"{w.KAPPE_WECHSEL:g}× Bestzeit des anderen; darüber zensiert")
+
+
 def potenzial(w: Wirt, suite: Path, parallel: int) -> dict:
     """NLrb mit λ* (Orakel, σ) gegen RLS* auf w.POTENZIAL, Paper-Regel, Aufträge in S3_E (RLS* zählt in S3 mit)."""
     inst, arme = list(w.POTENZIAL), ("rls", "orakel")
-    erg = messen(w, suite / "S3_E", inst, arme, {}, parallel, w.ZEIT, False)
+    _probe_rechnen(w, suite, parallel, False)
+    erg = {(n, a): lesen(job_ordner(suite / "S3_E", n, a) / "ergebnis.json") for n in inst for a in arme}
     st = vergleich(erg, inst, "orakel", "rls", "paper")
     falsch = unvertraeglich(erg, inst, arme)
     frei = not falsch and st["faktor"] <= w.POT_Q
-    aus = dict(frei=frei, statistik=st, unvertraeglich=falsch, sigma=w.SIGMA_ORAKEL,
+    aus = dict(frei=frei, statistik=st, unvertraeglich=falsch, sigma=w.SIGMA_ORAKEL, zensur=_zensur(w),
                instanzen={n: dict(rls=zeit(erg[n, "rls"], "paper"), orakel=zeit(erg[n, "orakel"], "paper"),
+                                  grenze_orakel=float(erg[n, "orakel"]["zeitlimit"]),
+                                  zensiert=not _geloest(erg[n, "orakel"], "paper")
+                                  and float(erg[n, "orakel"]["zeitlimit"]) < w.ZEIT,
                                   abbruch_orakel=erg[n, "orakel"]["abbruch"],
-                                  orakel_zeit=erg[n, "orakel"].get("orakel_zeit")) for n in inst},
+                                  orakel_zeit=erg[n, "orakel"].get("orakel_zeit"),
+                                  wand_orakel=erg[n, "orakel"].get("wandzeit")) for n in inst},
                regel=f"Paper-Regel, NLrb mit Orakel (sigma {w.SIGMA_ORAKEL}) gegen RLS*: SGM-Faktor <= {w.POT_Q}, "
                      "Schranken verträglich")
     schreiben(suite / "potenzial.json", aus)
@@ -384,17 +502,18 @@ def potenzial(w: Wirt, suite: Path, parallel: int) -> dict:
 def potenzial_orakel(w: Wirt, suite: Path, parallel: int) -> dict:
     """Potenzialprobe mit dem Orakel-Wechsel (Nutzerauftrag 26.12.2026, FMCND): B&C an allen gespeicherten Ständen
     der Probe-Aufträge (RLS* und NLrb mit Orakel, `orakel_einzel`), je Arm die beste gelöste Gesamtzeit. Zeigt, was
-    NLrb mit dem richtigen Stoppzeitpunkt leistet; die Paper-Regel lief auf FMCND weit in den teuren Nachlauf. Nur
-    Auswertung, kein Tor (`frei` zur Information mit derselben Schwelle POT_Q)."""
+    NLrb mit dem richtigen Stoppzeitpunkt leistet; die Paper-Regel lief auf FMCND weit in den teuren Nachlauf. Rechnet
+    fehlende Probe-Schritte je Instanz als Kette (`probe_instanz`), schreibt auch `potenzial.json`. Nur Auswertung,
+    kein Tor (`frei` zur Information mit derselben Schwelle POT_Q)."""
     inst, arme = list(w.POTENZIAL), ("rls", "orakel")
-    if not (suite / "potenzial.json").exists():
-        raise RuntimeError("Potenzialprobe nicht abgeschlossen (potenzial.json fehlt)")
-    ordner = {(n, a): job_ordner(suite / "S3_E", n, a) for n in inst for a in arme}
-    ausfuehren(w, list(ordner.values()), "orakel_job", "orakel.json", parallel)
+    _probe_rechnen(w, suite, parallel, True)
+    potenzial(w, suite, parallel)                     # nur Auswertung, alles gerechnet
     erg = {}
-    for key, o in ordner.items():
-        e = lesen(o / "ergebnis.json")
-        erg[key] = dict(e, kandidaten={**e["kandidaten"], **lesen(o / "orakel.json")["kandidaten"]})
+    for n in inst:
+        for a in arme:
+            o = job_ordner(suite / "S3_E", n, a)
+            e, oj = lesen(o / "ergebnis.json"), lesen(o / "orakel.json")
+            erg[n, a] = dict(e, kandidaten={**e["kandidaten"], **oj["kandidaten"]}, wechsel_kappe=oj.get("kappe"))
     st = vergleich(erg, inst, "orakel", "rls", "orakel")
     falsch = unvertraeglich(erg, inst, arme)
 
@@ -405,10 +524,13 @@ def potenzial_orakel(w: Wirt, suite: Path, parallel: int) -> dict:
         g, i, k = min(ks)
         return dict(stand=int(i), gesamt=g, wurzel=k["wurzel"], baum=k["zeit"], lb_wurzel=k["lb_wurzel"])
 
-    aus = dict(frei=not falsch and st["faktor"] <= w.POT_Q, statistik=st, unvertraeglich=falsch,
+    aus = dict(frei=not falsch and st["faktor"] <= w.POT_Q, statistik=st, unvertraeglich=falsch, zensur=_zensur(w),
                paper=lesen(suite / "potenzial.json")["statistik"],
                instanzen={n: {a: dict(paper=zeit(erg[n, a], "paper"), orakel=zeit(erg[n, a], "orakel"),
-                                      bester=bester(erg[n, a])) for a in arme} for n in inst},
+                                      kappe=erg[n, a]["wechsel_kappe"], bester=bester(erg[n, a]),
+                                      zensiert=not _geloest(erg[n, a], "orakel")
+                                      and zeit(erg[n, a], "orakel") < float(erg[n, a]["zeitlimit"])) for a in arme}
+                          for n in inst},
                regel=f"Orakel-Wechsel (bester gelöster Stand je Arm), NLrb mit Orakel (sigma {w.SIGMA_ORAKEL}) gegen "
                      f"RLS*: SGM-Faktor <= {w.POT_Q} zur Information")
     schreiben(suite / "potenzial_orakel.json", aus)
@@ -576,43 +698,72 @@ def kette(w: Wirt, suite: Path, modelle: dict, parallel: int, variante: str = ""
 
 
 # ---------------------------------------------------------------------------------------------------- Teil 1 / Teil 2
-def teil1(w: Wirt, suite: Path, parallel: int, daten) -> dict:
-    """Teil 1 (Nutzerentscheid 26.12.2026: Paket C immer zweigeteilt): Lerndatenaufnahme `daten()` (problemeigen, bis
-    zum Packen, ohne Training) parallel zur Potenzialprobe (Paper-Regel), danach der Orakel-Wechsel der Probe. Ergebnis
-    `teil1.json`, dann **Halt**: Der Nutzer sieht die Ergebnisse an, passt gegebenenfalls an und startet Teil 2 nur,
-    wenn Potenzial da ist. Fortsetzbar (fertige Pfade und Aufträge werden übersprungen)."""
-    import threading
-    pot: dict = {}
+def _daten_starten(w: Wirt, suite: Path, parallel: int):
+    """Lerndatenaufnahme als eigener Prozessbaum (`<MODUL> daten <suite>`), anhaltbar über die Pausenmarke."""
+    marke = suite / "daten.pause"
+    if marke.exists():                                # alte Marke beiseite (nichts löschen)
+        marke.rename(suite / f"daten.pause.{time.strftime('%Y%m%d-%H%M%S')}")
+    kw = (dict(creationflags=subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt"
+          else dict(start_new_session=True))
+    log = (suite / "konsole_daten.log").open("a", encoding="utf-8")
+    env = dict(os.environ, NLRB_DATEN_PAUSE=str(marke), PYTHONUNBUFFERED="1", PYTHONUTF8="1")
+    return subprocess.Popen([sys.executable, "-m", w.MODUL, "daten", str(suite), "--parallel", str(parallel)],
+                            cwd=w.WURZEL, stdout=log, stderr=subprocess.STDOUT, env=env, **kw), log
 
-    def probe_lauf():
-        try:
-            pot["paper"] = potenzial(w, suite, w.POT_PARALLEL)
-            pot["orakel"] = potenzial_orakel(w, suite, w.POT_PARALLEL)
-        except BaseException as exc:              # nach der Lerndatenaufnahme weitergeben
-            pot["fehler"] = exc
 
-    faden = threading.Thread(target=probe_lauf, name="potenzial")
-    faden.start()
+def _daten_anhalten(proz, suite: Path) -> dict:
+    """Pause nach der Probe: Marke setzen (kein neuer Lernpfad, kein leer.json), dann den Prozessbaum beenden."""
+    p, log = proz
+    if p.poll() is None:
+        schreiben(suite / "daten.pause", dict(zeit=time.strftime("%Y-%m-%dT%H:%M:%S"), grund="Teil 1 zu Ende"))
+        time.sleep(2)
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
+        else:
+            import signal
+            try:
+                os.killpg(p.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        p.wait()
+        zustand = "pausiert"
+    else:
+        zustand = "fertig" if p.returncode == 0 else "fehler"
+    log.close()
+    return dict(zustand=zustand, rueckgabe=p.returncode, log=str(suite / "konsole_daten.log"))
+
+
+def teil1(w: Wirt, suite: Path, daten_parallel: int | None) -> dict:
+    """Teil 1 (Nutzerentscheid 26.12.2026: Paket C immer zweigeteilt): Potenzialprobe auf POTENZIAL, je Instanz als
+    Kette mit Paper-Regel und Orakel-Wechsel (`probe_instanz`). Daneben läuft mit `daten_parallel` die
+    Lerndatenaufnahme (problemeigen, `<MODUL> daten`); sie wird am Ende der Probe angehalten (27.12.2026: die
+    Orakel-Läufe aller Probleme laufen bündig nacheinander) und in Teil 2 fortgesetzt. Ergebnis `teil1.json`, dann
+    **Halt**: Der Nutzer entscheidet über Teil 2."""
+    o = suite / "S3_E"
+    probe_fertig = all((job_ordner(o, n, a) / "orakel.json").exists() for n in w.POTENZIAL for a in ("rls", "orakel"))
+    proz = _daten_starten(w, suite, daten_parallel) if daten_parallel and not probe_fertig else None
     try:
-        info = daten()
+        po = potenzial_orakel(w, suite, len(w.POTENZIAL))
     finally:
-        faden.join()
-    if "fehler" in pot:
-        raise RuntimeError("Potenzialprobe fehlgeschlagen") from pot["fehler"]
-    aus = dict(lerndaten=info, potenzial_paper=pot["paper"]["statistik"], potenzial_orakel=pot["orakel"]["statistik"],
-               instanzen={n: pot["orakel"]["instanzen"][n] for n in w.POTENZIAL}, zeit=w.ZEIT,
-               hinweis="Teil 1 abgeschlossen; Teil 2 (Training, S3, S4, Hauptlauf) nur auf Wort des Nutzers")
+        daten = _daten_anhalten(proz, suite) if proz else dict(zustand="nicht gestartet")
+    pp = lesen(suite / "potenzial.json")
+    aus = dict(lerndaten=daten, potenzial_paper=pp["statistik"], potenzial_orakel=po["statistik"],
+               zensur=po["zensur"], instanzen={n: dict(po["instanzen"][n], wand_orakel=pp["instanzen"][n]["wand_orakel"])
+                                               for n in w.POTENZIAL}, zeit=w.ZEIT,
+               hinweis="Teil 1 abgeschlossen; Teil 2 (Lerndaten fertig, Training, S3, S4, Hauptlauf) nur auf Wort des "
+                       "Nutzers")
     schreiben(suite / "teil1.json", aus)
     sp, so = aus["potenzial_paper"], aus["potenzial_orakel"]
-    print(f"URTEIL TEIL1 fertig: Lernpfade {len(info['namen'])} (leer {len(info['leer'])}), Potenzial Paper "
-          f"faktor={sp['faktor']:.3f} siege={sp['siege']}/{sp['n']}, Orakel-Wechsel faktor={so['faktor']:.3f} "
-          f"siege={so['siege']}/{so['n']} p={so['p']:.3f}", flush=True)
+    print(f"URTEIL TEIL1 fertig: Lerndaten {daten['zustand']}, Potenzial Paper faktor={sp['faktor']:.3f} "
+          f"siege={sp['siege']}/{sp['n']}, Orakel-Wechsel faktor={so['faktor']:.3f} siege={so['siege']}/{so['n']} "
+          f"p={so['p']:.3f}", flush=True)
     return aus
 
 
 def teil2(w: Wirt, suite: Path, parallel: int, training, bezuege: tuple = ("rls",)) -> None:
-    """Teil 2 (nur auf Wort des Nutzers, nach `teil1.json`): Netztraining `training()` (setzt auf den Lerndaten von
-    Teil 1 auf), dann S3 → S4 → Hauptlauf wie `kette`."""
+    """Teil 2 (nur auf Wort des Nutzers, nach `teil1.json`): `training()` bringt die in Teil 1 angehaltene
+    Lerndatenaufnahme zu Ende (fertige Lernpfade werden übersprungen) und trainiert die Netze, dann S3 → S4 →
+    Hauptlauf wie `kette`."""
     if not (suite / "teil1.json").exists():
         raise RuntimeError("Teil 1 nicht abgeschlossen (teil1.json fehlt)")
     if not (suite / "modelle.json").exists():

@@ -1,43 +1,72 @@
 # Auftrag für Claude auf der WS08: Teil 1 aller vier Probleme nacheinander (FMCND, SMRCSP, CFL-S, SNIP)
 
-Stand 26.12.2026, geschrieben von Claude auf dem Mac des Nutzers. **Erst beginnen, wenn der Nutzer den Start
-freigibt.** Dieser Auftrag geht den Abschnitten „Block 1“ der vier `AUFTRAG_PAKET_C.md` vor. Für Grundlagen, Regeln,
-„Nichts löschen“ und „Commit und Push“ gelten die Aufträge der Probleme weiter.
+Stand 27.12.2026, geschrieben von Claude auf dem Mac des Nutzers. Er ersetzt die Fassung vom 26.12. und beantwortet
+`NUTZERAUFTRAG_20261227_PROBE6.md`. **Erst beginnen, wenn der Nutzer den Start freigibt.** Dieser Auftrag geht den
+Abschnitten „Block 1“ der vier `AUFTRAG_PAKET_C.md` vor. Für Grundlagen, „Nichts löschen“ und „Commit und Push“
+gelten die Aufträge der Probleme weiter.
 
 ## Worum es geht
 
-Nutzerentscheid 26.12.2026: Paket C ist ab jetzt immer zweigeteilt. **Teil 1** = Lerndatenaufnahme und
-Orakel-Potenzialprobe: NLrb mit dem Orakel-λ\* (σ 0,1, Orakelzeit nicht auf der Wirtsuhr) gegen RLS\* auf 12
-Instanzen, ausgewertet mit der Paper-Regel **und** dem Orakel-Wechsel. Teil 1 läuft für alle vier Probleme
-**nacheinander**, damit sich die Zeitmessungen der Probleme nicht gegenseitig stören. Danach sieht der Nutzer alle
-Ergebnisse an, passt gegebenenfalls an und entscheidet je Problem über **Teil 2** (Netztraining, S3, S4, Hauptlauf).
-**Teil 2 startest du nicht.**
+Paket C ist zweigeteilt (Nutzerentscheid 26.12.2026). **Teil 1** ist die Orakel-Potenzialprobe: NLrb mit dem
+Orakel-λ\* (σ 0,1, Orakelzeit nicht auf der Wirtsuhr) gegen RLS\*, ausgewertet mit der Paper-Regel **und** dem
+Orakel-Wechsel. Die Probe hat 6 Instanzen je Problem (Nutzerentscheid 27.12.: „6 Instanzen bei FMCND reichen aus“).
+Die Orakel-Läufe der vier Probleme laufen **bündig nacheinander**. Danach sieht der Nutzer alle Ergebnisse an und
+entscheidet je Problem über **Teil 2**. **Teil 2 startest du nicht.**
 
-| Reihenfolge | Problem | Befehl (Ordner) | Probe | Lerndaten | Dauer grob |
-|---|---|---|---|---|---|
-| 1 | FMCND | `fmcnd.paket_c teil1` (`BDD3\FMCND`), laufende Suite `ergebnisse\20261225-013918_paket_c`, P = 48 | 12 E (6 fertig, 6 neu), 2 h | 58/60 fertig, 2 leere Pfade ein letzter Versuch | 14–16 h |
-| 2 | SMRCSP | `smrcsp.teil1 teil1` (`BDD3\SMRCSP`), neue Suite, P = 12 | alle 12 E (2001–2012), 1 h | liegen aus Paket C vor (nicht neu) | 4–12 h |
-| 3 | CFL-S | `cfls.paket_c teil1` (`BDD3\CFLS`), neue Suite, P = 32 | 12 E (Gruppen 101–124), 2 h | y\*, 16 Lernpfade (3600 s Wirtsuhr) | 12–16 h |
-| 4 | SNIP | `snip_wirt.paket_c teil1` (`BDD3\SNIP`), neue Suite, P = 12 | g201–g204 + 8 neue `probe` g205–g212, **21 600 s** | y\* (RLS\* + B&C), 12 Lernpfade (10 800 s) | 1–2 Tage |
+Neu am 27.12. (Nutzerauftrag „Laufzeit der Orakel-Läufe auf das Nötigste“):
+- **Ablauf je Instanz:** RLS\* (Paper-Regel), dann der Orakel-Arm, dann direkt der Orakel-Wechsel (erst Orakel, dann
+  RLS\*). Die 6 Instanzen laufen gleichzeitig.
+- **Hebel 1:** Der Orakel-Arm läuft höchstens bis 2 × RLS\*-Zeit (Paper-Regel) auf der Wirtsuhr. Was länger braucht,
+  zählt als 2× (zensiert, Feld `zensiert` in `potenzial.json`).
+- **Hebel 2:** 8 statt 4 Orakel-Prozesse je Orakel-Auftrag. Das ändert keine Ergebnisse, nur die Wandzeit.
+- **Hebel 3:** Im Orakel-Wechsel rechnet der B&C eines Arms nur bis 3 × der Bestzeit des anderen Arms. Darüber zählt
+  die Zeit als zensiert (`kappe` in `orakel.json`).
+  - Je Auftrag rechnen 4 Stände gleichzeitig (`stand_job`, Dateien `stand_<i>.json/.log/_ergebnis.json`).
+  - Das Minimum hängt davon nicht ab.
+- **Lerndaten:** Sie laufen nur noch nebenbei mit 4 Lernpfaden und werden am Ende der Probe angehalten. Dafür gibt es
+  die Pausenmarke `daten.pause`: Kein neuer Lernpfad startet, ein abgebrochener bekommt **kein** `leer.json`. Dann
+  wird der Prozessbaum beendet. Teil 2 setzt die Aufnahme fort.
+- **FMCND** ist fertig gerechnet (ohne die Hebel, die Aufträge bleiben gleich): Paper 1,957 (2/6), Orakel-Wechsel
+  0,419 (5/6, p 0,219). `teil1` schreibt daraus nur `teil1.json` und startet keine Lerndaten.
 
-Insgesamt etwa 3–4 Tage. Die kürzeren Probleme laufen zuerst, damit der Nutzer früh Ergebnisse sieht.
-Neben diesem Lauf läuft nichts anderes.
+| Reihenfolge | Problem | Probe (6) | Grenze RLS\* | Dauer grob |
+|---|---|---|---|---|
+| 1 | FMCND | r04.5, r05.3, r07.5, r07.7, r08.3, r08.7 (c0.2-s16), fertig | 7200 s | Minuten |
+| 2 | SMRCSP | 2004, 2011 (leicht), 2012, 2002 (mittel), 2001, 2007 (am Limit in S3) | 3600 s | 3–8 h |
+| 3 | CFL-S | cap101, cap104, cap111, cap121, cap122, cap123 (-b3) | 7200 s | 4–10 h |
+| 4 | SNIP | g201–g204 (E) + g205, g206 (Menge `probe`) | 21 600 s | 1–1,5 Tage |
 
-## Block 0: Stand prüfen (etwa 30 min)
+Neben diesem Lauf läuft nichts anderes. Kernbudget: 6 Orakel-Aufträge × (1 + 8) + 4 Lernpfade × 2 ≈ 62 Prozesse bei
+64 physischen Kernen.
 
-1. `git pull --ff-only`. Das FMCND-`potenzial_orakel` (`fluss_orakel.ps1`) läuft weiter und wird **nicht** beendet:
-   Der Pull ändert nur Python-Dateien, die laufende Prozesse schon geladen haben. Neue Aufträge dieses Laufs starten
-   erst nach dessen Ende.
-2. Tests in jedem Problemordner mit `$G -m pytest -q tests` (FMCND, SMRCSP, CFLS, SNIP) und in `..\SSLP` → grün.
-   Ohne `GRB_LICENSE_FILE` in der Prüfshell scheitern Tests an der Lizenz.
-3. Suiten anlegen. Das legt nur Ordner und `eingaben.json` an:
+## Block 0: Anhalten, Stand holen, prüfen (etwa 30 min)
+
+1. **Laufendes anhalten**, mit dem ganzen Prozessbaum:
+   - das Fenster von `teil1_alle.ps1` (PID 39168) und
+   - das darin laufende FMCND-`teil1` samt allen `python.exe` dieser Suite (Probe-Aufträge der 6 gestrichenen
+     Instanzen und Lernpfade), z. B. `taskkill /PID <pid> /T /F`.
+
+   Dann prüfen, dass kein `python.exe` mehr läuft. Die angefangenen Aufträge der 6 gestrichenen Instanzen und alle
+   Lernpfad-Ordner bleiben liegen (nicht löschen, nicht verschieben). Die Probe liest nur die 6 gültigen Instanzen.
+   Teil 2 setzt die Lernpfade fort.
+2. In `PROTOKOLL_TEIL1.md` vermerken: Zeitpunkt, welche Aufträge abgebrochen wurden, wie viele Lernpfade
+   `zustaende.npz` haben und wie viele `leer.json` (FMCND, Stand nach dem Abbruch).
+   - Die `leer.json` vom 26./27.12. bleiben vorerst. Ob sie berechtigt sind, klärt der Mac vor Teil 2. Verdacht: Das
+     Mitschreiben in `netz_sslp/nlrb_daten.py` sichert bei FMCND keine Zustände.
+3. `git pull --ff-only`.
+4. Tests in jedem Problemordner mit `$G -m pytest -q tests` (FMCND, SMRCSP, CFLS, SNIP), mit `GRB_LICENSE_FILE`.
+   - Der FMCND-Test für leere Lernpfade läuft jetzt auch unter Windows.
+   - Neu in FMCND: die Pause beendet den Prozessbaum (unter Windows über `taskkill /T`), dazu die Zensur im
+     Orakel-Wechsel.
+5. **Neue Suiten anlegen.** Die Suiten vom 26.12. sind leer und bleiben unbenutzt liegen, weil ihre `eingaben.json`
+   die alten Probe-Mengen nennt:
    ```powershell
    cd BDD3\SMRCSP; & $G -m smrcsp.teil1 anlegen                                                   # → $Smrcsp
    cd ..\CFLS;   & $G -m cfls.paket_c anlegen --paket-b ergebnisse\20261223-002712_paket_b_s2       # → $Cfls
    cd ..\SNIP;   & $G -m snip_wirt.paket_c anlegen --paket-b ergebnisse\20261222-222324_paket_b_k4  # → $Snip
    ```
-   Jeder Befehl gibt den Suite-Ordner aus. Trage im Skript die relativen Pfade `ergebnisse\<zeit>_…` ein.
-4. In `BDD3\PROTOKOLL_TEIL1.md` vermerken: Pull-Commit, Testergebnisse, die drei Suiten, Startzeit.
+   SNIP erzeugt beim ersten `teil1` die Menge `probe` (g205–g212) und trägt sie ins Manifest ein, ohne Bestehendes zu
+   ändern. Von dieser Menge nutzt die Probe nur g205 und g206.
 
 ## Block 1: Start (ein Fenster, läuft ohne Halt bis „alle fertig“)
 
@@ -47,43 +76,40 @@ Start-Process powershell -ArgumentList "-NoExit", "-File", "teil1_alle.ps1", "-S
     "-Cfls", "<CFL-S-Suite>", "-Snip", "<SNIP-Suite>"
 ```
 
-`teil1_alle.ps1` wartet, bis in `FMCND\ergebnisse\20261225-013918_paket_c\fluss_orakel.log` die Zeile
-`ende potenzial_orakel` steht. Danach rechnet es nacheinander FMCND, SMRCSP, CFL-S und SNIP, jeweils `teil1`. Ablauf
-und Fehler stehen in `BDD3\teil1_alle.log`, die Konsole je Problem in `<suite>\konsole_teil1.log` mit Rückgabe in
-`konsole_teil1.log.rc`. Teil 1 ist fortsetzbar: Fertige Aufträge, Lernpfade und Pfade mit `leer.json` werden
-übersprungen. Nach einem Abbruch des Fensters startest du dasselbe Skript mit denselben Suiten neu.
+`teil1_alle.ps1` rechnet nacheinander FMCND, SMRCSP, CFL-S und SNIP, jeweils `teil1 <suite> --parallel 4`. Die 4 ist
+die Zahl der Lernpfade nebenbei. Protokoll in `BDD3\teil1_alle.log`, Konsole je Problem in
+`<suite>\konsole_teil1.log` (Rückgabe in `.rc`), Lerndaten in `<suite>\konsole_daten.log`. Alles ist fortsetzbar:
+Nach einem Abbruch startest du dasselbe Skript mit denselben Suiten neu. Fertige Aufträge und Stände werden
+übersprungen, eine angefangene Lerndatenaufnahme läuft weiter.
 
 Ergebnis je Problem: `<suite>\teil1.json`, `potenzial.json`, `potenzial_orakel.json` und die Zeile
-`URTEIL TEIL1 fertig: Lernpfade … (leer …), Potenzial Paper faktor=… siege=…/12, Orakel-Wechsel faktor=… siege=…/12 p=…`.
+`URTEIL TEIL1 fertig: Lerndaten <pausiert|fertig|nicht gestartet>, Potenzial Paper faktor=… siege=…/6,
+Orakel-Wechsel faktor=… siege=…/6 p=…`.
 
 ## Begleiten, Fehler, Commit
 
 - **Nach jedem `ende <Problem>`** in `teil1_alle.log`:
-  - Ergebnis in `PROTOKOLL_TEIL1.md` eintragen. Je Instanz gehören dazu: RLS\* und Orakel unter Paper-Regel und
-    Orakel-Wechsel, bester Stand (Wurzel-/Baumzeit), Orakel-Wandzeit, leere Lernpfade.
+  - Ergebnis in `PROTOKOLL_TEIL1.md` eintragen. Je Instanz: RLS\* und Orakel unter Paper-Regel und Orakel-Wechsel,
+    zensiert ja/nein, bester Stand (Wurzel-/Baumzeit), Wandzeit des Orakel-Arms.
   - Kleine Dateien committen und pushen (Nachricht `<Problem> Teil 1: <URTEIL-Zeile>`): `teil1.json`,
-    `potenzial*.json`, `eingaben.json`, je Probe-Auftrag `auftrag.json`, `ergebnis.json`, `wurzel.json`,
-    `orakel.json`, `packen.json` der Lerndaten, `leer.json`, die Konsolen.
+    `potenzial*.json`, `eingaben.json`, `daten.pause`, je Probe-Auftrag `auftrag.json`, `ergebnis.json`,
+    `wurzel.json`, `orakel.json`, `wechsel.json`, die Konsolen.
   - `cuts.npz`, `zustaende.npz` und Orakel-Caches bleiben auf der WS08 (nie löschen).
-  - Das Skript läuft dabei weiter.
 - **Fehler** (`rc ≠ 0`):
   - Das Skript macht mit dem nächsten Problem weiter.
   - Du grenzt die Ursache ein und hältst sie in `PROTOKOLL_TEIL1.md` fest.
-  - Ist es ein klarer Programmfehler, gilt die Selbstkorrektur des jeweiligen `AUFTRAG_PAKET_C.md`: Code, keine
-    Regeln, Zeitgrenzen oder Instanzen. Dann behebst du ihn, testest, committest und rechnest **nach** dem Ende der
-    Kette `teil1` für dieses Problem allein nach (fortsetzbar). So stört der Nachlauf die Zeitmessung der anderen
-    Probleme nicht.
-  - Sonst bleibt das Problem stehen, mit Bericht.
-- **Leere Lernpfade** sind kein Fehler. Sie werden vermerkt und gemeldet. Eine leere Prüfinstanz (`Prüfinstanzen ohne
-  Lernpfad`) hält dagegen das Problem an.
+  - Bei einem klaren Programmfehler gilt die Selbstkorrektur des jeweiligen `AUFTRAG_PAKET_C.md` (nur Code, keine
+    Regeln, Zeitgrenzen, Kappen oder Instanzen). Dann `teil1` für dieses Problem **nach** dem Ende der Kette allein
+    nachrechnen.
+- **Lerndaten:** Ein `zustand: fehler` in `teil1.json` hält die Probe nicht an. Melde ihn mit `konsole_daten.log`.
 
 ## Abschluss
 
-Nach `alle fertig`: Bericht an den Nutzer mit einer Tabelle je Problem. Sie enthält Paper-Faktor, Siege, p,
-Orakel-Wechsel-Faktor, Siege, p, die Lernpfade (davon leer), Auffälligkeiten (Orakel-Wandzeit, Zeitlimits,
-unverträgliche Schranken) und die vorab festgelegten Lesarten:
-- **SMRCSP:** Ist der Orakel-Faktor unter beiden Regeln > 0,90, ist das Potenzial für Bauform C ausgeschlossen
-  (Nutzerentscheid 26.12.).
-- **Alle:** Die Schwelle 0,90 dient nur zur Information. Über Teil 2 entscheidet der Nutzer.
+Nach `alle fertig`: Bericht an den Nutzer mit einer Tabelle je Problem.
+- **Inhalt:** Paper-Faktor, Siege, p; Orakel-Wechsel-Faktor, Siege, p; Zahl der zensierten Zeiten; Lerndatenstand;
+  Auffälligkeiten (Orakel-Wandzeit, Zeitlimits, unverträgliche Schranken).
+- **Vorab festgelegte Lesarten:**
+  - **SMRCSP:** Orakel-Faktor unter beiden Regeln > 0,90 → Potenzial für Bauform C ausgeschlossen.
+  - **Alle:** 0,90 nur zur Information, über Teil 2 entscheidet der Nutzer.
 
-Dann **Halt**. Teil 2 nur auf Wort des Nutzers.
+Dann **Halt**. Teil 2 (Lerndaten fertig, Training, S3, S4, Hauptlauf) nur auf Wort des Nutzers.

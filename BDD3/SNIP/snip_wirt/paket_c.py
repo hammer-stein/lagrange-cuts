@@ -19,7 +19,8 @@ Festgelegt (Paket A/B, `codex_pakete/stand/SNIP.md`):
   etwa 3× langsamer ([K4]; das Original schafft lbc 50/70/90 in 2788–3437 s, der Nachbau in 7200 s nur 16–20 von
   24–26 Runden). 3 × 7200 s gibt dem Nachbau dasselbe Budget wie C&L dem Original. Lernpfade ebenso 3 × 3600 s,
   Wandgrenze des Orakel-Arms 24 h.
-- Potenzialprobe (Teil 1) auf 12 Instanzen: die 4 E-Instanzen und 8 frische `probe` g205–g212 (Generator, nur für
+- Potenzialprobe (Teil 1) auf 6 Instanzen (27.12., vorher 12): die 4 E-Instanzen und g205, g206 aus der Menge
+  `probe` g205–g212 (Generator, nur für
   die Probe), ausgewertet mit Paper-Regel und Orakel-Wechsel; danach Halt, Teil 2 nur auf Wort des Nutzers.
 - S3: Paper-Regel, NLrb Saat 1 gegen RLS* auf E: Faktor ≤ 0,90 und mindestens 3/4 schneller (≈ 58 % wie SMRCSP 7/12,
   aufgerundet), Schranken verträglich.
@@ -70,7 +71,7 @@ if RAUCH:
                   HAUPT={"P": [_rauch_name(15)], "T": [_rauch_name(16)]})
 else:
     MENGEN = dict(L=generator.instanzen("lernen"), VALID=("g109_50", "g110_70", "g111_90", "g112_30"),
-                  E=generator.instanzen("pruefen"), POT=generator.instanzen("pruefen") + generator.instanzen("probe"),
+                  E=generator.instanzen("pruefen"), POT=generator.instanzen("pruefen") + generator.instanzen("probe")[:2],
                   HAUPT={"P": list(wirt.FOKUS), "T": generator.instanzen("test")})
 
 
@@ -227,7 +228,7 @@ def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bo
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
-                                      "orakel", "probe", "job", "orakel_job"))
+                                      "orakel", "probe", "job", "orakel_job", "stand_job", "daten"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-b", type=Path)
     ap.add_argument("--label", default="paket_c")
@@ -246,10 +247,16 @@ def main() -> None:
     if a.stufe == "orakel_job":
         K.orakel_einzel(w, suite)
         return
+    if a.stufe == "stand_job":
+        K.stand_einzel(w, suite)
+        return
     try:
         if a.stufe == "teil1":
             instanzen_pruefen()
-            K.teil1(w, suite, a.parallel, lambda: training(suite, None, a.parallel, nur_daten=True))
+            K.teil1(w, suite, a.parallel)
+        elif a.stufe == "daten":
+            instanzen_pruefen()
+            training(suite, None, a.parallel, nur_daten=True)
         elif a.stufe == "teil2":
             instanzen_pruefen()
             K.teil2(w, suite, a.parallel, lambda: training(suite, a.torch_python, a.parallel))

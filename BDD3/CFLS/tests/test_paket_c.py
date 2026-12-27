@@ -81,5 +81,5 @@ def test_teil1_probe_zwoelf():
     from cfls import paket_c as C
     if C.RAUCH:
         return
-    assert len(C.POTENZIAL) == 12 and set(C.POTENZIAL) <= set(C.MENGEN["E"])
+    assert len(C.POTENZIAL) == 6 and set(C.POTENZIAL) <= set(C.MENGEN["E"])
     assert not any(n.startswith("cap13") for n in C.POTENZIAL)

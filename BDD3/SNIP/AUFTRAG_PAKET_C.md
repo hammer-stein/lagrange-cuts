@@ -10,6 +10,8 @@ Orakel-Wechsel wird nicht gerechnet**; der Hauptlauf hinterlässt alles, damit e
 
 Paket C läuft ab jetzt immer in zwei Teilen. `gesamt` gibt es nicht mehr.
 
+**Fassung 27.12.2026 (geht vor):** Probe auf 6 Instanzen, je Instanz als Kette RLS\* → Orakel (bis 2× RLS\*-Zeit) → Orakel-Wechsel (bis 3× Bestzeit des anderen Arms, 4 Stände gleichzeitig), 8 Orakel-Prozesse; die Lerndaten laufen nebenbei und werden am Ende der Probe angehalten (Teil 2 setzt fort). Einzelheiten und Start: `BDD3/AUFTRAG_TEIL1_ALLE.md`. Der folgende Absatz beschreibt die Fassung vom 26.12.
+
 **Start ab 26.12.2026:** Teil 1 läuft für alle vier Probleme nacheinander über `BDD3/AUFTRAG_TEIL1_ALLE.md` (Skript `BDD3/teil1_alle.ps1`); der Befehl unten ist nur der Einzelbefehl.
 
 - **Teil 1** (`snip_wirt.paket_c teil1 $S --parallel $P`): Lerndatenaufnahme (EF/y\*, Lernpfade, Packen; kein Netztraining)

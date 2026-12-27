@@ -57,6 +57,8 @@ def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_P
     `leer_ok` (Paket C ab 26.12.2026): Ein Lernpfad, der auch im zweiten Versuch keinen Zustand liefert (FMCND: das
     innere Modell braucht mehr als die Wirtsuhr), wird mit `leer.json` markiert und übersprungen statt die Kette
     anzuhalten. Rückgabe: die leeren Lernpfade.
+    Pause (27.12.2026): Steht in `NLRB_DATEN_PAUSE` ein Pfad und existiert die Datei, startet kein neuer Lernpfad, ein
+    abgebrochener bekommt weder einen zweiten Versuch noch `leer.json`; Teil 2 setzt die Aufnahme später fort.
     `konfig`: Wirtsparameter des Lernpfads, die vom Standard abweichen (K, δ von RLS* des Problems); der Lernpfad
     läuft mit denselben K und δ wie NLrb online (FMCND, CFL-S: RLS* = R2 mit K = 20; 24.12.2026)."""
     def einzeln(name: str) -> None:
@@ -69,6 +71,8 @@ def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_P
             if alt != json.loads(json.dumps(auftrag)):
                 raise RuntimeError(f"{name}: fertiger Lernpfad mit anderem Auftrag ({alt})")
             return
+        if pausiert():
+            return
         _json(job / "auftrag.json", auftrag)
         for versuch in (1, 2):                   # ein zweiter Versuch bei Absturz (Orakel-Cache: setzt fort)
             with (job / "stdout.log").open("a", encoding="utf-8") as log:
@@ -78,8 +82,10 @@ def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_P
                 r = subprocess.run([python or sys.executable, "-m", "netz_sslp.nlrb_daten", "job", str(job)],
                                    cwd=SSLP, stdout=log, stderr=subprocess.STDOUT,
                                    env=dict(env or os.environ, PYTHONUNBUFFERED="1"))
-            if r.returncode == 0:
+            if r.returncode == 0 or pausiert():
                 break
+        if pausiert():                           # angehalten (Teil 1 zu Ende): kein leer.json, Teil 2 setzt fort
+            return
         if r.returncode or not (job / "zustaende.npz").is_file():
             if leer_ok:
                 _json(job / "leer.json", dict(rueckgabe=r.returncode, log=str(job / "stdout.log")))
@@ -89,7 +95,15 @@ def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_P
     quelle.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max(1, parallel)) as pool:
         list(pool.map(einzeln, namen))
+    if pausiert():
+        raise RuntimeError("Lerndatenaufnahme angehalten (Pausenmarke, Teil 1 zu Ende)")
     return [n for n in namen if (quelle / n / "leer.json").exists() and not (quelle / n / "zustaende.npz").exists()]
+
+
+def pausiert() -> bool:
+    """Pausenmarke der Lerndatenaufnahme (Teil 1 von Paket C, `netz_sslp.paket_c.teil1`)."""
+    marke = os.environ.get("NLRB_DATEN_PAUSE")
+    return bool(marke) and Path(marke).exists()
 
 
 # ---------------------------------------------------------------- 2. Bezugspunkt

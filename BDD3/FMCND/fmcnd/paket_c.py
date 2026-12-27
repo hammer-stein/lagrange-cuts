@@ -12,8 +12,10 @@ Eingaben aus den fertigen Paketen: K* = K3 (Paket A, `wahl_s1.json`) für den Ar
   Einzelstufen: potenzial, potenzial_orakel, training, s3, s4, haupt, kette (fortsetzbar)
 Rauchtest auf dem Mac: FMCND_RAUCH=1 (kleine Mengen, kurze Zeiten, Tore nur mechanisch; auf der WS08 nie setzen).
 
-Teil 1 (`teil1`): Gleichzeitig die Lerndatenaufnahme (EF-Referenzen auf L, Lernpfade mit K/δ von RLS*, y*, Packen;
-leere Lernpfade werden vermerkt und übersprungen) und die Potenzialprobe auf POTENZIAL (12 E-Instanzen, je Netz 3).
+Teil 1 (`teil1`): Potenzialprobe auf POTENZIAL (6 E-Instanzen, Nutzerentscheid 27.12.: 6 reichen), daneben die
+Lerndatenaufnahme (EF-Referenzen auf L, Lernpfade mit K/δ von RLS*, y*, Packen), die am Ende der Probe angehalten und
+in Teil 2 fortgesetzt wird. Die FMCND-Probe ist am 27.12. fertig gerechnet, ohne die Laufzeit-Hebel des Treibers
+(Kappen, Orakel-Pool 8); `teil1` schreibt aus ihr nur noch `teil1.json` und startet keine Lerndaten.
 Probe: NLrb mit Orakel-λ* (σ 0,1, Ersatzsuche α = 1 bei λ* jenseits der u-Kappe) gegen RLS*, ausgewertet mit der
 Paper-Regel und mit dem Orakel-Wechsel (beste gelöste Gesamtzeit über alle Stände). Dann `teil1.json` und **Halt**:
 Der Nutzer entscheidet, ob Potenzial da ist; Anpassungen vor Teil 2 sind ausdrücklich vorgesehen.
@@ -51,10 +53,9 @@ from .paket import E, ERGEBNISSE, L, P, T, ZEIT_RLS, ZEIT_TAB2, ZEIT_TAB2_WURZEL
 
 RAUCH = bool(os.environ.get("FMCND_RAUCH"))
 ZIEL = 0.01                                        # Ziel-Lücke B&C wie S2 und Rahmaniani et al.
-# Probe: die 6 Instanzen der ersten Probe (24.12.) und 6 weitere (26.12., für eine grobe Aussage), je Netz 3
+# Probe: die 6 Instanzen der ersten Probe (24.12.; Nutzerentscheid 27.12.: 6 reichen, die 6 Zusatzinstanzen entfallen)
 POTENZIAL = ["r04.5-c0.2-s16", "r05.3-c0.2-s16", "r07.5-c0.2-s16", "r07.7-c0.2-s16", "r08.3-c0.2-s16",
-             "r08.7-c0.2-s16", "r04.3-c0.2-s16", "r04.9-c0.2-s16", "r05.5-c0.2-s16", "r05.9-c0.2-s16",
-             "r07.1-c0.2-s16", "r08.9-c0.2-s16"]
+             "r08.7-c0.2-s16"]
 if RAUCH:
     MENGEN = dict(E=["r04.1-c0.2-s16", "r05.7-c0.2-s16"], POT=["r04.1-c0.2-s16"],
                   HAUPT={"P": ["r04.1-c0-s16"], "T": ["r04.1-c0.8-s16"]},
@@ -76,6 +77,8 @@ class FWirt(K.Wirt):
     RAUCHZEIT = 120.0 if RAUCH else 600.0
     FREI_Q, FREI_SIEGE = (math.inf, 0) if RAUCH else (0.90, 12)
     POT_Q = math.inf if RAUCH else 0.90
+    if not RAUCH:                 # Probe 26./27.12. ohne die Hebel gerechnet (gleiche Aufträge, nichts neu)
+        ORAKEL_POOL, KAPPE_PAPER, KAPPE_WECHSEL = 4, None, None
     RAUCH = RAUCH
 
     def __init__(self, rls: str = "R2", bdd3: str = "K3"):
@@ -210,7 +213,7 @@ def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bo
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
-                                      "orakel", "probe", "job", "orakel_job"))
+                                      "orakel", "probe", "job", "orakel_job", "stand_job", "daten"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-a", type=Path)
     ap.add_argument("--paket-b", type=Path)
@@ -229,11 +232,16 @@ def main() -> None:
     if a.stufe == "orakel_job":
         K.orakel_einzel(wirt(), suite)
         return
+    if a.stufe == "stand_job":
+        K.stand_einzel(wirt(), suite)
+        return
     w = wirt(suite)
     bez = ("rls", "bdd3")
     try:
         if a.stufe == "teil1":
-            K.teil1(w, suite, a.parallel, lambda: training(suite, None, a.parallel, nur_daten=True))
+            K.teil1(w, suite, a.parallel)
+        elif a.stufe == "daten":
+            training(suite, None, a.parallel, nur_daten=True)
         elif a.stufe == "teil2":
             K.teil2(w, suite, a.parallel, lambda: training(suite, a.torch_python, a.parallel), bez)
         elif a.stufe == "potenzial":

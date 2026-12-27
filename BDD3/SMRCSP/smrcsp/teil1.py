@@ -5,7 +5,9 @@ Frage, ob NLrb überhaupt Spielraum hat: Ist NLrb mit dem Orakel-λ* (σ 0,1, Or
 deutlich schneller als RLS*? Dieser Teil 1 misst das auf dem gemeinsamen Treiber `netz_sslp.paket_c` mit denselben
 Regeln wie die anderen Probleme:
 
-- Instanzen: E = 2001–2012 (alle 12, dieselben wie S3), Zeitgrenze 3600 s wie S2/S3, Ziel 0,01 %.
+- Instanzen: 6 aus E (Nutzerentscheid 27.12.: 6 reichen), gestreut nach der RLS*-Zeit in S3 (24.12.): leicht 2004
+  (26 s) und 2011 (77 s), mittel 2012 (259 s) und 2002 (657 s), am Zeitlimit 2001 (dort hatte NLrb mit Netz die
+  bessere Schranke) und 2007. Zeitgrenze 3600 s wie S2/S3, Ziel 0,01 %.
 - Arme: RLS* = lbc (K = 10, δ = 0,5, α = 1, Frühabbruch; dieselbe Konfiguration wie S3, frisch neben dem Orakel-Arm
   gerechnet, damit beide unter gleicher Last laufen) und NLrb mit Orakel (Bauform C wie S3, Paper-Stopp).
 - Auswertung: Paper-Regel (`potenzial.json`) und Orakel-Wechsel, d. h. B&C an allen gespeicherten Ständen, beste
@@ -40,7 +42,7 @@ class SMRWirt(K.Wirt):
     RAUCH = P.RAUCH
     E = P.namen("E")
     HAUPT = {"T": P.namen("T")}
-    POTENZIAL = P.namen("E")
+    POTENZIAL = P.namen("E") if P.RAUCH else [P.name(s) for s in (2004, 2011, 2012, 2002, 2001, 2007)]
     ZEIT = P.ZEIT
     ZEIT_HAUPT = P.ZEIT
     RAUCHZEIT = P.RAUCHZEIT
@@ -83,8 +85,8 @@ def anlegen() -> Path:
     suite = P.WURZEL / "ergebnisse" / f"{dt.datetime.now():%Y%m%d-%H%M%S}_teil1{'_rauch' if P.RAUCH else ''}"
     suite.mkdir(parents=True)
     K.schreiben(suite / "eingaben.json", dict(
-        klasse=P.KLASSE, K=P.K, E=P.namen("E"), zeit=P.ZEIT, orakel_wand=ORAKEL_WAND,
-        fingerabdruecke={n: P.fingerabdruck(n) for n in P.namen("E")},
+        klasse=P.KLASSE, K=P.K, E=SMRWirt.POTENZIAL, zeit=P.ZEIT, orakel_wand=ORAKEL_WAND,
+        fingerabdruecke={n: P.fingerabdruck(n) for n in SMRWirt.POTENZIAL},
         lerndaten="aus Paket C (ergebnisse/paket_c, S3b 24.12.2026), nicht neu aufgenommen"))
     print(suite)
     return suite
@@ -92,7 +94,8 @@ def anlegen() -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stufe", choices=("anlegen", "teil1", "potenzial", "potenzial_orakel", "job", "orakel_job"))
+    ap.add_argument("stufe", choices=("anlegen", "teil1", "potenzial", "potenzial_orakel", "job", "orakel_job",
+                                      "stand_job"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--parallel", type=int, default=12)
     a = ap.parse_args()
@@ -106,10 +109,12 @@ def main() -> None:
     if a.stufe == "orakel_job":
         K.orakel_einzel(w, suite)
         return
+    if a.stufe == "stand_job":
+        K.stand_einzel(w, suite)
+        return
     try:
         if a.stufe == "teil1":
-            info = dict(daten="vorhanden (Paket C, S3b 24.12.2026)", namen=P.namen("L"), leer=[])
-            K.teil1(w, suite, a.parallel, lambda: info)
+            K.teil1(w, suite, None)               # Lerndaten liegen aus Paket C vor (S3b 24.12.2026)
         elif a.stufe == "potenzial":
             K.potenzial(w, suite, a.parallel)
         else:

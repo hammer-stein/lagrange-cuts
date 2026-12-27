@@ -16,6 +16,7 @@ def wirt_klein(monkeypatch):
     def laden(self, name):
         return inst[name]
     monkeypatch.setattr(F.FWirt, "laden", laden)
+    monkeypatch.setattr(F.FWirt, "WECHSEL_POOL", 1)      # Instanz nur im Testprozess bekannt
     return F.FWirt(), inst
 
 
@@ -70,16 +71,90 @@ def test_konfigurationen():
     assert (o["vorschlag_uhr"], o["orakel_sigma"], o["paper_stopp"]) == (False, 0.1, True)
     b = K.auftrag(w, "r04.1-c0-s16", "bdd3", {}, 36000.0, True)
     assert (b["konfig"], b["zeit_wurzel"], b["zeit_gesamt"]) == ("K3", 18000.0, 36000.0)
-    assert set(F.POTENZIAL) <= set(F.E) and len(F.POTENZIAL) == 12
-    assert all(sum(n.startswith(r) for n in F.POTENZIAL) == 3 for r in ("r04", "r05", "r07", "r08"))
+    assert set(F.POTENZIAL) <= set(F.E) and len(F.POTENZIAL) == 6
+    assert (w.ORAKEL_POOL, w.KAPPE_PAPER, w.KAPPE_WECHSEL) == (4, None, None)    # Probe 26./27.12. ohne Hebel
 
 
-def test_leerer_lernpfad_wird_vermerkt_und_uebersprungen(tmp_path):
-    """Teil 1 (26.12.2026): Ein Lernpfad ohne Zustände hält die Kette nur ohne `leer_ok` an."""
-    import pytest
+def _scheitern(monkeypatch):
+    """Lernpfad-Prozess, der ohne Zustände endet (plattformunabhängig, auch unter Windows)."""
+    import subprocess
     from netz_sslp import kette
-    leer = kette.erfassen(tmp_path, ["a"], 1, 1.0, python="/usr/bin/false", leer_ok=True)
+    monkeypatch.setattr(kette.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 1))
+    return kette
+
+
+def test_leerer_lernpfad_wird_vermerkt_und_uebersprungen(tmp_path, monkeypatch):
+    """Teil 1 (26.12.2026): Ein Lernpfad ohne Zustände hält die Kette nur ohne `leer_ok` an."""
+    kette = _scheitern(monkeypatch)
+    monkeypatch.delenv("NLRB_DATEN_PAUSE", raising=False)
+    leer = kette.erfassen(tmp_path, ["a"], 1, 1.0, leer_ok=True)
     assert leer == ["a"] and (tmp_path / "a" / "leer.json").exists()
-    assert kette.erfassen(tmp_path, ["a"], 1, 1.0, python="/usr/bin/false", leer_ok=True) == ["a"]   # übersprungen
+    assert kette.erfassen(tmp_path, ["a"], 1, 1.0, leer_ok=True) == ["a"]   # übersprungen
     with pytest.raises(RuntimeError, match="ohne Zustände"):
-        kette.erfassen(tmp_path / "b", ["a"], 1, 1.0, python="/usr/bin/false")
+        kette.erfassen(tmp_path / "b", ["a"], 1, 1.0)
+
+
+def test_pause_schreibt_kein_leer(tmp_path, monkeypatch):
+    """Pause (27.12.2026): Abgebrochene Lernpfade bekommen kein leer.json, neue starten nicht, Teil 2 setzt fort."""
+    kette = _scheitern(monkeypatch)
+    marke = tmp_path / "daten.pause"
+    marke.write_text("{}")
+    monkeypatch.setenv("NLRB_DATEN_PAUSE", str(marke))
+    with pytest.raises(RuntimeError, match="angehalten"):
+        kette.erfassen(tmp_path / "q", ["a", "b"], 1, 1.0, leer_ok=True)
+    assert not list((tmp_path / "q").glob("*/leer.json")) and not (tmp_path / "q" / "a" / "auftrag.json").exists()
+
+
+# Treiber (27.12.2026), hier statt in SSLP/tests, damit die WS08 sie mitprüft
+def test_zeit_zensiert_mit_wechsel_kappe():
+    """Orakel-Wechsel mit Kappe (27.12.2026): ungelöst unter der Kappe zählt als Kappe, nicht als Zeitgrenze."""
+    from netz_sslp import paket_c as K
+    k = lambda g, o: dict(gesamt=g, optimal=o)
+    e = dict(paper="3", zeitlimit=7200.0, kandidaten={"3": k(2000.0, True), "1": k(5000.0, False)},
+             wechsel_kappe=1300.0)
+    assert K.zeit(e, "paper") == 2000.0 and K.zeit(e, "orakel") == 1300.0
+    assert not K._geloest(e, "orakel") and K._geloest(e, "paper")
+    e["kandidaten"]["2"] = k(900.0, True)
+    assert K.zeit(e, "orakel") == 900.0 and K._geloest(e, "orakel")
+    assert K.zeit(dict(e, wechsel_kappe=None), "orakel") == 900.0
+
+
+def test_daten_pause_beendet_prozessbaum(tmp_path):
+    """Teil 1 (27.12.2026): Die Lerndatenaufnahme wird am Ende der Probe samt Kindprozessen angehalten."""
+    import os
+    import sys
+    import time
+    from netz_sslp import paket_c as K
+    (tmp_path / "schlaf.py").write_text(
+        "import os, subprocess, sys, time\n"
+        "assert sys.argv[1] == 'daten' and os.environ['NLRB_DATEN_PAUSE'].endswith('daten.pause')\n"
+        "k = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])\n"
+        "open(os.path.join(sys.argv[2], 'kind.pid'), 'w').write(str(k.pid))\n"
+        "k.wait()\n")
+
+    class W(K.Wirt):
+        MODUL, WURZEL = "schlaf", tmp_path
+    suite = tmp_path / "suite"
+    suite.mkdir()
+    (suite / "daten.pause").write_text("{}")                 # alte Marke wird beiseitegelegt
+    pr = K._daten_starten(W(), suite, 2)
+    for _ in range(100):
+        if (suite / "kind.pid").exists():
+            break
+        time.sleep(0.1)
+    kind = int((suite / "kind.pid").read_text())
+    d = K._daten_anhalten(pr, suite)
+    assert d["zustand"] == "pausiert" and (suite / "daten.pause").exists()
+    assert len(list(suite.glob("daten.pause.*"))) == 1
+    time.sleep(0.5)
+    if os.name != "nt":
+        try:
+            os.waitpid(kind, os.WNOHANG)
+        except ChildProcessError:
+            pass
+        try:
+            os.kill(kind, 0)
+            lebt = True
+        except ProcessLookupError:
+            lebt = False
+        assert not lebt

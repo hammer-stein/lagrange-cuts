@@ -11,7 +11,7 @@ Festgelegt:
 - NLrb Bauform C mit K, δ von RLS*; Lernpfade ebenso (`kette.erfassen(konfig=…)`).
 - Mengen (Plan §8.1): L = Block 2 (`-b2`, 16; Prüfmenge cap101/111/121/131-b2), E = Block 3 (`-b3`, 16), P = Block 1
   (16, Paper), T = Block 4 (`-b4`, 16, frisch). Zeitgrenze S3 und Probe 7200 s wie S2, Hauptlauf 10 h wie Tab. 2.
-- Potenzialprobe (Teil 1) auf 12 E-Instanzen: alle der Gruppen 101–124 (26.12.2026, vorher 6, für eine grobe
+- Potenzialprobe (Teil 1) auf 6 E-Instanzen (27.12.: 6 reichen; 26.12. kurz 12): je Gruppe 101–124 leicht bis schwer (für eine grobe
   Aussage; die Gruppe 131–134 bleibt wegen der Orakelkosten der größten Instanzen draußen), ausgewertet mit
   Paper-Regel und Orakel-Wechsel; danach Halt, Teil 2 nur auf Wort des Nutzers.
 - S3: Paper-Regel, NLrb Saat 1 gegen RLS* auf E: Faktor ≤ 0,90 und mindestens 9/16 schneller (vorab im CFL-S-Plan
@@ -51,7 +51,8 @@ from cfls.paket import ERGEBNISSE, INSTANZEN  # noqa: E402
 RAUCH = bool(os.environ.get("CFLS_RAUCH"))
 ZIEL = 0.01
 BDD3_KONFIG = "K3"
-POTENZIAL = [f"{i}-b3" for i in INSTANZEN[:12]]       # Gruppen 101–124 (26.12.2026; vorher 6 davon)
+# Probe: je Gruppe 101–124 leicht bis schwer nach der Wandzeit von R2 in S2 (6; Nutzerentscheid 27.12.: 6 reichen)
+POTENZIAL = ["cap101-b3", "cap104-b3", "cap111-b3", "cap121-b3", "cap122-b3", "cap123-b3"]
 
 
 def _syn(seed: int, n: int = 6, m: int = 8, S: int = 4) -> str:
@@ -221,7 +222,7 @@ def gurobi_pruefen() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
-                                      "orakel", "probe", "job", "orakel_job"))
+                                      "orakel", "probe", "job", "orakel_job", "stand_job", "daten"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-b", type=Path)
     ap.add_argument("--label", default="paket_c")
@@ -239,12 +240,18 @@ def main() -> None:
     if a.stufe == "orakel_job":
         K.orakel_einzel(wirt(), suite)
         return
+    if a.stufe == "stand_job":
+        K.stand_einzel(wirt(), suite)
+        return
     w = wirt(suite)
     bez = ("rls", "bdd3")
     try:
         if a.stufe == "teil1":
             gurobi_pruefen()
-            K.teil1(w, suite, a.parallel, lambda: training(suite, None, a.parallel, nur_daten=True))
+            K.teil1(w, suite, a.parallel)
+        elif a.stufe == "daten":
+            gurobi_pruefen()
+            training(suite, None, a.parallel, nur_daten=True)
         elif a.stufe == "teil2":
             gurobi_pruefen()
             K.teil2(w, suite, a.parallel, lambda: training(suite, a.torch_python, a.parallel), ("rls", "bdd3"))
