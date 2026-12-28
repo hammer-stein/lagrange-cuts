@@ -1,0 +1,13 @@
+{
+ "instanz": "g202_70",
+ "arm": "orakel",
+ "paper": 100,
+ "kandidaten": {},
+ "zeitlimit": 3116.0888489484787,
+ "abbruch": "zeit",
+ "lp_schranke": 0.10572742345632355,
+ "wandzeit": 11553.558940410614,
+ "vorschlaege": 3991,
+ "vorschlag_zeit": 0.0,
+ "orakel_zeit": 8164.56315946579
+}

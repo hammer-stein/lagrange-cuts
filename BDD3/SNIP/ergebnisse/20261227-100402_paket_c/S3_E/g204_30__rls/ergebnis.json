@@ -1,0 +1,29 @@
+{
+ "instanz": "g204_30",
+ "arm": "rls",
+ "paper": 9,
+ "kandidaten": {
+  "9": {
+   "gesamt": 1053.3866760730743,
+   "wurzel": 1048.9701888561249,
+   "n_cuts": 4117,
+   "lb_wurzel": 0.19935305341096018,
+   "optimal": true,
+   "zeit": 4.416487216949463,
+   "wert": 0.2000661980622846,
+   "schranke": 0.2000661980622846,
+   "status": 2,
+   "knoten": 9,
+   "luecke": 0.0,
+   "mipsol": 3,
+   "cuts": 2
+  }
+ },
+ "zeitlimit": 21600.0,
+ "abbruch": "frueh",
+ "lp_schranke": 0.16356749877921367,
+ "wandzeit": 1170.001781463623,
+ "vorschlaege": null,
+ "vorschlag_zeit": null,
+ "orakel_zeit": null
+}

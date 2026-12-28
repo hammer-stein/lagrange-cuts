@@ -1,0 +1,29 @@
+{
+ "instanz": "g203_90",
+ "arm": "rls",
+ "paper": 26,
+ "kandidaten": {
+  "26": {
+   "gesamt": 2743.99759888649,
+   "wurzel": 2732.5787692070007,
+   "n_cuts": 10085,
+   "lb_wurzel": 0.11485168492169417,
+   "optimal": true,
+   "zeit": 11.418829679489136,
+   "wert": 0.11672227751440944,
+   "schranke": 0.11671987657458294,
+   "status": 2,
+   "knoten": 139,
+   "luecke": 2.056967939313479e-05,
+   "mipsol": 3,
+   "cuts": 41
+  }
+ },
+ "zeitlimit": 21600.0,
+ "abbruch": "frueh",
+ "lp_schranke": 0.08239039670529681,
+ "wandzeit": 3500.310035943985,
+ "vorschlaege": null,
+ "vorschlag_zeit": null,
+ "orakel_zeit": null
+}
