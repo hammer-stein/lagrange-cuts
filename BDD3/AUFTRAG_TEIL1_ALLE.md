@@ -1,5 +1,7 @@
 # Auftrag für Claude auf der WS08: Teil 1 aller vier Probleme nacheinander (FMCND, SMRCSP, CFL-S, SNIP)
 
+**Nachtrag 28.12.2026 am Ende dieser Datei: geht für CFL-S und SNIP vor (CFL-S anhalten, SNIP sofort mit verkürzter Probe).**
+
 Stand 27.12.2026, geschrieben von Claude auf dem Mac des Nutzers. Er ersetzt die Fassung vom 26.12. und beantwortet
 `NUTZERAUFTRAG_20261227_PROBE6.md`. **Erst beginnen, wenn der Nutzer den Start freigibt.** Dieser Auftrag geht den
 Abschnitten „Block 1“ der vier `AUFTRAG_PAKET_C.md` vor. Für Grundlagen, „Nichts löschen“ und „Commit und Push“
@@ -113,3 +115,72 @@ Nach `alle fertig`: Bericht an den Nutzer mit einer Tabelle je Problem.
   - **Alle:** 0,90 nur zur Information, über Teil 2 entscheidet der Nutzer.
 
 Dann **Halt**. Teil 2 (Lerndaten fertig, Training, S3, S4, Hauptlauf) nur auf Wort des Nutzers.
+
+
+---
+
+## Nachtrag: Auftrag für Claude auf der WS08: CFL-S anhalten, SNIP Teil 1 sofort starten (28.12.2026)
+
+Geschrieben von Claude auf dem Mac des Nutzers. Ergänzt `AUFTRAG_TEIL1_ALLE.md` und geht ihm für CFL-S und SNIP vor.
+Für „Nichts löschen“ und „Commit und Push“ gelten die bisherigen Aufträge weiter.
+
+### Warum
+
+- **CFL-S:** Der Nutzer zieht die nötigen Schlüsse schon aus dem Zwischenstand vom 28.12., 10:48. Der Orakel-Arm
+  verliert jede fertige Instanz, seine Wurzel bleibt bei 0,7–1,9 % Lücke stehen, RLS* bei 0,02–0,45 %. Der Rest des
+  Orakel-Wechsels ändert daran nichts mehr.
+- **SNIP** startet sofort, mit verkürzter Probe:
+  - nur die 4 E-Instanzen g201–g204, ohne g205/g206;
+  - 12 statt 8 Orakel-Prozesse, bei gleicher Kernlast (4 × 13 = 52);
+  - Kappen enger: Orakel-Arm bis 1,5× der RLS*-Zeit (vorher 2×), Orakel-Wechsel bis 2× der Bestzeit des anderen Arms
+    (vorher 3×). Niederlagen zählen nur bis zur Kappe. Der Faktor ist damit eine untere Schranke: Liegt er über 0,90,
+    gibt es sicher kein Potenzial; liegt er darunter, ist die Frage offen.
+  - **Neu: Zwischenbericht nach den Wurzeln.** Sobald beide Arme aller 4 Instanzen ihre Wurzel samt B&C am Paper-Stand
+    haben, schreibt `teil1` die Datei `<suite>\wurzeln.json` und die Zeile `ZWISCHENBERICHT WURZELN fertig: …` in
+    `konsole_teil1.log`. Darin stehen je Stand Zeit, Zahl der Cuts, LB und Lücke zur besten bekannten oberen Schranke.
+    Der Orakel-Wechsel läuft danach weiter.
+
+### Block A: CFL-S anhalten (etwa 15 min)
+
+1. **Lerndaten zuerst sauber anhalten**: die Pausenmarke `CFLS\ergebnisse\20261227-100402_paket_c\daten.pause` anlegen,
+   Inhalt `{"zeit": "<jetzt>", "grund": "CFL-S Teil 1 auf Nutzerwunsch beendet"}`. So schreibt kein abgebrochener
+   Lernpfad ein `leer.json`.
+2. Dann das Fenster von `teil1_alle.ps1` und das CFL-S-`teil1` samt Prozessbaum beenden, mit `taskkill /PID <pid> /T /F`.
+   Prüfen, dass kein `python.exe` mehr läuft.
+3. Nichts löschen, nichts verschieben. Die angefangenen Orakel-Wechsel (Stände von cap121–123) bleiben liegen.
+   `teil1.json` gibt es für CFL-S nicht, weil der Lauf vor dem Ende angehalten wurde.
+4. In `PROTOKOLL_TEIL1.md` festhalten:
+   - den Zeitpunkt;
+   - welche Stände gerechnet waren (je Auftrag `stand_*_ergebnis.json`);
+   - den Lerndatenstand: Pfade mit `zustaende.npz`, wie viele `leer.json` (es sollten 0 sein).
+5. Die kleinen Dateien wie bisher committen und pushen, Nachricht `CFL-S Teil 1 auf Nutzerwunsch beendet (Zwischenstand)`:
+   je Auftrag `auftrag.json`, `ergebnis.json`, `wurzel.json`, `wechsel.json`, `stand_*.json`, `stand_*_ergebnis.json`,
+   dazu `daten.pause` und die Konsolen.
+
+### Block B: Stand holen, SNIP starten
+
+1. `git pull --ff-only`, dann die Tests in SNIP und FMCND (`$G -m pytest -q tests`).
+2. Die SNIP-Suite `ergebnisse\20261227-100402_paket_c` weiterverwenden.
+   - Ihre `eingaben.json` nennt keine Probe-Menge.
+   - Laut Protokoll ist dort noch nichts gerechnet. Liegen doch Aufträge darin, die Suite nicht verwenden: neue anlegen mit
+     `& $G -m snip_wirt.paket_c anlegen --paket-b ergebnisse\20261222-222324_paket_b_k4`.
+3. Start aus `BDD3\SNIP`, in einem eigenen Fenster:
+   ```powershell
+   cmd /c "$G -m snip_wirt.paket_c teil1 <suite> --parallel 4 > <suite>\konsole_teil1.log 2>&1"
+   ```
+   In `teil1_alle.log` die Zeile `start SNIP <zeit> suite=<suite> (allein, 28.12.)` ergänzen.
+
+### Zwischenbericht (Pflicht)
+
+Sobald `ZWISCHENBERICHT WURZELN fertig` in `konsole_teil1.log` steht:
+1. `wurzeln.json` und je Probe-Auftrag `auftrag.json`, `ergebnis.json`, `wurzel.json` committen und pushen, Nachricht
+   `SNIP Teil 1: Zwischenbericht Wurzeln`.
+2. Dem Nutzer berichten, mit einer Tabelle je Instanz:
+   - RLS* und Orakel: Paper-Zeit, gelöst ja/nein, Lücke am Wurzelende, Wandzeit des Orakel-Arms;
+   - ob die Orakel-Wurzel über alle Stände unter RLS* liegt (wie bei CFL-S).
+3. **Weiterlaufen lassen**, bis der Nutzer anders entscheidet. Bricht er ab, gilt Block A sinngemäß für SNIP.
+
+### Abschluss
+
+Nach `URTEIL TEIL1 fertig`: wie im bisherigen Auftrag eintragen, committen, berichten. Dann **Halt**. Teil 2 nur auf
+Wort des Nutzers.

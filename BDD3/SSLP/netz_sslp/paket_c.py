@@ -34,6 +34,7 @@ import os
 import subprocess
 import sys
 import time
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -459,11 +460,56 @@ def probe_instanz(w: Wirt, suite: Path, n: str, wechsel: bool) -> None:
     t_rls = zeit(er, "paper")
     lim = w.ZEIT if w.KAPPE_PAPER is None else min(w.ZEIT, w.KAPPE_PAPER * t_rls)
     _ein_auftrag(w, job_ordner(o, n, "orakel"), auftrag(w, n, "orakel", {}, lim, False))
+    wurzel_bericht(w, suite)
     if not wechsel:
         return
     q = w.KAPPE_WECHSEL
     eo = _wechsel(w, job_ordner(o, n, "orakel"), None if q is None else q * t_rls)
     _wechsel(w, job_ordner(o, n, "rls"), None if q is None else q * zeit(eo, "orakel"))
+
+
+_BERICHT_SPERRE = threading.Lock()
+
+
+def wurzel_bericht(w: Wirt, suite: Path) -> dict | None:
+    """Zwischenbericht nach den Wurzeln (Nutzerauftrag 28.12.2026): Sobald beide Arme aller Probe-Instanzen ihre Wurzel
+    samt B&C am Paper-Stand haben, einmal `wurzeln.json` schreiben und die Zeile `ZWISCHENBERICHT WURZELN` ausgeben.
+    Der Orakel-Wechsel läuft danach weiter; der Bericht erlaubt dem Nutzer, früh abzubrechen (CFL-S: bleibt die
+    Orakel-Wurzel unter RLS* stehen, kann der Wechsel kaum gewinnen). Lücke je Stand zur besten bekannten oberen
+    Schranke der Probe (gelöste B&C beider Arme, sonst None). Nur Lesen, kein Eingriff in die Rechnung."""
+    with _BERICHT_SPERRE:
+        ziel = suite / "wurzeln.json"
+        if ziel.exists():
+            return None
+        o, arme, aus = suite / "S3_E", ("rls", "orakel"), {}
+        for n in w.POTENZIAL:
+            if not all((job_ordner(o, n, a) / "ergebnis.json").exists() for a in arme):
+                return None
+        for n in w.POTENZIAL:
+            erg = {a: lesen(job_ordner(o, n, a) / "ergebnis.json") for a in arme}
+            ubs = [k["wert"] for e in erg.values() for k in e["kandidaten"].values()
+                   if k.get("optimal") and k.get("wert") is not None and math.isfinite(k["wert"])]
+            ub = min(ubs) if ubs else None
+            eintrag = {}
+            for a in arme:
+                wz = lesen(job_ordner(o, n, a) / "wurzel.json")
+                st = [dict(stand=int(i), **s) for i, s in sorted(wz["staende"].items(), key=lambda q: int(q[0]))]
+                for s in st:
+                    s["luecke_pct"] = None if ub is None else 100 * (ub - s["lb"]) / abs(ub)
+                eintrag[a] = dict(paper=zeit(erg[a], "paper"), geloest=_geloest(erg[a], "paper"),
+                                  abbruch=erg[a]["abbruch"], grenze=float(erg[a]["zeitlimit"]),
+                                  wand=erg[a].get("wandzeit"), orakel_zeit=erg[a].get("orakel_zeit"),
+                                  ende=st[-1], staende=st)
+            aus[n] = dict(ub=ub, **eintrag)
+        schreiben(ziel, dict(zeit=time.strftime("%Y-%m-%dT%H:%M:%S"), zensur=_zensur(w), instanzen=aus))
+        zeilen = []
+        for n, v in aus.items():
+            lr, lo = v["rls"]["ende"]["luecke_pct"], v["orakel"]["ende"]["luecke_pct"]
+            f = lambda x: "?" if x is None else f"{x:.2f}%"
+            zeilen.append(f"{n}: RLS* {v['rls']['paper']:.0f}s Lücke {f(lr)}, Orakel {v['orakel']['paper']:.0f}s "
+                          f"Lücke {f(lo)}")
+        print("ZWISCHENBERICHT WURZELN fertig: " + "; ".join(zeilen), flush=True)
+        return aus
 
 
 def _probe_rechnen(w: Wirt, suite: Path, parallel: int, wechsel: bool) -> None:

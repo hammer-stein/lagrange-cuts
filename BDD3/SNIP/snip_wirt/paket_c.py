@@ -19,8 +19,9 @@ Festgelegt (Paket A/B, `codex_pakete/stand/SNIP.md`):
   etwa 3× langsamer ([K4]; das Original schafft lbc 50/70/90 in 2788–3437 s, der Nachbau in 7200 s nur 16–20 von
   24–26 Runden). 3 × 7200 s gibt dem Nachbau dasselbe Budget wie C&L dem Original. Lernpfade ebenso 3 × 3600 s,
   Wandgrenze des Orakel-Arms 24 h.
-- Potenzialprobe (Teil 1) auf 6 Instanzen (27.12., vorher 12): die 4 E-Instanzen und g205, g206 aus der Menge
-  `probe` g205–g212 (Generator, nur für
+- Potenzialprobe (Teil 1) auf den 4 E-Instanzen (28.12., vorher 6 mit g205/g206 aus der Menge `probe` g205–g212),
+  12 Orakel-Prozesse, Kappen Orakel 1,5× RLS*, Wechsel 2× Bestzeit, Zwischenbericht `wurzeln.json` nach den Wurzeln
+  (Generator-Menge `probe` bleibt angelegt, nur für
   die Probe), ausgewertet mit Paper-Regel und Orakel-Wechsel; danach Halt, Teil 2 nur auf Wort des Nutzers.
 - S3: Paper-Regel, NLrb Saat 1 gegen RLS* auf E: Faktor ≤ 0,90 und mindestens 3/4 schneller (≈ 58 % wie SMRCSP 7/12,
   aufgerundet), Schranken verträglich.
@@ -71,7 +72,7 @@ if RAUCH:
                   HAUPT={"P": [_rauch_name(15)], "T": [_rauch_name(16)]})
 else:
     MENGEN = dict(L=generator.instanzen("lernen"), VALID=("g109_50", "g110_70", "g111_90", "g112_30"),
-                  E=generator.instanzen("pruefen"), POT=generator.instanzen("pruefen") + generator.instanzen("probe")[:2],
+                  E=generator.instanzen("pruefen"), POT=generator.instanzen("pruefen"),   # 28.12.: nur E (4)
                   HAUPT={"P": list(wirt.FOKUS), "T": generator.instanzen("test")})
 
 
@@ -98,6 +99,12 @@ class SWirt(K.Wirt):
     POT_Q = math.inf if RAUCH else 0.90
     ORAKEL_WAND = 900.0 if RAUCH else 24 * 3600.0
     RAUCH = RAUCH
+    # Nutzerauftrag 28.12.2026: Probe nur auf E (4 statt 6), dafür 12 Orakel-Prozesse (gleiche Kernlast 4 × 13 = 52);
+    # Kappen enger (Orakel 1,5× RLS*, Wechsel 2× Bestzeit). Folge: Niederlagen über der Kappe zählen nur bis dort, der
+    # Faktor ist dann eine untere Schranke (über 0,90 sicher kein Potenzial, darunter offen).
+    ORAKEL_POOL = 12
+    KAPPE_PAPER = 1.5
+    KAPPE_WECHSEL = 2.0
 
     def rls_konfig(self, zeit: float, voll: bool) -> dict:
         return asdict(wirt.konfig_rls(K=RLS_K, zeit=zeit, early=not voll))
