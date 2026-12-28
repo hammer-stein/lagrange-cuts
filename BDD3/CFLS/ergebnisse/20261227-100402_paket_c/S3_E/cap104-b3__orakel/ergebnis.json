@@ -1,0 +1,29 @@
+{
+ "instanz": "cap104-b3",
+ "arm": "orakel",
+ "paper": 643,
+ "kandidaten": {
+  "643": {
+   "gesamt": 1249.0622386932373,
+   "wurzel": 1242.9204683303833,
+   "n_cuts": 7012,
+   "lb_wurzel": 836949.4608488935,
+   "optimal": true,
+   "zeit": 6.141770362854004,
+   "wert": 842928.5871158622,
+   "schranke": 837870.1817032391,
+   "status": 2,
+   "knoten": 41,
+   "luecke": 0.006000986658017088,
+   "mipsol": 7,
+   "cuts": 1215
+  }
+ },
+ "zeitlimit": 1452.7766032218933,
+ "abbruch": "paper",
+ "lp_schranke": 625585.9340340979,
+ "wandzeit": 6256.910257816315,
+ "vorschlaege": 16522,
+ "vorschlag_zeit": 0.0,
+ "orakel_zeit": 4961.099581480026
+}

@@ -1,0 +1,29 @@
+{
+ "instanz": "cap111-b3",
+ "arm": "rls",
+ "paper": 14,
+ "kandidaten": {
+  "14": {
+   "gesamt": 3362.5820293426514,
+   "wurzel": 3340.079639196396,
+   "n_cuts": 9718,
+   "lb_wurzel": 770109.9784459935,
+   "optimal": true,
+   "zeit": 22.502390146255493,
+   "wert": 770357.2100869819,
+   "schranke": 770174.321150338,
+   "status": 2,
+   "knoten": 127,
+   "luecke": 0.00023740699329512997,
+   "mipsol": 18,
+   "cuts": 3995
+  }
+ },
+ "zeitlimit": 7200.0,
+ "abbruch": "frueh",
+ "lp_schranke": 701738.6333450531,
+ "wandzeit": 3499.663468360901,
+ "vorschlaege": null,
+ "vorschlag_zeit": null,
+ "orakel_zeit": null
+}

@@ -100,3 +100,29 @@
     - s2007 bleibt in beiden Armen ungelöst. Der Orakel-Arm endet mit kleinerer Lücke (0,8 % gegen 6,5 %).
     - Die Orakel-Wandzeit ist bei s2001 und s2007 rund 2,6 h, davon 8455 s bzw. 6079 s Orakelzeit.
 - **CFL-S** gestartet 19:28:39.
+
+### Zwischenstand 28.12.2026, 10:48 (auf Nutzerwunsch, CFL-S läuft noch)
+
+| Problem | Stand | Paper (Orakel/RLS\*) | Orakel-Wechsel | Lesart |
+|---|---|---|---|---|
+| FMCND | fertig | 1,957, 2/6 | 0,419, 5/6, p 0,219 | Orakel hilft nur über den Stand-Wechsel |
+| SMRCSP | fertig | 0,719, 2/6 | 0,837, 2/6, p 1,000 | Gewinn nur auf den schweren s2001/s2002; nicht über 0,90 |
+| CFL-S | läuft (Orakel-Wechsel cap121–123) | vorläufig klar über 1 | vorläufig klar über 1 | Orakel verliert jede fertige Instanz |
+| SNIP | wartet | – | – | – |
+
+**CFL-S je Instanz** (B&C-Zeiten in s, vorläufig; das URTEIL kommt vom Code):
+
+| Instanz | RLS\* Paper | Orakel Paper (Grenze 2×) | RLS\* Wechsel (bester Stand) | Orakel Wechsel (Kappe) | Wand Orakel |
+|---|---|---|---|---|---|
+| cap101 | 530 | zensiert (> 1060) | 433 (Stand 10) | kein Stand gelöst (< 1591) | 5755 |
+| cap104 | 726 | 1249 | 330 (Stand 6) | 775 (Stand 380) | 6257 |
+| cap111 | 3363 | zensiert (> 6725) | 1302 (Stand 7) | kein Stand gelöst (< 10 088) | 15 469 |
+| cap121 | 3615 | zensiert (> 7200) | wartet auf Orakel-Bestzeit | 22/23 Stände fertig, keiner gelöst | 17 307 |
+| cap122 | 4024 | zensiert (> 7200) | 9/13 Stände fertig | kein Stand gelöst (< 12 072) | 15 616 |
+| cap123 | 4325 | zensiert (> 7200) | 7/11 Stände fertig | kein Stand gelöst (< 12 975) | 17 033 |
+
+- Bei den 4 großen Instanzen löst der Orakel-Arm in seiner Grenze nichts. Die Wandzeit je Orakel-Lauf liegt bei 4,3–4,8 h
+  und besteht zum größten Teil aus Orakel-Aufrufen.
+- **CFL-S-Lerndaten:** 15 Lernpfade angelegt. cap101–cap104-b2 sind fertig mit 857–1011 Runden. Alle schreiben
+  `zustaende.npz`, keiner hat `leer.json`. Das FMCND-Problem mit 0 Zuständen tritt hier nicht auf.
+- **Ende CFL-S:** voraussichtlich 28.12. gegen Mittag bis frühen Nachmittag. Danach startet SNIP automatisch.
