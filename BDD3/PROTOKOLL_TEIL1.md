@@ -166,3 +166,40 @@
   `teil1 ergebnisse\20261227-100402_paket_c --parallel 4`, Rückgabe in `konsole_teil1.log.rc`.
   - Die Zeile `start SNIP … (allein, 28.12.)` steht in `teil1_alle.log`.
   - Es laufen 4 RLS\*-Aufträge (g201_50, g202_70, g203_90, g204_30) und die Lerndaten mit 4 Lernpfaden (g101–g104).
+
+## Auftrag Orakel-Prüfung (Commit 593e9697): SNIP Teil 1 angehalten
+
+### Zwischenbericht Wurzeln (00:08:10, kurz vor dem Anhalten)
+
+`wurzeln.json` und die Zeile `ZWISCHENBERICHT WURZELN fertig` lagen um 00:08:10 vor. Mein Wächter hatte sie nicht
+erkannt, weil `konsole_teil1.log` in UTF-16 geschrieben ist (cmd-Umleitung).
+
+Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zeiten in s.
+
+| Instanz | RLS\* Paper | gelöst | Lücke Wurzel | Orakel Paper | gelöst | Lücke Wurzel | Wand Orakel |
+|---|---|---|---|---|---|---|---|
+| g201_50 | 2676 | ja | 0,99 % | > 4014 (Grenze 1,5×) | nein (zensiert) | 2,73 % | 30 471 |
+| g202_70 | 2077 | ja | 2,57 % | > 3116 | nein (zensiert) | 5,74 % | 11 554 |
+| g203_90 | 2744 | ja | 1,60 % | > 4116 | nein (zensiert) | 5,04 % | 42 819 |
+| g204_30 | 1053 | ja | 0,36 % | > 1580 | nein (zensiert) | 1,80 % | 12 411 |
+
+- Die Orakel-Wurzel endet auf allen 4 Instanzen unter RLS\*, ihre Lücke ist 2–4× so groß. Das gleicht dem Bild bei CFL-S.
+- Im Orakel-Wechsel (fertig nur für g201, g202 und g204) ist in beiden Armen der LP-Stand −1 am besten:
+  - RLS\* gegen Orakel: 77 gegen 95 s, 116 gegen 122 s und 43 gegen 57 s.
+  - Der Stand ist in beiden Armen derselbe. Der Wechsel unterscheidet hier also nichts.
+
+### Block A (29.12.2026)
+
+- **Pausenmarke** `daten.pause` um 00:14:29 angelegt.
+- **Beendet** 00:14:34: `taskkill /PID 38896 /T /F` (Fenster, cmd 25944, teil1 32688/12020, daten 33876/22284 und
+  alle Aufträge). Danach lief kein `python.exe` mehr. Nichts wurde gelöscht oder verschoben. Ein `teil1.json` gibt es
+  nicht, weil der Lauf angehalten wurde.
+- **Stand je Probe-Auftrag:**
+  - Alle 8 Aufträge haben `ergebnis.json` und `wurzel.json`.
+  - Der Orakel-Wechsel ist fertig für g201, g202 und g204 (beide Arme).
+  - g203: Der Orakel-Arm hatte 4 Stände angelegt (62, 82, 103, 124), keiner davon fertig. Der RLS\*-Arm hatte noch
+    keinen Stand angelegt.
+- **Lerndaten:** 0 `leer.json`.
+  - g101_50, g102_70 und g104_30 sind fertig mit 26, 27 und 32 Runden, alle mit `zustaende.npz`.
+  - g103_90 wurde nach 21 Runden unterbrochen, `zustaende.npz` ist vorhanden.
+  - g105_50, g106_70 und g107_90 waren gerade angelegt (nur `auftrag.json`) und haben noch keine Runde.
