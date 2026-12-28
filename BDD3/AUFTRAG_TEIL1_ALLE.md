@@ -1,5 +1,7 @@
 # Auftrag für Claude auf der WS08: Teil 1 aller vier Probleme nacheinander (FMCND, SMRCSP, CFL-S, SNIP)
 
+**Geht allem vor (28.12.2026, abends): `AUFTRAG_ORAKEL_PRUEFUNG.md` – SNIP Teil 1 anhalten, Orakel-Prüfung.**
+
 **Nachtrag 28.12.2026 am Ende dieser Datei: geht für CFL-S und SNIP vor (CFL-S anhalten, SNIP sofort mit verkürzter Probe).**
 
 Stand 27.12.2026, geschrieben von Claude auf dem Mac des Nutzers. Er ersetzt die Fassung vom 26.12. und beantwortet

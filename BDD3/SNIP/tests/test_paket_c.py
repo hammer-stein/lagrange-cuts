@@ -20,6 +20,7 @@ def wirt_klein(monkeypatch, tmp_path):
             inst[name] = replace(wirt.laden(name, psi="berechnet", ordner=o), name=name)
         return inst[name]
     monkeypatch.setattr(P.SWirt, "laden", laden)
+    monkeypatch.setattr(P.SWirt, "WECHSEL_POOL", 1)      # Instanz nur im Testprozess bekannt (WS08 28.12.)
     return P.SWirt()
 
 
