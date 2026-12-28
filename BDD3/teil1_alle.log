@@ -3,3 +3,6 @@ start FMCND 2026-12-27T06:02:55 suite=ergebnisse\20261225-013918_paket_c paralle
 start FMCND 2026-12-27T10:04:10 suite=ergebnisse\20261225-013918_paket_c daten=4 lic=C:\Users\ufvsr\Documents\gurobi.lic
 ende FMCND 2026-12-27T10:04:10 rc=0
 start SMRCSP 2026-12-27T10:04:10 suite=ergebnisse\20261227-100402_teil1 daten=4 lic=C:\Users\ufvsr\Documents\gurobi.lic
+ende SMRCSP 2026-12-27T19:28:39 rc=0
+start CFLS 2026-12-27T19:28:39 suite=ergebnisse\20261227-100402_paket_c daten=4 lic=C:\Users\ufvsr\Documents\gurobi.lic
+start SNIP 2026-12-28T11:15:57 suite=ergebnisse\20261227-100402_paket_c (allein, 28.12.)

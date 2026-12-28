@@ -150,3 +150,19 @@
     cap121–124-b2 mit 138–268 Runden.
   - Beim Anhalten unterbrochen wurden 4 Pfade: cap131-b2 (97 Runden), cap132-b2 (97), cap133-b2 (108) und cap134-b2 (37).
     Teil 2 setzt sie fort.
+
+### Block B: SNIP allein gestartet
+
+- `git pull --ff-only`: bereits aktuell (f7080aec).
+- **Tests** (mit `GRB_LICENSE_FILE`):
+  - FMCND: 67 bestanden.
+  - SNIP: 3 bestanden, 2 gescheitert, `test_rls_hauptlauf_auftrag_staende_und_orakel[k1_2, k2_3]`. Die Ursache ist
+    dieselbe wie am 27.12.: Der `stand_job`-Unterprozess sucht `daten\frisch\k1\nonint_k1.txt`, und den
+    monkeypatch sieht er nicht.
+  - Gegenprobe mit `WECHSEL_POOL = 1`: Beide Tests bestehen. Dafür scheitert dann `test_konfigurationen`. Er prüft neu
+    `WECHSEL_POOL == 4`, das Scheitern kommt also nur von der Gegenprobe selbst. Ein Fehler im Lauf ist das nicht.
+- **Suite** `ergebnisse\20261227-100402_paket_c`: Sie enthielt nur `eingaben.json` und wird weiterverwendet.
+- **Start** 11:15:57 aus `BDD3\SNIP` in einem eigenen Fenster (PID 38896):
+  `teil1 ergebnisse\20261227-100402_paket_c --parallel 4`, Rückgabe in `konsole_teil1.log.rc`.
+  - Die Zeile `start SNIP … (allein, 28.12.)` steht in `teil1_alle.log`.
+  - Es laufen 4 RLS\*-Aufträge (g201_50, g202_70, g203_90, g204_30) und die Lerndaten mit 4 Lernpfaden (g101–g104).
