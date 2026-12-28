@@ -126,3 +126,27 @@
 - **CFL-S-Lerndaten:** 15 Lernpfade angelegt. cap101–cap104-b2 sind fertig mit 857–1011 Runden. Alle schreiben
   `zustaende.npz`, keiner hat `leer.json`. Das FMCND-Problem mit 0 Zuständen tritt hier nicht auf.
 - **Ende CFL-S:** voraussichtlich 28.12. gegen Mittag bis frühen Nachmittag. Danach startet SNIP automatisch.
+
+## Nachtrag 28.12.2026 (Commit 236814f0): CFL-S anhalten, SNIP allein starten
+
+### Block A: CFL-S angehalten
+
+- **Pull** 236814f0 (fast-forward). Danach wurde die Pausenmarke `daten.pause` um 11:13:48 angelegt (Grund „CFL-S Teil 1 auf Nutzerwunsch beendet“).
+- **Beendet** 11:13:53: `taskkill /PID 39720 /T /F`. Das betraf das Fenster `teil1_alle.ps1` und darunter CFL-S-`teil1` (cmd 40724, python
+  13572/22220) mit der Lerndatenaufnahme (35108/19120) und allen Orakel- und Stand-Aufträgen. Danach lief kein `python.exe` mehr.
+  Die Kette ist damit zu Ende, SNIP startet einzeln (Block B).
+- Es gibt kein `teil1.json` für CFL-S, und `konsole_teil1.log` ist leer. Nichts wurde gelöscht oder verschoben.
+- **Gerechnete Stände** (`stand_*_ergebnis.json` / angelegte `stand_*.json`):
+  - Vollständig: cap101 Orakel 20/20, RLS\* 14/14; cap104 34/34, 13/13; cap111 21/21, 15/15; cap121 Orakel 23/23;
+    cap122 Orakel 21/21; cap123 Orakel 22/22.
+  - Abgebrochen:
+    - cap121 RLS\* 6/10, offen 4–7. Die Stände 8–13 und −1–3 waren noch nicht angelegt.
+    - cap122 RLS\* 11/15, offen 0–3, −1 noch nicht angelegt.
+    - cap123 RLS\* 11/15, offen 0–3, −1 noch nicht angelegt.
+  - Die beste RLS\*-Wechselzeit bisher: cap121 noch keine, cap122 1920 s (Stand 9), cap123 2117 s (Stand 9).
+    Der Orakel-Arm hat bei cap111–cap123 keinen Stand unter seiner Kappe gelöst.
+- **Lerndaten:** 16 Lernpfade, alle mit `zustaende.npz`, **0 `leer.json`**.
+  - Fertig sind 12 Pfade (`fertig.json`): cap101–104-b2 mit 857–1011 Runden, cap111–114-b2 mit 84–255 Runden und
+    cap121–124-b2 mit 138–268 Runden.
+  - Beim Anhalten unterbrochen wurden 4 Pfade: cap131-b2 (97 Runden), cap132-b2 (97), cap133-b2 (108) und cap134-b2 (37).
+    Teil 2 setzt sie fort.
