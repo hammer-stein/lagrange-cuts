@@ -213,3 +213,27 @@ Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zei
   `netz_sslp.orakel_pruefung alle --parallel 8 > ..\ORAKEL_PRUEFUNG\konsole.log`.
   - Ergebnisordner `ORAKEL_PRUEFUNG\20261229-001612`.
   - Alle 8 Aufträge sind angelaufen. SMRCSP s2004 war nach weniger als 30 s fertig.
+- **Fertig** 00:38. Alle 8 Aufträge haben Rückgabe 0, keine Fehlerzeilen:
+  `URTEIL ORAKEL-PRUEFUNG cfls=untauglich(0.00) fmcnd=tauglich(0.97) smrcsp=tauglich(1.00) snip=tauglich(1.00)`
+  - Die Konsole ist wieder in UTF-16 geschrieben.
+  - `konsole.log.rc` wurde nicht geschrieben. Das Fenster (PID 25944) steht noch offen, es läuft kein Python mehr.
+
+  | Problem | LP-Start ok/schwach/falsch/kein/ohne | Cache-Start ok/schwach/falsch/kein/ohne | π0 Median | α | Häufigster `grund` (LP-Start) | Urteil |
+  |---|---|---|---|---|---|---|
+  | CFL-S | 0/13/19/0/8 | 13/17/1/0/9 | 1,7·10⁻⁷ | 3,7–6·10⁶ | `ersatz_ub_klein` 18, `ersatz_delta` 12, `gleich` 10 | untauglich |
+  | FMCND | 29/0/0/1/10 | 30/0/0/0/10 | 3,2·10⁻⁶ | 3·10⁵–1,2·10⁶ | `ersatz_delta` 30, `ersatz_gleich` 10 | tauglich |
+  | SMRCSP | 27/0/0/0/13 | 27/0/0/0/13 | 1,0 (Stand B 0,06) | 1 | `delta` 40 | tauglich |
+  | SNIP | 27/0/0/0/13 | 27/0/0/0/13 | 3,0 | 0,1 | `delta` 40 | tauglich |
+
+- **Auffälligkeiten:**
+  - **CFL-S:** Mit LP-Start ist keine Antwort ok, weder an der LP-Wurzel (A: 7 falsch, 13 schwach) noch nach 600 s
+    RLS\* (B: 12 falsch, 8 ohne). Das bestätigt die Mac-Diagnose (π0 ≈ 10⁻⁷). Mit Cache-Start sind 13 Antworten ok,
+    aber das zählt nicht.
+  - **FMCND r07.7:** In den 600 s kam RLS\* auf 0 Runden. Stand B entspricht dort also praktisch der LP-Wurzel.
+    Die einzige `kein`-Antwort liegt in Stand B.
+  - **SNIP:** In 600 s nur 2–3 RLS\*-Runden. Mit 1211–1342 s Wandzeit sind das die längsten Aufträge, neben FMCND
+    r07.7 mit 1349 s.
+  - **SMRCSP und SNIP:** Nach den RLS\*-Runden ist ein großer Teil der Szenarien `ohne` (13 bzw. 8 von 20 in
+    Stand B), es gibt dort also keine Verletzung mehr.
+  - Bei SNIP ist das Orakel tauglich. Dass NLrb dort im Teil 1 verliert, liegt also nicht an falschen Orakel-Antworten.
+- **Halt** laut Auftrag. Am Orakel wird auf der WS08 nichts korrigiert.
