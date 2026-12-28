@@ -203,3 +203,13 @@ Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zei
   - g101_50, g102_70 und g104_30 sind fertig mit 26, 27 und 32 Runden, alle mit `zustaende.npz`.
   - g103_90 wurde nach 21 Runden unterbrochen, `zustaende.npz` ist vorhanden.
   - g105_50, g106_70 und g107_90 waren gerade angelegt (nur `auftrag.json`) und haben noch keine Runde.
+
+### Block B: Orakel-Prüfung gestartet
+
+- `git pull --ff-only`: bereits aktuell.
+- **Tests** (mit `GRB_LICENSE_FILE`): SNIP 5 bestanden, die beiden Fehler vom 28.12. sind weg. FMCND 67 bestanden.
+  SSLP hat keinen Ordner `tests`.
+- **Start** 00:16:11 aus `BDD3\SSLP` in einem eigenen Fenster (PID 25944):
+  `netz_sslp.orakel_pruefung alle --parallel 8 > ..\ORAKEL_PRUEFUNG\konsole.log`.
+  - Ergebnisordner `ORAKEL_PRUEFUNG\20261229-001612`.
+  - Alle 8 Aufträge sind angelaufen. SMRCSP s2004 war nach weniger als 30 s fertig.
