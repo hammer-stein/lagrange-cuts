@@ -280,3 +280,23 @@ Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zei
   wie in Teil 1 tritt hier nicht auf. Langsamer werden nur die MILPs (0,23 → 0,30 s je MILP) und die Kosten je Cut
   (0,78 → 1,36 s), weil weniger Cuts entstehen und der LB-Gewinn je Viertel sinkt (0,028 → 0,0013).
 - `reihung.jsonl` hat 0,3 MB und ist mit committet. `orakel_cache.jsonl` (21 MB) bleibt lokal.
+
+### Block 2: Zwischenbericht Wurzeln CFL-S skalenfrei (30.12. 00:24)
+
+`ZWISCHENBERICHT WURZELN fertig`, Werte aus `wurzeln.json`. Zeiten sind Wirtszeit, die Orakelzeit ist nicht enthalten.
+
+| Instanz | RLS\* Zeit | RLS\* Lücke | Orakel Zeit | Orakel Lücke | Orakel Abbruch | Orakel Wand | Orakelzeit |
+|---|---|---|---|---|---|---|---|
+| cap101-b3 | 386 s | 0,45 % | 579 s | 0,02 % | paper | 16795 s | 16190 s |
+| cap104-b3 | 493 s | 0,02 % | 497 s | 0,00 % | paper | 6602 s | 6081 s |
+| cap111-b3 | 2465 s | 0,03 % | 1773 s | 0,17 % | wand | 43416 s | 41583 s |
+| cap121-b3 | 2449 s | 0,09 % | 2183 s | 0,04 % | wand | 43316 s | 41052 s |
+| cap122-b3 | 2965 s | 0,10 % | 3172 s | 0,03 % | wand | 43405 s | 40152 s |
+| cap123-b3 | 3444 s | 0,10 % | 3348 s | 0,04 % | wand | 43583 s | 40139 s |
+
+- Bei 5 von 6 Instanzen hat der Orakel-Arm an der Wurzel die kleinere Lücke, bei 4 davon in ähnlicher Wirtszeit.
+  Ausnahme ist cap111-b3: dort ist RLS\* besser (0,03 % gegen 0,17 %).
+- Der Orakel-Arm braucht sehr viel Wandzeit. Bei 4 Instanzen endete er an der Wandgrenze von etwa 12 h. Die
+  Orakelzeit macht dabei 92–97 % der Wandzeit aus.
+- Zum Vergleich auf cap104-b3 die Mac-Diagnose: Lbb 0,14 %, RLS\* 0,02 %, das alte Orakel σ 0,1 0,71 %. Jetzt erreicht
+  das Orakel 0,00 %.
