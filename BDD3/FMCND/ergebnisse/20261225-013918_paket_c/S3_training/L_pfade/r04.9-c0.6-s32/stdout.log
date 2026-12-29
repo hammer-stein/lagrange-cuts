@@ -1,0 +1,3 @@
+Wiederanlauf: 821 Orakelaufrufe im Cache
+Orakel-Cache: 821 Treffer, 0 Abweichungen, 664 neu gerechnet
+fertig: {'lb': 120418.81163832653, 'iterationen': 587, 'abbruch': 'wand', 'wirtszeit': 1747.6394617557526, 'wandzeit': 43383.61459732056, 'zustaende': 15, 'durchlaeufe': 48, 'lp_zeit': 0.36014413833618164, 'treffer': 821, 'abweichungen': 0, 'neu': 664}

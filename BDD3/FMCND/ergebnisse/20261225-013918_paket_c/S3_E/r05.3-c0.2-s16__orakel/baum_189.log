@@ -1,0 +1,77 @@
+
+Gurobi 10.0.3 (win64) logging started Sat Dec 26 19:28:56 2026
+
+Set parameter OutputFlag to value 1
+Set parameter LogToConsole to value 0
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 2145 rows, 76 columns and 72472 nonzeros
+Model fingerprint: 0x58daa6e3
+Variable types: 16 continuous, 60 integer (60 binary)
+Coefficient statistics:
+  Matrix range     [1e-13, 4e+06]
+  Objective range  [6e-02, 1e+04]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [6e+01, 4e+06]
+Warning: Model contains large matrix coefficient range
+         Consider reformulating model or setting NumericFocus parameter
+         to avoid numerical issues.
+Presolve added 0 rows and 12 columns
+Presolve removed 37 rows and 0 columns
+Presolve time: 0.08s
+Presolved: 2108 rows, 88 columns, 69999 nonzeros
+Variable types: 23 continuous, 65 integer (60 binary)
+Root relaxation presolved: 2108 rows, 88 columns, 69999 nonzeros
+
+
+Root relaxation: objective 1.832131e+05, 121 iterations, 0.03 seconds (0.04 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 183213.070    0   30          - 183213.070      -     -    0s
+     0     0 183836.282    0   33          - 183836.282      -     -    0s
+     0     0 183837.616    0   33          - 183837.616      -     -    0s
+     0     0 183839.055    0   33          - 183839.055      -     -    0s
+     0     0 183840.298    0   33          - 183840.298      -     -    0s
+     0     2 183842.791    0   33          - 183842.791      -     -    1s
+   396   372 188624.504   16    6          - 185193.893      -   8.8    5s
+*  478   254              35    198033.58360 185193.893  6.48%   9.1    6s
+   970   478 197670.045   43    4 198033.584 185778.098  6.19%  10.1   10s
+  1565   739 190089.124   20   13 198033.584 186359.268  5.90%  10.1   15s
+* 2144   973              41    196947.92603 186659.176  5.22%  10.2   19s
+  2166   986     cutoff   30      196947.926 186689.930  5.21%  10.2   20s
+  2711  1229 196433.534   28    3 196947.926 187032.093  5.03%  10.2   25s
+* 2799  1021              42    194077.44814 187087.527  3.60%  10.2   26s
+  3243  1212     cutoff   22      194077.448 187361.763  3.46%  10.3   30s
+  3823  1438 188264.752   18   10 194077.448 187620.987  3.33%  10.5   35s
+  4323  1607 193369.743   22   13 194077.448 187805.749  3.23%  10.6   40s
+  4900  1778 190657.023   15   12 194077.448 187980.869  3.14%  10.7   45s
+  5475  1938 188657.771   15   21 194077.448 188171.118  3.04%  10.8   50s
+  6094  2044 189760.375   22    8 194077.448 188396.964  2.93%  11.0   55s
+* 6108  1760              35    192874.45528 188396.964  2.32%  11.0   55s
+  6727  1838 189691.366   21    8 192874.455 188696.035  2.17%  11.0   60s
+  7360  1830     cutoff   29      192874.455 188988.091  2.01%  11.2   65s
+  7999  1855     cutoff   25      192874.455 189259.879  1.87%  11.3   70s
+  8662  1824     cutoff   24      192874.455 189577.234  1.71%  11.4   75s
+  9156  1795 190485.586   19   20 192874.455 189767.916  1.61%  11.5   80s
+  9829  1677 191901.530   26   16 192874.455 190098.498  1.44%  11.5   85s
+ 10456  1497     cutoff   23      192874.455 190388.960  1.29%  11.6   90s
+ 11101  1306 192332.227   23    6 192874.455 190726.099  1.11%  11.6   95s
+
+Cutting planes:
+  Lazy constraints: 6228
+
+Explored 11417 nodes (132297 simplex iterations) in 97.20 seconds (87.35 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 4: 192874 194077 196948 198034 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 1.928744552819e+05, best bound 1.909463911688e+05, gap 0.9996%
+
+User-callback calls 27636, time in user-callback 40.70 sec

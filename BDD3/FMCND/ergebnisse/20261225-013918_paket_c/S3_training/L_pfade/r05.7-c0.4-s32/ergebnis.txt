@@ -1,0 +1,1 @@
+BendersMethod=level	maxNcuts=20	tol=1e-06	gapTol=0.5	pi0Coef=1.0	timeLimit=3600.0	mip=True	newn=True	basisZeit=None	nachbau=sslp_wirte

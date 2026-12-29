@@ -1,0 +1,46 @@
+
+Gurobi 10.0.3 (win64) logging started Sun Dec 27 06:04:57 2026
+
+Set parameter OutputFlag to value 1
+Set parameter LogToConsole to value 0
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 1229 rows, 98 columns and 40962 nonzeros
+Model fingerprint: 0x78d7520a
+Variable types: 16 continuous, 82 integer (82 binary)
+Coefficient statistics:
+  Matrix range     [1e-13, 2e+05]
+  Objective range  [6e-02, 6e+02]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [4e+01, 8e+04]
+Warning: Model contains large matrix coefficient range
+         Consider reformulating model or setting NumericFocus parameter
+         to avoid numerical issues.
+Presolve added 0 rows and 6 columns
+Presolve removed 50 rows and 0 columns
+Presolve time: 0.08s
+Presolved: 1179 rows, 104 columns, 39692 nonzeros
+Variable types: 16 continuous, 88 integer (82 binary)
+Root relaxation presolved: 1179 rows, 104 columns, 39692 nonzeros
+
+
+Root relaxation: objective 2.476301e+04, 95 iterations, 0.02 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+*    0     0               0    24763.011058 24763.0111  0.00%     -    0s
+
+Explored 1 nodes (95 simplex iterations) in 0.16 seconds (0.09 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 1: 24763 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 2.476301105813e+04, best bound 2.476301105813e+04, gap 0.0000%
+
+User-callback calls 222, time in user-callback 0.05 sec

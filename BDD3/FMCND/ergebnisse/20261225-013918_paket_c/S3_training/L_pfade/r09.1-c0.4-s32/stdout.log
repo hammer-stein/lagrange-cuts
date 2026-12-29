@@ -1,0 +1,2 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 35 neu gerechnet
+fertig: {'lb': 119013.30957418811, 'iterationen': 35, 'abbruch': 'zeit', 'wirtszeit': 3600.006599187851, 'wandzeit': 10423.496809005737, 'zustaende': 2, 'durchlaeufe': 2, 'lp_zeit': 0.08624696731567383, 'treffer': 0, 'abweichungen': 0, 'neu': 35}

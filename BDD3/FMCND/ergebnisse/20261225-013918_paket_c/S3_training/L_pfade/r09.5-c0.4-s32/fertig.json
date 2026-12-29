@@ -2,12 +2,12 @@
  "lb": 231389.26241663157,
  "iterationen": 24,
  "abbruch": "zeit",
- "wirtszeit": 3600.0225796699524,
- "wandzeit": 9402.270742177963,
+ "wirtszeit": 3600.0285856723785,
+ "wandzeit": 3602.366199731827,
  "zustaende": 0,
  "durchlaeufe": 1,
- "lp_zeit": 0.01806020736694336,
- "treffer": 0,
+ "lp_zeit": 0.01613903045654297,
+ "treffer": 24,
  "abweichungen": 0,
- "neu": 24
+ "neu": 0
 }

@@ -1,9 +1,9 @@
 {
- "lb": 37022.47125664174,
+ "lb": 37022.47125664173,
  "iterationen": 0,
  "abbruch": "zeit",
- "wirtszeit": 3602.761940717697,
- "wandzeit": 3603.3182492256165,
+ "wirtszeit": 3600.718575000763,
+ "wandzeit": 3601.1828446388245,
  "zustaende": 0,
  "durchlaeufe": 0,
  "lp_zeit": 0.0,

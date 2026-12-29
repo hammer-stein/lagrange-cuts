@@ -1,0 +1,106 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 33 neu gerechnet
+concurrent.futures.process._RemoteTraceback: 
+"""
+gurobipy.GurobiError: Element 0 of a double array is Nan or Inf.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\process.py", line 217, in _sendback_result
+    result_queue.put(_ResultItem(work_id, result=result,
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\queues.py", line 371, in put
+    obj = _ForkingPickler.dumps(obj)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\reduction.py", line 51, in dumps
+    cls(buf, protocol).dump(obj)
+TypeError: cannot pickle 'PyCapsule' object
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 288, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 282, in main
+    pfad_job(Path(a.rest[0]))
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 168, in pfad_job
+    erg = reihung_lag(inst, k, orakel_mit_sichern, ausgabe=job / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 165, in reihung_lag
+    fragen(list(range(S)), x, theta, orakel_zeilen)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 136, in fragen
+    aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 160, in orakel_mit_sichern
+    aus = mit(aufgaben)
+          ^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 73, in __call__
+    aus = self.orakel(aufgaben)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 112, in __call__
+    r = f.result()
+        ^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+TypeError: cannot pickle 'PyCapsule' object
+
+=== zweiter Versuch nach Absturz ===
+Wiederanlauf: 33 Orakelaufrufe im Cache
+Orakel-Cache: 33 Treffer, 0 Abweichungen, 0 neu gerechnet
+concurrent.futures.process._RemoteTraceback: 
+"""
+gurobipy.GurobiError: Element 0 of a double array is Nan or Inf.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\process.py", line 217, in _sendback_result
+    result_queue.put(_ResultItem(work_id, result=result,
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\queues.py", line 371, in put
+    obj = _ForkingPickler.dumps(obj)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\reduction.py", line 51, in dumps
+    cls(buf, protocol).dump(obj)
+TypeError: cannot pickle 'PyCapsule' object
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 288, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 282, in main
+    pfad_job(Path(a.rest[0]))
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 168, in pfad_job
+    erg = reihung_lag(inst, k, orakel_mit_sichern, ausgabe=job / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 165, in reihung_lag
+    fragen(list(range(S)), x, theta, orakel_zeilen)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 136, in fragen
+    aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 160, in orakel_mit_sichern
+    aus = mit(aufgaben)
+          ^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 73, in __call__
+    aus = self.orakel(aufgaben)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 112, in __call__
+    r = f.result()
+        ^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+TypeError: cannot pickle 'PyCapsule' object
+Wiederanlauf: 33 Orakelaufrufe im Cache
+Orakel-Cache: 33 Treffer, 0 Abweichungen, 304 neu gerechnet
+fertig: {'lb': 43651.2313534088, 'iterationen': 328, 'abbruch': 'wand', 'wirtszeit': 838.8482086658478, 'wandzeit': 43285.00717329979, 'zustaende': 553, 'durchlaeufe': 11, 'lp_zeit': 3.017523765563965, 'treffer': 33, 'abweichungen': 0, 'neu': 304}

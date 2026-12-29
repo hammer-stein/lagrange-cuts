@@ -1,0 +1,59 @@
+
+Gurobi 10.0.3 (win64) logging started Sat Dec 26 18:54:25 2026
+
+Set parameter OutputFlag to value 1
+Set parameter LogToConsole to value 0
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 1711 rows, 98 columns and 73394 nonzeros
+Model fingerprint: 0xb850be45
+Variable types: 16 continuous, 82 integer (82 binary)
+Coefficient statistics:
+  Matrix range     [5e-12, 5e+05]
+  Objective range  [6e-02, 3e+03]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [6e+01, 4e+05]
+Warning: Model contains large matrix coefficient range
+         Consider reformulating model or setting NumericFocus parameter
+         to avoid numerical issues.
+Presolve added 0 rows and 11 columns
+Presolve removed 38 rows and 0 columns
+Presolve time: 0.08s
+Presolved: 1673 rows, 109 columns, 71131 nonzeros
+Variable types: 17 continuous, 92 integer (82 binary)
+Root relaxation presolved: 1673 rows, 109 columns, 71131 nonzeros
+
+
+Root relaxation: objective 4.472604e+04, 221 iterations, 0.03 seconds (0.05 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 44726.0394    0   37          - 44726.0394      -     -    0s
+     0     0 44799.1072    0   33          - 44799.1072      -     -    0s
+     0     0 44799.4064    0   33          - 44799.4064      -     -    0s
+     0     0 44799.4064    0   33          - 44799.4064      -     -    0s
+     0     2 44801.5674    0   33          - 44801.5674      -     -    0s
+*   39    30              35    46235.884558 44962.2994  2.75%  13.8    1s
+   717   403 45108.2242   14   26 46235.8846 45108.2242  2.44%  15.1    5s
+*  745   387              35    46105.787502 45108.2242  2.16%  15.1    5s
+* 1124   377              38    45755.662227 45146.3566  1.33%  14.3    6s
+
+Cutting planes:
+  Gomory: 1
+  Cover: 5
+  Lazy constraints: 432
+
+Explored 1626 nodes (23886 simplex iterations) in 7.85 seconds (7.37 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 3: 45755.7 46105.8 46235.9 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 4.575566222688e+04, best bound 4.529877100167e+04, gap 0.9985%
+
+User-callback calls 4023, time in user-callback 3.25 sec

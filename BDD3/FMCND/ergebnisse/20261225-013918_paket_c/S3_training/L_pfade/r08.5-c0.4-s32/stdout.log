@@ -1,0 +1,8 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 156 neu gerechnet
+fertig: {'lb': 106444.19703024885, 'iterationen': 149, 'abbruch': 'zeit', 'wirtszeit': 3600.00794672966, 'wandzeit': 22402.465366601944, 'zustaende': 0, 'durchlaeufe': 5, 'lp_zeit': 0.008455753326416016, 'treffer': 0, 'abweichungen': 0, 'neu': 156}
+Wiederanlauf: 156 Orakelaufrufe im Cache
+Orakel-Cache: 101 Treffer, 0 Abweichungen, 0 neu gerechnet
+fertig: {'lb': 106110.13683702718, 'iterationen': 98, 'abbruch': 'zeit', 'wirtszeit': 3600.018159866333, 'wandzeit': 3602.244853258133, 'zustaende': 0, 'durchlaeufe': 4, 'lp_zeit': 0.0065233707427978516, 'treffer': 101, 'abweichungen': 0, 'neu': 0}
+Wiederanlauf: 156 Orakelaufrufe im Cache
+Orakel-Cache: 104 Treffer, 0 Abweichungen, 0 neu gerechnet
+fertig: {'lb': 106111.15039011647, 'iterationen': 101, 'abbruch': 'zeit', 'wirtszeit': 3600.0154354572296, 'wandzeit': 3602.0672829151154, 'zustaende': 0, 'durchlaeufe': 4, 'lp_zeit': 0.0, 'treffer': 104, 'abweichungen': 0, 'neu': 0}

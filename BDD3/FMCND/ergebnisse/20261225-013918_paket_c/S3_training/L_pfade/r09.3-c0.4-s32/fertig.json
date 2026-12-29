@@ -1,13 +1,13 @@
 {
- "lb": 243583.6804022751,
- "iterationen": 19,
+ "lb": 243707.59153218885,
+ "iterationen": 21,
  "abbruch": "zeit",
- "wirtszeit": 3600.0353446006775,
- "wandzeit": 3602.70819067955,
+ "wirtszeit": 3600.0280270576477,
+ "wandzeit": 3603.189045906067,
  "zustaende": 0,
  "durchlaeufe": 1,
- "lp_zeit": 0.0040128231048583984,
- "treffer": 21,
+ "lp_zeit": 0.0,
+ "treffer": 23,
  "abweichungen": 0,
  "neu": 0
 }

@@ -1,0 +1,99 @@
+
+Gurobi 10.0.3 (win64) logging started Sat Dec 26 19:26:09 2026
+
+Set parameter OutputFlag to value 1
+Set parameter LogToConsole to value 0
+Gurobi Optimizer version 10.0.3 build v10.0.3rc0 (win64)
+
+CPU model: AMD Ryzen Threadripper PRO 5995WX 64-Cores, instruction set [SSE2|AVX|AVX2]
+Thread count: 64 physical cores, 128 logical processors, using up to 1 threads
+
+Academic license 2880010 - for non-commercial use only - registered to uf___@student.kit.edu
+Optimize a model with 2161 rows, 76 columns and 73448 nonzeros
+Model fingerprint: 0x4065bd94
+Variable types: 16 continuous, 60 integer (60 binary)
+Coefficient statistics:
+  Matrix range     [1e-13, 4e+06]
+  Objective range  [6e-02, 1e+04]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [6e+01, 4e+06]
+Warning: Model contains large matrix coefficient range
+         Consider reformulating model or setting NumericFocus parameter
+         to avoid numerical issues.
+Presolve added 0 rows and 12 columns
+Presolve removed 37 rows and 0 columns
+Presolve time: 0.06s
+Presolved: 2124 rows, 88 columns, 70975 nonzeros
+Variable types: 23 continuous, 65 integer (60 binary)
+Root relaxation presolved: 2124 rows, 88 columns, 70975 nonzeros
+
+
+Root relaxation: objective 1.834033e+05, 124 iterations, 0.03 seconds (0.04 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 183403.339    0   29          - 183403.339      -     -    0s
+     0     0 184085.504    0   30          - 184085.504      -     -    0s
+     0     0 184123.455    0   31          - 184123.455      -     -    0s
+     0     0 184129.446    0   32          - 184129.446      -     -    0s
+     0     2 184131.254    0   32          - 184131.254      -     -    0s
+   509   447 191572.515   19    7          - 185274.024      -  10.0    5s
+*  671   523              55    246175.00051 185274.024  24.7%  11.3    9s
+   729   555 191873.457   45    3 246175.001 185274.024  24.7%  11.5   10s
+  1102   766 198630.391   36    5 246175.001 185801.440  24.5%  11.1   15s
+  1440   944 188722.608   25   10 246175.001 186163.624  24.4%  10.8   20s
+* 1540   907              56    227709.55629 186192.117  18.2%  10.6   20s
+  1844  1093 205382.826   32   11 227709.556 186438.849  18.1%  10.4   25s
+  2249  1410 226252.713   45   10 227709.556 186748.192  18.0%  10.3   30s
+* 2523  1465              54    214859.44035 186882.802  13.0%  10.2   33s
+  2683  1580 187798.316   25   18 214859.440 186983.324  13.0%  10.2   35s
+  3025  1851 189455.946   28   17 214859.440 187124.722  12.9%  10.2   40s
+  3373  2117 196865.373   41    8 214859.440 187218.232  12.9%  10.2   45s
+  3717  2367 211731.647   46    4 214859.440 187346.611  12.8%  10.2   50s
+  4057  2640 194174.668   30    7 214859.440 187434.112  12.8%  10.1   55s
+  4364  2864 209925.898   41    5 214859.440 187486.741  12.7%  10.2   60s
+* 4509  2586              44    207151.59300 187544.347  9.47%  10.2   62s
+  4674  2695 198854.205   48    3 207151.593 187591.897  9.44%  10.2   65s
+  4982  2921 203305.557   44    3 207151.593 187701.891  9.39%  10.2   70s
+  5281  3128     cutoff   38      207151.593 187860.411  9.31%  10.3   75s
+  5591  3346 193565.939   47    6 207151.593 187906.999  9.29%  10.3   80s
+* 5593  2074              48    196684.89600 187906.999  4.46%  10.3   80s
+* 5598  1888              51    195627.55694 187906.999  3.95%  10.3   80s
+  5946  2034 192572.998   27   16 195627.557 188053.400  3.87%  10.3   85s
+  6283  2191 194747.384   26   13 195627.557 188161.929  3.82%  10.3   90s
+  6639  2338     cutoff   47      195627.557 188248.460  3.77%  10.4   95s
+* 6835  1621              42    192874.45528 188292.783  2.38%  10.4   97s
+  7020  1647     cutoff   31      192874.455 188435.435  2.30%  10.5  100s
+  7397  1720 191691.314   33    2 192874.455 188622.762  2.20%  10.5  105s
+  7819  1762     cutoff   42      192874.455 188804.413  2.11%  10.6  110s
+  8137  1802 189314.358   26   10 192874.455 188981.105  2.02%  10.6  115s
+  8522  1864 189427.337   27   14 192874.455 189142.951  1.93%  10.7  120s
+  8873  1896     cutoff   29      192874.455 189298.037  1.85%  10.7  125s
+  9267  1898 190508.929   23   12 192874.455 189458.976  1.77%  10.8  130s
+  9627  1906 191324.635   28   17 192874.455 189645.001  1.67%  10.8  135s
+  9993  1830     cutoff   27      192874.455 189856.148  1.56%  10.9  140s
+ 10353  1778     cutoff   28      192874.455 190039.623  1.47%  10.9  145s
+ 10728  1710     cutoff   44      192874.455 190253.113  1.36%  11.0  150s
+ 11078  1632     cutoff   36      192874.455 190398.448  1.28%  11.0  155s
+ 11441  1535     cutoff   30      192874.455 190591.229  1.18%  11.0  160s
+ 11826  1350     cutoff   31      192874.455 190871.660  1.04%  11.1  165s
+
+Cutting planes:
+  Cover: 109
+  MIR: 1
+  StrongCG: 1
+  Flow cover: 3
+  Inf proof: 1
+  Zero half: 1
+  Lazy constraints: 11320
+
+Explored 11956 nodes (132611 simplex iterations) in 166.88 seconds (160.15 work units)
+Thread count was 1 (of 128 available processors)
+
+Solution count 7: 192874 195628 196685 ... 246175
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 1.928744552819e+05, best bound 1.909458228839e+05, gap 0.9999%
+
+User-callback calls 31334, time in user-callback 62.18 sec
