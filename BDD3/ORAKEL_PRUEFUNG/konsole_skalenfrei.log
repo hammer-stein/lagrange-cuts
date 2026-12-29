@@ -1,0 +1,2 @@
+Rückgaben {'fmcnd:r04.5-c0.2-s16': 0, 'fmcnd:r07.7-c0.2-s16': 0, 'smrcsp:smrcsp_10_20_10_100_k3_s2004': 0, 'smrcsp:smrcsp_10_20_10_100_k3_s2001': 0, 'cfls:cap104-b3': 0, 'cfls:cap121-b3': 0, 'snip:g201_50': 0, 'snip:g204_30': 0}
+URTEIL ORAKEL-PRUEFUNG cfls=tauglich(1.00) fmcnd=tauglich(0.97) smrcsp=tauglich(1.00) snip=tauglich(1.00)

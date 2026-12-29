@@ -246,3 +246,21 @@ Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zei
 - **Block 3** (Wurzel-Diagnose SNIP g204_30) gestartet um 10:44:24. Das Fenster hat PID 16552, der Ordner ist
   `WURZEL_DIAGNOSE\20261229-104424_snip_g204_30`. Der alte Orakel-Cache (15 MB) wurde in den Orakel-Arm kopiert.
 - Block 2 (CFL-S Teil 1 neu) wartet auf das Urteil von Block 1.
+
+### Block 1: Ergebnis (11:17)
+
+- `URTEIL ORAKEL-PRUEFUNG cfls=tauglich(1.00) fmcnd=tauglich(0.97) smrcsp=tauglich(1.00) snip=tauglich(1.00)`. Alle 8 Aufträge endeten mit rc 0, nach 33 min.
+
+  | Problem | LP-Start ok/schwach/falsch/kein/ohne | Cache-Start | π0 Median | Abbruchgründe (LP-Start) | n/n_Benders Median (ok) |
+  |---|---|---|---|---|---|
+  | CFL-S | 30/0/0/0/10 | 30/0/0/0/10 | 1,7·10⁻⁷ | `delta` 28, `gleich` 9, `zeit` 3 | 2,6 |
+  | FMCND | 29/0/0/1/10 | 28/0/0/2/10 | 3,2·10⁻⁶ | `ersatz_delta` 38, `zeit` 1, `ersatz_gleich` 1 | 24 |
+  | SMRCSP | 27/0/0/0/13 | 27/0/0/0/13 | 1,0 | `delta` 40 | 38 |
+  | SNIP | 25/0/0/0/15 | 25/0/0/0/15 | 3,0 | `delta` 38, `qp` 1, `gleich` 1 | 1,0 |
+
+- **CFL-S:** Keine Antwort ist mehr `falsch` oder `schwach`. `ersatz_ub_klein` kommt nicht mehr vor, der Hauptweg mit
+  ρ = κ·π0 trägt. π0 ist weiter in den alten Einheiten angegeben, der Wert ist also unverändert. 3 Antworten liefen in
+  die 120-s-Grenze (`zeit`) und waren trotzdem ok.
+- **SNIP:** Jetzt sind 15 statt 13 Antworten `ohne`; die h-Toleranz ist gröber.
+- Block 2 wurde deshalb um 11:17:56 gestartet: Suite `CFLS\ergebnisse\20261229-111752_teil1_skalenfrei`,
+  Fenster-PID 13204, `--parallel 0`.

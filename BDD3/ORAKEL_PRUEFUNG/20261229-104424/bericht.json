@@ -1,0 +1,68 @@
+{
+ "cfls": {
+  "instanzen": [
+   "cap104-b3",
+   "cap121-b3"
+  ],
+  "zaehler": {
+   "lp_ok": 30,
+   "cache_ok": 30,
+   "lp_ohne": 10,
+   "cache_ohne": 10
+  },
+  "fehler": 0,
+  "anteil_ok_lp": 1.0,
+  "urteil": "tauglich",
+  "pi0_median": 1.7169264871133218e-07
+ },
+ "fmcnd": {
+  "instanzen": [
+   "r04.5-c0.2-s16",
+   "r07.7-c0.2-s16"
+  ],
+  "zaehler": {
+   "lp_ok": 29,
+   "cache_ok": 28,
+   "lp_ohne": 10,
+   "cache_ohne": 10,
+   "cache_kein": 2,
+   "lp_kein": 1
+  },
+  "fehler": 0,
+  "anteil_ok_lp": 0.9666666666666667,
+  "urteil": "tauglich",
+  "pi0_median": 3.2264449221045783e-06
+ },
+ "smrcsp": {
+  "instanzen": [
+   "smrcsp_10_20_10_100_k3_s2001",
+   "smrcsp_10_20_10_100_k3_s2004"
+  ],
+  "zaehler": {
+   "lp_ok": 27,
+   "cache_ok": 27,
+   "lp_ohne": 13,
+   "cache_ohne": 13
+  },
+  "fehler": 0,
+  "anteil_ok_lp": 1.0,
+  "urteil": "tauglich",
+  "pi0_median": 0.999280194886126
+ },
+ "snip": {
+  "instanzen": [
+   "g201_50",
+   "g204_30"
+  ],
+  "zaehler": {
+   "lp_ohne": 15,
+   "cache_ohne": 15,
+   "lp_ok": 25,
+   "cache_ok": 25
+  },
+  "fehler": 0,
+  "anteil_ok_lp": 1.0,
+  "urteil": "tauglich",
+  "pi0_median": 2.9821412421914744
+ }
+}
