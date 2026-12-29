@@ -237,3 +237,12 @@ Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zei
     Stand B), es gibt dort also keine Verletzung mehr.
   - Bei SNIP ist das Orakel tauglich. Dass NLrb dort im Teil 1 verliert, liegt also nicht an falschen Orakel-Antworten.
 - **Halt** laut Auftrag. Am Orakel wird auf der WS08 nichts korrigiert.
+
+## Auftrag ORAKEL_SKALENFREI (1cd378e0), 29.12.2026
+
+- Tests vorab: FMCND 67, SMRCSP 68, CFLS 25, SNIP 5 bestanden. SSLP hat keinen Ordner `tests`.
+- **Block 1** (Orakel-Prüfung skalenfrei) gestartet um 10:44:24. Das Fenster hat PID 27948, der Ordner ist
+  `ORAKEL_PRUEFUNG\20261229-104424`, das Protokoll `konsole_skalenfrei.log`.
+- **Block 3** (Wurzel-Diagnose SNIP g204_30) gestartet um 10:44:24. Das Fenster hat PID 16552, der Ordner ist
+  `WURZEL_DIAGNOSE\20261229-104424_snip_g204_30`. Der alte Orakel-Cache (15 MB) wurde in den Orakel-Arm kopiert.
+- Block 2 (CFL-S Teil 1 neu) wartet auf das Urteil von Block 1.
