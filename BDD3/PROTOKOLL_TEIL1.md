@@ -264,3 +264,19 @@ Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zei
 - **SNIP:** Jetzt sind 15 statt 13 Antworten `ohne`; die h-Toleranz ist gröber.
 - Block 2 wurde deshalb um 11:17:56 gestartet: Suite `CFLS\ergebnisse\20261229-111752_teil1_skalenfrei`,
   Fenster-PID 13204, `--parallel 0`.
+
+### Block 3: Ergebnis (12:08)
+
+- `URTEIL WURZEL-DIAGNOSE orakel: 1580s unter 95% master 0% MILPs/Sz 2.95, rls: 923s unter 89% master 0% MILPs/Sz 3.38`.
+  Beide Arme endeten mit rc 0.
+- **Orakel-Arm:**
+  - 82 Iterationen, LB 0,198218, 3797 Cuts, 5383 Szenario-MILPs.
+  - Abbruch an der Zeitgrenze, 1580 s Wirtszeit bei 5061 s Wandzeit.
+  - Cache: 59 Treffer, 0 Abweichungen, 23 neu.
+- **RLS\*:** 10 Iterationen, Abbruch `frueh`, 923 s Wirtszeit, LB 0,199353, 4117 Cuts, 5944 Szenario-MILPs.
+- **Wofür die Wirtszeit draufgeht:** fast nur für die Szenario-MILPs (`unter`, 95 % beim Orakel-Arm, 89 % bei RLS\*).
+  Master, Benders und Reihung kosten je höchstens 1–4 %.
+- **Je Iteration:** Beim Orakel-Arm bleibt die Wirtszeit in allen Vierteln bei etwa 17–21 s. Ein Anstieg auf 50 s
+  wie in Teil 1 tritt hier nicht auf. Langsamer werden nur die MILPs (0,23 → 0,30 s je MILP) und die Kosten je Cut
+  (0,78 → 1,36 s), weil weniger Cuts entstehen und der LB-Gewinn je Viertel sinkt (0,028 → 0,0013).
+- `reihung.jsonl` hat 0,3 MB und ist mit committet. `orakel_cache.jsonl` (21 MB) bleibt lokal.
