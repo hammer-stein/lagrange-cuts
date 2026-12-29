@@ -59,7 +59,7 @@ def variante(a) -> str:
 
 
 def iterlag_separation(env, sz: Szenario, m: int, historie, x: np.ndarray, th: float, alpha: float, delta: float,
-                       tol: float, zeit_rest, start: np.ndarray | None = None) -> dict:
+                       tol: float, zeit_rest, start: np.ndarray | None = None, skala: float | None = None) -> dict:
     """Separation im ganzen Raum wie C&L `IterativeLag` (master.py, Schleife je Szenario), Level-Methode:
     Schnittebenen-LP max L − πᵀx̂ − π0θ̂ mit Σ|π_i| + α·π0 <= 1 gegen das innere Modell; nach jedem Szenario-MILP
     der nächste Punkt als Projektion argmin ‖π − π̂‖² + (π0 − π̂0)² auf die Niveaumenge {LP-Ziel >= UB − 0,3·(UB − LB)}
@@ -67,40 +67,51 @@ def iterlag_separation(env, sz: Szenario, m: int, historie, x: np.ndarray, th: f
     Schritten, bei gleichem Punkt bzw. nicht lösbarem QP, bei UB < tol·(|θ̂|+1) oder ohne Zeit. Einzige Abweichung:
     Achsenabschnitt = ObjBound des MILP (gültig) statt ObjVal, wie im ganzen Nachbau (sslp_wirte).
     `start` (optional, Steigung π mit π0 = 1, z. B. λ̄ der Szenarienmittel-Cuts): erster MILP-Punkt ist dieser Punkt,
-    normiert auf Σ|π_i| + α·π0 = 1, statt der LP-Lösung; sonst unverändert (Standard None)."""
+    normiert auf Σ|π_i| + α·π0 = 1, statt der LP-Lösung; sonst unverändert (Standard None).
+    `skala` κ (optional, 29.12.2026, skalenfreie Suche der vier Paket-C-Probleme): gleiche Aufgabe, gleiche Normierung,
+    aber gerechnet mit ρ = κ·π0 statt π0. Bei großem α liegt π0 ≤ 1/α sonst unter den Gurobi-Toleranzen (CFL-S:
+    α = 6·10⁶, π0 ~10⁻⁷, λ = π/π0 unbestimmt). Das MILP läuft homogen mit (κπ, ρ), sein Wert wird durch κ geteilt.
+    Der Abbruch UB < tol·(|θ̂|+1) gilt dann in Einheiten von h: UB < tol·(|θ̂|+1)·π̂0 (normierte Verletzung = h·π0),
+    sonst bricht etwa der Ersatzweg α = 1 bei großem ‖λ‖ ab, obwohl h ≈ θ̂ ist. Ohne `skala` alles wie bisher."""
+    kappa = 1.0 if skala is None else float(skala)
     md = gp.Model(env=env)
-    pi0 = md.addVar(lb=0.0)
+    pi0 = md.addVar(lb=0.0)                       # mit `skala`: ρ = κ·π0 (sonst κ = 1, ρ = π0)
     lpi = md.addVar(lb=-GRB.INFINITY)
     pi = [md.addVar(lb=-GRB.INFINITY) for _ in range(m)]
     betrag = [md.addVar(lb=0.0) for _ in range(m)]
     for i in range(m):
         md.addConstr(pi[i] <= betrag[i])
         md.addConstr(-pi[i] <= betrag[i])
-    md.addConstr(gp.quicksum(betrag) + alpha * pi0 <= 1)
-    ziel = -_qsum(x, pi) + lpi - pi0 * th
+    md.addConstr(gp.quicksum(betrag) + (alpha / kappa) * pi0 <= 1)
+    ziel = -_qsum(x, pi) + lpi - pi0 * (th / kappa)
     md.setObjective(ziel, GRB.MAXIMIZE)
     for coef in historie:
-        md.addConstr(lpi <= _qsum(coef[:m], pi) + coef[m] * pi0)
+        md.addConstr(lpi <= _qsum(coef[:m], pi) + (coef[m] / kappa) * pi0)
     md.update()
     md.optimize()
     pi_hat, pi0_hat = np.array(md.getAttr("X", pi)), pi0.X
     if start is not None:
-        pi0_hat = 1.0 / (float(np.abs(start).sum()) + alpha)
-        pi_hat = np.asarray(start, dtype=float) * pi0_hat
+        pi0_hat = kappa / (float(np.abs(start).sum()) + alpha)
+        pi_hat = np.asarray(start, dtype=float) * (pi0_hat / kappa)
     pi_best, pi0_best, l_best = pi_hat.copy(), pi0_hat, None
     lb, ub, lpi_alt, schritte, grund = -float("inf"), float("inf"), float("inf"), 0, "zeit"
     while zeit_rest() > 0:
         schritte += 1
-        if ub < tol * (abs(th) + 1):
+        if ub < tol * (abs(th) + 1) * (1.0 if skala is None else pi0_hat / kappa):
             grund = "ub_klein"
             break
-        e = sz.lagrange(pi_hat, pi0_hat, zeit_rest())
+        if skala is None:
+            e = sz.lagrange(pi_hat, pi0_hat, zeit_rest())
+            schranke = e.schranke
+        else:                                     # homogen: L(κπ, ρ) = κ·L(π, π0)
+            e = sz.lagrange(kappa * pi_hat, pi0_hat, zeit_rest())
+            schranke = e.schranke / kappa
         for xp, yp in e.pool:
-            md.addConstr(lpi <= _qsum(xp, pi) + yp * pi0)
-        md.addConstr(lpi <= _qsum(e.x, pi) + e.yobj * pi0)
-        luecke = e.schranke - pi0_hat * th - float(pi_hat @ x)
+            md.addConstr(lpi <= _qsum(xp, pi) + (yp / kappa) * pi0)
+        md.addConstr(lpi <= _qsum(e.x, pi) + (e.yobj / kappa) * pi0)
+        luecke = schranke - pi0_hat * (th / kappa) - float(pi_hat @ x)
         if luecke > lb:
-            lb, pi_best, pi0_best, l_best = luecke, pi_hat.copy(), pi0_hat, e.schranke
+            lb, pi_best, pi0_best, l_best = luecke, pi_hat.copy(), pi0_hat / kappa, schranke
         md.update()
         md.optimize()
         ub = md.ObjVal

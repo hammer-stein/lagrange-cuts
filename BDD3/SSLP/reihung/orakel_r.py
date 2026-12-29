@@ -50,7 +50,11 @@ def suche(inst, env, s: int, x, th: float, hist: list, start, budget: float, ers
     Kappe, gibt es keinen Vorschlag. Endliche λ* innerhalb der Kappe bleiben unverändert (SSLP fast immer). Ein
     Gurobi-Fehler in der Suche (WS08 r04.5/r07.7: NaN/Inf im Modell) zählt wie „kein λ*“ (Grund `fehler: …`) und
     führt (mit `ersatz`) ebenfalls zum Ersatz; der Auftrag stürzt nicht mehr ab. Ohne `ersatz` ist alles wie bisher
-    (Lernpfade `nlrb_daten`, SSLP)."""
+    (Lernpfade `nlrb_daten`, SSLP).
+    Skalenfrei (mit `ersatz`, 29.12.2026, Orakel-Prüfung `BDD3/ORAKEL_PRUEFUNG/20261229-001612`): Beide Läufe rechnen mit
+    ρ = κ·π0, κ = max(α, 1) des Hauptlaufs, und prüfen UB in Einheiten von h (`iterlag_separation`, `skala`). Gleiche
+    Aufgabe, gleiche Normierung; ändert nur die Zahlendarstellung. Vorher war λ* auf CFL-S unbrauchbar (π0 ~10⁻⁷) und
+    FMCND lief nur über den Ersatz. SMRCSP und SNIP (κ = 1) bleiben bis auf die h-Toleranz gleich."""
     from netz_sslp.orakel_labels import iterlag_separation
     from sslp_wirte.problem import szenario
     alpha = getattr(inst, "orakel_alpha", None)
@@ -61,10 +65,13 @@ def suche(inst, env, s: int, x, th: float, hist: list, start, budget: float, ers
     rest = lambda: max(budget - (time.time() - t0), 0.0)
     sz = szenario(inst, s, env)
 
+    kappa = max(alpha, 1.0) if ersatz else None
+
     def lauf(al, st):
         try:
-            e = iterlag_separation(env, sz, inst.m, hist, x, th, al, DELTA, 1e-6 / max(al, 1.0), rest,
-                                   start=None if st is None else np.asarray(st, float))
+            e = iterlag_separation(env, sz, inst.m, hist, x, th, al, DELTA,
+                                   1e-6 if ersatz else 1e-6 / max(al, 1.0), rest,
+                                   start=None if st is None else np.asarray(st, float), skala=kappa)
         except gp.GurobiError as f:                # numerisch (FMCND, WS08: „double array is Nan or Inf“)
             return dict(protokoll=[], grund=f"fehler: {f}"[:200]), None, None
         pi, pi0 = np.asarray(e["pi"], float), float(e["pi0"])
@@ -107,6 +114,7 @@ class OrakelR:
         self.ex = ProcessPoolExecutor(pool)
         self.aufruf = 0
         self.cache_datei, self.abbruch_nach = cache, abbruch_nach
+        self.cache_marke = "|skalenfrei" if ersatz else ""   # `wurzel_diagnose` setzt "" (alter Cache, gleicher Pfad)
         self.alt: dict = {}
         self.treffer = self.abweichungen = self.neu = 0
         self.vorschlaege = 0                       # gelieferte λ' (für `ergebnis.json` der Pakete)
@@ -133,6 +141,8 @@ class OrakelR:
     def __call__(self, aufgaben: list) -> dict:
         self.aufruf += 1
         summe = self.pruefsumme(aufgaben) if self.cache_datei is not None else None
+        if summe is not None:                          # skalenfreie Suche (29.12.): alte Ersatz-Caches nicht verwenden
+            summe += self.cache_marke
         c = self.alt.get(self.aufruf) if self.cache_an else None
         if c is not None and c["eingabe"] == summe:
             self.treffer += 1

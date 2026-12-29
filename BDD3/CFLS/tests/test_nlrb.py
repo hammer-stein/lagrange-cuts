@@ -50,11 +50,12 @@ def test_pfad_wie_rls_bis_zum_vorschlag():
     assert abs(z1.master.md.ObjVal - z2.master.md.ObjVal) <= 1e-9 * max(1.0, abs(z2.master.md.ObjVal))
 
 
-def test_nlrb_orakel_cuts_gueltig(tmp_path):
+@pytest.mark.parametrize("ersatz", [False, True])          # True: skalenfreie Suche (29.12.2026) wie im Paket C
+def test_nlrb_orakel_cuts_gueltig(tmp_path, ersatz):
     from reihung.orakel_r import OrakelR
     from reihung.wirt import reihung_lag
     ic = wirt.InstanzCFLS.laden(NAME)
-    orakel = OrakelR(NAME, pool=1, budget=30.0)
+    orakel = OrakelR(NAME, pool=1, budget=30.0, ersatz=ersatz)
     try:
         erg = reihung_lag(ic, _konfig(), orakel, ausgabe=tmp_path / "ergebnis")
     finally:
@@ -70,7 +71,7 @@ def test_nlrb_orakel_cuts_gueltig(tmp_path):
         gebaut.append(z)
         return z
     benders.Zustand.aufbauen = classmethod(mitschreiben)
-    orakel = OrakelR(NAME, pool=1, budget=30.0)
+    orakel = OrakelR(NAME, pool=1, budget=30.0, ersatz=ersatz)
     try:
         reihung_lag(ic, _konfig(), orakel)
     finally:
