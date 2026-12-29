@@ -1,0 +1,12 @@
+{
+ "bdd3": "K3",
+ "rls": "R2",
+ "rls_konfig": {
+  "K": 20,
+  "delta": 0.5
+ },
+ "paket_b": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\CFLS\\ergebnisse\\20261223-002712_paket_b_s2",
+ "rauch": false,
+ "regel_b": "R2 nur, wenn SGM(R2) <= 0.95 \u00b7 SGM(R1)",
+ "begruendung_bdd3": "K3: Paket A S1a d = 1,893 (vor K1 2,222), 1-h-Check 22.12. K3 8/8 gegen K1, Nutzerentscheid"
+}
