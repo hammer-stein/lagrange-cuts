@@ -24,10 +24,14 @@ Verfahren außerhalb der Lagrange-Familie offen nennen.
 
 ## 2. Vergleichsregeln
 
-- Nur zwei Wechselmethoden Wurzel → Branch-and-Cut (seit 17.12.):
+- Drei Wechselmethoden Wurzel → Branch-and-Cut (1 und 2 seit 17.12., 3 seit 31.12.):
   1. **Paper-Regel** (Hauptmaß): Abbruchregel aus C&L, erste Phase p ≥ 5 mit LB_p − LB_{p−5} < 1 % von LB_p − LB_0;
      Phase = |S| bearbeitete Szenarien; RLS mit seinem veröffentlichten Frühabbruch.
   2. **Orakel-Wechsel**: je Instanz im Nachhinein der Stand mit der kleinsten Gesamtzeit (Kandidaten: jedes Phasenende).
+  3. **Regel B „B&C-Proben“** (Nutzerentscheid 31.12., `BDD3/WECHSELREGEL_B.md`): B&C-Probe an der LP-Wurzel und bei
+     jeder Verdopplung der Wurzelzeit, Budget ½ Wurzelzeit; gelöst = fertig, sonst läuft die Wurzel weiter; endgültiger
+     Wechsel am Paper-Stand. Immer zwei Bezüge: RLS\* mit B und RLS\* mit seiner veröffentlichten Regel. Auswertung aus
+     gespeicherten Wurzeln: `BDD3/SSLP/netz_sslp/proben.py`, Auftrag `BDD3/AUFTRAG_CFLS_PROBEN.md`.
   Feste Lückenschwellen (KP 0,25/0,5/1 %) sind verworfen.
 - Maß: SGM (Shift 10 s) NLrb / Bezug, Siege, exakter Wilcoxon-Test.
 - **Zweites Maß „Zeit bis 1 % Lücke“ (T1)** seit 30.12. (Nutzerentscheid): S3, Hauptlauf und Probe schreiben es selbst
