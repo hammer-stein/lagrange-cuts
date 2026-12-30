@@ -49,7 +49,8 @@ def trainieren(suite: Path, torch_python: str, parallel: int, namen: list[str] |
 
     modelle = kette.kette(suite / ("S3_training_rauch" if rauch else "S3_training"), namen, tuple(valid), optimum,
                           "fmcnd", torch_python, parallel, zeit=60.0 if rauch else kette.ZEIT_PFAD, rauch=rauch,
-                          konfig=konfig, vor_training=vor_training, nur_daten=nur_daten, leer_ok=True)
+                          konfig=konfig, vor_training=vor_training, nur_daten=nur_daten, leer_ok=True,
+                          orakel_ersatz=True)            # 30.12.2026: skalenfreie Suche + Ersatzweg wie der Orakel-Arm
     if nur_daten:
         return modelle                            # dict(daten, namen, leer): Teil 1 endet nach dem Packen
     return {s: m["modell"] for s, m in modelle.items()}

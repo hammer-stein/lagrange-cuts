@@ -136,7 +136,10 @@ def pfad_job(job: Path) -> None:
     if hasattr(inst, "orakel_alpha"):
         k["alpha"] = inst.orakel_alpha
     k = KonfigR(**k)
-    orakel = OrakelR(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma, cache=job / "orakel_cache.jsonl")
+    # `orakel_ersatz` (30.12.2026, CFL-S und FMCND): dasselbe Orakel wie der Orakel-Arm im Paket C, also skalenfreie
+    # λ*-Suche mit Ersatzweg α = 1 und u-Kappe (`orakel_r.suche`). Ohne den Schalter alles wie bisher (SSLP, SMRCSP, SNIP).
+    orakel = OrakelR(inst.name, k.orakel_pool, k.orakel_budget, k.orakel_sigma, cache=job / "orakel_cache.jsonl",
+                     ersatz=bool(a.get("orakel_ersatz", False)))
     if orakel.alt:
         print(f"Wiederanlauf: {len(orakel.alt)} Orakelaufrufe im Cache", flush=True)
     mit = Mitschreiber(orakel, inst)

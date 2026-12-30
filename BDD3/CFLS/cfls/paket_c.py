@@ -205,7 +205,8 @@ def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bo
     ordner = suite / ("S3_training_rauch" if RAUCH else "S3_training")
     modelle = kette.kette(ordner, MENGEN["L"], tuple(MENGEN["VALID"]), lambda n: optimum(n, ordner / "L_ef"), "CFLS",
                           torch_python, parallel, 2, zeit=15.0 if RAUCH else kette.ZEIT_PFAD, rauch=RAUCH,
-                          konfig=konfig, nur_daten=nur_daten, leer_ok=True)
+                          konfig=konfig, nur_daten=nur_daten, leer_ok=True,
+                          orakel_ersatz=True)            # 30.12.2026: skalenfreie Suche wie der Orakel-Arm
     if nur_daten:
         return modelle
     m = {s: v["modell"] for s, v in modelle.items()}

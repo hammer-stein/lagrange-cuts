@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import time
+from dataclasses import replace
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -52,8 +53,9 @@ def _schreiben(p: Path, d: dict) -> None:
     tmp.replace(p)
 
 
-def einzel(problem: str, alt: Path, ziel: Path) -> None:
-    """Wurzel des Probe-Auftrags `alt` (Ordner mit `auftrag.json`) mit Protokoll nach `ziel`. Nichts in `alt` ändert sich."""
+def einzel(problem: str, alt: Path, ziel: Path, sigma: float | None = None) -> None:
+    """Wurzel des Probe-Auftrags `alt` (Ordner mit `auftrag.json`) mit Protokoll nach `ziel`. Nichts in `alt` ändert sich.
+    `sigma` (nur Orakel-Arm, σ-Test 30.12.2026): Störung des Vorschlags statt der des Auftrags; sonst alles gleich."""
     from netz_sslp.orakel_pruefung import _wirt
     from netz_sslp.paket_c import _Abfangen
     from reihung.wirt import KonfigR, reihung_lag
@@ -73,6 +75,8 @@ def einzel(problem: str, alt: Path, ziel: Path) -> None:
     elif arm == "orakel":
         from reihung.orakel_r import OrakelR
         k = KonfigR(**job["konfig"])
+        if sigma is not None:
+            k = replace(k, orakel_sigma=float(sigma))
         cache = ziel / "orakel_cache.jsonl"
         if (alt / "orakel_cache.jsonl").exists() and not cache.exists():
             shutil.copy2(alt / "orakel_cache.jsonl", cache)          # Kopie; das Original bleibt unberührt
@@ -91,6 +95,7 @@ def einzel(problem: str, alt: Path, ziel: Path) -> None:
     else:
         raise ValueError(f"Arm {arm} nicht vorgesehen")
     aus = dict(problem=problem, instanz=ic.name, arm=arm, S=int(ic.S), grenze=limit, alt=str(alt),
+               sigma=None if arm != "orakel" else float(k.orakel_sigma),
                aufbauzeit=z.aufbauzeit, abbruch=wurzel["abbruch"], lp_schranke=wurzel["lp_schranke"],
                wandzeit=time.time() - t0, verlauf=wurzel["verlauf"], **extra)
     _schreiben(ziel / "diagnose.json", aus)
@@ -129,15 +134,67 @@ def _zusammenfassung(d: dict) -> dict:
                 anteile_gesamt={u: t / max(e["zeit"], 1e-9) for u, t in teile.items()}, viertel=viertel)
 
 
-def bericht(ziel: Path) -> dict:
+ZEITPUNKTE = (250, 500, 750, 1000, 1250, 1500)
+
+
+def _lb_bei(d: dict, t: float) -> float:
+    """LB zur Wirtszeit t (Aufbau + Schleife, wie `wurzel.json` in Teil 1)."""
+    lb = d["lp_schranke"]
+    for x in d["verlauf"]:
+        if d["aufbauzeit"] + x["zeit"] > t:
+            break
+        lb = x["lb"]
+    return lb
+
+
+def _suche(ordner: Path, n_it: int) -> list[dict] | None:
+    """Aus `reihung.jsonl` (Orakel-Arm) je Viertel: Anteil der Vorschläge ohne Verletzung (h_start ≤ 0), Median der
+    Schritte der zentrierten Suche, Cut-Quote."""
+    p = ordner / "reihung.jsonl"
+    if not p.exists():
+        return None
+    zeilen = []
+    for l in p.read_text(encoding="utf-8").splitlines():
+        if l.strip():
+            d = json.loads(l)
+            zeilen += [(d["it"], dict(zip(d["spalten"], z))) for z in d["zeilen"]]
+    aus, lo = [], 0
+    for q in (0.25, 0.5, 0.75, 1.0):
+        hi = round(n_it * q)
+        r = [z for it, z in zeilen if lo < it <= hi]
+        lo = hi
+        hs = [z["h_start"] for z in r if z["h_start"] is not None]
+        ms = sorted(z["milps"] for z in r)
+        aus.append(dict(bis_iteration=hi, separationen=len(r), ohne_verletzung=sum(h <= 0 for h in hs) / max(len(hs), 1),
+                        schritte_median=ms[len(ms) // 2] if ms else None, cut_quote=sum(z["cut"] for z in r) / max(len(r), 1)))
+    return aus
+
+
+def bericht(ziel: Path, dazu: list[Path] | None = None) -> dict:
+    """Bericht über alle Arme in `ziel` und, mit `dazu`, in weiteren Diagnose-Ordnern (Schlüssel `<ordner>:<arm>`)."""
     erg = {}
-    for p in sorted(ziel.glob("*/diagnose.json")):
-        d = _lesen(p)
-        erg[d["arm"]] = dict(instanz=d["instanz"], abbruch=d["abbruch"], wandzeit=d["wandzeit"],
-                             cache=dict(treffer=d.get("cache_treffer"), abweichungen=d.get("cache_abweichungen"),
-                                        neu=d.get("orakel_neu")), **_zusammenfassung(d))
+    quellen = [(ziel, "")] + [(o, f"{o.name}:") for o in (dazu or [])]
+    for ordner, vor in quellen:
+        for p in sorted(ordner.glob("*/diagnose.json")):
+            d = _lesen(p)
+            zs = _zusammenfassung(d)
+            erg[vor + p.parent.name] = dict(
+                instanz=d["instanz"], arm=d["arm"], sigma=d.get("sigma"), abbruch=d["abbruch"], wandzeit=d["wandzeit"],
+                aufbauzeit=d["aufbauzeit"], lp_schranke=d["lp_schranke"],
+                cache=dict(treffer=d.get("cache_treffer"), abweichungen=d.get("cache_abweichungen"), neu=d.get("orakel_neu")),
+                lb_bei={str(t): _lb_bei(d, t) for t in ZEITPUNKTE}, suche=_suche(p.parent, zs.get("iterationen", 0)), **zs)
     _schreiben(ziel / "bericht.json", erg)
-    z = ["# Wurzel-Diagnose", "", f"Ordner `{ziel.name}`. Zeiten auf der Wirtsuhr (ohne Orakel), in s.", ""]
+    z = ["# Wurzel-Diagnose", "", f"Ordner `{ziel.name}`. Zeiten auf der Wirtsuhr (ohne Orakel), in s.", "",
+         "## LB über der Wirtszeit (Aufbau + Schleife)", "",
+         "| Arm | σ | " + " | ".join(f"LB {t} s" for t in ZEITPUNKTE) + " | LB Ende | Zeit Ende | Abbruch |",
+         "|---|---|" + "---|" * len(ZEITPUNKTE) + "---|---|---|"]
+    for arm, e in erg.items():
+        if e.get("iterationen"):
+            sg = "" if e["sigma"] is None else f"{e['sigma']:g}"
+            z.append(f"| {arm} | {sg} | "
+                     + " | ".join(f"{e['lb_bei'][str(t)]:.6g}" for t in ZEITPUNKTE)
+                     + f" | {e['lb']:.6g} | {e['aufbauzeit'] + e['zeit']:.0f} | {e['abbruch']} |")
+    z.append("")
     for arm, e in erg.items():
         if not e.get("iterationen"):
             continue
@@ -152,28 +209,38 @@ def bericht(ziel: Path) -> dict:
             z.append(f"| {q['bis_iteration']} | {q['zeit']:.0f} | {q['szenarien']} | {q['cuts']} | {q['lb_gewinn']:.4g} "
                      f"| {q['s_je_szenario']:.3f} | {q['s_je_cut']:.3f} | {q['milps_je_szenario']:.2f} | "
                      f"{q['s_je_milp']:.3f} | {a['unter']:.0%} | {a['master']:.0%} | {a['basis_mip']:.0%} |")
+        if e["suche"]:
+            z += ["", "Zentrierte Suche je Viertel: " + "; ".join(
+                f"bis {q['bis_iteration']}: {q['ohne_verletzung']:.0%} der Vorschläge ohne Verletzung, Schritte "
+                f"{q['schritte_median']}, Cut-Quote {q['cut_quote']:.0%}" for q in e["suche"])]
         z.append("")
     (ziel / "BERICHT.md").write_text("\n".join(z), encoding="utf-8")
-    kurz = ", ".join(f"{arm}: {e['zeit']:.0f}s unter {e['anteile_gesamt'].get('unter', 0):.0%} master "
-                     f"{e['anteile_gesamt'].get('master', 0):.0%} MILPs/Sz "
-                     f"{e['milps'] / max(sum(q['szenarien'] for q in e['viertel']), 1):.2f}"
+    kurz = ", ".join(f"{arm}: LB {e['lb']:.6g} nach {e['aufbauzeit'] + e['zeit']:.0f}s (LB@1000s {e['lb_bei']['1000']:.6g})"
                      for arm, e in erg.items() if e.get("iterationen"))
     print(f"URTEIL WURZEL-DIAGNOSE {kurz}", flush=True)
     return erg
 
 
-def alle(problem: str, s3: Path, instanz: str, ziel: Path | None) -> Path:
+def alle(problem: str, s3: Path, instanz: str, ziel: Path | None, arme: tuple = ("rls", "orakel"),
+         sigmen: list[float] | None = None) -> Path:
+    """Arme parallel; mit `sigmen` je σ ein Orakel-Arm `orakel_s<σ>` (σ-Test 30.12.2026)."""
     ziel = ziel or BDD3 / "WURZEL_DIAGNOSE" / f"{dt.datetime.now():%Y%m%d-%H%M%S}_{problem}_{instanz}"
     ziel.mkdir(parents=True, exist_ok=True)
+    laeufe = [("rls", "rls", None)] if "rls" in arme else []
+    if "orakel" in arme:
+        laeufe += [("orakel", "orakel", None)] if not sigmen else [(f"orakel_s{s:g}", "orakel", s) for s in sigmen]
 
-    def lauf(arm: str) -> int:
+    def lauf(l: tuple) -> int:
+        name, arm, sigma = l
         alt = s3 / f"{instanz}__{arm}"
-        with open(ziel / f"{arm}.log", "a", encoding="utf-8") as log:
-            return subprocess.call([sys.executable, "-m", "netz_sslp.wurzel_diagnose", "einzel", problem, str(alt),
-                                    str(ziel / arm)], cwd=SSLP, stdout=log, stderr=subprocess.STDOUT)
+        befehl = [sys.executable, "-m", "netz_sslp.wurzel_diagnose", "einzel", problem, str(alt), str(ziel / name)]
+        if sigma is not None:
+            befehl += ["--sigma", str(sigma)]
+        with open(ziel / f"{name}.log", "a", encoding="utf-8") as log:
+            return subprocess.call(befehl, cwd=SSLP, stdout=log, stderr=subprocess.STDOUT)
 
-    with ThreadPoolExecutor(2) as pool:
-        rc = dict(zip(("rls", "orakel"), pool.map(lauf, ("rls", "orakel"))))
+    with ThreadPoolExecutor(max(1, len(laeufe))) as pool:
+        rc = dict(zip((l[0] for l in laeufe), pool.map(lauf, laeufe)))
     print(f"Rückgaben {rc}", flush=True)
     bericht(ziel)
     return ziel
@@ -187,19 +254,24 @@ def main() -> None:
     a.add_argument("s3", type=Path)
     a.add_argument("instanz")
     a.add_argument("--ziel", type=Path)
+    a.add_argument("--arme", default="rls,orakel")
+    a.add_argument("--sigma", help="σ-Werte des Orakel-Arms, z. B. 0,0.03 (sonst der des Auftrags)")
     e = sp.add_parser("einzel")
     e.add_argument("problem")
     e.add_argument("alt", type=Path)
     e.add_argument("ziel", type=Path)
+    e.add_argument("--sigma", type=float)
     b = sp.add_parser("bericht")
     b.add_argument("ziel", type=Path)
+    b.add_argument("--dazu", type=Path, nargs="*", default=[])
     x = ap.parse_args()
     if x.befehl == "alle":
-        alle(x.problem, x.s3.resolve(), x.instanz, x.ziel)
+        sig = None if not x.sigma else [float(s) for s in x.sigma.split(",")]
+        alle(x.problem, x.s3.resolve(), x.instanz, x.ziel, tuple(x.arme.split(",")), sig)
     elif x.befehl == "einzel":
-        einzel(x.problem, x.alt.resolve(), x.ziel.resolve())
+        einzel(x.problem, x.alt.resolve(), x.ziel.resolve(), x.sigma)
     else:
-        bericht(x.ziel.resolve())
+        bericht(x.ziel.resolve(), [o.resolve() for o in x.dazu])
 
 
 if __name__ == "__main__":
