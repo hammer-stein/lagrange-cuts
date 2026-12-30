@@ -82,6 +82,9 @@ class Wirt:
     ZEIT_HAUPT: float
     RAUCHZEIT: float = 300.0
     FREI_Q, FREI_SIEGE = 0.90, 7
+    # Nutzerentscheid 30.12.2026 (CFL-S Teil 2): S3 nach dem Orakel-Wechsel, ohne Schwelle zum Bestehen; Halt nur bei
+    # „klar schlecht“ = Faktor über S3_SCHLECHT (oder unverträglichen Schranken). None: alte Freigabe (FREI_Q, Paper).
+    S3_SCHLECHT: float | None = None
     PROBE_N = 4
     POTENZIAL: list[str] = []
     POT_Q = 0.90
@@ -595,20 +598,45 @@ def potenzial_orakel(w: Wirt, suite: Path, parallel: int) -> dict:
     return aus
 
 
+def _s3_wechsel(w: Wirt, suite: Path, inst: list[str], arme: tuple, variante: str, parallel: int) -> dict:
+    """Orakel-Wechsel beider S3-Arme ab ihren gespeicherten Ständen, ohne Zusatzkappe (nichts zensiert). Startet erst,
+    wenn alle S3-Aufträge fertig sind; je Auftrag laufen WECHSEL_POOL B&C, zusammen höchstens `parallel` Prozesse."""
+    ordner = {(n, a): job_ordner(suite / "S3_E", n, a, variante) for n in inst for a in arme}
+    ausfuehren(w, list(ordner.values()), "orakel_job", "orakel.json", max(1, parallel // max(1, w.WECHSEL_POOL)))
+    erg = {}
+    for key, o in ordner.items():
+        e = lesen(o / "ergebnis.json")
+        erg[key] = dict(e, kandidaten={**e["kandidaten"], **lesen(o / "orakel.json")["kandidaten"]})
+    return erg
+
+
 def s3(w: Wirt, suite: Path, modelle: dict, parallel: int, variante: str = "") -> dict:
     inst, arme = list(w.E), ("rls", "1")
     erg = messen(w, suite / "S3_E", inst, arme, modelle, parallel, w.ZEIT, False, variante=variante)
     falsch = unvertraeglich(erg, inst, arme)
     st = vergleich(erg, inst, "1", "rls", "paper")
     frei = not falsch and st["faktor"] <= w.FREI_Q and st["siege"] >= w.FREI_SIEGE
+    mehr = {}
+    if w.S3_SCHLECHT is not None:
+        print(f"S3 Paper-Regel (Auskunft): faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)}", flush=True)
+        eo = _s3_wechsel(w, suite, inst, arme, variante, parallel)
+        so = vergleich(eo, inst, "1", "rls", "orakel")
+        falsch = unvertraeglich(eo, inst, arme)
+        frei = not falsch and so["faktor"] <= w.S3_SCHLECHT
+        mehr = dict(statistik_orakel=so, schlecht_ab=w.S3_SCHLECHT,
+                    verhaeltnis_orakel={n: zeit(eo[n, "1"], "orakel") / zeit(eo[n, "rls"], "orakel") for n in inst})
     schreiben(s3_datei(suite, variante), dict(
         frei=frei, variante=variante, statistik=st, unvertraeglich=falsch, modelle=modelle,
         hashes={s: sha(p) for s, p in modelle.items()},
         verhaeltnis={n: zeit(erg[n, "1"], "paper") / zeit(erg[n, "rls"], "paper") for n in inst},
-        regel=f"Paper-Regel, NLrb Saat 1: Faktor <= {w.FREI_Q} und Siege >= {w.FREI_SIEGE}/{len(inst)}, "
-              "Schranken verträglich"))
+        regel=(f"Paper-Regel, NLrb Saat 1: Faktor <= {w.FREI_Q} und Siege >= {w.FREI_SIEGE}/{len(inst)}, "
+               "Schranken verträglich") if w.S3_SCHLECHT is None else
+              f"Orakel-Wechsel, NLrb Saat 1: weiter, außer Faktor > {w.S3_SCHLECHT} oder Schranken unverträglich; "
+              "Paper-Regel nur Auskunft", **mehr))
+    if mehr:
+        st = mehr["statistik_orakel"]
     print(f"URTEIL S3 {'frei' if frei else 'halt'}{' variante=' + variante if variante else ''} "
-          f"faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)} p={st['p']:.3f} unvertraeglich={len(falsch)}",
+          f"{'Orakel-Wechsel ' if mehr else ''}faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)} p={st['p']:.3f} unvertraeglich={len(falsch)}",
           flush=True)
     mitschreiben({(n, a): job_ordner(suite / "S3_E", n, a, variante) for n in inst for a in arme},
                  suite / (f"eins_prozent_s3_{variante}.json" if variante else "eins_prozent_s3.json"))

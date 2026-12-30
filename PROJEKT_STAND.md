@@ -82,7 +82,9 @@ Ablauf aller vier Probleme: `BDD3/AUFTRAG_TEIL1_ALLE.md`.
 - **SMRCSP T1 gerechnet (30.12.):** Orakel/RLS\* 0,594, 2/6; der Faktor kommt nur von s2001 und s2007 (RLS\* erreicht
   1 % dort nicht).
 - **CFL-S Teil 2 vorbereitet (30.12.):** `BDD3/AUFTRAG_CFLS_TEIL2.md`, Start auf der WS08 vom Nutzer gewünscht. Kein
-  Wurzelstopp bei 1 % (Nutzerentscheid 30.12.): Paper-Regel bleibt, auch für S3; T1 wird nur mitgeschrieben.
+  Wurzelstopp bei 1 % (Nutzerentscheid 30.12.): die Läufe folgen der Paper-Regel, T1 wird nur mitgeschrieben. S3
+  gilt nach dem Orakel-Wechsel ohne Schwelle (Nutzerentscheid 30.12.), Halt nur über Faktor 1,5 (Vorschlag Claude).
+- **Neue Wechselregel für NLrb** nötig (Nutzer, 30.12.), eigener Thread; muss vor dem Blick auf den Hauptlauf feststehen.
 - Für später: Lauf „λ\* nur als Richtung“ (Paket lokal, nicht gepusht); maximal zulässige Abweichung von λ\*
   (SNIP: zwischen σ 0 und 0,03).
 - Tsay-1 (2,3× schnellere schwere MILPs) nur vorschlagen, wenn Netz + PROX auf schwere MILPs stößt.

@@ -79,6 +79,7 @@ class CWirt(K.Wirt):
     ZEIT_HAUPT = 120.0 if RAUCH else 36000.0
     RAUCHZEIT = 60.0 if RAUCH else 600.0
     FREI_Q, FREI_SIEGE = (math.inf, 0) if RAUCH else (0.90, 9)
+    S3_SCHLECHT = math.inf if RAUCH else 1.5   # Orakel-Wechsel statt Schwelle (Nutzerentscheid 30.12.2026)
     POT_Q = math.inf if RAUCH else 0.90
     ORAKEL_WAND = 900.0 if RAUCH else 12 * 3600.0
     RAUCH = RAUCH

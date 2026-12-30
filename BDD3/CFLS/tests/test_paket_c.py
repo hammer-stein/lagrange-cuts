@@ -83,3 +83,21 @@ def test_teil1_probe_zwoelf():
         return
     assert len(C.POTENZIAL) == 6 and set(C.POTENZIAL) <= set(C.MENGEN["E"])
     assert not any(n.startswith("cap13") for n in C.POTENZIAL)
+
+
+@pytest.mark.parametrize("nlrb_wechsel, frei", [(140.0, True), (200.0, False)])
+def test_s3_freigabe_nach_orakel_wechsel(tmp_path, monkeypatch, nlrb_wechsel, frei):
+    """Nutzerentscheid 30.12.2026: Orakel-Wechsel zählt, Halt nur über S3_SCHLECHT; die Paper-Regel hält nie an."""
+    def e(*zeiten):
+        return dict(paper=9, zeitlimit=7200.0, kandidaten={
+            str(9 - i): dict(gesamt=t, optimal=True, schranke=1.0, wert=1.0) for i, t in enumerate(zeiten)})
+    w = P.CWirt()
+    w.E, w.S3_SCHLECHT = ["a", "b"], 1.5
+    paper = {(n, a): e(t) for n in w.E for a, t in (("rls", 200.0), ("1", 2000.0))}
+    wechsel = {(n, a): e(p, o) for n in w.E for a, p, o in (("rls", 200.0, 100.0), ("1", 2000.0, nlrb_wechsel))}
+    monkeypatch.setattr(K, "messen", lambda *a, **k: paper)
+    monkeypatch.setattr(K, "_s3_wechsel", lambda *a, **k: wechsel)
+    monkeypatch.setattr(K, "mitschreiben", lambda *a, **k: None)
+    K.s3(w, tmp_path, {}, 2)
+    s = K.lesen(tmp_path / "s3.json")
+    assert s["frei"] is frei and s["statistik"]["faktor"] > 9 and 1.3 < s["statistik_orakel"]["faktor"] < 2.0
