@@ -300,3 +300,32 @@ Die Lücke ist am Wurzelende gemessen, zur besten bekannten oberen Schranke. Zei
   Orakelzeit macht dabei 92–97 % der Wandzeit aus.
 - Zum Vergleich auf cap104-b3 die Mac-Diagnose: Lbb 0,14 %, RLS\* 0,02 %, das alte Orakel σ 0,1 0,71 %. Jetzt erreicht
   das Orakel 0,00 %.
+
+### Block 2: Ergebnis CFL-S Teil 1 skalenfrei (30.12. 02:06)
+
+`URTEIL TEIL1 fertig: Lerndaten nicht gestartet, Potenzial Paper faktor=1.000 siege=3/6, Orakel-Wechsel faktor=0.415 siege=6/6 p=0.031`.
+Der Lauf endete mit rc 0, Laufzeit 14,8 h.
+
+Zeiten in s Wirtszeit (Wurzel + Baum, ohne Orakel). Beim Wechsel steht der beste Stand in Klammern.
+
+| Instanz | Paper RLS\* | Paper Orakel | Wechsel RLS\* | Wechsel Orakel | Wurzellücke RLS\*/Orakel | Orakel Wand | Orakelzeit |
+|---|---|---|---|---|---|---|---|
+| cap101-b3 | 386 | 579 | 312 (10) | 206 (104) | 0,45 / 0,02 % | 16795 | 16190 |
+| cap104-b3 | 493 | 497 | 225 (6) | 91 (62) | 0,02 / 0,00 % | 6602 | 6081 |
+| cap111-b3 | 2465 | 1773 | 946 (7) | 437 (83) | 0,03 / 0,17 % | 43416 | 41583 |
+| cap121-b3 | 2449 | 2183 | ≥ 993 (zensiert) | 331 (83) | 0,09 / 0,04 % | 43316 | 41052 |
+| cap122-b3 | 2965 | 3172 | 1404 (9) | 475 (83) | 0,10 / 0,03 % | 43405 | 40152 |
+| cap123-b3 | 3444 | 3348 | 1663 (9) | 606 (83) | 0,10 / 0,04 % | 43583 | 40139 |
+
+- **Lesart:** Unter der Paper-Regel liegt der Faktor bei 1,00, unter dem Orakel-Wechsel bei 0,415. Das ist unter
+  0,90, das Potenzial von Bauform C auf CFL-S ist also **offen**. Es sind 6 Siege von 6, p = 0,031, keine
+  Unverträglichkeit.
+- **Auffälligkeiten:**
+  - Im Wechsel ist der beste Orakel-Stand früh: bei 4 Instanzen Stand 83, also etwa 1/3 bis 1/2 der Wurzel. Die
+    Wurzelzeiten liegen dort bei 87–492 s, bei RLS\* bei 220–1530 s. Der Gewinn kommt also aus einer früh
+    abgebrochenen, aber guten Orakel-Wurzel.
+  - cap121-b3: RLS\* lief im Wechsel in die Kappe von 993 s (3 × 331 s) und ist zensiert.
+  - cap111-b3: Das Orakel hat an der Endwurzel die größere Lücke, gewinnt im Wechsel aber trotzdem (437 s gegen 946 s).
+  - Die Orakelzeit liegt pro Instanz bei 1,7–11,6 h. Der Orakel-Arm hat 4-mal die Wandgrenze von etwa 12 h erreicht.
+- **Committet:** 329 kleine Dateien. `cuts.npz` und `orakel_cache.jsonl` bleiben lokal.
+- **Halt** laut Auftrag: kein Teil 2, keine Lerndaten, keine Änderung an Orakel oder NLrb.

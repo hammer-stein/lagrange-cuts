@@ -1,0 +1,74 @@
+{
+ "frei": false,
+ "statistik": {
+  "sgm": 1512.746676388914,
+  "sgm_bezug": 1512.3994321383761,
+  "faktor": 1.000229598241813,
+  "siege": 3,
+  "niederlagen": 3,
+  "n": 6,
+  "p": 1.0,
+  "geloest": 6,
+  "geloest_bezug": 6
+ },
+ "unvertraeglich": [],
+ "sigma": 0.1,
+ "zensur": "Orakel-Arm bis 2\u00d7 RLS*-Zeit (Paper), Orakel-Wechsel je Arm bis 3\u00d7 Bestzeit des anderen; dar\u00fcber zensiert",
+ "instanzen": {
+  "cap101-b3": {
+   "rls": 385.55177998542786,
+   "orakel": 579.0634005069733,
+   "grenze_orakel": 771.1035599708557,
+   "zensiert": false,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 16189.925659894943,
+   "wand_orakel": 16794.850035190582
+  },
+  "cap104-b3": {
+   "rls": 493.2255508899689,
+   "orakel": 496.5401289463043,
+   "grenze_orakel": 986.4511017799377,
+   "zensiert": false,
+   "abbruch_orakel": "paper",
+   "orakel_zeit": 6081.33619093895,
+   "wand_orakel": 6601.562489748001
+  },
+  "cap111-b3": {
+   "rls": 2465.298892021179,
+   "orakel": 1772.6045382022858,
+   "grenze_orakel": 4930.597784042358,
+   "zensiert": false,
+   "abbruch_orakel": "wand",
+   "orakel_zeit": 41583.451033592224,
+   "wand_orakel": 43415.869368076324
+  },
+  "cap121-b3": {
+   "rls": 2448.756312608719,
+   "orakel": 2183.2812988758087,
+   "grenze_orakel": 4897.512625217438,
+   "zensiert": false,
+   "abbruch_orakel": "wand",
+   "orakel_zeit": 41051.50412631035,
+   "wand_orakel": 43315.58967447281
+  },
+  "cap122-b3": {
+   "rls": 2965.2200508117676,
+   "orakel": 3171.9875388145447,
+   "grenze_orakel": 5930.440101623535,
+   "zensiert": false,
+   "abbruch_orakel": "wand",
+   "orakel_zeit": 40152.093193769455,
+   "wand_orakel": 43405.123154878616
+  },
+  "cap123-b3": {
+   "rls": 3444.167749643326,
+   "orakel": 3348.4759826660156,
+   "grenze_orakel": 6888.335499286652,
+   "zensiert": false,
+   "abbruch_orakel": "wand",
+   "orakel_zeit": 40139.192422151566,
+   "wand_orakel": 43582.83844280243
+  }
+ },
+ "regel": "Paper-Regel, NLrb mit Orakel (sigma 0.1) gegen RLS*: SGM-Faktor <= 0.9, Schranken vertr\u00e4glich"
+}

@@ -1,0 +1,4 @@
+ZWISCHENBERICHT WURZELN fertig: cap101-b3: RLS* 386s Lücke 0.45%, Orakel 579s Lücke 0.02%; cap104-b3: RLS* 493s Lücke 0.02%, Orakel 497s Lücke 0.00%; cap111-b3: RLS* 2465s Lücke 0.03%, Orakel 1773s Lücke 0.17%; cap121-b3: RLS* 2449s Lücke 0.09%, Orakel 2183s Lücke 0.04%; cap122-b3: RLS* 2965s Lücke 0.10%, Orakel 3172s Lücke 0.03%; cap123-b3: RLS* 3444s Lücke 0.10%, Orakel 3348s Lücke 0.04%
+URTEIL Potenzial halt faktor=1.000 siege=3/6 unvertraeglich=0
+URTEIL Potenzial-Orakel frei faktor=0.415 siege=6/6 p=0.031 unvertraeglich=0
+URTEIL TEIL1 fertig: Lerndaten nicht gestartet, Potenzial Paper faktor=1.000 siege=3/6, Orakel-Wechsel faktor=0.415 siege=6/6 p=0.031

@@ -1,0 +1,29 @@
+{
+ "instanz": "cap123-b3",
+ "arm": "orakel",
+ "paper": 210,
+ "kandidaten": {
+  "210": {
+   "gesamt": 3348.4759826660156,
+   "wurzel": 3325.118040084839,
+   "n_cuts": 7875,
+   "lb_wurzel": 819648.6143263199,
+   "optimal": true,
+   "zeit": 23.357942581176758,
+   "wert": 819978.2109990045,
+   "schranke": 819708.2017326946,
+   "status": 2,
+   "knoten": 170,
+   "luecke": 0.0003292880465314679,
+   "mipsol": 36,
+   "cuts": 8552
+  }
+ },
+ "zeitlimit": 6888.335499286652,
+ "abbruch": "wand",
+ "lp_schranke": 654393.3249706709,
+ "wandzeit": 43582.83844280243,
+ "vorschlaege": 5150,
+ "vorschlag_zeit": 0.0,
+ "orakel_zeit": 40139.192422151566
+}

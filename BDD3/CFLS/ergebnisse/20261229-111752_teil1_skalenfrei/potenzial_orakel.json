@@ -1,0 +1,198 @@
+{
+ "frei": true,
+ "statistik": {
+  "sgm": 305.50732060118537,
+  "sgm_bezug": 735.4253218689724,
+  "faktor": 0.41541583015497024,
+  "siege": 6,
+  "niederlagen": 0,
+  "n": 6,
+  "p": 0.03125,
+  "geloest": 6,
+  "geloest_bezug": 5
+ },
+ "unvertraeglich": [],
+ "zensur": "Orakel-Arm bis 2\u00d7 RLS*-Zeit (Paper), Orakel-Wechsel je Arm bis 3\u00d7 Bestzeit des anderen; dar\u00fcber zensiert",
+ "paper": {
+  "sgm": 1512.746676388914,
+  "sgm_bezug": 1512.3994321383761,
+  "faktor": 1.000229598241813,
+  "siege": 3,
+  "niederlagen": 3,
+  "n": 6,
+  "p": 1.0,
+  "geloest": 6,
+  "geloest_bezug": 6
+ },
+ "instanzen": {
+  "cap101-b3": {
+   "rls": {
+    "paper": 385.55177998542786,
+    "orakel": 311.5509865283966,
+    "kappe": 616.5571825504303,
+    "bester": {
+     "stand": 10,
+     "gesamt": 311.5509865283966,
+     "wurzel": 278.4430241584778,
+     "baum": 33.10796236991882,
+     "lb_wurzel": 726139.0804216493
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 579.0634005069733,
+    "orakel": 205.51906085014343,
+    "kappe": 1156.6553399562836,
+    "bester": {
+     "stand": 104,
+     "gesamt": 205.51906085014343,
+     "wurzel": 132.14182090759277,
+     "baum": 73.37723994255066,
+     "lb_wurzel": 726041.9980024423
+    },
+    "zensiert": false
+   }
+  },
+  "cap104-b3": {
+   "rls": {
+    "paper": 493.2255508899689,
+    "orakel": 225.09923100471497,
+    "kappe": 271.7375121116638,
+    "bester": {
+     "stand": 6,
+     "gesamt": 225.09923100471497,
+     "wurzel": 220.12838697433472,
+     "baum": 4.970844030380249,
+     "lb_wurzel": 835556.2668309974
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 496.5401289463043,
+    "orakel": 90.57917070388794,
+    "kappe": 1479.6766526699066,
+    "bester": {
+     "stand": 62,
+     "gesamt": 90.57917070388794,
+     "wurzel": 86.66449022293091,
+     "baum": 3.9146804809570312,
+     "lb_wurzel": 835124.6396521259
+    },
+    "zensiert": false
+   }
+  },
+  "cap111-b3": {
+   "rls": {
+    "paper": 2465.298892021179,
+    "orakel": 946.2401895523071,
+    "kappe": 1310.364530324936,
+    "bester": {
+     "stand": 7,
+     "gesamt": 946.2401895523071,
+     "wurzel": 830.8754053115845,
+     "baum": 115.36478424072266,
+     "lb_wurzel": 766298.769534315
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 1772.6045382022858,
+    "orakel": 436.78817677497864,
+    "kappe": 7395.896676063538,
+    "bester": {
+     "stand": 83,
+     "gesamt": 436.78817677497864,
+     "wurzel": 328.4827518463135,
+     "baum": 108.30542492866516,
+     "lb_wurzel": 764184.468943177
+    },
+    "zensiert": false
+   }
+  },
+  "cap121-b3": {
+   "rls": {
+    "paper": 2448.756312608719,
+    "orakel": 993.2159378528595,
+    "kappe": 993.2159378528595,
+    "bester": {
+     "stand": 14,
+     "gesamt": 2448.756312608719,
+     "wurzel": 2311.564483165741,
+     "baum": 137.1918294429779,
+     "lb_wurzel": 731057.6511962416
+    },
+    "zensiert": true
+   },
+   "orakel": {
+    "paper": 2183.2812988758087,
+    "orakel": 331.0719792842865,
+    "kappe": 7346.268937826157,
+    "bester": {
+     "stand": 83,
+     "gesamt": 331.0719792842865,
+     "wurzel": 238.4890501499176,
+     "baum": 92.5829291343689,
+     "lb_wurzel": 724621.2043052592
+    },
+    "zensiert": false
+   }
+  },
+  "cap122-b3": {
+   "rls": {
+    "paper": 2965.2200508117676,
+    "orakel": 1404.2285375595093,
+    "kappe": 1424.833203792572,
+    "bester": {
+     "stand": 9,
+     "gesamt": 1404.2285375595093,
+     "wurzel": 1269.3874504566193,
+     "baum": 134.84108710289001,
+     "lb_wurzel": 778817.0240784497
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 3171.9875388145447,
+    "orakel": 474.9444012641907,
+    "kappe": 8895.660152435303,
+    "bester": {
+     "stand": 83,
+     "gesamt": 474.9444012641907,
+     "wurzel": 381.46989035606384,
+     "baum": 93.47451090812683,
+     "lb_wurzel": 776817.9752939083
+    },
+    "zensiert": false
+   }
+  },
+  "cap123-b3": {
+   "rls": {
+    "paper": 3444.167749643326,
+    "orakel": 1662.7952320575714,
+    "kappe": 1817.3300635814667,
+    "bester": {
+     "stand": 9,
+     "gesamt": 1662.7952320575714,
+     "wurzel": 1529.973688840866,
+     "baum": 132.82154321670532,
+     "lb_wurzel": 814346.1216147693
+    },
+    "zensiert": false
+   },
+   "orakel": {
+    "paper": 3348.4759826660156,
+    "orakel": 605.7766878604889,
+    "kappe": 10332.503248929977,
+    "bester": {
+     "stand": 83,
+     "gesamt": 605.7766878604889,
+     "wurzel": 491.78459572792053,
+     "baum": 113.99209213256836,
+     "lb_wurzel": 812331.6893167876
+    },
+    "zensiert": false
+   }
+  }
+ },
+ "regel": "Orakel-Wechsel (bester gel\u00f6ster Stand je Arm), NLrb mit Orakel (sigma 0.1) gegen RLS*: SGM-Faktor <= 0.9 zur Information"
+}

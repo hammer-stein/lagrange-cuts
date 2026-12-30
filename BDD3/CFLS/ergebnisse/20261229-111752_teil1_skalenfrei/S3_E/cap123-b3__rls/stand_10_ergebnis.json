@@ -1,0 +1,17 @@
+{
+ "k": {
+  "gesamt": 1817.3437340259552,
+  "wurzel": 1816.40030002594,
+  "n_cuts": 9331,
+  "lb_wurzel": 815466.7415275803,
+  "optimal": false,
+  "zeit": 0.9434340000152588,
+  "wert": Infinity,
+  "schranke": 815466.7415275801,
+  "status": 9,
+  "knoten": 1,
+  "luecke": null,
+  "mipsol": 0,
+  "cuts": 0
+ }
+}
