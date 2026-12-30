@@ -1,6 +1,6 @@
 # Auftrag für Claude auf der WS08: Teil 1 aller vier Probleme nacheinander (FMCND, SMRCSP, CFL-S, SNIP)
 
-**Geht allem vor (30.12.2026): `AUFTRAG_SIGMA_SNIP.md` – σ-Test auf SNIP g204_30. Erledigt: `AUFTRAG_ORAKEL_PRUEFUNG.md` (28./29.12.), `AUFTRAG_ORAKEL_SKALENFREI.md` (29./30.12.).**
+**Geht allem vor (30.12.2026): `AUFTRAG_CFLS_TEIL2.md` – CFL-S Teil 2. Erledigt: `AUFTRAG_SIGMA_SNIP.md` (30.12.), `AUFTRAG_ORAKEL_PRUEFUNG.md` (28./29.12.), `AUFTRAG_ORAKEL_SKALENFREI.md` (29./30.12.).**
 
 **Nachtrag 28.12.2026 am Ende dieser Datei: geht für CFL-S und SNIP vor (CFL-S anhalten, SNIP sofort mit verkürzter Probe).**
 

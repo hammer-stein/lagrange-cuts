@@ -30,6 +30,9 @@ Verfahren außerhalb der Lagrange-Familie offen nennen.
   2. **Orakel-Wechsel**: je Instanz im Nachhinein der Stand mit der kleinsten Gesamtzeit (Kandidaten: jedes Phasenende).
   Feste Lückenschwellen (KP 0,25/0,5/1 %) sind verworfen.
 - Maß: SGM (Shift 10 s) NLrb / Bezug, Siege, exakter Wilcoxon-Test.
+- **Zweites Maß „Zeit bis 1 % Lücke“ (T1)** seit 30.12. (Nutzerentscheid): S3, Hauptlauf und Probe schreiben es selbst
+  (`netz_sslp/eins_prozent.py`). Obere Schranke = je Instanz die kleinste exakt bewertete aller Arme, für NLrb und RLS
+  dieselbe. Entlang der Paper-Regel, dann im B&C. Hauptmaß bleibt die Paper-Regel.
 - **B&C-Ziel wie in der Quelle:** SSLP, SNIP, SMRCSP 0,01 % (MIPGap 1e-4); FMCND, CFL-S 1 % (Rahmaniani).
 - Parameter (K, δ, α) je Verfahren und Problem aus der jeweiligen Quelle. SNIP-Wirt: skalenfreies δ.
 - Zeiten nur innerhalb eines Rechners und eines Laufs vergleichen (WS08-Last ±30 %); Arme verschränkt starten.
@@ -76,8 +79,10 @@ Ablauf aller vier Probleme: `BDD3/AUFTRAG_TEIL1_ALLE.md`.
 - Teil 2 für CFL-S und FMCND (Training, S3, S4, Hauptlauf): nicht gestartet.
 - SNIP: Netz müsste genauer als σ 0,03 sein; Weg dorthin offen.
 - Abbruch von NLrb auf dem Plateau.
-- SMRCSP: WS08-Auftrag, der die Baum-Logs von Teil 1 pusht (vorgeschlagen, nicht beschlossen).
-- Zeit bis 1 % Lücke als zweites Maß; ggf. Wurzelstopp mit oberer Schranke.
+- **SMRCSP T1 gerechnet (30.12.):** Orakel/RLS\* 0,594, 2/6; der Faktor kommt nur von s2001 und s2007 (RLS\* erreicht
+  1 % dort nicht).
+- **CFL-S Teil 2 vorbereitet (30.12.):** `BDD3/AUFTRAG_CFLS_TEIL2.md`, Start auf der WS08 vom Nutzer gewünscht. Kein
+  Wurzelstopp bei 1 % (Nutzerentscheid 30.12.): Paper-Regel bleibt, auch für S3; T1 wird nur mitgeschrieben.
 - Für später: Lauf „λ\* nur als Richtung“ (Paket lokal, nicht gepusht); maximal zulässige Abweichung von λ\*
   (SNIP: zwischen σ 0 und 0,03).
 - Tsay-1 (2,3× schnellere schwere MILPs) nur vorschlagen, wenn Netz + PROX auf schwere MILPs stößt.

@@ -59,6 +59,12 @@ def schreiben(pfad: Path, wert) -> None:
     tmp.replace(pfad)
 
 
+def mitschreiben(ordner: dict, ziel: Path) -> dict | None:
+    """Zeit bis 1 % Lücke als zweites Maß (Nutzerentscheid 30.12.2026), nur Auskunft, kein Tor."""
+    from netz_sslp import eins_prozent as e
+    return e.mitschreiben(ordner, ziel)
+
+
 def sha(pfad) -> str:
     return hashlib.sha256(Path(pfad).read_bytes()).hexdigest()
 
@@ -545,6 +551,7 @@ def potenzial(w: Wirt, suite: Path, parallel: int) -> dict:
     schreiben(suite / "potenzial.json", aus)
     print(f"URTEIL Potenzial {'frei' if frei else 'halt'} faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)} "
           f"unvertraeglich={len(falsch)}", flush=True)
+    mitschreiben({(n, a): job_ordner(suite / "S3_E", n, a) for n in inst for a in arme}, suite / "eins_prozent.json")
     return aus
 
 
@@ -603,6 +610,8 @@ def s3(w: Wirt, suite: Path, modelle: dict, parallel: int, variante: str = "") -
     print(f"URTEIL S3 {'frei' if frei else 'halt'}{' variante=' + variante if variante else ''} "
           f"faktor={st['faktor']:.3f} siege={st['siege']}/{len(inst)} p={st['p']:.3f} unvertraeglich={len(falsch)}",
           flush=True)
+    mitschreiben({(n, a): job_ordner(suite / "S3_E", n, a, variante) for n in inst for a in arme},
+                 suite / (f"eins_prozent_s3_{variante}.json" if variante else "eins_prozent_s3.json"))
     return st
 
 
@@ -706,6 +715,9 @@ def haupt(w: Wirt, suite: Path, parallel: int, bezuege: tuple = ("rls",)) -> Non
                  auftraege=k["auftraege"], variante=k["variante"])
     b = bericht(erg, k, "paper", bezuege)
     schreiben(suite / "bericht.json", b)
+    for menge, namen in k["mengen"].items():
+        ordner = {(n, a): job_ordner(suite / "H", n, a, k["variante"]) for n in namen for a in k["arme"]}
+        mitschreiben(ordner, suite / f"eins_prozent_{menge}.json")
     print(f"URTEIL Hauptlauf ausgewertet paper: {_zeile(b)} (Orakel-Wechsel vorbereitet: orakel, nur auf Wort des "
           "Nutzers)", flush=True)
 
@@ -744,6 +756,14 @@ def kette(w: Wirt, suite: Path, modelle: dict, parallel: int, variante: str = ""
     elif lesen(suite / "HAUPTLAUF_KONFIG.json")["variante"] != variante:
         raise RuntimeError("Hauptlauf ist mit einer anderen Variante eingefroren")
     haupt(w, suite, parallel, bezuege)
+
+
+def eins_prozent(suite: Path) -> None:
+    """Nur Auswertung fertiger Aufträge in S3_E: Zeit bis 1 % Lücke (30.12.2026)."""
+    from netz_sslp.eins_prozent import ordner_finden
+    ordner = ordner_finden(suite / "S3_E")
+    if not ordner or mitschreiben(ordner, suite / "eins_prozent.json") is None:
+        raise RuntimeError(f"Zeit bis 1 % nicht berechnet: {suite / 'S3_E'}")
 
 
 # ---------------------------------------------------------------------------------------------------- Teil 1 / Teil 2

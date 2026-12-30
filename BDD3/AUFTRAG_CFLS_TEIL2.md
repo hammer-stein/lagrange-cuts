@@ -1,0 +1,81 @@
+# Auftrag für Claude auf der WS08: CFL-S Teil 2 (30.12.2026)
+
+Geschrieben von Claude auf dem Mac. Der Nutzer will, dass die vorbereiteten Läufe direkt auf der WS08 starten
+(30.12.2026). Dieser Auftrag geht den früheren vor. Für „Nichts löschen“, „Selbstkorrektur“ und „Commit und Push“ gilt
+`CFLS\AUFTRAG_PAKET_C.md` weiter. FMCND Teil 2 startet nicht.
+
+**Entscheide des Nutzers (30.12.2026):** Die Wurzel endet nicht bei 1 %, für kein Verfahren. Es bleibt bei der
+Paper-Regel, auch für die S3-Freigabe. Die Zeit bis 1 % Lücke wird nur mitgeschrieben.
+
+| Block | Inhalt | Dauer (grob) | Last |
+|---|---|---|---|
+| 0 | Prüfen, Tests | 10 min | 1 Prozess |
+| 1 | Lerndaten und Training | 15–20 h | bis 64 Prozesse |
+| 2 | S3 → S4 → Hauptlauf | S3 bis 2 h, S4 20 min, Hauptlauf bis 50 h | 32 Prozesse |
+
+## Neu im Code
+
+- **Zeit bis 1 % Lücke (T1)**, zweites Maß neben der Paper-Regel (Nutzerentscheid 30.12.), `SSLP\netz_sslp\eins_prozent.py`:
+  - Obere Schranke: je Instanz ein fester Bezug für alle Arme, nämlich die kleinste exakt bewertete obere Schranke
+    irgendeines Arms. NLrb und RLS\* werden also gegen dieselbe Zahl gemessen.
+  - T1 ist der erste Zeitpunkt auf der Uhr des Arms (Wurzel bis zum Paper-Stand, dann B&C) mit LB innerhalb 1 % davon.
+  - S3, Hauptlauf und Probe schreiben T1 selbst (`eins_prozent*.json`, Zeile `ZEIT BIS 1 % …`). Kein Tor.
+- **Lernpfade CFL-S** mit 3 statt 1 Orakel-Prozess. Das ändert keine λ\*, die Pfade kommen in der Wandzeit weiter.
+- **y\*** wird vor den Lernpfaden gerechnet, damit ein fehlendes Optimum sofort anhält.
+
+## Block 0: Prüfen (etwa 10 min)
+
+```powershell
+cd C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\CFLS
+$G = "..\SSLP\.venv-g10\Scripts\python.exe"
+$Torch = "..\SSLP\.venv-torch\Scripts\python.exe"
+$env:GRB_LICENSE_FILE = "C:\Users\ufvsr\Documents\gurobi.lic"
+$env:PYTHONUTF8 = "1"
+Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='gurobi_cl.exe'" | Select ProcessId, CreationDate, CommandLine
+Get-CimInstance Win32_Processor | Select LoadPercentage
+Get-CimInstance Win32_OperatingSystem | Select FreePhysicalMemory
+Get-PSDrive C | Select Free
+git status --short
+git pull --ff-only
+Test-Path .\cfls\paket_c.py, ..\SSLP\netz_sslp\eins_prozent.py
+```
+- Läuft schon etwas, nichts beenden: dem Nutzer melden. Beide Blöcke brauchen den Rechner allein.
+- Scheitert `git pull --ff-only`, nichts verwerfen und nichts zurücksetzen, sondern melden.
+- Tests: `& $G -m pytest -q tests` in `CFLS`, `SMRCSP`, `FMCND` und `SNIP`;
+  `& $Torch -c "import torch, numpy"`. Ein Fehler hält an.
+
+## Block 1: Lerndaten und Training
+
+Neue Suite, damit in S3 alle RLS\*- und NLrb-Aufträge verschränkt unter derselben Last laufen (die RLS\*-Zeiten aus
+Teil 1 stammen von einem anderen Lauf). Teil 1 wird nur als erledigt übernommen:
+```powershell
+& $G -m cfls.paket_c anlegen --paket-b ergebnisse\20261223-002712_paket_b_s2 --label teil2
+$S = "ergebnisse\<ausgegebener Ordner>"
+Copy-Item ergebnisse\20261229-111752_teil1_skalenfrei\teil1.json $S\teil1.json
+Start-Process cmd -ArgumentList "/c $G -m cfls.paket_c training $S --torch-python $Torch --parallel 32 > $S\konsole_training.log 2>&1" -WorkingDirectory $PWD
+```
+`GRB_LICENSE_FILE` und `PYTHONUTF8` müssen schon in der startenden Shell gesetzt sein (Block 0); `Start-Process` vererbt
+sie. Der eigene Prozess hängt nicht an der Claude-Sitzung. Ablauf:
+1. y\* für 16 Lerninstanzen, 8 zugleich, je höchstens 1 h (cap101-b2 liegt schon vor).
+2. 16 Lernpfade zugleich, je 1 + 3 Prozesse, 3600 s Wirtsuhr, höchstens 12 h Wand.
+3. Packen und Netze Saat 1–3.
+
+Fertig, wenn `$S\modelle.json` da ist. Ein Abbruch wird mit demselben Befehl fortgesetzt.
+
+## Block 2: S3 → S4 → Hauptlauf (direkt nach Block 1)
+
+```powershell
+Start-Process cmd -ArgumentList "/c $G -m cfls.paket_c teil2 $S --torch-python $Torch --parallel 32 > $S\konsole_teil2.log 2>&1" -WorkingDirectory $PWD
+```
+- `teil2` überspringt das fertige Training. S3 rechnet 16 E-Instanzen × {RLS\*, NLrb Saat 1} zu höchstens 2 h.
+- Freigabe nach der Paper-Regel wie bisher: Faktor ≤ 0,90 und ≥ 9/16 Siege. `URTEIL S3 frei` führt ohne Halt über S4 in
+  den Hauptlauf (160 Aufträge zu höchstens 10 h).
+- `URTEIL S3 halt`: **anhalten und berichten**, mit Paper-Faktor und T1 (`eins_prozent_s3.json`). Das ist hier gut
+  möglich: In Teil 1 lag schon das Orakel unter der Paper-Regel nur bei 1,000. Den Rückfall (Block 3 in
+  `AUFTRAG_PAKET_C.md`) nicht selbst starten.
+
+## Commit und Bericht
+
+Nach jedem Block die kleinen Dateien committen und pushen, sofern der Nutzer Pushes auf der WS08 weiter zulässt
+(Nachricht `CFL-S Teil 2: <Stufe> <Urteil>`), und den Eintrag in `PROTOKOLL_TEIL1.md` ergänzen. `cuts.npz`,
+`zustaende.npz` und `orakel_cache.jsonl` bleiben auf der WS08 und werden nie gelöscht.

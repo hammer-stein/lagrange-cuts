@@ -53,7 +53,7 @@ def umgebung_setzen(quelle: Path, optima: Path, valid: tuple[str, ...]) -> None:
 # ---------------------------------------------------------------- 1. Lernpfade
 def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_PFAD, python: str | None = None,
              env: dict | None = None, konfig: dict | None = None, leer_ok: bool = False,
-             orakel_ersatz: bool = False) -> list[str]:
+             orakel_ersatz: bool = False, orakel_pool: int = 1) -> list[str]:
     """Je Instanz `quelle/<name>/zustaende.npz` (fertig.json als Marke; vorhandene werden übersprungen).
     `leer_ok` (Paket C ab 26.12.2026): Ein Lernpfad, der auch im zweiten Versuch keinen Zustand liefert (FMCND: das
     innere Modell braucht mehr als die Wirtsuhr), wird mit `leer.json` markiert und übersprungen statt die Kette
@@ -64,11 +64,13 @@ def erfassen(quelle: Path, namen: list[str], parallel: int, zeit: float = ZEIT_P
     läuft mit denselben K und δ wie NLrb online (FMCND, CFL-S: RLS* = R2 mit K = 20; 24.12.2026).
     `orakel_ersatz` (30.12.2026, CFL-S und FMCND): Lernpfad mit dem Orakel des Orakel-Arms (skalenfreie Suche, Ersatzweg);
     steht dann als `orakel_ersatz: true` im Auftrag. Ein fertiger Lernpfad ohne diesen Eintrag passt nicht mehr und hält
-    die Kette an (alte Lerndaten nicht mischen)."""
+    die Kette an (alte Lerndaten nicht mischen).
+    `orakel_pool`: Orakel-Prozesse je Lernpfad, nur Ausführung: Die λ* bleiben gleich, der Pfad kommt in derselben
+    Wandzeit weiter (30.12.2026, CFL-S: dort endet er sonst früh an der Wandgrenze)."""
     def einzeln(name: str) -> None:
         job = quelle / name
         job.mkdir(parents=True, exist_ok=True)
-        auftrag = dict(instanz=name, zeit=zeit, orakel_pool=1, **({"konfig": konfig} if konfig else {}),
+        auftrag = dict(instanz=name, zeit=zeit, orakel_pool=orakel_pool, **({"konfig": konfig} if konfig else {}),
                        **({"orakel_ersatz": True} if orakel_ersatz else {}))
         fertig = (job / "fertig.json").exists() and (job / "zustaende.npz").exists()
         if fertig or (leer_ok and (job / "leer.json").exists()):
@@ -241,7 +243,8 @@ def trainieren(suite: Path, daten: Path, valid: tuple[str, ...], label: str, tor
 
 def kette(suite: Path, namen: list[str], valid: tuple[str, ...], optimum, label: str, torch_python: str,
           parallel: int, threads: int = 1, zeit: float = ZEIT_PFAD, rauch: bool = False, konfig: dict | None = None,
-          vor_training=None, nur_daten: bool = False, leer_ok: bool = False, orakel_ersatz: bool = False) -> dict:
+          vor_training=None, nur_daten: bool = False, leer_ok: bool = False, orakel_ersatz: bool = False,
+          orakel_pool: int = 1) -> dict:
     """Alles in einem: `optimum(name) -> (inst, y*)` liefert den Bezugspunkt je Lerninstanz (problemeigen).
     `konfig` geht an `erfassen`; `vor_training()` läuft nach `packen` und vor dem Training (z. B. ein Tor, das mit
     einer Ausnahme anhält). Paket C ab 26.12.2026 zweigeteilt: `nur_daten` endet nach dem Packen (Teil 1) und gibt
@@ -252,7 +255,8 @@ def kette(suite: Path, namen: list[str], valid: tuple[str, ...], optimum, label:
     if not set(valid) <= set(namen):
         raise ValueError(f"Prüfinstanzen {sorted(set(valid) - set(namen))} nicht in der Lernmenge")
     umgebung_setzen(quelle, optima, valid)
-    leer = erfassen(quelle, namen, parallel, zeit, konfig=konfig, leer_ok=leer_ok, orakel_ersatz=orakel_ersatz)
+    leer = erfassen(quelle, namen, parallel, zeit, konfig=konfig, leer_ok=leer_ok, orakel_ersatz=orakel_ersatz,
+                    orakel_pool=orakel_pool)
     if set(leer) & set(valid):
         raise RuntimeError(f"Prüfinstanzen ohne Lernpfad: {sorted(set(leer) & set(valid))}")
     namen = [n for n in namen if n not in leer]

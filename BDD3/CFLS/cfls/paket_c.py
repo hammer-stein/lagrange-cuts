@@ -193,6 +193,15 @@ def anlegen(paket_b: Path, label: str) -> Path:
     return suite
 
 
+def _bezug(name: str, ordner: Path) -> None:
+    """y* einer Lerninstanz in eigenem Prozess (`kette` überspringt vorhandene)."""
+    from netz_sslp import kette
+    from cfls.training import optimum
+    ziel = ordner / "L_optima" / f"{name}.npz"
+    if not ziel.exists():
+        kette.bezugspunkt(ziel, *optimum(name, ordner / "L_ef"))
+
+
 def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bool = False) -> dict:
     """y* (Bodur-Orakel oder EF mit Transport-Gegenprobe, `cfls.training.optimum`), dann die gemeinsame Kette; mit
     `nur_daten` (Teil 1) bis zum Packen."""
@@ -203,10 +212,16 @@ def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bo
     if RAUCH:
         konfig.update(orakel_budget=10.0, wand_max=900.0)
     ordner = suite / ("S3_training_rauch" if RAUCH else "S3_training")
+    if not nur_daten:                 # y* zuerst (30.12.2026): ein fehlendes Optimum hält vor den Lernpfaden an, nicht danach
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(min(parallel, 8)) as pool:
+            for f in [pool.submit(_bezug, n, ordner) for n in MENGEN["L"]]:
+                f.result()
     modelle = kette.kette(ordner, MENGEN["L"], tuple(MENGEN["VALID"]), lambda n: optimum(n, ordner / "L_ef"), "CFLS",
                           torch_python, parallel, 2, zeit=15.0 if RAUCH else kette.ZEIT_PFAD, rauch=RAUCH,
                           konfig=konfig, nur_daten=nur_daten, leer_ok=True,
-                          orakel_ersatz=True)            # 30.12.2026: skalenfreie Suche wie der Orakel-Arm
+                          orakel_ersatz=True,            # 30.12.2026: skalenfreie Suche wie der Orakel-Arm
+                          orakel_pool=1 if RAUCH else 3)   # 16 Lernpfade × (1 + 3) = 64 Prozesse
     if nur_daten:
         return modelle
     m = {s: v["modell"] for s, v in modelle.items()}
@@ -223,7 +238,7 @@ def gurobi_pruefen() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
-                                      "orakel", "probe", "job", "orakel_job", "stand_job", "daten"))
+                                      "orakel", "probe", "job", "orakel_job", "stand_job", "daten", "eins_prozent"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-b", type=Path)
     ap.add_argument("--label", default="paket_c")
@@ -272,6 +287,8 @@ def main() -> None:
             K.kette(w, suite, w.modelle_lesen(suite), a.parallel, a.variante, bez)
         elif a.stufe == "orakel":
             K.orakel(w, suite, a.parallel, bez)
+        elif a.stufe == "eins_prozent":
+            K.eins_prozent(suite)
         elif a.stufe == "probe":
             K.probe(w, suite, a.parallel, a.variante)
     except Exception:

@@ -95,7 +95,7 @@ def anlegen() -> Path:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stufe", choices=("anlegen", "teil1", "potenzial", "potenzial_orakel", "job", "orakel_job",
-                                      "stand_job"))
+                                      "stand_job", "eins_prozent"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--parallel", type=int, default=12)
     a = ap.parse_args()
@@ -115,6 +115,8 @@ def main() -> None:
     try:
         if a.stufe == "teil1":
             K.teil1(w, suite, None)               # Lerndaten liegen aus Paket C vor (S3b 24.12.2026)
+        elif a.stufe == "eins_prozent":
+            K.eins_prozent(suite)
         elif a.stufe == "potenzial":
             K.potenzial(w, suite, a.parallel)
         else:

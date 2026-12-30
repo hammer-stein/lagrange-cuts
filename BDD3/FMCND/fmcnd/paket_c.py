@@ -213,7 +213,7 @@ def training(suite: Path, torch_python: str | None, parallel: int, nur_daten: bo
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stufe", choices=("anlegen", "teil1", "teil2", "potenzial", "potenzial_orakel", "training", "s3", "s4", "haupt", "kette",
-                                      "orakel", "probe", "job", "orakel_job", "stand_job", "daten"))
+                                      "orakel", "probe", "job", "orakel_job", "stand_job", "daten", "eins_prozent"))
     ap.add_argument("suite", type=Path, nargs="?")
     ap.add_argument("--paket-a", type=Path)
     ap.add_argument("--paket-b", type=Path)
@@ -260,6 +260,8 @@ def main() -> None:
             K.kette(w, suite, w.modelle_lesen(suite), a.parallel, a.variante, bez)
         elif a.stufe == "orakel":
             K.orakel(w, suite, a.parallel, bez)
+        elif a.stufe == "eins_prozent":
+            K.eins_prozent(suite)
         elif a.stufe == "probe":
             K.probe(w, suite, a.parallel, a.variante)
     except Exception:

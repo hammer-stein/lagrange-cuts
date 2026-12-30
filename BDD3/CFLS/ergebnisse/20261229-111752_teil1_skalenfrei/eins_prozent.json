@@ -1,0 +1,128 @@
+{
+ "luecke": 0.01,
+ "bezug": "kleinste exakt bewertete obere Schranke aller Arme der Instanz, f\u00fcr alle Arme gleich",
+ "instanzen": {
+  "cap101-b3": {
+   "u": 730661.9643302464,
+   "u_rest_pct": 0.017929347192618388,
+   "orakel": {
+    "t1": 132.14182090759277,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 104
+   },
+   "rls": {
+    "t1": 218.2732231616974,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 8
+   }
+  },
+  "cap104-b3": {
+   "u": 842928.5871158622,
+   "u_rest_pct": 1.3810816670159189e-14,
+   "orakel": {
+    "t1": 86.66449022293091,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 62
+   },
+   "rls": {
+    "t1": 220.12838697433472,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 6
+   }
+  },
+  "cap111-b3": {
+   "u": 770357.2100869819,
+   "u_rest_pct": 0.023740796379797337,
+   "orakel": {
+    "t1": 328.4827518463135,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 83
+   },
+   "rls": {
+    "t1": 689.470338344574,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 6
+   }
+  },
+  "cap121-b3": {
+   "u": 731725.5621711273,
+   "u_rest_pct": 0.030057147749623314,
+   "orakel": {
+    "t1": 238.4890501499176,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 83
+   },
+   "rls": {
+    "t1": 765.6680817604065,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 7
+   }
+  },
+  "cap122-b3": {
+   "u": 784172.536910059,
+   "u_rest_pct": 0.019972598069035726,
+   "orakel": {
+    "t1": 381.46989035606384,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 83
+   },
+   "rls": {
+    "t1": 1080.3547043800354,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 8
+   }
+  },
+  "cap123-b3": {
+   "u": 819978.2109990045,
+   "u_rest_pct": 0.0329288342895045,
+   "orakel": {
+    "t1": 491.78459572792053,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 83
+   },
+   "rls": {
+    "t1": 1283.7758877277374,
+    "erreicht": true,
+    "grob": false,
+    "wo": "wurzel",
+    "stand": 8
+   }
+  }
+ },
+ "vergleiche": {
+  "orakel/rls": {
+   "sgm": 236.9873561465424,
+   "sgm_bezug": 575.3058620296731,
+   "faktor": 0.41193280268421645,
+   "siege": 6,
+   "niederlagen": 0,
+   "n": 6,
+   "p": 0.03125,
+   "nicht_erreicht": 0,
+   "nicht_erreicht_bezug": 0,
+   "grob": 0
+  }
+ }
+}

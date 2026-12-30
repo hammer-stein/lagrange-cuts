@@ -21,6 +21,7 @@
 !/BDD3/ORAKEL_PRUEFUNG/
 !/BDD3/AUFTRAG_ORAKEL_SKALENFREI.md
 !/BDD3/AUFTRAG_SIGMA_SNIP.md
+!/BDD3/AUFTRAG_CFLS_TEIL2.md
 !/BDD3/WURZEL_DIAGNOSE/
 !/BDD3/SSLP/
 /BDD3/SSLP/*
@@ -41,6 +42,7 @@
 !/BDD3/SSLP/netz_sslp/kette.py
 !/BDD3/SSLP/netz_sslp/paket_c.py
 !/BDD3/SSLP/netz_sslp/orakel_pruefung.py
+!/BDD3/SSLP/netz_sslp/eins_prozent.py
 !/BDD3/SSLP/netz_sslp/wurzel_diagnose.py
 !/BDD3/SSLP/netz_sslp/orakel_labels.py
 !/BDD3/SSLP/netz_sslp/spann_tests.py
