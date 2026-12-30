@@ -329,3 +329,9 @@ Zeiten in s Wirtszeit (Wurzel + Baum, ohne Orakel). Beim Wechsel steht der beste
   - Die Orakelzeit liegt pro Instanz bei 1,7–11,6 h. Der Orakel-Arm hat 4-mal die Wandgrenze von etwa 12 h erreicht.
 - **Committet:** 329 kleine Dateien. `cuts.npz` und `orakel_cache.jsonl` bleiben lokal.
 - **Halt** laut Auftrag: kein Teil 2, keine Lerndaten, keine Änderung an Orakel oder NLrb.
+
+## Auftrag SIGMA_SNIP (7f16a8a8), 30.12.2026
+
+- Tests vorab: FMCND 67, SMRCSP 68, CFLS 25, SNIP 5 bestanden.
+- σ-Test SNIP g204_30 gestartet um 09:03:40. Fenster-PID 9296, Ordner `WURZEL_DIAGNOSE\20261230-090340_sigma_snip_g204_30`.
+  Zwei Arme laufen, `orakel_s0` und `orakel_s0.03`. Protokoll `konsole_sigma.log`.
