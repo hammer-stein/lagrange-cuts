@@ -3,6 +3,9 @@
 Privates Repo. Es enthält nicht das ganze Projekt, sondern nur, was die aktuellen Läufe auf der IOR-Arbeitsstation
 `ior-sop-ws08` (WS08) brauchen, plus die Projektnotizen. Was ins Repo darf, regelt die Positivliste in `.gitignore`.
 
+**Aktueller Gesamtstand und feste Regeln: [`PROJEKT_STAND.md`](PROJEKT_STAND.md)** (Einstieg für neue Threads; der
+Abschnitt „Aktuelle Läufe“ unten ist der Stand vom Dezember und nur noch Historie).
+
 ## Ablauf für jeden WS08-Lauf
 
 1. **Vorbereiten (Mac):** Alles für den Lauf zusammenstellen, also Code, Daten, Anleitung und einen Auftrag für Claude
