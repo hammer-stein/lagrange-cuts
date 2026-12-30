@@ -335,3 +335,37 @@ Zeiten in s Wirtszeit (Wurzel + Baum, ohne Orakel). Beim Wechsel steht der beste
 - Tests vorab: FMCND 67, SMRCSP 68, CFLS 25, SNIP 5 bestanden.
 - σ-Test SNIP g204_30 gestartet um 09:03:40. Fenster-PID 9296, Ordner `WURZEL_DIAGNOSE\20261230-090340_sigma_snip_g204_30`.
   Zwei Arme laufen, `orakel_s0` und `orakel_s0.03`. Protokoll `konsole_sigma.log`.
+
+### σ-Test: Ergebnis (30.12. 14:24)
+
+`URTEIL WURZEL-DIAGNOSE orakel_s0: LB 0.200066 nach 1594s (LB@1000s 0.200066), orakel_s0.03: LB 0.199404 nach 1594s (LB@1000s 0.198601), 20261229-104424_snip_g204_30:orakel: LB 0.198218 nach 1596s (LB@1000s 0.19626), 20261229-104424_snip_g204_30:rls: LB 0.199353 nach 938s (LB@1000s 0.199353)`
+
+Beide Arme endeten mit rc 0. Wandzeit: σ 0 9217 s, σ 0,03 19198 s.
+
+| Arm | LB 250 s | 500 s | 750 s | 1000 s | 1250 s | 1500 s | Ende |
+|---|---|---|---|---|---|---|---|
+| σ 0 | 0,199473 | 0,200066 | 0,200066 | 0,200066 | 0,200066 | 0,200066 | 0,200066 (1594 s) |
+| σ 0,03 | 0,195997 | 0,197723 | 0,198183 | 0,198601 | 0,198978 | 0,199290 | 0,199404 (1594 s) |
+| σ 0,1 (29.12.) | 0,190520 | 0,192853 | 0,194846 | 0,196260 | 0,197252 | 0,197958 | 0,198218 (1596 s) |
+| RLS\* (29.12.) | 0,163567 | 0,192475 | 0,197748 | 0,199353 | – | – | 0,199353 (938 s) |
+
+- **Lesart:**
+  - σ 0 erreicht 0,199353 schon nach etwa 212 s Wirtszeit (Aufbau 14 s und Runde 14 nach 198 s), also weit vor
+    938 s. Der Verlust von NLrb auf SNIP liegt damit **an der Genauigkeit des Vorschlags**.
+  - σ 0,03 erreicht 0,199353 erst zwischen 1500 und 1594 s, also nach RLS\*. Ein Netz müsste demnach genauer sein
+    als σ 0,03.
+- **Zentrierte Suche je Viertel** (Anteil der Vorschläge ohne Verletzung, Schritte, Cut-Quote):
+  - σ 0: 10 % / 1 / 90 % → 15 % / 1 / 88 % → 87 % / 1 / 20 % → 100 % / 1 / 3 %.
+  - σ 0,03: 15 % / 1 / 95 % → 46 % / 2 / 94 % → 67 % / 3 / 84 % → 80 % / 3 / 69 %.
+  - σ 0,1: 29 % / 1 / 96 % → 58 % / 3 / 92 % → 78 % / 3 / 82 % → 88 % / 3 / 64 %.
+- **Zeitanteile:** Bei allen Orakel-Armen gehen 94–95 % der Zeit in die Szenario-MILPs (`unter`). Master,
+  Benders, Basis-MIP und Reihung kosten je höchstens 1–3 %.
+- **Cache:** σ 0: 1 Treffer, 1 Abweichung, 112 neu. σ 0,03: 1 Treffer, 1 Abweichung, 81 neu.
+- **Auffälligkeiten:**
+  - σ 0 ist ab etwa 500 s konvergiert. In der zweiten Hälfte finden 87–100 % der Vorschläge keine Verletzung
+    mehr, der LB-Gewinn liegt unter 10⁻⁷. Die Paper-Regel hält den Arm trotzdem nicht an, er läuft bis 1580 s
+    weiter. Im letzten Viertel kosten 41 Cuts 820 s (20 s je Cut).
+  - Bei σ 0 sinken die MILPs je Szenario von 2,4 auf 1,15, aber ein MILP dauert länger (0,23 → 0,47 s).
+  - Die Orakelzeit dominiert die Wandzeit, bei σ 0,03 sind es 5,3 h.
+- Gepusht ist alles außer `orakel_cache.jsonl`. `reihung.jsonl` hat 0,36 und 0,30 MB und ist dabei.
+- Der Ordner vom 29.12. ist unverändert. **Halt.**
