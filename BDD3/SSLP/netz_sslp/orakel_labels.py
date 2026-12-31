@@ -100,12 +100,13 @@ def iterlag_separation(env, sz: Szenario, m: int, historie, x: np.ndarray, th: f
         if ub < tol * (abs(th) + 1) * (1.0 if skala is None else pi0_hat / kappa):
             grund = "ub_klein"
             break
-        if skala is None:
-            e = sz.lagrange(pi_hat, pi0_hat, zeit_rest())
-            schranke = e.schranke
-        else:                                     # homogen: L(κπ, ρ) = κ·L(π, π0)
-            e = sz.lagrange(kappa * pi_hat, pi0_hat, zeit_rest())
-            schranke = e.schranke / kappa
+        try:                                      # mit `skala` homogen: L(κπ, ρ) = κ·L(π, π0)
+            e = sz.lagrange(pi_hat if skala is None else kappa * pi_hat, pi0_hat, zeit_rest())
+        except RuntimeError as f:                 # 31.12.2026: keine MILP-Lösung in der Restzeit (Status 9, Zeitlimit):
+            if "keine Lösung (Status 9)" not in str(f):      # Suche endet wie bei Zeitablauf mit dem besten Stand
+                raise
+            break
+        schranke = e.schranke if skala is None else e.schranke / kappa
         for xp, yp in e.pool:
             md.addConstr(lpi <= _qsum(xp, pi) + (yp / kappa) * pi0)
         md.addConstr(lpi <= _qsum(e.x, pi) + (e.yobj / kappa) * pi0)
