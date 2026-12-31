@@ -1,0 +1,81 @@
+Orakel-Cache: 0 Treffer, 0 Abweichungen, 49 neu gerechnet
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 104, in _im_pool
+    raise RuntimeError(f"Orakel {name} s={s}: {type(e).__name__}: {e}\n{traceback.format_exc()}") from None
+RuntimeError: Orakel cap113-b2 s=71: RuntimeError: Lagrange-Unterproblem s=71: keine Lösung (Status 9)
+Traceback (most recent call last):
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 101, in _im_pool
+    return suche(_INST[name], _ENV, s, x, th, hist, start, budget, ersatz)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 87, in suche
+    e, lam, h = lauf(1.0, None)
+                ^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 72, in lauf
+    e = iterlag_separation(env, sz, inst.m, hist, x, th, al, DELTA,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\orakel_labels.py", line 107, in iterlag_separation
+    raise
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\CFLS\cfls\wirt.py", line 131, in lagrange
+    raise RuntimeError(f"Lagrange-Unterproblem s={self.s}: keine Lösung (Status {md.Status})")
+RuntimeError: Lagrange-Unterproblem s=71: keine Lösung (Status 9)
+
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 291, in <module>
+    main()
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 285, in main
+    pfad_job(Path(a.rest[0]))
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 171, in pfad_job
+    erg = reihung_lag(inst, k, orakel_mit_sichern, ausgabe=job / "ergebnis")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 187, in reihung_lag
+    fragen(fehlt, x, theta, orakel_zeilen)
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\wirt.py", line 136, in fragen
+    aus = orakel([(s, x.copy(), float(theta[s]), [list(h) for h in historie[s]],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 163, in orakel_mit_sichern
+    aus = mit(aufgaben)
+          ^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\nlrb_daten.py", line 73, in __call__
+    aus = self.orakel(aufgaben)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 158, in __call__
+    r = f.result()
+        ^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: Orakel cap113-b2 s=71: RuntimeError: Lagrange-Unterproblem s=71: keine Lösung (Status 9)
+Traceback (most recent call last):
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 101, in _im_pool
+    return suche(_INST[name], _ENV, s, x, th, hist, start, budget, ersatz)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 87, in suche
+    e, lam, h = lauf(1.0, None)
+                ^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\reihung\orakel_r.py", line 72, in lauf
+    e = iterlag_separation(env, sz, inst.m, hist, x, th, al, DELTA,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\SSLP\netz_sslp\orakel_labels.py", line 107, in iterlag_separation
+    raise
+  File "C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\CFLS\cfls\wirt.py", line 131, in lagrange
+    raise RuntimeError(f"Lagrange-Unterproblem s={self.s}: keine Lösung (Status {md.Status})")
+RuntimeError: Lagrange-Unterproblem s=71: keine Lösung (Status 9)
+
+
+=== zweiter Versuch nach Absturz ===
+Wiederanlauf: 49 Orakelaufrufe im Cache
+Orakel-Cache: 49 Treffer, 0 Abweichungen, 81 neu gerechnet
+fertig: {'lb': 914915.526993002, 'iterationen': 130, 'abbruch': 'wand', 'wirtszeit': 652.5089347362518, 'wandzeit': 43276.35843324661, 'zustaende': 3219, 'durchlaeufe': 7, 'lp_zeit': 17.51769256591797, 'treffer': 49, 'abweichungen': 0, 'neu': 81}

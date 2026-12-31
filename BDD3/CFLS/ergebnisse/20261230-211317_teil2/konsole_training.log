@@ -1,0 +1,15 @@
+C:\Users\ufvsr\Documents\lagrange-cuts\BDD3\CFLS\ergebnisse\20261230-211317_teil2\S3_training\20261231-144125_CFLS_C: 62172 Zustände, gültig je Punkt [0.897, 0.823, 0.836]
+daten_h: F (62172, 50, 35)
+Zwilling: 4000 Zustände, größte Abweichung d_prev 2.3e-07, c_runde 8.6e-08, e7 7.4e-09, h 2.0e-07, h_lam 2.0e-07, h_da 0.0e+00, h_lb1 5.5e-09, h_lb2 5.5e-09 → ok; Anteile vorletzter Cut 0.75, LB vorletzte 0.75, drittletzte 0.63
+runden_bf.jsonl Runde 1: {"milps": 5478, "neue_zeilen": 27271, "wand": 34.1, "median_s": 0.09351919998880476, "runde": 1, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 6, "torch_s": 392.9, "ende": "2026-12-31T14:49:22+01:00"}
+Köpfe Runde 1: C1 0.5666, C2 0.5569, C3 0.5762
+runden_bf.jsonl Runde 2: {"milps": 5478, "neue_zeilen": 22885, "wand": 34.3, "median_s": 0.0964007000438869, "runde": 2, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 6, "torch_s": 398.6, "ende": "2026-12-31T14:56:35+01:00"}
+Köpfe Runde 2: C1 0.5589, C2 0.5463, C3 0.5498
+runden_bf.jsonl Runde 3: {"milps": 5478, "neue_zeilen": 20170, "wand": 34.1, "median_s": 0.09352039988152683, "runde": 3, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 6, "torch_s": 402.0, "ende": "2026-12-31T15:03:52+01:00"}
+Köpfe Runde 3: C1 0.4910, C2 0.5475, C3 0.5455
+runden_bf.jsonl Runde 4: {"milps": 5478, "neue_zeilen": 18512, "wand": 34.3, "median_s": 0.09264119993895292, "runde": 4, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 6, "torch_s": 401.0, "ende": "2026-12-31T15:11:07+01:00"}
+Köpfe Runde 4: C1 0.4987, C2 0.5440, C3 0.5207
+runden_bf.jsonl Runde 5: {"milps": 5478, "neue_zeilen": 17903, "wand": 35.1, "median_s": 0.10083949996624142, "runde": 5, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 6, "torch_s": 415.6, "ende": "2026-12-31T15:18:38+01:00"}
+Köpfe Runde 5: C1 0.4848, C2 0.5372, C3 0.4866
+runden_bf.jsonl Runde 6: {"milps": 5478, "neue_zeilen": 16592, "wand": 34.5, "median_s": 0.09424494998529553, "runde": 6, "epochen": null, "nachschaerfen_je_training": 913, "trainings": 6, "torch_s": 411.9, "ende": "2026-12-31T15:26:05+01:00"}
+Köpfe Runde 6: C1 0.4876 fertig, C2 0.5155 fertig, C3 0.4605 fertig

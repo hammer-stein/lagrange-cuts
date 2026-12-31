@@ -1,0 +1,43 @@
+{
+ "start": {
+  "-1": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\CFLS\\ergebnisse\\20261230-211317_teil2\\S3_training\\20261231-144125_CFLS_C\\kappe_F-1.npz",
+  "-2": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\CFLS\\ergebnisse\\20261230-211317_teil2\\S3_training\\20261231-144125_CFLS_C\\kappe_F-2.npz"
+ },
+ "daten": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\CFLS\\ergebnisse\\20261230-211317_teil2\\S3_training\\L_daten",
+ "befehl": "C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\CFLS\\cfls\\paket_c.py training C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\CFLS\\ergebnisse\\20261230-211317_teil2 --torch-python C:\\Users\\ufvsr\\Documents\\lagrange-cuts\\BDD3\\SSLP\\.venv-torch\\Scripts\\python.exe --parallel 32",
+ "zellen": [
+  "SU-A",
+  "SU-B05",
+  "SU-B20",
+  "SU-C03",
+  "SU-C10",
+  "U-A",
+  "U-B05",
+  "U-B20",
+  "U-C03",
+  "U-C10",
+  "SPU-B05",
+  "SPU-B20"
+ ],
+ "tau": 0.1,
+ "kappa": 0.5,
+ "epochen": {
+  "SU": 2,
+  "U": 5,
+  "SPU": 2
+ },
+ "nachschaerfen": 913,
+ "variante": "C",
+ "saaten": [
+  1,
+  2,
+  3
+ ],
+ "valid": [
+  "cap101-b2",
+  "cap111-b2",
+  "cap121-b2",
+  "cap131-b2"
+ ],
+ "kette": "netz_sslp/kette.py"
+}

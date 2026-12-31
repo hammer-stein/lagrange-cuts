@@ -369,3 +369,16 @@ Beide Arme endeten mit rc 0. Wandzeit: σ 0 9217 s, σ 0,03 19198 s.
   - Die Orakelzeit dominiert die Wandzeit, bei σ 0,03 sind es 5,3 h.
 - Gepusht ist alles außer `orakel_cache.jsonl`. `reihung.jsonl` hat 0,36 und 0,30 MB und ist dabei.
 - Der Ordner vom 29.12. ist unverändert. **Halt.**
+
+## CFL-S Teil 2, Block 1: Lerndaten und Training (30./31.12.2026)
+
+Suite `CFLS/ergebnisse/20261230-211317_teil2`, Auftrag `AUFTRAG_CFLS_TEIL2.md`. Einzelheiten stehen in `PROTOKOLL.md` der Suite.
+
+- **Ergebnis:** 16 Optima, 16 vollständige Lernpfade, 62.172 Zustände, Netze Saat 1 bis 3. Rückgabe 0, 30.12. 21:13 bis
+  31.12. 15:26.
+- **Abstürze:** Die λ\*-Suche brach bei cap113-b2, cap121-b2 und cap134-b2 mit „keine Lösung (Status 9)“ ab. Die Korrektur
+  (ac5d8240, vom Nutzer freigegeben) beendet dann nur die Suche. cap121-b2 und cap113-b2 liefen nach dem letzten Neustart mit
+  der Korrektur, cap134-b2 und alle übrigen Pfade mit der alten Fassung.
+- **Block 2** läuft seit 31.12. 15:28 mit Stand ac5d8240.
+- Nicht gepusht: alle `.npz` (auch die Modelle), `sk.npy`, `orakel_cache.jsonl`, `reihung.jsonl` und die Gurobi-Logs in
+  `L_ef` (Lizenzzeilen). Sie bleiben auf der WS08.
