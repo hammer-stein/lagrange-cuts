@@ -68,3 +68,28 @@ def test_rls_bnc_optimum(fall, tmp_path):
     assert erg["bnc"]["ub_exakt"] == pytest.approx(opt, rel=1e-6)
     assert erg["wurzel_lb"] <= opt * (1 + 1e-9)
     assert (tmp_path / "cuts.npz").exists()
+
+@pytest.mark.parametrize("rest", [1e-9, 1e-6])
+def test_benders_negativer_rundungsrest(rest):
+    """x leicht negativ (Rundungsrest aus Master/Projektion): gleicher Cut wie bei x = 0 statt Abbruch (02.01.2027)."""
+    ic = _inst(5, 6, 3, 0)
+    z = wirt.zustand(ic)
+    x0 = np.ones(ic.m)
+    x0[2] = 0.0
+    x = x0.copy()
+    x[2] = -rest
+    for sz in z.szen:
+        w0, c0, g0 = sz.benders(x0)
+        w, c, g = sz.benders(x)
+        assert w == pytest.approx(w0, rel=1e-7)
+        assert c == pytest.approx(w - float(g @ x0), rel=1e-7)
+        for x1 in (np.ones(ic.m), x0):                            # Cut gültig
+            assert sz.benders(x1)[0] >= c + float(g @ x1) - 1e-6 * (abs(w0) + 1)
+
+
+def test_benders_unterdeckung_bricht_weiter_ab():
+    ic = _inst(5, 6, 3, 0)
+    sz = wirt.zustand(ic).szen[0]
+    for x in (np.zeros(ic.m), np.full(ic.m, -1e-6)):
+        with pytest.raises(RuntimeError, match="Transport-LP"):
+            sz.benders(x)

@@ -149,6 +149,12 @@ class Szenario:
     def benders(self, x: np.ndarray) -> tuple[float, float, np.ndarray]:
         self.lp.setAttr("RHS", self.lp_kap, [float(self.u[i] * x[i]) for i in range(len(self.lp_kap))])
         self.lp.optimize()
+        if self.lp.Status in (GRB.INFEASIBLE, GRB.INF_OR_UNBD) and np.min(x) < 0.0:
+            # 02.01.2027: x aus Master/Projektion um einen Rundungsrest negativ -> Kapazität < 0, LP unzulässig. Dann (und
+            # nur dann) einmal neu bei max(x, 0); der Cut wird dort gebildet und bleibt gültig. Echte Unterdeckung fällt weiter auf.
+            x = np.maximum(x, 0.0)
+            self.lp.setAttr("RHS", self.lp_kap, [float(self.u[i] * x[i]) for i in range(len(self.lp_kap))])
+            self.lp.optimize()
         if self.lp.Status != GRB.OPTIMAL:
             raise RuntimeError(f"Transport-LP s={self.s}: Status {self.lp.Status}")
         g = self.u * np.asarray(self.lp.getAttr("Pi", self.lp_kap), dtype=float)
